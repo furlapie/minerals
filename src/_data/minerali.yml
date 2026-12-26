@@ -3,9 +3,46 @@
 # Chiave = valore del campo `main` (singolo, senza virgole)
 # Le multi-combinazioni (es. "Pirite, Quarzo") vengono spezzate dal
 # template e ogni parte cerca qui la sua entry.
-# mohs = durezza sulla scala di Mohs, un valore o un intervallo
-# (fonte: mindat.org). Vale per gli esemplari che non hanno la propria.
 # ═══════════════════════════════════════════════════════════════════
+
+# Obiettivo
+# Ogni mineral ha le stesse chiavi, con la stessa profondità, e ogni dato è
+# controllabile su una fonte. Le note personali sui pezzi restano in specimens.json.
+
+# Schema fisso
+# nota · proprieta (durezza, densita, lucentezza, colore, striscio, sfaldatura,
+# frattura) · paragenesi · riconoscimento · etimologia · usi · cura ·
+# fluorescenza_uv · tossicita (livello + nota).
+# Restano com'erano: formula, sistema, classe, gruppo, varietà, abiti.
+# proprieta.durezza è anche la durezza Mohs usata dal sito (pagina, catalogo e
+# grafico): conta dal numero più basso al più alto, senza quelli tra parentesi.
+# Vale per gli esemplari che non hanno la propria.
+
+## Procedura per ogni mineral
+# 1. Cerco online il mineral (una ricerca per specie, non cumulative).
+# 2. Privilegio fonti con dati misurati: Wikipedia/Handbook of Mineralogy per
+#    proprietà e storia; uvminerals.org e fluomin.org per la fluorescenza;
+#    CAMEO (MFA Boston) e le schede dei rivenditori seri per rischi e cura;
+#    Britannica e dizionari per l'etimologia.
+# 3. Confronto le fonti. Se concordano, scrivo il dato. Se divergono (tipico della
+#    fluorescenza, che dipende dalla località), scrivo "variabile" e indico
+#    i colori osservati, senza scegliere una versione a caso.
+# 4. Scrivo la nota con parole mie, in un solo paragrafo che unisce storia, come si
+#    forma e dove si trova. Non copio frasi dalle fonti.
+# 5. Assegno la tossicità con una scala fissa (nessuna / bassa / media / alta):
+#    guardo se il pericolo è nel campione intero o solo nella polvere (taglio,
+#    lucidatura), e lo scrivo nella nota.
+# 6. Segno cosa non ho trovato in rete e vale come conoscenza di base: sfaldatura
+#    e frattura, qualche densità, i livelli di tossicità senza fonte esplicita.
+#    Lo dico a te alla fine di ogni batch, non lo nascondo.
+# 7. Se una fonte nuova smentisce una scheda già consegnata, la correggo e te lo
+#    dico in un elenco "cosa è cambiato".
+
+## Limiti
+# - Non guardo i tuoi campioni: le località e i colori sono quelli della specie.
+# - Mindat.org spesso non si legge via ricerca: per quello uso le copie in altre
+#   fonti, ed è il motivo per cui conviene un controllo a campione da parte tua.
+# - Per un sito pubblico, ricontrolla a mano almeno tossicità e fluorescenza.
 
 # ── A ───────────────────────────────────────────────────────────────
 
@@ -13,73 +50,191 @@ Actinolite:
   formula: "Ca₂(Mg,Fe)₅Si₈O₂₂(OH)₂"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 5-6
   abiti:
     prismatico: { nome: "Prismatico", nota: "Cristalli allungati, verde chiaro." }
     fibroso:    { nome: "Fibroso",    nota: "Aggregati a fibre parallele, aspetto setoso." }
     massiccio:  { nome: "Massiccio",  nota: "Nessuna forma cristallina distinta." }
+  nota: "Anfibolo calcico della serie continua tra la tremolite (polo magnesiaco) e la ferro-actinolite (polo ferroso), di colore da verde pallido a verde scuro, con abito lamellare, fibroso o raggiato. Si trova tipicamente nelle rocce metamorfiche, per esempio nelle aureole di contatto attorno a intrusioni ignee raffreddate e nei calcari magnesiaci metamorfosati; il nome 'uralite' indica invece un prodotto di alterazione del pirosseno primario, composto in gran parte da actinolite, frequente nelle rocce basiche metamorfosate (epidioriti). Una varietà compatta e feltrata è la nefrite, uno dei due tipi di giada; la varietà fibrosa (byssolite) è comune nei giacimenti alpini e, quando asbestiforme, è regolamentata come amianto."
+  proprieta:
+    durezza: "5–6"
+    densita: "3,0–3,2"
+    lucentezza: "Vitrea, setosa nelle varietà fibrose"
+    colore: "Verde pallido o scuro, giallo-verde, quasi nero; bianco o grigio se asbestiforme"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta su {110}"
+    frattura: "Irregolare, scheggiosa"
+  paragenesi: [Talco, Clorite, Epidoto, Albite, Serpentino, Magnetite]
+  riconoscimento: "Il verde bottiglia e l'abito a lame o raggi con sfaldatura prismatica perfetta la distinguono da molti silicati verdi. Non è distinguibile con certezza dalla tremolite (più chiara) e dalla ferro-actinolite (più scura) senza analisi chimica."
+  etimologia: "Dal greco 'aktis' (raggio): 'pietra raggiata', per l'abito fibroso e raggiato."
+  usi: "Collezionistico e ornamentale (nefrite, cat's eye); la varietà asbestiforme era usata come amianto, oggi vietato."
+  cura: "Non spezzare né sfregare gli esemplari fibrosi; conservare in contenitore chiuso e lavarsi le mani dopo la manipolazione."
+  fluorescenza_uv: "Generalmente inerte; alcuni campioni fibrosi (byssolite) mostrano debole fluorescenza arancio-bruna."
+  tossicita:
+    livello: "alta"
+    nota: "Le fibre asbestiformi sono inalabili e dannose per i polmoni (amianto). I campioni compatti sono considerati sicuri, ma non limare, non spezzare né usare aria compressa su campioni fibrosi."
 
 Almandino:
   gruppo: Granato
   formula: "Fe₃Al₂(SiO₄)₃"
   sistema: Cubico
   classe: Esottaedrico (4/m 3̄ 2/m)
-  mohs: 7-7.5
   abiti:
     dodecaedrico:  { nome: "Dodecaedrico",  nota: "Forma più comune, 12 facce a rombo." }
     trapezoedrico: { nome: "Trapezoedrico", nota: "24 facce, meno comune." }
     massiccio:     { nome: "Massiccio",     nota: "Granulare, senza cristalli distinti." }
+  nota: "Il granato più comune, rosso scuro con sfumature brune o violacee; il nome è una corruzione di 'alabandicus', termine con cui Plinio designava una pietra lavorata ad Alabanda, in Asia Minore. Si forma in particolare per metamorfismo regionale di sedimenti argillosi, dando micascisti e gneiss ricchi di granato, ma si trova anche in graniti, eclogiti e, come minerale detritico, in rocce sedimentarie. I cristalli sono tipicamente dodecaedri o trapezoedri ben formati, fino a un metro di dimensione, ma anche granuli arrotondati e masse."
+  proprieta:
+    durezza: "7–7,5"
+    densita: "3,9–4,3"
+    lucentezza: "Vitrea, a volte grassa"
+    colore: "Rosso scuro, rosso-bruno, rosso-viola, nero"
+    striscio: "Bianco"
+    sfaldatura: "Assente"
+    frattura: "Concoide o irregolare"
+  paragenesi: [Biotite, Muscovite, Quarzo, Cianite, Staurolite, Sillimanite]
+  riconoscimento: "Il colore rosso scuro e la forma dodecaedrica/trapezoedrica sono diagnostici per i granati. Dal piropo si distingue solo con densità, indice di rifrazione o spettro di assorbimento (bande a 504, 520 e 573 nm)."
+  etimologia: "Da Alabanda, antica città della Caria (Asia Minore) nota per la lavorazione dei granati; il nome fu fissato da Georgius Agricola nel 1546."
+  usi: "Gemma; abrasivo industriale (sabbiatura, taglio a getto d'acqua), spesso preferito alla sabbia di quarzo."
+  cura: "Duro e stabile; pulire con acqua tiepida e sapone neutro."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile, non pericoloso nella manipolazione normale."
 
 Apatite:
   formula: "Ca₅(PO₄)₃(F,Cl,OH)"
   sistema: Esagonale
-  classe: Bipolare esagonale (6/m)
-  mohs: 5
+  classe: Bipiramidale esagonale (6/m)
   abiti:
     prismatico: { nome: "Prismatico", nota: "Prismi esagonali, spesso con terminazioni piatte." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari o fibrosi." }
+  nota: "Gruppo di fosfati di calcio con fluoro, cloro o ossidrile, ed è la fonte di circa il 90% del fosforo estratto nel mondo; il nome greco significa 'inganno' perché i cristalli di vari colori sono stati spesso scambiati per smeraldo, zaffiro, acquamarina o ametista. È un minerale accessorio comune nelle rocce ignee, soprattutto in pegmatiti e vene idrotermali, dove si forma anche il materiale da gemma; nelle rocce metamorfiche è accessorio, mentre nelle rocce sedimentarie si forma per processi esogeni e contribuisce alle fosforiti. Le gemme si estraggono per lo più da depositi alluvionali."
+  proprieta:
+    durezza: "5"
+    densita: "3,1–3,2"
+    lucentezza: "Vitrea o grassa"
+    colore: "Giallo, azzurro, viola, verde, bruno, bianco, incolore"
+    striscio: "Bianco"
+    sfaldatura: "Indistinta"
+    frattura: "Concoide o irregolare"
+  paragenesi: [Quarzo, Feldspato, Tormalina, Fluorite, Calcite, Magnetite]
+  riconoscimento: "La durezza 5 (si raya con il coltello) la distingue da quarzo e berillo; con la tormalina condivide l'indice di rifrazione, quindi in gemmologia serve la birifrangenza. Pleocroismo forte."
+  etimologia: "Dal greco 'apatao' (ingannare), perché confusa con altri minerali."
+  usi: "Fosfato per fertilizzanti e acido fosforico; gemma poco diffusa per la bassa durezza."
+  cura: "Delicata (durezza 5): evitare urti, graffi e acidi."
+  fluorescenza_uv: "Variabile: giallo, rosa-viola, blu, verde o rosso, secondo la lunghezza d'onda e il giacimento; alcuni campioni sono fosforescenti, altri inerti."
+  tossicita:
+    livello: "bassa"
+    nota: "Nessun pericolo specifico per il campione intero; evitare di inalare la polvere durante la lavorazione e lavarsi le mani."
 
 Apofillite:
   formula: "(K,Na)Ca₄Si₈O₂₀(F,OH)·8H₂O"
   sistema: Tetragonale
   classe: Ditetragonale bipiramidale (4/mmm)
-  mohs: 4.5-5
   abiti:
     prismatico:    { nome: "Prismatico",    nota: "Prismi tozzi con terminazioni piatte." }
     tabulare:      { nome: "Tabulare",      nota: "Cristalli appiattiti." }
     pseudo-cubico: { nome: "Pseudo-cubico", nota: "Aspetto cubico per sfaldatura." }
     massiccio:     { nome: "Massiccio",     nota: "Aggregati lamellari o granulari." }
+  nota: "Gruppo di fillosilicati idrati (fluorapofillite-(K) la specie più comune), noti per i cristalli trasparenti, tozzi e pseudocubici con terminazione a ottaedro e per il colore da incolore a bianco, rosa, giallo o verde. È un minerale secondario che cristallizza in cavità di basalti, associato a zeoliti come stilbite, heulandite e scolecite; si trova anche in vene idrotermali, skarn, cavità di graniti e calcari al contatto con intrusioni, e come prodotto di metamorfismo di basso grado. Jalgaon, in India, fornisce gran parte dei campioni oggi sul mercato."
+  proprieta:
+    durezza: "4,5–5"
+    densita: "2,3–2,4"
+    lucentezza: "Vitrea, perlacea sulla faccia basale"
+    colore: "Incolore, bianco, rosa, giallo, verde"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta su {001}"
+    frattura: "Irregolare"
+  paragenesi: [Stilbite, Heulandite, Scolecite, Mesolite, Okenite, Calcite, Prehnite]
+  riconoscimento: "L'abito pseudocubico striato con terminazione a ottaedro e la sfaldatura basale perlacea sono tipici. Si scioglie in acido cloridrico. Sul mercato indiano sono frequenti assemblaggi e incollaggi di cristalli."
+  etimologia: "Dal greco 'apo' (via) e 'phyllazein' (sfogliare): si sfoglia per perdita d'acqua quando riscaldata."
+  usi: "Esclusivamente collezionistico; rarissime sfaccettature per collezionisti."
+  cura: "Sensibile a calore e disidratazione: perde acqua in due stadi e può collassare in materiale amorfo. Evitare calore, aria molto secca, luce solare diretta e ultrasuoni."
+  fluorescenza_uv: "Variabile: molti campioni sono inerti, altri mostrano debole fluorescenza crema, giallo pallido o giallo-verde."
+  tossicita:
+    livello: "bassa"
+    nota: "Nessun rischio chimico rilevante; alcuni campioni sono debolmente radioattivi per il potassio, in misura trascurabile. Lavarsi le mani dopo la manipolazione."
 
 Aragonite:
   formula: "CaCO₃"
   sistema: Ortorombico
   classe: Bipiramidale (mmm)
-  mohs: 3.5-4
-  nota: "Polimorfo del carbonato di calcio; instabile, si trasforma in calcite nel tempo geologico."
   abiti:
-    prismatico: { nome: "Prismatico", nota: "Cristalli prismatici o aciculari." }
-    fibroso:    { nome: "Fibroso",    nota: "Aggregati fibrosi raggiati." }
+    prismatico:  { nome: "Prismatico",  nota: "Cristalli prismatici o aciculari." }
+    fibroso:     { nome: "Fibroso",     nota: "Aggregati fibrosi raggiati." }
     sferulitico: { nome: "Sferulitico", nota: "Aggregati a sfera, struttura interna raggiate." }
-    massiccio:  { nome: "Massiccio",  nota: "Nessuna forma distinta." }
+    massiccio:   { nome: "Massiccio",   nota: "Nessuna forma distinta." }
+  nota: "Polimorfo ortorombico del carbonato di calcio, insieme a calcite e vaterite una delle tre forme naturali più comuni; il nome fu dato da Abraham Werner nel 1797 da Molina de Aragón, che credeva si trovasse in Aragona (è in Castiglia-La Mancia). Precipita da acque calde ricche di carbonato in sorgenti termali, grotte, cavità e giacimenti di zolfo (celebri quelli siciliani) e si forma per via biologica nelle conchiglie dei molluschi, nei coralli e nei tubi dei serpulidi; la presenza di ioni magnesio in soluzione favorisce l'aragonite rispetto alla calcite. È metastabile e, su scale di 10 milioni-100 milioni di anni, si trasforma in calcite."
+  proprieta:
+    durezza: "3,5–4"
+    densita: "2,93–2,95"
+    lucentezza: "Vitrea, cerosa o resinosa"
+    colore: "Incolore, bianco, giallo, rosa, azzurro, verde, bruno"
+    striscio: "Bianco"
+    sfaldatura: "Distinta su {010}, imperfetta"
+    frattura: "Subconcoide, fragile"
+  paragenesi: [Calcite, Zolfo, Celestina, Gesso, Dolomite]
+  riconoscimento: "Più dura e più densa della calcite, senza la sfaldatura romboedrica; frequenti geminati con aspetto pseudoesagonale. Come la calcite fa effervescenza con acidi diluiti."
+  etimologia: "Dalla regione spagnola di Aragona, dove si credeva fosse stata trovata."
+  usi: "Collezionistico; in passato per perline e oggetti decorativi; madreperla (conchiglie e perle)."
+  cura: "Evitare acidi (anche aceto e limone), umidità eccessiva e calore: si trasforma in calcite intorno ai 470 °C. Fragile."
+  fluorescenza_uv: "Variabile: bianca, verde (spesso più forte a onde corte), bianco-azzurra o rosata; frequente fosforescenza di breve durata. Alcuni campioni sono inerti."
+  tossicita:
+    livello: "nessuna"
+    nota: "Carbonato di calcio, nessun rischio significativo."
 
 Argento:
   formula: "Ag"
   sistema: Cubico
   classe: Esottaedrico (4/m 3̄ 2/m)
-  mohs: 2.5-3
   abiti:
     dendritico: { nome: "Dendritico", nota: "Ramificazioni arboree." }
     filiforme:  { nome: "Filiforme",  nota: "Fili sottili aggrovigliati." }
     massiccio:  { nome: "Massiccio",  nota: "Nativo in placche o pepite." }
+  nota: "Metallo nativo che si presenta in fili (filiforme), forme ramificate e dendritiche, o in placche e lamine, con colore bianco argenteo su frattura fresca che si annerisce all'aria per formazione di un velo di solfuro (acantite). È raro come minerale nativo e si forma in sistemi idrotermali a bassa temperatura, in vene con calcite, quarzo, arsenico e minerali di cobalto-nichel (celebre Kongsberg, in Norvegia), e per arricchimento secondario nelle zone di cementazione dei giacimenti; molto argento si trova anche come sostituzione dentro altri minerali (galena argentifera, calcopirite)."
+  proprieta:
+    durezza: "2,5–3"
+    densita: "10,1–11,1"
+    lucentezza: "Metallica"
+    colore: "Bianco argenteo, annerisce o ingrigisce all'aria"
+    striscio: "Bianco argenteo"
+    sfaldatura: "Assente"
+    frattura: "Uncinata (hackly)"
+  paragenesi: [Calcite, Quarzo, Rame nativo, Arsenico, Acantite, Calcocite]
+  riconoscimento: "Colore, ossidazione, duttilità e abito (fili, dendriti) sono i caratteri chiave. Dal platino si distingue perché è meno duro, meno pesante e si annerisce all'aria."
+  etimologia: "Dal latino 'argentum' (simbolo Ag)."
+  usi: "Gioielleria, monete, argenteria, elettronica, pellicole fotografiche; è il miglior conduttore di elettricità tra i metalli."
+  cura: "L'idrogeno solforato dell'aria lo fa annerire: conservare in busta antiossidante, lontano da uova, gomma e lana. Sono disponibili rivestimenti protettivi e prodotti per rimuovere l'annerimento (usare con cautela sui campioni da collezione)."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "bassa"
+    nota: "Il metallo nativo non è considerato pericoloso; i minerali d'argento associati contenenti arsenico o antimonio (proustite, pirargirite) vanno invece maneggiati con cura e lavandosi le mani."
 
 Azzurrite:
   formula: "Cu₃(CO₃)₂(OH)₂"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 3.5-4
   abiti:
     prismatico: { nome: "Prismatico", nota: "Cristalli prismatici o tabulari, blu intenso." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari o terrosi." }
+  nota: "Carbonato basico di rame di un blu intenso, minerale secondario che si forma nelle zone ossidate dei giacimenti di rame per decomposizione di calcopirite, tetraedrite o bornite, in presenza di CO₂, con pH e umidità adatti. È meno stabile della malachite e con acqua e CO₂ si trasforma in malachite, spesso come pseudomorfosi che ne conserva la forma; può anche alterarsi in tenorite nera. L'azzurrite e la malachite insieme formano l'azzurmalachite, usata in lapidaria, e quella con cuprite la 'burnite'. I campioni migliori vengono da Tsumeb (Namibia), Bisbee (Arizona) e Milpillas (Messico)."
+  proprieta:
+    durezza: "3,5–4"
+    densita: "3,7–3,9"
+    lucentezza: "Vitrea o opaca"
+    colore: "Blu intenso o blu molto scuro"
+    striscio: "Azzurro chiaro"
+    sfaldatura: "Perfetta su {011}, discreta su {100}"
+    frattura: "Concoide, fragile"
+  paragenesi: [Malachite, Cuprite, Rame nativo, Calcite, Barite, Calcopirite]
+  riconoscimento: "Il blu intenso e lo striscio azzurro la separano da lazurite e lazulite, che sono più dure (5–6) e non fanno effervescenza con acido cloridrico. La linarite viene a volte venduta per azzurrite."
+  etimologia: "Dal nome del colore azzurro, derivato dal persiano 'lazhward' (blu)."
+  usi: "Storicamente pigmento blu; collezionistico; lapidaria (azzurmalachite)."
+  cura: "Sensibile ad acidi, anche quelli leggeri della sudorazione, e a calore e umidità. Mai in ultrasuoni; pulire con panno morbido asciutto."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "media"
+    nota: "Il pigmento è considerato moderatamente tossico; il pericolo principale è la polvere (taglio, lucidatura), da non inalare né ingerire. Lavorare a umido e lavarsi le mani."
 
 # ── B ───────────────────────────────────────────────────────────────
 
@@ -87,139 +242,355 @@ Barite:
   formula: "BaSO₄"
   sistema: Ortorombico
   classe: Bipiramidale (mmm)
-  mohs: 3
   abiti:
     tabulare:   { nome: "Tabulare",   nota: "Cristalli appiattiti, spesso a forma di libro." }
     prismatico: { nome: "Prismatico", nota: "Prismi tozzi, a volte gemelli a 'coda di rondine'." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari o fibrosi." }
+  nota: "Solfato di bario dall'alta densità, tanto che il nome greco significa 'pesante'. Precipita da fluidi idrotermali a bassa temperatura e da acque ricche di solfato e bario, in vene, cavità di rocce carbonatiche e concrezioni sedimentarie. È legata alla storia della luminescenza: nel 1603 il calzolaio Vincenzo Cascariolo scoprì che la barite raccolta presso Bologna, dopo calcinazione in ambiente privo di ossigeno, emetteva luce nel buio; è la 'pietra di Bologna', primo materiale a luminescenza persistente noto, in cui il solfuro di bario ottenuto è attivato da tracce naturali di rame."
+  proprieta:
+    durezza: "3–3,5"
+    densita: "4,3–4,6"
+    lucentezza: "Vitrea, perlacea sulle facce di sfaldatura"
+    colore: "Incolore, bianco, azzurro, giallo, bruno"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta su {001}, buona su {210}"
+    frattura: "Irregolare"
+  paragenesi: [Fluorite, Calcite, Galena, Blenda, Quarzo, Siderite]
+  riconoscimento: "Il peso insolito per un minerale chiaro e tenero e le tre sfaldature distinte sono diagnostici. Più pesante e più tenera del quarzo; non fa effervescenza con acidi."
+  etimologia: "Dal greco 'barys' (pesante)."
+  usi: "Fanghi di perforazione, vernici, vetro, radiologia (pasto baritato), produzione di composti del bario."
+  cura: "Stabile, ma le sfaldature la rendono fragile: evitare urti. Pulire con acqua e spazzolino morbido."
+  fluorescenza_uv: "Variabile: bianco-giallastra (crema) a tutte le lunghezze d'onda, ma alcuni campioni mostrano fluorescenza blu-bianca, verde o arancio; talvolta fosforescenza persistente."
+  tossicita:
+    livello: "bassa"
+    nota: "Il solfato di bario è insolubile e usato in medicina come mezzo di contrasto. I composti solubili del bario sono invece tossici: evitare di ridurla in polvere."
 
 Berillo:
   formula: "Be₃Al₂Si₆O₁₈"
   sistema: Esagonale
   classe: Di-esagonale bipiramidale (6/mmm)
-  mohs: 7.5-8
   varietà:
-    Smeraldo:   { nome: "Smeraldo",   nota: "Verde, da tracce di Cr³⁺ e V³⁺.",          abito_default: prismatico }
-    Acquamarina: { nome: "Acquamarina", nota: "Azzurro-verde, da tracce di Fe²⁺.",       abito_default: prismatico }
-    Morganite:  { nome: "Morganite",  nota: "Rosa pesca, da tracce di Mn²⁺.",            abito_default: prismatico }
-    Bixbite:    { nome: "Bixbite",    nota: "Rosso intenso, da Mn²⁺. Rarissimo.",        abito_default: prismatico }
+    Smeraldo:    { nome: "Smeraldo",    nota: "Verde, da tracce di Cr³⁺ e V³⁺.",    abito_default: prismatico }
+    Acquamarina: { nome: "Acquamarina", nota: "Azzurro-verde, da tracce di Fe²⁺.",  abito_default: prismatico }
+    Morganite:   { nome: "Morganite",   nota: "Rosa pesca, da tracce di Mn²⁺.",     abito_default: prismatico }
+    Bixbite:     { nome: "Bixbite",     nota: "Rosso intenso, da Mn²⁺. Rarissimo.", abito_default: prismatico }
   abiti:
     prismatico: { nome: "Prismatico", nota: "Prismi esagonali, spesso allungati." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari." }
+  nota: "Ciclosilicato di berillio e alluminio, ricercato nelle varietà gemma: smeraldo, acquamarina, eliodoro, morganite, goshenite. Il berillio vi fu identificato nel 1797 da Vauquelin analizzando smeraldo. Cristallizza in pegmatiti granitiche, associato a quarzo, K-feldspato, albite, muscovite, biotite e tormalina, in vene idrotermali ad alta temperatura con stagno e tungsteno, e in contatti metasomatici tra intrusioni e gneiss, scisti o rocce carbonatiche. Il colore dipende da impurità: lo smeraldo è verde per circa il 2% di cromo e talvolta vanadio. Il più grande cristallo naturale noto di qualsiasi minerale è un berillo del Madagascar lungo 18 m."
+  proprieta:
+    durezza: "7,5–8"
+    densita: "2,6–2,9"
+    lucentezza: "Vitrea"
+    colore: "Verde, azzurro, rosa, giallo, incolore (secondo la varietà)"
+    striscio: "Bianco"
+    sfaldatura: "Povera su {0001}"
+    frattura: "Irregolare o concoide, fragile"
+  paragenesi: [Quarzo, Feldspato potassico, Albite, Muscovite, Biotite, Tormalina]
+  riconoscimento: "La durezza elevata (oltre il quarzo) e i prismi esagonali striati nel senso della lunghezza sono diagnostici. Più duro di apatite e tormalina."
+  etimologia: "Dal greco 'beryllos', pietra blu-verde color acqua di mare, imparentato con il prakrito 'veruḷiya'; da lì 'Brille' (occhiali), perché i primi occhiali del Duecento italiano usavano lenti di berillo."
+  usi: "Minerale di berillio (leghe, aerospazio, elettronica); gemme."
+  cura: "Duro ma fragile per le fratture interne; evitare urti. Lo smeraldo è spesso trattato con oli o resine: non usare ultrasuoni né solventi."
+  fluorescenza_uv: "Generalmente inerte; la morganite può mostrare debole fluorescenza violetta e i riempitivi usati negli smeraldi possono fluorescere (non la pietra). Gli smeraldi sintetici possono apparire rosso opaco a UV lungo."
+  tossicita:
+    livello: "media"
+    nota: "Il berillio è cancerogeno e, inalato come polvere, provoca polmonite acuta: il cristallo intero è sicuro da maneggiare, ma non tagliare, macinare né limare senza protezioni."
 
 Bornite:
   formula: "Cu₅FeS₄"
   sistema: Ortorombico (pseudocubico)
   classe: Bipiramidale (mmm)
-  mohs: 3
-  nota: "Chiamata 'pavone' per la iridescenza viola-blu dopo l'esposizione."
   abiti:
-    massiccio:  { nome: "Massiccio",  nota: "Granulare, spesso in aggregati compatti." }
+    massiccio:  { nome: "Massiccio",     nota: "Granulare, spesso in aggregati compatti." }
     cubico:     { nome: "Pseudo-cubico", nota: "Aspetto cubico, in realtà ortorombico." }
+  nota: "Solfuro di rame e ferro dal colore rosso rame o bruno giallastro su frattura fresca, che si ossida rapidamente in una pellicola iridescente viola-blu-rossa, da cui 'minerale pavone'; contiene circa il 63% di rame e per questo è un'importante miniera di rame. Cristallizza nel sistema cubico sopra circa 190 °C e ortorombico (pseudocubico) al di sotto. Si forma in giacimenti porfirici di rame insieme alla calcopirite, come disseminazioni in rocce basiche, in skarn, pegmatiti e scisti cupriferi sedimentari, e come minerale secondario nelle zone di arricchimento; è spesso associata a calcocite. Descritta nel 1725 a Karlovy Vary (Boemia), fu battezzata nel 1845."
+  proprieta:
+    durezza: "3–3,5"
+    densita: "4,9–5,3"
+    lucentezza: "Metallica"
+    colore: "Rame-rosso o bruno giallastro su frattura fresca, poi viola-blu-rosso"
+    striscio: "Grigio scuro-nero"
+    sfaldatura: "Indistinta"
+    frattura: "Concoide, fragile"
+  paragenesi: [Calcopirite, Calcocite, Covellite, Pirite, Quarzo, Magnetite]
+  riconoscimento: "L'iridescenza su fondo rosso rame è tipica. Attenzione: gran parte del 'peacock ore' venduto ai turisti è in realtà calcopirite trattata con acido per ottenere il colore."
+  etimologia: "Dedicata a Ignaz von Born (1742–1791), mineralogista austriaco."
+  usi: "Minerale di rame."
+  cura: "L'iridescenza è una pellicola di ossidazione che cambia nel tempo; conservare asciutta, lontano da acidi, umidità e fumi di zolfo. Non lucidare."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "bassa"
+    nota: "Solfuro di rame poco solubile; evitare di inalare la polvere e lavarsi le mani dopo la manipolazione."
 
 # ── C ───────────────────────────────────────────────────────────────
 
 Calcite:
   formula: "CaCO₃"
   sistema: Trigonale
-  classe: Romboedrico (3̄m)
-  mohs: 3
-  nota: "Polimorfo stabile del carbonato di calcio."
+  classe: Esagonale scalenoedrico (3̄m)
   abiti:
     romboedrico:   { nome: "Romboedrico",   nota: "Blocchi a facce rombiche. Classico dello spato d'Islanda." }
     scalenoedrico: { nome: "Scalenoedrico", nota: "Cristalli a punta, 'dente di cane'." }
     prismatico:    { nome: "Prismatico",    nota: "Prismi colonnari, terminazioni piatte." }
     massiccio:     { nome: "Massiccio",     nota: "Nessuna forma cristallina distinta." }
     geodico:       { nome: "Geodico",       nota: "Cavità rivestita internamente di cristalli." }
+  nota: "Polimorfo più stabile del carbonato di calcio (gli altri sono aragonite e vaterite) e uno dei minerali più diffusi della crosta: costituente principale di calcari, marmi e gessi, cemento di molte rocce clastiche, ganga di vene idrotermali, presente anche in rocce ignee alcaline o mafiche e nelle concrezioni delle grotte. Precipita o si scioglie secondo temperatura, pH e ioni presenti nell'acqua: la dissoluzione prolungata scava le grotte. Mostra moltissime forme (oltre mille combinazioni, cristalli fino a 7 m), con quattro leggi di geminazione. La varietà trasparente spato d'Islanda è ottica: con essa Rasmus Bartholin descrisse nel 1669 la doppia rifrazione."
+  proprieta:
+    durezza: "3 (minerale di riferimento della scala di Mohs)"
+    densita: "2,71"
+    lucentezza: "Vitrea, perlacea sulle superfici di sfaldatura"
+    colore: "Incolore o bianco; grigio, giallo, verde, azzurro, viola, rosa, bruno o nero per impurità"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta secondo il romboedro {1011}, in tre direzioni a 74°55'"
+    frattura: "Concoide, fragile"
+  paragenesi: [Quarzo, Fluorite, Galena, Dolomite, Barite, Aragonite]
+  riconoscimento: "Si raya con una moneta di rame ma non con l'unghia; la sfaldatura romboedrica perfetta e l'effervescenza con acidi diluiti sono diagnostiche. Dall'aragonite si distingue per la durezza inferiore e la sfaldatura."
+  etimologia: "Dal latino 'calx, calcis' (calce)."
+  usi: "Calcari e cemento, ottica (spato d'Islanda), edilizia, agricoltura, industria chimica."
+  cura: "Tenera e solubile negli acidi: evitare aceto, limone e prodotti acidi. Fragile alle sfaldature; non lavare in ultrasuoni."
+  fluorescenza_uv: "Variabile: spesso arancio, giallo-arancio, rosa-arancio o bianco-giallo, soprattutto per tracce di manganese; alcuni campioni sono inerti. Può mostrare fosforescenza e termoluminescenza."
+  tossicita:
+    livello: "nessuna"
+    nota: "Carbonato di calcio, innocuo."
 
 Calcopirite:
   formula: "CuFeS₂"
   sistema: Tetragonale
   classe: Scalenoedrico (4̄2m)
-  mohs: 3.5-4
-  nota: "Il principale minerale del rame."
   abiti:
     tetraedrico: { nome: "Tetraedrico", nota: "Cristalli a tetraedro, ottuso." }
     massiccio:   { nome: "Massiccio",   nota: "Aggregati granulari, giallo-ottone." }
+  nota: "Il minerale di rame più diffuso, base della metallurgia dell'Età del Bronzo (alcuni corpi minerari spagnoli di calcopirite e pirite sono sfruttati da oltre tremila anni). Giallo ottone, si ricopre presto di una patina iridescente verde, blu o viola. Si forma soprattutto in vene idrotermali a bassa temperatura insieme a galena, blenda e dolomite, ma anche per segregazione magmatica e nei giacimenti porfirici. Molto spesso massiccia, più di rado in cristalli tetraedrici."
+  proprieta:
+    durezza: "3,5–4"
+    densita: "4,1–4,3"
+    lucentezza: "Metallica"
+    colore: "Giallo ottone, spesso con patina iridescente verde, blu o viola"
+    striscio: "Nero-verdastro"
+    sfaldatura: "Molto povera"
+    frattura: "Irregolare, fragile"
+  paragenesi: [Pirite, Galena, Blenda, Dolomite, Quarzo, Bornite]
+  riconoscimento: "Si raya con un coltello o un'unghia, mentre la pirite no; è più dura dell'oro, che inoltre è malleabile (la calcopirite è fragile). Striscio nero-verdastro contro il nero della pirite e il giallo dell'oro. L'iridescenza non è mai così 'pavone' come nella bornite."
+  etimologia: "Dal greco 'chalkos' (rame) più 'pirite'; chiamata anche 'pirite di rame'."
+  usi: "Principale minerale di rame."
+  cura: "Può ossidarsi in presenza di umidità; conservare asciutta. Evitare acidi e ultrasuoni."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "bassa"
+    nota: "Solfuro di rame e ferro poco solubile; evitare di inalare la polvere (taglio, lucidatura) e lavarsi le mani. Attenzione: il 'peacock ore' trattato con acido è spesso calcopirite."
 
 Cavansite:
   formula: "Ca(VO)Si₄O₁₀·4H₂O"
   sistema: Ortorombico
   classe: Bipiramidale (mmm)
-  mohs: 3-4
   abiti:
-    prismatico:  { nome: "Prismatico",  nota: "Cristalli aciculari blu vivido." }
-    raggiate:    { nome: "Raggiato",    nota: "Aggregati a rosetta o sfera di cristalli." }
+    prismatico: { nome: "Prismatico", nota: "Cristalli aciculari blu vivido." }
+    raggiate:   { nome: "Raggiato",   nota: "Aggregati a rosetta o sfera di cristalli." }
+  nota: "Fillosilicato idrato di calcio e vanadio, di un blu intenso dovuto al vanadio; scoperta nel 1967 in Oregon (località tipo), è rara. I campioni migliori vengono dalle cave di Wagholi, presso Pune, nei Trappi del Deccan (India), dove forma sfere radiate di pochi centimetri su letti di zeoliti. Si deposita come minerale secondario nelle cavità di basalti e andesiti, sempre insieme a zeoliti di bassa temperatura (stilbite, heulandite, apofillite, mordenite). È polimorfa della pentagonite, che ne rappresenta la forma di temperatura più bassa."
+  proprieta:
+    durezza: "3–4"
+    densita: "2,25–2,33"
+    lucentezza: "Vitrea, perlacea"
+    colore: "Blu intenso, a volte con una leggera tinta verde"
+    striscio: "Bianco-azzurrino"
+    sfaldatura: "Buona"
+    frattura: "Irregolare, fragile"
+  paragenesi: [Stilbite, Heulandite, Apofillite, Mordenite, Babingtonite, Quarzo, Calcite, Pentagonite]
+  riconoscimento: "Il blu vivo e l'abito a sfere radiate sopra zeoliti o apofillite sono molto tipici. La pentagonite (stessa composizione) è di un blu più puro, senza sfumatura verde."
+  etimologia: "Nome composto dai simboli degli elementi principali: Ca (calcio), V (vanadio), Si (silicio) e il suffisso '-lite' (dal greco 'lithos', pietra)."
+  usi: "Esclusivamente collezionistico; il vanadio non ne fa un minerale di interesse minerario."
+  cura: "Delicata: i cristalli aciculari si rompono con facilità. Evitare urti, calore e sbalzi di umidità; mai in ultrasuoni."
+  fluorescenza_uv: "Generalmente inerte"
+  tossicita:
+    livello: "bassa"
+    nota: "Contiene vanadio legato nel silicato; nessun rischio nella manipolazione normale, ma evitare di inalare la polvere e lavarsi le mani."
 
 Celestina:
   formula: "SrSO₄"
   sistema: Ortorombico
   classe: Bipiramidale (mmm)
-  mohs: 3-3.5
   abiti:
     tabulare:   { nome: "Tabulare",   nota: "Cristalli tabulari, azzurro pallido." }
     prismatico: { nome: "Prismatico", nota: "Prismi allungati." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati fibrosi o granulari." }
+  nota: "Solfato di stronzio, dal colore azzurro pallido a tratti molto delicato da cui il nome. È con la stronzianite la principale fonte di stronzio, usato nei fuochi d'artificio. Si forma in rocce sedimentarie, tipicamente con salgemma e calcari dolomitici, per sostituzione di evaporiti e per dissoluzione in sedimenti marini carbonatici. In Italia i campioni più belli vengono dai giacimenti di zolfo della Sicilia, dove la celestina cresce con zolfo e aragonite."
+  proprieta:
+    durezza: "3–3,5"
+    densita: "3,95–3,97"
+    lucentezza: "Vitrea, perlacea"
+    colore: "Incolore, bianco, azzurro pallido"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta in una direzione, buona in altre due"
+    frattura: "Irregolare, fragile"
+  paragenesi: [Zolfo, Aragonite, Calcite, Gesso, Salgemma, Dolomite]
+  riconoscimento: "Ricorda la barite ma è meno pesante; il colore azzurrino e l'abito tabulare sono tipici. Si distingue anche perché tinge di rosso la fiamma (stronzio)."
+  etimologia: "Dal latino 'caelestis' (celeste), per il colore azzurro."
+  usi: "Fonte di stronzio per fuochi d'artificio, ceramiche e vetro; collezionistico."
+  cura: "Fragile per la sfaldatura; evitare urti e abrasivi. Pulire con acqua e spazzolino morbido."
+  fluorescenza_uv: "Frequente: bianco-azzurra a tutte le lunghezze d'onda, in particolare nei campioni siciliani; a volte con fosforescenza verdastra. Alcuni giacimenti danno fluorescenza gialla o arancio."
+  tossicita:
+    livello: "nessuna"
+    nota: "Solfato di stronzio stabile e scarsamente solubile, non pericoloso nella manipolazione normale."
 
 Charoite:
   formula: "(K,Sr,Ba)₁₅-₁₆(Ca,Na)₃₂[Si₆O₁₁(O,OH)₆]₄(OH,F)₄·nH₂O"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 5-6
-  nota: "Solo nella Siberia orientale (massiccio Charo)."
   abiti:
     massiccio: { nome: "Massiccio", nota: "Fibroso o granulare, violetto iridescente." }
+  nota: "Silicato violaceo noto in un solo giacimento al mondo, il massiccio di Murun, nel bacino della Chara (Sacha-Jacuzia, Siberia). Scoperta nel 1949, fu riconosciuta come specie nuova nel 1977 e descritta nel 1978. Si forma per metasomatismo al contatto fra sieniti potassiche (a nefelina ed egirina) e calcari: la roccia originaria viene trasformata in una massa fibrosa e intrecciata, con i caratteristici disegni a vortice. La charoite compare sempre massiccia e quasi sempre con egirina nera e tinaksite arancio."
+  proprieta:
+    durezza: "5–6"
+    densita: "2,54–2,58"
+    lucentezza: "Perlacea, a volte chatoyant"
+    colore: "Lavanda, lilla, viola"
+    striscio: "Bianco"
+    sfaldatura: "Non osservabile (sempre massiccia)"
+    frattura: "Concoide"
+  paragenesi: [Egirina, Tinaksite, Canasite, Feldspato potassico]
+  riconoscimento: "Il viola con trame a vortice e inclusioni nere di egirina è inconfondibile. Dall'ametista massiccia si distingue per la struttura fibrosa e perché è più tenera e meno trasparente."
+  etimologia: "Dal fiume Chara (Siberia), anche se l'etimologia è discussa: a volte si è proposto il russo 'chary' (incanto), ma il fiume si trova a circa 70 km dal giacimento."
+  usi: "Ornamentale: cabochon, sculture, gioielli."
+  cura: "Evitare graffi, urti e prodotti chimici aggressivi; pulire con panno morbido e acqua."
+  fluorescenza_uv: "Debole"
+  tossicita:
+    livello: "nessuna"
+    nota: "Radioattività trascurabile (potassio); nessun rischio nella manipolazione normale."
 
 Cianite:
   formula: "Al₂SiO₅"
   sistema: Triclino
   classe: Pinacoidale (1̄)
-  mohs: 5.5-7
-  nota: "Polimorfo del silicato di alluminio, con due altri polimorfi: andalusite e sillimanite."
   abiti:
     tabulare:   { nome: "Tabulare",   nota: "Cristalli a lama appiattiti, azzurro-blu." }
     prismatico: { nome: "Prismatico", nota: "Lame allungate, spesso striate." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati compatti." }
+  nota: "Silicato di alluminio triclino, di solito azzurro a macchie o zone di colore e in lame allungate. È polimorfo di andalusite e sillimanite e, per la sua stabilità solo a certe pressioni e temperature, è un minerale indice del metamorfismo regionale di alta pressione e bassa temperatura (scisti blu). Si trova in rocce metamorfiche ricche di alluminio e in pegmatiti. La sua proprietà più nota è l'anisotropia della durezza: circa 4,5–5 lungo il cristallo e 6–7 in senso trasversale."
+  proprieta:
+    durezza: "4,5–5 lungo l'asse, 6–7 in senso trasversale"
+    densita: "3,5–3,7"
+    lucentezza: "Vitrea, perlacea sulle facce di sfaldatura"
+    colore: "Azzurro, spesso a zone; anche incolore, grigio, verde, giallo, raramente arancio o nero"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta in una direzione, buona nelle altre"
+    frattura: "Scheggiosa, fragile"
+  paragenesi: [Quarzo, Muscovite, Staurolite, Almandino, Biotite, Sillimanite]
+  riconoscimento: "Lame azzurre con due durezze diverse su assi perpendicolari: un coltello la raya in un senso ma non nell'altro. Pleocroismo e zonatura del colore completano il quadro."
+  etimologia: "Dal greco 'kyanos' (blu scuro); il nome fu dato da Abraham Werner nel 1789. 'Disthene' (due forze) allude invece all'anisotropia della durezza."
+  usi: "Materiali refrattari, porcellana, isolanti elettrici e abrasivi; gemma e minerale da collezione."
+  cura: "Fragile lungo la sfaldatura: evitare urti e graffi lungo l'asse del cristallo."
+  fluorescenza_uv: "Generalmente inerte; qualche campione mostra debole fluorescenza rossa a onde lunghe."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile e insolubile."
 
 Corindone:
   formula: "Al₂O₃"
   sistema: Trigonale
   classe: Esagonale scalenoedrico (3̄m)
-  mohs: 9
   varietà:
-    Rubino:  { nome: "Rubino",  nota: "Rosso, da tracce di Cr³⁺.",        abito_default: prismatico }
+    Rubino:  { nome: "Rubino",  nota: "Rosso, da tracce di Cr³⁺.",       abito_default: prismatico }
     Zaffiro: { nome: "Zaffiro", nota: "Blu, da tracce di Fe²⁺ e Ti⁴⁺.", abito_default: prismatico }
   abiti:
     prismatico: { nome: "Prismatico", nota: "Prismi esagonali, spesso a barile." }
     tabulare:   { nome: "Tabulare",   nota: "Cristalli appiattiti." }
     massiccio:  { nome: "Massiccio",  nota: "Granulare, senza cristalli distinti." }
+  nota: "Ossido di alluminio puro e incolore, secondo minerale più duro dopo il diamante; i colori vengono da impurità e danno le gemme più celebri: rubino (cromo) e zaffiro (qualunque altro colore, di solito ferro e titanio). Si forma per metamorfismo in micascisti, gneiss e marmi, ma anche in sieniti povere di silice. I rubini più pregiati (Myanmar, Vietnam, Hunza) nascono in marmi, poveri di ferro; altri giacciono in basalti e sono più scuri. La varietà nera granulare, mescolata a magnetite o ematite, è lo smeriglio."
+  proprieta:
+    durezza: "9 (minerale di riferimento della scala di Mohs)"
+    densita: "3,95–4,10"
+    lucentezza: "Adamantina o vitrea"
+    colore: "Rosso (rubino), blu e ogni altro colore (zaffiro); grigio o bruno nei campioni comuni"
+    striscio: "Bianco"
+    sfaldatura: "Assente"
+    frattura: "Concoide o irregolare"
+  paragenesi: [Muscovite, Cianite, Sillimanite, Calcite, Dolomite, Spinello, Magnetite]
+  riconoscimento: "La durezza 9 la fa distinguere da quasi tutto tranne il diamante; il peso specifico alto e i cristalli esagonali a barile completano. Lo spinello è spesso confuso con il corindone."
+  etimologia: "Da 'kurundam' (tamil) e 'kuruvinda' (sanscrito), parole per rubino-zaffiro. 'Rubino' dal latino 'rubeus' (rosso), 'zaffiro' dal greco 'sappheiros'."
+  usi: "Gemme, abrasivi (smeriglio), refrattari, ottica e orologeria (corindone sintetico)."
+  cura: "Molto duro e stabile, ma può fratturarsi per urto; pulire con acqua e sapone."
+  fluorescenza_uv: "Variabile: il rubino ricco di cromo e povero di ferro mostra forte fluorescenza rossa (più intensa a onde lunghe); lo zaffiro blu è inerte o debole."
+  tossicita:
+    livello: "nessuna"
+    nota: "Ossido chimicamente inerte, non pericoloso."
 
 Covellite:
   formula: "CuS"
   sistema: Esagonale
   classe: Di-esagonale bipiramidale (6/mmm)
-  mohs: 1.5-2
   abiti:
     tabulare:  { nome: "Tabulare",  nota: "Lamine sottili, blu iridescente." }
     massiccio: { nome: "Massiccio", nota: "Aggregati compatti." }
+  nota: "Solfuro di rame blu indaco, tenerissimo e spesso fortemente iridescente (blu, viola, rosso, giallo), che si presenta in lamine esagonali sottili flessibili. È descritto per la prima volta da Freiesleben nel 1815 e prende il nome da Nicola Covelli, che ne analizzò i campioni raccolti sul Vesuvio, località tipo. Si forma come minerale secondario nella zona di arricchimento supergenico dei giacimenti di rame, per alterazione di calcocite, bornite, calcopirite ed enargite, più raramente come minerale primario in vene idrotermali profonde."
+  proprieta:
+    durezza: "1,5–2"
+    densita: "4,6–4,8"
+    lucentezza: "Submetallica, quasi resinosa o opaca nei massicci"
+    colore: "Blu indaco o più scuro, spesso iridescente; anche giallo ottone o rosso intenso"
+    striscio: "Grigio piombo-nero"
+    sfaldatura: "Perfetta su {0001}; lamine flessibili ma non elastiche"
+    frattura: "Irregolare"
+  paragenesi: [Calcocite, Bornite, Calcopirite, Enargite, Pirite, Quarzo]
+  riconoscimento: "La durezza bassissima e il blu indaco con sfaldatura micacea sono tipici. Calcopirite e bornite sono più dure e meno nettamente blu."
+  etimologia: "Dedicata a Nicola Covelli (1790–1829), chimico e vulcanologo napoletano; il nome fu dato nel 1832 da François Beudant."
+  usi: "Minerale di rame minore; collezionistico; ricerca su materiali (catodi di batterie, nanostrutture)."
+  cura: "Delicatissima: sensibile a calore, acidi e umidità, instabile all'aria nel tempo. Non toccare le lamine e conservare in contenitore asciutto."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "bassa"
+    nota: "Solfuro di rame; evitare di inalare la polvere e lavarsi le mani dopo la manipolazione."
 
 Crisocolla:
   formula: "(Cu,Al)₂H₂Si₂O₅(OH)₄·nH₂O"
   sistema: Ortorombico
   classe: Bipiramidale (mmm)
-  mohs: 2.5-3.5
   abiti:
-    massiccio: { nome: "Massiccio", nota: "Aggregati amorfi o microcristallini, verde-azzurro." }
+    massiccio:  { nome: "Massiccio",  nota: "Aggregati amorfi o microcristallini, verde-azzurro." }
     botroidale: { nome: "Botroidale", nota: "Superfici a grappoli tondeggianti." }
+  nota: "Silicato idrato di rame di colore dal ciano al turchese, al verde-azzurro, spesso con chiazze brune o nere; più che un minerale ben cristallino è un aggregato amorfo o microcristallino la cui vera struttura è ancora discussa (alcuni studi la considerano una miscela di spertiniite e silice amorfa). Si forma nelle zone ossidate (supergeniche) dei giacimenti di rame per azione di acque su calcopirite, bornite e calcocite, soprattutto in ambienti ricchi di silice, spesso con malachite, azzurrite e cuprite. Se permeata da calcedonio dà la 'silice gemma', più dura e durevole; la 'pietra di Eilat' (Israele) è una miscela naturale di crisocolla, malachite, azzurrite e turchese."
+  proprieta:
+    durezza: "2–4 (fino a 6–7 se silicizzata)"
+    densita: "1,9–2,4"
+    lucentezza: "Vitrea, cerosa o opaca"
+    colore: "Azzurro cielo, turchese, verde-azzurro; chiazze brune o nere"
+    striscio: "Da bianco a verde-azzurro"
+    sfaldatura: "Assente"
+    frattura: "Concoide o irregolare, fragile"
+  paragenesi: [Malachite, Azzurrite, Cuprite, Rame nativo, Quarzo, Calcedonio]
+  riconoscimento: "Il colore ciano e la grande tenerezza la distinguono dalla turchese (che è più dura e ha un tono più verde). Non fa effervescenza con acidi."
+  etimologia: "Dal greco 'chrysos' (oro) e 'kolla' (colla), nome già usato da Teofrasto per un minerale impiegato nella saldatura dell'oro."
+  usi: "Minerale di rame minore; ornamentale (cabochon, perline), spesso stabilizzato con resina."
+  cura: "Molto delicata: niente ultrasuoni, immersione in acqua, ammoniaca, candeggina o acidi, e niente calore. Pulire con panno morbido asciutto."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "media"
+    nota: "Contiene rame: evitare ingestione e inalazione di polvere (taglio, lucidatura), lavorare a umido e lavarsi le mani."
 
 Crocoite:
   formula: "PbCrO₄"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 2.5-3
   abiti:
     prismatico: { nome: "Prismatico", nota: "Prismi allungati, rosso-arancio intenso." }
     aciculare:  { nome: "Aciculare",  nota: "Aggregati di aghi sottili." }
+  nota: "Cromato di piombo rosso arancio, tra i minerali più spettacolari: lunghi prismi striati di colore scarlatto-zafferano. Fu trovata per la prima volta negli Urali nel 1740 ('piombo rosso') e, analizzandola, Vauquelin identificò nel 1797 il cromo. È un minerale secondario rarissimo, che richiede la zona di ossidazione di un giacimento di piombo e una fonte di cromo (cromite di rocce ultramafiche) in condizioni ossidanti. I cristalli più grandi e belli vengono dalle miniere Adelaide e Red Lead a Dundas, in Tasmania, dove è minerale ufficiale dell'isola."
+  proprieta:
+    durezza: "2,5–3"
+    densita: "5,9–6,1"
+    lucentezza: "Adamantina, subvitrea o cerosa"
+    colore: "Arancio-rosso vivo, scarlatto"
+    striscio: "Arancio-giallastro"
+    sfaldatura: "Distinta, prismatica"
+    frattura: "Irregolare, fragile"
+  paragenesi: [Galena, Cerussite, Piromorfite, Vauquelinite, Fenicocroite, Pirolusite]
+  riconoscimento: "Il colore arancio-rosso e la densità molto alta per un minerale così tenero sono diagnostici. Si scioglie in acido cloridrico. Ha la stessa composizione del pigmento sintetico 'giallo di cromo'."
+  etimologia: "Dal greco 'krokos' (croco, zafferano), per il colore."
+  usi: "Un tempo minerale di cromo, poi sostituito dalla cromite; oggi solo collezionistico."
+  cura: "Molto fragile e tenera: non toccare i cristalli. Conservare in teca chiusa e al riparo dalla luce intensa."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "alta"
+    nota: "Contiene piombo e cromo esavalente (cancerogeno). Non inalare né ingerire la polvere, lavarsi le mani dopo ogni manipolazione, tenere lontano da bambini e animali."
 
 # ── D ───────────────────────────────────────────────────────────────
 
@@ -227,71 +598,223 @@ Danburite:
   formula: "CaB₂Si₂O₈"
   sistema: Ortorombico
   classe: Bipiramidale (mmm)
-  mohs: 7-7.5
   abiti:
     prismatico: { nome: "Prismatico", nota: "Prismi allungati con terminazioni a cuneo." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari." }
+  nota: "Borosilicato di calcio ortorombico, di solito incolore o giallo vino, simile a topazio o quarzo ma più tenero del topazio e privo di fluoro. Fu descritta nel 1839 da Charles Upham Shepard sui campioni di Danbury, nel Connecticut (la località tipo è oggi esaurita). Si forma in condizioni pneumatolitiche quando magmi pegmatitici invadono calcari o dolomie, ma anche in rocce carbonatiche metamorfosate con attività idrotermale, in graniti, in vene metallifere e fessure alpine. I cristalli più belli vengono oggi da Charcas (Messico), Dalnegorsk (Russia, fino a 50 cm), Madagascar, Myanmar e dalla Svizzera (Binntal)."
+  proprieta:
+    durezza: "7–7,5"
+    densita: "2,93–3,02"
+    lucentezza: "Vitrea o grassa"
+    colore: "Incolore, bianco, giallo vino, giallo-bruno, rosa pallido, verdastro"
+    striscio: "Bianco"
+    sfaldatura: "Povera, in una direzione"
+    frattura: "Irregolare o subconcoide, fragile"
+  paragenesi: [Quarzo, Feldspato, Calcite, Dolomite, Tormalina]
+  riconoscimento: "Prismi allungati a sezione rombica o quadrata con terminazione a cuneo, simili al topazio; si distingue per la durezza leggermente minore e per l'assenza di sfaldatura netta del topazio. Si scioglie in acido cloridrico."
+  etimologia: "Dalla località tipo, Danbury (Connecticut, USA)."
+  usi: "Gemma poco diffusa; collezionistico."
+  cura: "Sensibile al calore (fonde facilmente) e fragile; evitare fiamme, urti e acido fluoridrico."
+  fluorescenza_uv: "Variabile: blu-azzurro o blu-verde a onde lunghe, violetto-blu a onde corte (spesso più debole); alcuni campioni sono inerti. Termoluminescenza rossa."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile, nessun rischio nella manipolazione normale."
 
 Datolite:
   formula: "CaBSiO₄(OH)"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 5-5.5
   abiti:
     prismatico: { nome: "Prismatico", nota: "Cristalli tozzi, verde pallido o incolori." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari o nodulari." }
+  nota: "Borosilicato idrato di calcio, che forma cristalli prismatici tozzi o masse nodulari bianche e porcellanacee; il nome greco 'dividere' allude alla struttura granulare delle varietà massicce, descritta da Jens Esmark nel 1806. È un minerale secondario di origine idrotermale: riempie le vescicole di basalti e altre rocce mafiche insieme a zeoliti, prehnite, calcite e apofillite, ma si trova anche in geodi di tufi, skarn, serpentiniti, scisti e vene metallifere. Celebri i cristalli verdi di Dalnegorsk (Russia) e quelli di Charcas (Messico); nei giacimenti di rame del Lago Superiore (Michigan) forma noduli a bande fini e colorati."
+  proprieta:
+    durezza: "5–5,5"
+    densita: "2,96–3,00"
+    lucentezza: "Vitrea, a volte subresinosa sulle fratture"
+    colore: "Incolore, bianco, giallo, verde chiaro, rosa, bruno"
+    striscio: "Bianco"
+    sfaldatura: "Assente o indistinta"
+    frattura: "Concoide o irregolare, fragile"
+  paragenesi: [Prehnite, Stilbite, Calcite, Apofillite, Quarzo, Rame nativo]
+  riconoscimento: "L'abito a cristalli prismatici tozzi con molte facce lucide e il colore verde pallido o bianco porcellanaceo, in cavità di basalti, sono tipici. È più dura delle zeoliti con cui cresce e si scioglie negli acidi."
+  etimologia: "Dal greco 'dateisthai' (dividere) e 'lithos' (pietra), per la struttura granulare delle masse."
+  usi: "Collezionistico; a volte tagliata a cabochon."
+  cura: "Fragile: evitare urti. Si scioglie negli acidi; pulire con acqua e spazzolino morbido."
+  fluorescenza_uv: "Variabile: spesso blu a onde corte, ma molti campioni sono inerti."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato di boro stabile, non pericoloso nella manipolazione normale."
 
 Diopside:
   formula: "CaMgSi₂O₆"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 5.5-6.5
   abiti:
     prismatico: { nome: "Prismatico", nota: "Prismi a sezione quadrata, verde." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari." }
+  nota: "Pirosseno monoclino di calcio e magnesio, in serie completa con l'hedenbergite (il termine ferroso): il ferro rende il colore più scuro e il cristallo meno trasparente. È un minerale molto comune: costituente di skarn e di rocce basiche e ultrabasiche (peridotiti, gabbri), fondamentale nel mantello terrestre, e frequente in fessure alpine. I classici italiani sono Val di Fassa, Val d'Ala (località tipo, a Roch Neir, Alpe della Mussa), Val d'Ossola e Valle d'Aosta; da Prabornaz (Saint-Marcel) viene la violano, varietà manganesifera viola-azzurra, e da Traversella la traversellite, pseudomorfosi su anfibolo. Il diopside al cromo (verde smeraldo) è usato come gemma."
+  proprieta:
+    durezza: "5,5–6,5"
+    densita: "3,2–3,4"
+    lucentezza: "Vitrea"
+    colore: "Verde chiaro o scuro, grigio, giallo, azzurro, viola, bianco"
+    striscio: "Bianco o verde chiaro"
+    sfaldatura: "Buona, prismatica a circa 87°/93°"
+    frattura: "Concoide o irregolare"
+  paragenesi: [Granato, Vesuvianite, Calcite, Actinolite, Andradite, Wollastonite, Flogopite, Clorite]
+  riconoscimento: "Prismi a sezione quadrata o ottagonale, striati lungo la sfaldatura, di colore verde, con geminati frequenti. Si distingue dall'epidoto per l'angolo di sfaldatura e perché non è pleocroico in giallo-pistacchio; dall'actinolite per il portamento tozzo."
+  etimologia: "Dal greco 'di' (due) e 'opsis' (aspetto): per i due modi di orientare il prisma verticale."
+  usi: "Gemma minore (diopside al cromo, diopside stellato), collezionistico; in polvere come opacizzante nelle ceramiche."
+  cura: "Fragile lungo la sfaldatura; il diopside al cromo è relativamente tenero. Evitare urti; pulire con acqua e sapone neutro."
+  fluorescenza_uv: "Generalmente inerte; alcuni campioni bianchi o poveri di ferro mostrano fluorescenza bianca o verde a onde lunghe."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile e insolubile."
 
 Dioptasio:
   formula: "CuSiO₂(OH)₂"
   sistema: Trigonale
   classe: Romboedrico (3̄)
-  mohs: 5
   abiti:
     prismatico: { nome: "Prismatico", nota: "Prismi corti, verde smeraldo brillante." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati cristallini o granulari." }
+  nota: "Ciclosilicato idrato di rame di un verde smeraldo intenso (a volte blu-verde), il cui colore dipende interamente dal rame, a differenza dello smeraldo vero. I minatori dell'Altyn-Tyube (Kazakistan) lo raccolsero a fine Settecento credendolo smeraldo; fu riconosciuto come specie a sé da René-Just Haüy nel 1797. È raro e si forma come minerale secondario nella zona ossidata di giacimenti di rame, soprattutto in climi aridi, quando acque sotterranee cupro-silicee leggermente alcaline reagiscono con la silice in ambienti tamponati da carbonati; è associato a crisocolla, malachite e calcite. I cristalli più belli sono quelli di Tsumeb (Namibia), trasparenti e brillanti su calcite."
+  proprieta:
+    durezza: "5"
+    densita: "3,3"
+    lucentezza: "Vitrea o subadamantina"
+    colore: "Verde smeraldo, blu-verde"
+    striscio: "Verde pallido"
+    sfaldatura: "Perfetta, romboedrica"
+    frattura: "Concoide o irregolare, fragile"
+  paragenesi: [Calcite, Malachite, Crisocolla, Cerussite, Shattuckite, Quarzo, Rame nativo]
+  riconoscimento: "Il verde intenso su matrice bianca di calcite, i cristalli trasparenti e la durezza 5 la distinguono da malachite (più tenera e opaca), smeraldo e tormalina (più duri). Ha un assorbimento ottico caratteristico."
+  etimologia: "Dal greco 'dia' (attraverso) e 'optomai' (vedere): per le sfaldature visibili all'interno dei cristalli."
+  usi: "Collezionistico; raramente tagliata in piccole gemme."
+  cura: "Fragile e con sfaldatura perfetta: evitare urti, calore, acidi e ultrasuoni. Conservare in teca."
+  fluorescenza_uv: "Generalmente inerte"
+  tossicita:
+    livello: "media"
+    nota: "Silicato di rame: evitare di inalare o ingerire la polvere, non lavorare a secco e lavarsi le mani dopo la manipolazione."
 
 Dolomite:
   formula: "CaMg(CO₃)₂"
   sistema: Trigonale
   classe: Romboedrico (3̄)
-  mohs: 3.5-4
   abiti:
     romboedrico: { nome: "Romboedrico", nota: "Romboedri con facce spesso curve." }
     massiccio:   { nome: "Massiccio",   nota: "Aggregati granulari." }
+  nota: "Carbonato doppio di calcio e magnesio dal quale prende nome una catena montuosa: il naturalista francese Déodat de Dolomieu lo riconobbe negli edifici di Roma e poi nelle montagne dell'Italia settentrionale (le Dolomiti); il nome fu dato da Nicolas-Théodore de Saussure nel 1792. Costituisce la roccia dolomia, che nasce per sostituzione del calcio con magnesio nei calcari (dolomitizzazione) in presenza di acque ricche di magnesio e salinità elevata; oggi il minerale si forma poco in superficie, il cosiddetto 'problema della dolomia', anche se si osserva in lagune ipersaline anaerobiche e con mediazione microbica. Si trova inoltre in vene idrotermali, marmi dolomitici e geodi, spesso con calcite, fluorite e solfuri."
+  proprieta:
+    durezza: "3,5–4"
+    densita: "2,84–2,86"
+    lucentezza: "Vitrea o perlacea"
+    colore: "Bianco, grigio, crema, rosa"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta, romboedrica"
+    frattura: "Concoide, fragile"
+  paragenesi: [Calcite, Fluorite, Barite, Quarzo, Pirite, Galena]
+  riconoscimento: "Si distingue dalla calcite perché non fa effervescenza con acido freddo (reagisce lentamente, o se polverizzata o con acido caldo); cristalli romboedrici con facce spesso curve a 'sella'; il colore rosa è molto tipico."
+  etimologia: "Da Déodat Gratet de Dolomieu (1750–1801)."
+  usi: "Cementi, materiale da costruzione, fonte di magnesio, agricoltura e refrattari; collezionistico."
+  cura: "Sensibile agli acidi, anche se meno della calcite; evitare aceto e limone. Pulire con panno morbido."
+  fluorescenza_uv: "Variabile: bianco-rosa; molti campioni inerti."
+  tossicita:
+    livello: "nessuna"
+    nota: "Carbonato di calcio e magnesio, innocuo."
 
 # ── E ───────────────────────────────────────────────────────────────
+
+Elbaite:
+  gruppo: Tormalina
+  formula: "Na(Li,Al)₃Al₆(BO₃)₃Si₆O₁₈(OH)₄"
+  sistema: Trigonale
+  classe: Ditrigonale piramidale (3m)
+  nota: "Termine litico della tormalina, borosilicato di sodio, litio e alluminio: è la specie che dà le tormaline gemma di quasi ogni colore, rubellite (rosa-rosso), verdelite (verde), indicolite (blu), acroite (incolore) e le pietre zonate come l'anguria, con nucleo rosa e bordo verde; il blu-verde 'neon' della tormalina Paraíba è dovuto al rame. Fu descritta nel 1913 sull'isola d'Elba; il nome 'Elbait' fu proposto da Vernadskij nel 1914, e il neotipo proviene dalla pegmatite Rosina, presso San Piero in Campo. Il litio, elemento nuovo, fu identificato nel 1818 da Arfwedson in minerali delle pegmatiti di Utö (Svezia), tra cui l'elbaite. Si forma quasi sempre in pegmatiti ricche di litio e sodio, con lepidolite, berillo e topazio; la fonte commerciale principale è il Brasile (Minas Gerais), seguito da Stati Uniti (Pala, Maine), Madagascar, Afghanistan, Mozambico e Nigeria. È piezoelettrica e piroelettrica, e microinclusioni aciculari danno l'effetto occhio di gatto nei cabochon."
+  varietà:
+    Verdelite:    { nome: "Verdelite",    nota: "Verde, da tracce di Fe²⁺.",                abito_default: prismatico }
+    Indicolite:   { nome: "Indicolite",   nota: "Blu, da tracce di Fe²⁺.",                  abito_default: prismatico }
+    Rubellite:    { nome: "Rubellite",    nota: "Rosa-rosso, da tracce di Mn²⁺.",           abito_default: prismatico }
+    Anguria:      { nome: "Anguria",      nota: "Nucleo rosa, bordo verde. Zonatura.",      abito_default: prismatico }
+  abiti:
+    prismatico: { nome: "Prismatico", nota: "Prismi allungati, striature longitudinali." }
+    aciculare:  { nome: "Aciculare",  nota: "Aggregati di aghi sottili." }
+    massiccio:  { nome: "Massiccio",  nota: "Aggregati compatti o fibrosi." }
+  proprieta:
+    durezza: "7–7,5"
+    densita: "2,9–3,2"
+    lucentezza: "Vitrea, a volte resinosa"
+    colore: "Verde, azzurro, rosa-rosso, arancio, giallo, incolore; spesso zonata"
+    striscio: "Bianco"
+    sfaldatura: "Povera o indistinta su {11̄20} e {101̄1}"
+    frattura: "Irregolare o subconcoide, fragile"
+  paragenesi: [Quarzo, Lepidolite, Albite, Microclino, Berillo, Topazio]
+  riconoscimento: "La sezione triangolare arrotondata, le striature lungo l'asse, la forte birifrangenza (circa 0,02) e il forte dicroismo sono distintivi, e il colore cambia spesso lungo e attraverso il cristallo. Attenzione alle pietre 'Paraíba': alcune tormaline sono diffuse con rame per ottenere il blu-verde e il trattamento si scopre solo in laboratorio."
+  etimologia: "Dall'isola d'Elba (Toscana), località tipo; nome proposto da Vernadskij nel 1914. Rubellite dal latino 'rubeus' (rosso), indicolite da 'indaco', verdelite da 'verde', acroite dal greco 'achroos' (senza colore)."
+  usi: "Gemma, la famiglia più importante delle tormaline colorate; per le proprietà piezoelettriche anche in manometri; collezionistico."
+  cura: "Dura e stabile, ma fragile se colpita e sensibile agli shock termici; pulire con acqua e sapone neutro. Evitare ultrasuoni su pietre fratturate o con inclusioni."
+  fluorescenza_uv: "Generalmente inerte; alcune elbaiti rosa mostrano debole fluorescenza arancio, rossa o violetta."
+  tossicita:
+    livello: "nessuna"
+    nota: "Borosilicato stabile e insolubile; evitare comunque la polvere di lavorazione."
 
 Ematite:
   formula: "Fe₂O₃"
   sistema: Trigonale
-  classe: Romboedrico (3̄m)
-  mohs: 5-6
+  classe: Esagonale scalenoedrico (3̄m)
   varietà:
     Rosa di Ferro: { nome: "Rosa di Ferro", nota: "Aggregato a rosetta di cristalli lamellari.", abito_default: lamellare }
   abiti:
-    lamellare:  { nome: "Lamellare",  nota: "Cristalli piatti, a volte a rosetta." }
-    reniforme:  { nome: "Reniforme",  nota: "Superfici a rene, lucide." }
-    massiccio:  { nome: "Massiccio",  nota: "Compatto, terroso o speculare." }
-    oolitico:   { nome: "Oolitico",   nota: "Aggregati di piccole sfere." }
-    tabulare:   { nome: "Tabulare",   nota: "Cristalli appiattiti, a volte geminati." }
+    lamellare: { nome: "Lamellare", nota: "Cristalli piatti, a volte a rosetta." }
+    reniforme: { nome: "Reniforme", nota: "Superfici a rene, lucide." }
+    massiccio: { nome: "Massiccio", nota: "Compatto, terroso o speculare." }
+    oolitico:  { nome: "Oolitico",  nota: "Aggregati di piccole sfere." }
+    tabulare:  { nome: "Tabulare",  nota: "Cristalli appiattiti, a volte geminati." }
+  nota: "Ossido di ferro che dà il colore rosso al sangue, alle ocre e a molti suoli, e principale minerale di ferro: il nome greco significa 'sangue'. Si forma in molti ambienti: precipitazione in acque stagnanti e sorgenti termali, vene idrotermali, sublimati vulcanici, segregazioni magmatiche e alterazione di altri minerali ferrosi; i giacimenti più imponenti sono le formazioni ferrifere bandate. L'ematite ha molte varietà: la rosa di ferro (rosetta di lame), la specularite (specchiante), il minerale reniforme (botroidale), la martite (pseudomorfosi su magnetite), l'oolitica e il 'tiger iron' (con diaspro)."
+  proprieta:
+    durezza: "5,5–6,5"
+    densita: "4,9–5,3"
+    lucentezza: "Metallica, splendente; opaca nelle varietà terrose"
+    colore: "Nero, grigio acciaio o argento, bruno-rossastro, rosso"
+    striscio: "Rosso sangue, rosso-bruno nelle varietà terrose"
+    sfaldatura: "Assente; talvolta partizioni su {0001} e {1011}"
+    frattura: "Irregolare o subconcoide, fragile"
+  paragenesi: [Quarzo, Magnetite, Goethite, Rutilo, Diaspro, Pirite]
+  riconoscimento: "Lo striscio rosso è decisivo, qualunque sia l'aspetto del campione. La goethite ha striscio giallo-bruno ed è più tenera, la lepidocrocite è più tenera (4,5–5). Gli 'ematiti magnetici' venduti nei gioielli sono in realtà spesso magnetite."
+  etimologia: "Dal greco 'haima' (sangue)."
+  usi: "Principale minerale di ferro, pigmenti (ocra, rosso), gioielleria, ottica e medicina (polvere)."
+  cura: "Stabile. Può macchiare le dita di rosso; pulire con panno asciutto. Le varietà terrose sono friabili."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "nessuna"
+    nota: "Ossido di ferro stabile e inerte; la polvere fine può sporcare e irritare le vie respiratorie, evitare di inalarla."
 
 Epidoto:
   formula: "Ca₂(Al,Fe)₃(SiO₄)₃(OH)"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 6
   abiti:
     prismatico: { nome: "Prismatico", nota: "Prismi allungati, verde pistacchio." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari." }
+  nota: "Sorosilicato di calcio, alluminio e ferro dal tipico verde pistacchio, anche giallastro o quasi nero. È un minerale abbondante ma di origine secondaria: prodotto di alterazione di gneiss e anfiboliti a spese di orneblenda e feldspati, presente in marmi e scisti, e come alterazione idrotermale attorno ai giacimenti metalliferi, spesso con cloriti. I cristalli più belli sono quelli delle Alpi austriache (grandi, nitidi e lucenti), del Pakistan (Skardu, Raskoh), dell'Alaska e dell'Italia (Val di Viù, Laietto con prehnite). Con il ferro che varia cambiano colore, densità e proprietà ottiche."
+  proprieta:
+    durezza: "6–7"
+    densita: "3,3–3,5"
+    lucentezza: "Vitrea o resinosa"
+    colore: "Verde pistacchio, giallo-verde, bruno, quasi nero"
+    striscio: "Bianco-grigiastro"
+    sfaldatura: "Perfetta su {001}, imperfetta su {100}"
+    frattura: "Irregolare, fragile"
+  paragenesi: [Quarzo, Calcite, Granato, Albite, Orneblenda, Apatite, Clorite, Prehnite]
+  riconoscimento: "Il verde pistacchio, i prismi allungati e striati e il forte pleocroismo (verde, giallo, bruno) lo distinguono. In passato è stato confuso con la tormalina. Non si scioglie negli acidi comuni."
+  etimologia: "Dal greco 'epidosis' (aumento, aggiunta): un lato della base del prisma è più lungo dell'altro (Haüy, 1801)."
+  usi: "Collezionistico; ornamentale (unakite, granito epidotizzato verde e arancio)."
+  cura: "Fragile lungo la sfaldatura: evitare urti. Pulire con acqua e spazzolino morbido."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile e insolubile."
 
 # ── F ───────────────────────────────────────────────────────────────
 
@@ -299,21 +822,55 @@ Fluorite:
   formula: "CaF₂"
   sistema: Cubico
   classe: Esottaedrico (4/m 3̄ 2/m)
-  mohs: 4
   abiti:
     cubico:     { nome: "Cubico",     nota: "Cubi perfetti, spesso con zone di colore diverso." }
     ottaedrico: { nome: "Ottaedrico", nota: "Ottaedri, più rari." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari." }
+  nota: "Fluoruro di calcio con la gamma di colori più ampia di qualsiasi minerale (viola, verde, azzurro, giallo, rosa, nero, incolore, spesso a zone). Il suo nome viene dal latino 'fluere' (scorrere), perché i minatori tedeschi la usavano come fondente che abbassa il punto di fusione delle scorie (Agricola ne scrisse già nel 1530); nel 1852 George Stokes diede il nome di fluorescenza al fenomeno che osservò in questo minerale, e anche l'elemento fluoro prende il nome dal minerale. Si forma soprattutto in vene idrotermali a bassa temperatura con minerali di piombo e argento, in cavità di rocce carbonatiche e, più di rado, in pegmatiti. La 'Blue John' del Derbyshire è una varietà a bande viola-azzurre."
+  proprieta:
+    durezza: "4 (minerale di riferimento della scala di Mohs)"
+    densita: "3,18"
+    lucentezza: "Vitrea"
+    colore: "Viola, verde, azzurro, giallo, rosa, nero, incolore; spesso zonata"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta, ottaedrica (4 direzioni)"
+    frattura: "Concoide, fragile"
+  paragenesi: [Quarzo, Calcite, Barite, Galena, Blenda, Dolomite, Pirite]
+  riconoscimento: "La sfaldatura ottaedrica perfetta e la durezza 4 la distinguono da quarzo (più duro) e calcite (più tenera e con effervescenza). Isotropa: non mostra birifrangenza."
+  etimologia: "Dal latino 'fluere' (scorrere), per l'uso come fondente."
+  usi: "Siderurgia (fondente), acido fluoridrico e fluoro, ottica (lenti), gioielleria e sculture."
+  cura: "La luce solare diretta fa sbiadire i colori; evitare ultrasuoni, vapore, calore e prodotti chimici aggressivi. Si spezza facilmente lungo le sfaldature."
+  fluorescenza_uv: "Variabile e spesso intensa: dal blu elettrico al viola, al bianco crema, secondo impurità (europio, ittrio, idrocarburi). Non tutta la fluorite fluoresce."
+  tossicita:
+    livello: "bassa"
+    nota: "Fluoruro di calcio poco solubile, sicuro da maneggiare; evitare di inalare la polvere (lavorazione) e lavarsi le mani."
 
 Forsterite:
   gruppo: Olivina
   formula: "Mg₂SiO₄"
   sistema: Ortorombico
   classe: Bipiramidale (mmm)
-  mohs: 7
   abiti:
     prismatico: { nome: "Prismatico", nota: "Cristalli tozzi, verde oliva." }
     massiccio:  { nome: "Massiccio",  nota: "Granulare, senza cristalli distinti." }
+  nota: "Termine magnesiaco della serie dell'olivina, silicato di magnesio dal verde-giallastro all'incolore, detto anche 'olivina bianca'. Fu descritta nel 1824 sul Monte Somma, al Vesuvio (località tipo), e Armand Lévy la dedicò al collezionista Adolarius Jacob Forster. È il minerale più abbondante del mantello superiore, costituente fondamentale di peridotiti e duniti e presente in gabbri e basalti; si forma anche per metamorfismo di contatto di dolomie con quarzo (da dolomite e quarzo nascono forsterite, calcite e CO₂) e si altera facilmente in serpentino. La varietà gemmologica è il peridoto, noto da Mogok (Myanmar)."
+  proprieta:
+    durezza: "6,5–7"
+    densita: "3,2–3,3"
+    lucentezza: "Vitrea"
+    colore: "Verde, giallo-verde, giallo limone, bianco, grigiastro, blu-grigio"
+    striscio: "Bianco"
+    sfaldatura: "Imperfetta su {010} e {100}"
+    frattura: "Concoide, fragile"
+  paragenesi: [Calcite, Dolomite, Spinello, Flogopite, Cromite, Serpentino]
+  riconoscimento: "Il verde oliva vitreo e l'assenza di sfaldatura netta la separano da pirosseni e anfiboli; l'effervescenza assente e la durezza la distinguono dall'epidoto. Si scioglie in acido cloridrico."
+  etimologia: "Dal naturalista e collezionista Adolarius Jacob Forster (descritto come inglese o tedesco a seconda delle fonti)."
+  usi: "Refrattari, fonte di magnesio, gemma (peridoto) e collezionismo; studiata come biomateriale per impianti."
+  cura: "Duro ma fragile; evitare urti e acidi."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato di magnesio stabile e insolubile."
 
 # ── G ───────────────────────────────────────────────────────────────
 
@@ -321,17 +878,33 @@ Galena:
   formula: "PbS"
   sistema: Cubico
   classe: Esottaedrico (4/m 3̄ 2/m)
-  mohs: 2.5
   abiti:
     cubico:     { nome: "Cubico",     nota: "Cubi perfetti, lucentezza metallica." }
     ottaedrico: { nome: "Ottaedrico", nota: "Ottaedri, più rari." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari." }
+  nota: "Solfuro di piombo, il minerale di piombo più diffuso e quasi l'unico sfruttato oggi come minerale di questo metallo; viene estratto da millenni perché il metallo si separa dallo zolfo con facilità. Si forma in vene idrotermali di bassa e media temperatura, per sostituzione nelle rocce carbonatiche e nei contatti metamorfici; da lei derivano per alterazione molti minerali secondari di piombo, come cerussite e anglesite. All'inizio del Novecento fu protagonista della radio a galena: nel 1874 Braun ne scoprì le proprietà di semiconduttore. Cristalli fino a un metro di spigolo sono noti, e tra le località classiche ci sono Alston Moor (Inghilterra), Naica (Messico) e il distretto di Coeur d'Alene (Idaho)."
+  proprieta:
+    durezza: "2,5–2,75"
+    densita: "7,4–7,6"
+    lucentezza: "Metallica; con il tempo si opacizza all'aria"
+    colore: "Grigio piombo"
+    striscio: "Grigio piombo"
+    sfaldatura: "Perfetta cubica su {001}; partizione o sfaldatura su {111}"
+    frattura: "Subconcoide, fragile"
+  paragenesi: [Blenda, Fluorite, Calcite, Barite, Quarzo, Pirite, Cerussite]
+  riconoscimento: "Sfaldatura cubica perfetta, colore grigio piombo e peso molto elevato per le dimensioni bastano di solito a riconoscerla. Ha la stessa struttura della halite, ma questa è trasparente, tenera e solubile. Dalla blenda si distingue per la sfaldatura cubica e il peso; dall'acantite perché questa è sezionabile; dall'ematite per lo striscio e la densità."
+  etimologia: "Dal latino 'galena', il nome del minerale di piombo (o delle scorie della fusione del piombo)."
+  usi: "Principale minerale di piombo (batterie, munizioni, leghe); in passato anche cosmetico (kohl) e raddrizzatore nelle prime radio; collezionistico."
+  cura: "Si appanna all'aria: conservare asciutta e lontana da fumi di zolfo. Fragile lungo le sfaldature, evitare urti. Lavarsi le mani dopo la manipolazione."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "media"
+    nota: "Il piombo è tossico per inalazione e ingestione. Il campione intero è poco solubile e si può maneggiare, ma non va tagliato, limato o lucidato a secco; lavarsi le mani, tenere lontano da bambini e animali, non mangiare durante la manipolazione."
 
 Gesso:
   formula: "CaSO₄·2H₂O"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 2
   varietà:
     Selenite:         { nome: "Selenite",         nota: "Trasparente, lamellare.", abito_default: tabulare }
     Rosa del Deserto: { nome: "Rosa del Deserto", nota: "Aggregato a rosetta, spesso con granelli di sabbia.", abito_default: rosetta }
@@ -340,6 +913,24 @@ Gesso:
     prismatico: { nome: "Prismatico", nota: "Prismi allungati, gemelli a 'coda di rondine'." }
     rosetta:    { nome: "Rosetta",    nota: "Aggregati a rosetta di cristalli tabulari." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari o terrosi (alabastro)." }
+  nota: "Solfato di calcio idrato, il solfato più comune sulla Terra e il minerale di durezza 2 della scala di Mohs; si presenta in quattro aspetti principali: selenite trasparente, 'spato satinato' fibroso e setoso, rosa del deserto e alabastro massiccio. Si forma come evaporite, cioè per prosciugamento di mari, laghi salati e sorgenti, ma anche per idratazione dell'anidrite e in alcune grotte. Il record spetta alla Cueva de los Cristales di Naica (Messico): selenite di 12 m di lunghezza e 55 tonnellate, cresciuta in acque stabili attorno ai 58 °C. Il nome 'selenite' viene dalla credenza antica che il minerale crescesse e calasse con la Luna."
+  proprieta:
+    durezza: "1,5–2 (si raya con l'unghia)"
+    densita: "2,31–2,33"
+    lucentezza: "Vitrea; perlacea sulle sfaldature, setosa nello spato satinato"
+    colore: "Incolore, bianco, grigio; più raramente giallo, arancio, azzurro, verde"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta su {010}, distinta su {100}"
+    frattura: "Concoide su {100}, scheggiosa parallelamente a [001]; lamine flessibili ma non elastiche"
+  paragenesi: [Halite, Calcite, Zolfo, Aragonite, Celestina, Anidrite]
+  riconoscimento: "La durezza minima (unghia), le lamine sfaldabili flessibili e la mancanza di effervescenza con gli acidi la separano dalla calcite. Lo spato satinato di gesso va distinto da quello di calcite fibrosa: questa è più dura (3), con sfaldatura romboedrica e fa effervescenza. Le 'rose del deserto' di barite sono più dure e pesanti."
+  etimologia: "Dal greco 'gypsos' (gesso, intonaco); in italiano 'gesso'. 'Selenite' da 'selene' (luna)."
+  usi: "Gesso da costruzione, cartongesso, cemento, fertilizzante; alabastro per sculture; collezionistico."
+  cura: "Si graffia con l'unghia e si sfalda: maneggiare con cura. Il solfato è poco solubile ma l'acqua e l'umidità prolungata rovinano le superfici; evitare ultrasuoni e immersioni, pulire con panno asciutto o pennello. Il calore lo disidrata."
+  fluorescenza_uv: "Variabile: alcuni campioni mostrano fluorescenza bianca o crema, spesso con fosforescenza; molti sono inerti."
+  tossicita:
+    livello: "nessuna"
+    nota: "Innocuo nella manipolazione normale; la polvere può dare lieve irritazione o allergia da inalazione o contatto."
 
 # ── H ───────────────────────────────────────────────────────────────
 
@@ -347,19 +938,53 @@ Halite:
   formula: "NaCl"
   sistema: Cubico
   classe: Esottaedrico (4/m 3̄ 2/m)
-  mohs: 2.5
   abiti:
     cubico:    { nome: "Cubico",    nota: "Cubi perfetti, spesso con facce a scalino." }
     massiccio: { nome: "Massiccio", nota: "Aggregati granulari." }
+  nota: "Cloruro di sodio naturale, il sale da cucina allo stato di minerale; il 'salgemma' è invece la roccia che lo contiene (95–99% di halite con gesso, quarzo, calcite, dolomite o anidrite). Si forma per evaporazione di acque salate in laghi disseccati, lagune e bacini marini, e dà depositi sotterranei imponenti. I cristalli cubici crescono spesso a 'tramoggia', con facce a scalino; possono raggiungere un metro. Sotto circa -0,1 °C cristallizza insieme al ghiaccio come idrohalite (NaCl·2H₂O). È uno dei minerali più usati dall'uomo, fin dalla preistoria per la conservazione dei cibi."
+  proprieta:
+    durezza: "2–2,5"
+    densita: "2,17"
+    lucentezza: "Vitrea; cerosa se assorbe umidità"
+    colore: "Incolore o bianco; anche grigio, giallo, arancio, rosa, rosso, azzurro, viola"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta cubica su {001}"
+    frattura: "Concoide, fragile"
+  paragenesi: [Gesso, Anidrite, Silvite, Calcite, Dolomite]
+  riconoscimento: "Il sapore salato, la solubilità in acqua e la sfaldatura cubica perfetta sono diagnostici. Ha la stessa struttura della galena ma è trasparente e tenera. La silvite (KCl) è molto simile, ma ha un sapore più amaro."
+  etimologia: "Dal greco 'hals' (sale)."
+  usi: "Alimentare e conservazione, disgelo stradale, industria chimica (cloro, soda), addolcitori d'acqua; collezionistico."
+  cura: "Igroscopica e solubile: tenere in contenitore chiuso e asciutto, magari con gel di silice; non pulire con acqua e non esporre a umidità o aria condizionata fredda."
+  fluorescenza_uv: "Variabile: in genere inerte; rara fluorescenza rossa a onde corte (alcune fonti la danno come 'fluorescente' in senso generale)."
+  tossicita:
+    livello: "nessuna"
+    nota: "Sale da cucina, innocuo; il pericolo è solo per il campione stesso, che si scioglie."
 
 Hedenbergite:
   formula: "CaFeSi₂O₆"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 5.5-6.5
   abiti:
     prismatico: { nome: "Prismatico", nota: "Prismi verde scuro o neri." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari o fibrosi." }
+  nota: "Pirosseno di calcio e ferro, l'estremo ferroso della serie continua con il diopside: più ferro significa colore più scuro e cristalli meno trasparenti. È tipico degli skarn e delle rocce di contatto ricche di ferro, dove è spesso associato ad andradite; si trova più di rado in rocce ignee ricche di ferro (sieniti, graniti) e nelle condriti. È più comune di quanto sembri, ma spesso scambiato per diopside o augite; cristalli ben formati sono invece rari. In Italia aggregati fibrosi e raggiati vengono da Temperino, a Campiglia Marittima (Livorno). Fu riconosciuto da Ludwig Hedenberg a Tunaberg (Svezia), e battezzato da Berzelius nel 1819."
+  proprieta:
+    durezza: "5,5–6,5"
+    densita: "3,3–3,6"
+    lucentezza: "Vitrea, opaca"
+    colore: "Verde scuro, bruno-verdastro, nero"
+    striscio: "Bianco o grigio chiaro"
+    sfaldatura: "Buona su {110} (angoli di circa 87°/93°); partizione su {100}"
+    frattura: "Irregolare, scheggiosa o concoide"
+  paragenesi: [Andradite, Diopside, Epidoto, Calcite, Quarzo]
+  riconoscimento: "Pirosseno scuro con sfaldatura prismatica a circa 87° e 93°, in ambiente di skarn. Dal diopside si distingue in pratica solo per il colore più scuro e con analisi chimica; da augite ed enstatite è molto difficile da separare a vista."
+  etimologia: "Da Anders Ludvig Hedenberg (1781–1809), chimico svedese e collaboratore di Berzelius, che lo scoprì a Mormorsgruvan (Tunaberg)."
+  usi: "Esclusivamente collezionistico e scientifico (indicatore delle condizioni di formazione degli skarn)."
+  cura: "Fragile lungo le sfaldature: evitare urti. Pulire con acqua e spazzolino morbido."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile, nessun rischio nella manipolazione normale."
 
 # ── L ───────────────────────────────────────────────────────────────
 
@@ -368,11 +993,27 @@ Labradorite:
   formula: "(Ca,Na)(Al,Si)₄O₈"
   sistema: Triclino
   classe: Pinacoidale (1̄)
-  mohs: 6-6.5
-  nota: "Feldspato plagioclasio con effetto 'labradorescenza' (iridescenza blu-verde)."
   abiti:
     tabulare:  { nome: "Tabulare",  nota: "Cristalli appiattiti." }
     massiccio: { nome: "Massiccio", nota: "Aggregati granulari." }
+  nota: "Feldspato plagioclasio da intermedio a calcico, famoso per la labradorescenza: un lampo iridescente di blu, verde, oro, arancio o viola che nasce dalla diffusione della luce tra lamelle sottilissime all'interno del cristallo. Il termine fu coniato da Ove Bøggild, e non tutti i campioni lo mostrano (dipende da composizione e velocità di raffreddamento); la varietà finlandese di Ylämaa con tutti i colori dello spettro si chiama spectrolite. Prende il nome dalla penisola del Labrador (Canada), dove i missionari moravi lo descrissero nel 1770, anche se gli Inuit lo conoscevano da molto prima. Si trova in gabbri, basalti, noriti e soprattutto anortositi, con olivina, pirosseni, anfiboli e magnetite; la località tipo è l'isola di Paul, presso Nain. Oggi i campioni vengono anche da Finlandia, Madagascar, Russia e India."
+  proprieta:
+    durezza: "6–6,5"
+    densita: "2,69–2,72"
+    lucentezza: "Vitrea, perlacea sulle facce di sfaldatura"
+    colore: "Grigio, bianco o incolore; il lampo iridescente è blu, verde, oro, arancio, viola"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta in una direzione, buona in un'altra (angoli di circa 86°/94°)"
+    frattura: "Irregolare o concoide, fragile"
+  paragenesi: [Olivina, Pirosseno, Anfibolo, Magnetite, Ilmenite]
+  riconoscimento: "Il lampo iridescente visibile solo orientando il pezzo e le fini strie della geminazione polisintetica sulle facce di sfaldatura sono caratteristici. Ma attenzione: il lampo non è presente in tutti i plagioclasi né in tutte le labradoriti, e l'andesina-labradorite dai colori molto intensi e dal prezzo basso è spesso trattata per diffusione."
+  etimologia: "Dalla penisola del Labrador (Canada), dove fu descritta nel 1770."
+  usi: "Pietra ornamentale e gemma (cabochon, sculture, perline), anche come rivestimento; la spectrolite finlandese è un materiale da gioielleria pregiato."
+  cura: "Più tenera del quarzo e con due sfaldature: conservare separata da pietre più dure ed evitare urti. Meglio castoni protettivi; pulire con acqua tiepida e sapone neutro, senza ultrasuoni né vapore."
+  fluorescenza_uv: "Generalmente inerte"
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile e insolubile, nessun rischio nella manipolazione normale."
 
 # ── M ───────────────────────────────────────────────────────────────
 
@@ -380,53 +1021,138 @@ Magnetite:
   formula: "Fe₃O₄"
   sistema: Cubico
   classe: Esottaedrico (4/m 3̄ 2/m)
-  mohs: 5.5-6.5
   abiti:
     ottaedrico: { nome: "Ottaedrico", nota: "Ottaedri, spesso con facce striate." }
     dodecaedrico: { nome: "Dodecaedrico", nota: "Raro, dodecaedri rombici." }
     massiccio:  { nome: "Massiccio",  nota: "Granulare, fortemente magnetico." }
+  nota: "Ossido di ferro nero, fortemente magnetico, uno dei principali minerali di ferro e capostipite di una serie del gruppo degli spinelli. La varietà con poli nord e sud ben definiti è la calamita (lodestone), usata anticamente come bussola. È un minerale accessorio molto comune di rocce ignee e metamorfiche, e si forma anche per serpentinizzazione di peridotiti e duniti; al contatto con l'ossigeno tende a trasformarsi in ematite, e la coppia magnetite-ematite serve ai geologi per stimare quanto fosse ossidante un magma. Grandi giacimenti si trovano in Svezia, Norvegia, Urali, Italia, Svizzera, Brasile e Stati Uniti, e in Mauritania il monte Kediet ej Jill è fatto quasi interamente di magnetite."
+  proprieta:
+    durezza: "5,5–6,5"
+    densita: "5,17–5,18"
+    lucentezza: "Metallica, a volte opaca"
+    colore: "Nero, nero-brunastro, grigio ferro"
+    striscio: "Nero (grigio-nero)"
+    sfaldatura: "Assente; partizione molto buona su {111}"
+    frattura: "Irregolare o subconcoide, fragile"
+  paragenesi: [Ematite, Ilmenite, Pirite, Granato, Quarzo, Serpentino]
+  riconoscimento: "Nero, striscio nero, ottaedri e soprattutto la forte attrazione da parte di una calamita la distinguono da ematite (striscio rosso) e cromite (non magnetica). I 'braccialetti di ematite magnetica' venduti nei negozi sono quasi sempre ferrite sintetica con resina, non magnetite naturale."
+  etimologia: "Dal greco 'magnes lithos', 'pietra di Magnesia' (regione della Tessaglia); l'origine esatta è discussa."
+  usi: "Principale minerale di ferro per la siderurgia; pigmenti, catalizzatori, nanomateriali e supporti di registrazione; calamita nelle bussole antiche; collezionistico."
+  cura: "Stabile, ma a lungo andare ossida in ematite se resta umida: conservare asciutta. Si scioglie lentamente negli acidi. Tenere lontana da carte magnetiche, orologi e strumenti sensibili."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "nessuna"
+    nota: "Ossido di ferro stabile; la polvere fine può irritare le vie respiratorie, evitare di inalarla."
 
 Malachite:
   formula: "Cu₂(CO₃)(OH)₂"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 3.5-4
   abiti:
     botroidale: { nome: "Botroidale", nota: "Superfici a grappoli, verde con bande concentriche." }
     aciculare:  { nome: "Aciculare",  nota: "Aggregati di aghi sottili." }
     massiccio:  { nome: "Massiccio",  nota: "Compatto o terroso." }
+  nota: "Carbonato basico di rame verde, dal pallido al quasi nero, con bande concentriche che registrano la crescita lenta dalle soluzioni ricche di rame; contiene circa il 57% di rame, ma oggi non si estrae più per questo. È un minerale secondario delle zone ossidate dei giacimenti di rame, dove acque cariche di CO₂ attaccano calcopirite, bornite e calcocite, oppure soluzioni cuprifere reagiscono con il calcare; spesso cresce insieme all'azzurrite (azzurmalachite) ed è più comune di questa. Può formare pseudomorfosi su cuprite e azzurrite. È il pigmento verde più antico: gli Egizi la estraevano nel Sinai per ombretti e amuleti. I campioni classici vengono dal Katanga (Congo), da Tsumeb (Namibia), dagli Urali e da Bisbee (Arizona)."
+  proprieta:
+    durezza: "3,5–4"
+    densita: "3,6–4,05"
+    lucentezza: "Vitrea, setosa o opaca"
+    colore: "Verde da pallido a verde scuro, quasi nero"
+    striscio: "Verde chiaro"
+    sfaldatura: "Perfetta su {201}, distinta su {010}"
+    frattura: "Subconcoide, irregolare, fragile"
+  paragenesi: [Azzurrite, Cuprite, Rame nativo, Calcite, Crisocolla, Calcopirite]
+  riconoscimento: "Verde con bande concentriche, striscio verde chiaro ed effervescenza con acido cloridrico diluito (si decompone liberando CO₂) la distinguono da crisocolla e dioptasio. Esiste anche malachite 'ricostituita', fatta di frammenti incollati con resina o metallo."
+  etimologia: "Dal greco 'malache' (malva), per il colore delle foglie."
+  usi: "Pigmento verde (Pigment Green 39), pietra ornamentale e lapidaria, minerale di rame minore."
+  cura: "Tenera e sensibile ad acidi, calore e umidità: niente ultrasuoni, vapore, detergenti commerciali né acqua prolungata. Pulire con panno morbido appena umido; per i campioni botroidali usare un pennello morbido."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "media"
+    nota: "Il rischio è la polvere di rame che si genera con taglio, levigatura e lucidatura, da non inalare: lavorare a umido e con maschera. Il pezzo finito o il campione si maneggiano senza problemi; non ingerire, non usare per elisir o bottiglie d'acqua, lavarsi le mani."
 
 Mesolite:
   formula: "Na₂Ca₂Al₆Si₉O₃₀·8H₂O"
-  sistema: Monoclino (pseudortorombico)
+  sistema: Monoclino (pseudo-ortorombico)
   classe: Prismatico (2/m)
-  mohs: 5
   abiti:
     aciculare: { nome: "Aciculare", nota: "Aggregati di aghi sottili, bianco setoso." }
     fibroso:   { nome: "Fibroso",   nota: "Aggregati a fibre parallele o raggiate." }
+  nota: "Zeolite sodico-calcica che sta a metà tra natrolite (sodica) e scolecite (calcica), da cui il nome; è nota dal 1816 e forma aghi o fibre bianche e setose, spesso raggruppate in sfere dette 'palle di cotone'. Cresce nelle cavità di basalti amigdaloidali, andesiti e vene idrotermali, insieme ad altre zeoliti. Un solo cristallo può contenere zone di mesolite, natrolite e scolecite. La sua struttura aperta a canali la rende, in teoria, un setaccio molecolare. I campioni più belli vengono dalle cave di Pune (India), dall'isola di Skye (Scozia), dalle Isole Fær Øer, dall'Islanda e dal New Jersey."
+  proprieta:
+    durezza: "5–5,5"
+    densita: "2,2–2,4"
+    lucentezza: "Vitrea, setosa se fibrosa"
+    colore: "Incolore, bianco, grigio, giallo pallido"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta prismatica su {110} (difficile da vedere per le dimensioni dei cristalli)"
+    frattura: "Irregolare, fragile"
+  paragenesi: [Stilbite, Apofillite, Heulandite, Scolecite, Natrolite, Tomsonite, Calcite]
+  riconoscimento: "Aghi bianchi setosi in vuoti di basalto sono tipici, ma è praticamente impossibile separarla da natrolite e scolecite senza analisi chimica o ottica."
+  etimologia: "Dal greco 'mesos' (mezzo) e 'lithos' (pietra): minerale intermedio nella serie tra natrolite e scolecite."
+  usi: "Esclusivamente collezionistico (zeoliti); teoricamente setaccio molecolare."
+  cura: "Molto fragile: gli aghi si rompono con facilità. Evitare urti, calore, ultrasuoni e forti sbalzi di umidità; conservare in teca."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "bassa"
+    nota: "Nessun rischio chimico noto, ma gli aghi sottilissimi possono staccarsi: evitare di inalare la polvere e lavarsi le mani."
 
 Microclino:
   formula: "KAlSi₃O₈"
   sistema: Triclino
   classe: Pinacoidale (1̄)
-  mohs: 6-6.5
   varietà:
     Amazzonite: { nome: "Amazzonite", nota: "Verde, da tracce di Pb.", abito_default: prismatico }
   abiti:
     prismatico: { nome: "Prismatico", nota: "Prismi tozzi con geminazione a graticcio." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari." }
+  nota: "Feldspato potassico triclino, la forma completamente ordinata e stabile a bassa temperatura della composizione KAlSi₃O₈ (dimorfa dell'ortoclasio): assomiglia così tanto all'ortoclasio che per distinguerli servono raggi X o un esame ottico. Il nome greco significa 'piccola inclinazione', perché l'angolo tra le sfaldature si discosta di poco da 90° (90°41'). Fu descritto come specie nel 1830, con località tipo in Norvegia (Arendal e Larvik). È molto diffuso in pegmatiti, graniti, sieniti e gneiss, e al microscopio mostra la tipica geminazione a graticcio. La varietà verde-azzurra è l'amazzonite: il nome allude al Rio delle Amazzoni, dove però non si trova; fu dato dagli esploratori spagnoli che la confusero con un'altra pietra verde della regione. Depositi noti sono a Baveno (Italia), Kragerø (Norvegia), in Madagascar, negli Urali e in Colorado."
+  proprieta:
+    durezza: "6–6,5"
+    densita: "2,54–2,58"
+    lucentezza: "Vitrea, perlacea sulle sfaldature"
+    colore: "Bianco, crema, rosa, rosso mattone, grigio; verde e azzurro-verde nell'amazzonite"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta su {001}, buona su {010} (angolo di 90°41')"
+    frattura: "Irregolare, scheggiosa, fragile"
+  paragenesi: [Quarzo, Albite, Muscovite, Biotite, Tormalina, Berillo]
+  riconoscimento: "Durezza intorno a 6 e due sfaldature quasi ortogonali sono tipiche di tutti i feldspati; la geminazione a graticcio e il verde azzurro dell'amazzonite, spesso con venature di albite, la caratterizzano. Da ortoclasio e sanidino si distingue solo con strumenti."
+  etimologia: "Dal greco 'mikros' (piccolo) e 'klinein' (inclinare). 'Amazzonite' dal Rio delle Amazzoni, per un errore di attribuzione."
+  usi: "Ceramica e vetro (fonte di potassio e allumina); amazzonite per cabochon, perline e sculture; collezionistico."
+  cura: "Due sfaldature perfette: evitare urti. Pulire con acqua e sapone neutro; ultrasuoni e vapore sono sconsigliati."
+  fluorescenza_uv: "Variabile: in genere inerte; l'amazzonite può mostrare debole fluorescenza verde oliva o crema a onde lunghe, e alcuni campioni giallo-verde, azzurro pallido o rosso-arancio."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile; radioattività trascurabile dovuta al potassio."
 
 Muscovite:
   formula: "KAl₂(AlSi₃O₁₀)(OH)₂"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 2.5
   varietà:
     Fucsite: { nome: "Fucsite", nota: "Varietà verde, da tracce di Cr³⁺.", abito_default: lamellare }
   abiti:
     lamellare: { nome: "Lamellare", nota: "Lamine trasparenti o traslucide, sfaldatura perfetta." }
     massiccio: { nome: "Massiccio", nota: "Aggregati scagliosi o compatti." }
     tabulare:  { nome: "Tabulare",  nota: "Lastre pseudo-esagonali, spesso a 'libro'." }
+  nota: "È la mica più comune, silicato idrato di alluminio e potassio con una sfaldatura basale perfetta che la fa sfogliare in lamine sottilissime ed elastiche: il potassio che lega gli strati è molto più debole dei legami dentro gli strati. Si trova in graniti, pegmatiti, gneiss e scisti, e come minerale secondario di alterazione di topazio, feldspato e cianite; in pegmatiti si trovano fogli giganteschi di valore industriale. Il nome viene da 'Muscovy glass', il 'vetro di Moscovia', perché lamine di mica servivano da vetro per finestre. La varietà verde ricca di cromo è la fucsite (da Johann Nepomuk von Fuchs), che colora l'avventurina verde; la roscoelite è la varietà al vanadio, la sericite quella a grana finissima. In Brasile esiste mica rossa per manganese e una rara geminazione a stella gialla."
+  proprieta:
+    durezza: "2–2,5 parallelamente alla sfaldatura, fino a 4 in senso perpendicolare"
+    densita: "2,8–2,9"
+    lucentezza: "Vitrea, perlacea sulle lamine, setosa quando è a grana fine"
+    colore: "Incolore, bianco, grigio, giallo, bruno, rosa, violetto; verde mela nella fucsite"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta basale su {001}; lamine flessibili ed elastiche"
+    frattura: "Irregolare"
+  paragenesi: [Quarzo, Feldspato, Albite, Tormalina, Berillo, Granato, Cianite]
+  riconoscimento: "Lamine trasparenti, flessibili e che tornano alla forma dopo una piegatura sono praticamente esclusive delle miche. Dalla biotite si distingue per il colore chiaro; da clorite (verde, lamine non elastiche), talco e pirofillite (più teneri e untuosi) per elasticità e durezza."
+  etimologia: "Da 'Muscovy glass', il 'vetro di Moscovia'; fucsite da Johann Nepomuk von Fuchs."
+  usi: "Isolante termico ed elettrico (condensatori, elettronica), finestre di forni in passato, carica per pitture e cosmetici; ornamentale (avventurina verde con fucsite); collezionistico."
+  cura: "Chimicamente stabile, ma le lamine si sfogliano e si piegano: non forzare né sfregare. Pulire con pennello morbido; evitare acqua insistente sulle sfaldature."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile; la polvere fine di mica macinata può irritare le vie respiratorie, evitare di inalarla."
 
 # ── O ───────────────────────────────────────────────────────────────
 
@@ -434,51 +1160,118 @@ Okenite:
   formula: "Ca₁₀Si₁₈O₄₆·18H₂O"
   sistema: Triclino
   classe: Pinacoidale (1̄)
-  mohs: 4.5-5
   abiti:
     aciculare: { nome: "Aciculare", nota: "Aggregati di aghi bianchi setosi, a 'palla di cotone'." }
     fibroso:   { nome: "Fibroso",   nota: "Aggregati a fibre raggiate." }
+  nota: "Silicato idrato di calcio che si presenta di solito in ciuffi o sferette bianche di fibre sottili, flessibili e fragili ('palle di cotone'), spesso sulla parete interna delle bolle di gas dei basalti. Fu analizzato e battezzato nel 1828 su campioni dell'isola di Disko, in Groenlandia, e dedicato al naturalista tedesco Lorenz Oken. È un minerale secondario di origine idrotermale post-vulcanica: si deposita nelle cavità di basalti e altre vulcaniti insieme a zeoliti, apofillite, prehnite, girolite e calcedonio, e appartiene alla famiglia dei silicati di calcio idrati che si ritrovano anche nel cemento indurito. La sua struttura, chiarita da Merlino nel 1983, fu il primo esempio noto di silicato con catene e strati insieme. I campioni migliori vengono oggi dalle cave del Maharashtra (India), in particolare nell'area di Pune, Nashik e Mumbai; altre località sono le Isole Fær Øer, la Groenlandia e la Germania (Bramburg)."
+  proprieta:
+    durezza: "4,5–5"
+    densita: "2,28–2,33"
+    lucentezza: "Vitrea o perlacea"
+    colore: "Bianco, a volte giallastro o azzurrognolo; i campioni verdi, blu o viola sono colorati artificialmente"
+    striscio: "Bianco"
+    sfaldatura: "Buona o perfetta su {001}, raramente osservabile per le dimensioni dei cristalli"
+    frattura: "Scheggiosa; fibre flessibili ed elastiche"
+  paragenesi: [Apofillite, Prehnite, Girolite, Calcedonio, Calcite, Heulandite]
+  riconoscimento: "Le palle di cotone bianche di fibre flessibili e radiali nelle cavità di un basalto, con apofillite e zeoliti, sono tipiche. Aggregati simili di mesolite, natrolite o scolecite sono molto difficili da separare a vista: serve un'analisi (raggi X). Negli acidi si trasforma lentamente in gel di silice. Attenzione ai campioni verdi, blu o viola: sono tinti."
+  etimologia: "Da Lorenz Oken (Ockenfuss, 1779–1851), naturalista tedesco; nome dato nel 1828 dopo l'analisi di Franz von Kobell sui campioni di Disko (Groenlandia)."
+  usi: "Esclusivamente collezionistico."
+  cura: "Molto fragile: le fibre si piegano e si rompono al tocco. Non toccare i ciuffi, evitare urti, vibrazioni, umidità elevata, ultrasuoni e acqua; teme acidi e calore (con il calore si trasforma in wollastonite). Conservare in teca chiusa."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "bassa"
+    nota: "Silicato di calcio idrato senza rischi chimici noti; le fibre sottili possono staccarsi, quindi evitare di inalare la polvere e lavarsi le mani dopo la manipolazione. Dei campioni tinti non si conosce il colorante."
 
 Orneblenda:
   categoria: serie
   famiglia: Anfiboli
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 5-6
-  nota: "Serie di anfiboli calcici con composizione variabile Mg/Fe. Le specie IMA distinte (magnesio-orneblenda, ferro-orneblenda, tschermakite, pargasite, edenite) richiedono analisi chimica per essere differenziate."
+  nota: "Termine di campo per un anfibolo calcico scuro, da verde a bruno a quasi nero, più che una specie unica: nell'uso IMA attuale 'orneblenda' è limitato alla serie magnesio-orneblenda / ferro-orneblenda, mentre tschermakite, pargasite, edenite, hastingsite o kaersutite sono specie distinte che in passato ci rientravano, e si separano solo con l'analisi chimica. È il costituente principale delle anfiboliti (metamorfismo di grado medio-alto di rocce basiche e intermedie in presenza di acqua), ma è molto comune anche in graniti, sieniti, dioriti, gabbri, andesiti, gneiss e scisti: cristallizza al posto del pirosseno nei magmi più freddi, ricchi di silice e acqua, e si altera facilmente in clorite o biotite. L'orneblenda 'basaltica' è la varietà bruno-nera, ricca di titanio, delle rocce vulcaniche. Classici italiani: Somma-Vesuvio (ferro-orneblenda) e la cava di Montenero (Lazio, magnesio-orneblenda)."
   membri:
-    Magnesio-orneblenda: { formula: "NaCa₂(Mg₄Al)(Si₇Al)O₂₂(OH)₂" }
-    Ferro-orneblenda:    { formula: "NaCa₂(Fe²⁺₄Al)(Si₇Al)O₂₂(OH)₂" }
-    Tschermakite:        { formula: "Ca₂(Mg₃Al₂)(Si₆Al₂)O₂₂(OH)₂" }
+    Magnesio-orneblenda: { formula: "□Ca₂(Mg₄Al)(Si₇Al)O₂₂(OH)₂" }
+    Ferro-orneblenda:    { formula: "□Ca₂(Fe²⁺₄Al)(Si₇Al)O₂₂(OH)₂" }
+    Tschermakite:        { formula: "□Ca₂(Mg₃Al₂)(Si₆Al₂)O₂₂(OH)₂" }
     Pargasite:           { formula: "NaCa₂(Mg₄Al)(Si₆Al₂)O₂₂(OH)₂" }
     Edenite:             { formula: "NaCa₂Mg₅(Si₇Al)O₂₂(OH)₂" }
   abiti:
     prismatico: { nome: "Prismatico", nota: "Cristalli allungati, sezione rombica a 56°/124°." }
     fibroso:    { nome: "Fibroso",    nota: "Aggregati di fibre parallele o raggiate." }
     massiccio:  { nome: "Massiccio",  nota: "Granulare o compatto." }
+  proprieta:
+    durezza: "5–6"
+    densita: "2,9–3,5 (cresce con il ferro)"
+    lucentezza: "Vitrea; opaca o setosa nelle varietà fibrose"
+    colore: "Verde scuro, bruno, nero; più raramente verde chiaro"
+    striscio: "Bianco o grigio chiaro"
+    sfaldatura: "Buona o perfetta su {110}, in due direzioni a circa 56° e 124°"
+    frattura: "Irregolare, scheggiosa; fragile"
+  paragenesi: [Plagioclasio, Quarzo, Biotite, Titanite, Apatite, Epidoto, Granato]
+  riconoscimento: "Colore scuro, abito prismatico o a lame allungate e due sfaldature a 56° e 124° la distinguono dai pirosseni (augite, diopside, hedenbergite), che sono più tozzi e sfaldano a circa 87° e 93°. Dalla biotite si separa per l'assenza di lamine elastiche, dalla tormalina nera (scorl) perché questa non sfalda. Dentro la serie le specie non si distinguono a occhio."
+  etimologia: "Dal tedesco 'Horn' (corno) e 'Blende' (da 'blenden', ingannare): minerale scuro e prismatico che si trova con i minerali metalliferi ma non dà metallo. Una seconda lettura intende 'blende' come sfalerite, per la somiglianza. In inglese dal 1770."
+  usi: "Quasi nessun uso industriale diretto: collezionistico e didattico. È però il minerale principale delle anfiboliti, rocce usate come pietra da costruzione."
+  cura: "Stabile; evitare solo gli urti lungo le sfaldature. Pulire con acqua e spazzolino morbido."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile e insolubile. I rari campioni fibrosi o asbestiformi vanno trattati come l'amianto (vedi Actinolite): non limare né spezzare. Evitare in ogni caso la polvere di taglio."
 
 Oro:
   formula: "Au"
   sistema: Cubico
   classe: Esottaedrico (4/m 3̄ 2/m)
-  mohs: 2.5-3
   abiti:
     dendritico: { nome: "Dendritico", nota: "Ramificazioni arboree o filiformi." }
     ottaedrico: { nome: "Ottaedrico", nota: "Ottaedri, rarissimi." }
     lamellare:  { nome: "Lamellare",  nota: "Lamine sottili, schiacciate." }
     massiccio:  { nome: "Massiccio",  nota: "Pepite, placche o granuli." }
+  nota: "Metallo nativo di un giallo intenso, il solo metallo naturalmente giallo; in natura è quasi sempre una lega con l'argento, e più argento contiene, più è pallido e meno denso. Si forma in vene idrotermali, spesso con quarzo e solfuri come la pirite, in particelle microscopiche o visibili a occhio; l'erosione le libera e le accumula nei depositi alluvionali (placer), dove la densità elevata permette di separarlo dai sedimenti leggeri con la bateia. Cresce in cristalli rari (ottaedri), più spesso in fili, dendriti, lamine e pepite. I più antichi oggetti d'oro lavorato conosciuti vengono dalla necropoli di Varna, in Bulgaria (circa 4600–4200 a.C.). Non va confuso con i tellururi d'oro (calaverite, silvanite), che sono minerali distinti e minori come minerale di oro."
+  proprieta:
+    durezza: "2,5–3"
+    densita: "15–19,3 (19,3 per l'oro puro; scende con l'argento)"
+    lucentezza: "Metallica"
+    colore: "Giallo intenso; più pallido o bianco-giallastro con l'argento, rossastro con il rame"
+    striscio: "Giallo oro"
+    sfaldatura: "Assente"
+    frattura: "Uncinata (hackly); molto malleabile e duttile"
+  paragenesi: [Quarzo, Pirite, Calcopirite, Arsenopirite, Argento, Calaverite]
+  riconoscimento: "Malleabile e duttile (si appiattisce al martello e si incide con la punta), molto pesante e con striscio giallo oro: la pirite è invece fragile, di durezza 6–6,5 e con striscio nero-verdastro, la calcopirite è fragile e con patina iridescente. Dall'argento si distingue per il colore e perché non annerisce."
+  etimologia: "Dal latino 'aurum' (da cui il simbolo Au), legato all'idea di splendore; l'inglese 'gold' risale invece a una radice indoeuropea che significa 'brillare' ed essere giallo, la stessa di 'yellow'."
+  usi: "Gioielleria, monete e lingotti, elettronica, odontoiatria; da collezione per fili, dendriti e cristalli."
+  cura: "Inalterabile all'aria e agli agenti chimici comuni, ma tenerissimo: non strofinare né comprimere gli esemplari filiformi e dendritici, che si deformano o si spezzano. Conservare separato da minerali più duri e pulire solo con acqua e pennello morbido."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "nessuna"
+    nota: "L'oro nativo è inerte. Il rischio, se c'è, sta nei minerali associati (solfuri come la pirite o l'arsenopirite) e nella polvere di quarzo se si taglia la matrice; lavarsi le mani dopo la manipolazione."
 
 Ortoclasio:
   formula: "KAlSi₃O₈"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 6
   varietà:
     Adularia: { nome: "Adularia", nota: "Varietà trasparente, spesso con effetto adularescenza (pietra di luna).", abito_default: prismatico }
   abiti:
     prismatico: { nome: "Prismatico", nota: "Prismi tozzi con geminazione di Carlsbad." }
     tabulare:   { nome: "Tabulare",   nota: "Cristalli appiattiti." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari." }
+  nota: "Feldspato potassico monoclino e minerale di riferimento della scala di Mohs (durezza 6); con il microclino (triclino, di bassa temperatura) e la sanidine (di alta temperatura, tipica di rocce vulcaniche a raffreddamento rapido) forma un trio di polimorfi quasi identici, separabili solo con raggi X o esame ottico. È costituente di graniti e di molte rocce felsiche, e nelle pegmatiti forma cristalli e masse enormi; i cristalli sono spesso geminati secondo le leggi di Carlsbad (la più comune, da Karlovy Vary), Baveno (Piemonte) e Manebach. L'adularia è la forma di bassa temperatura delle vene idrotermali, descritta nel 1781 da Ermenegildo Pini e chiamata così dal massiccio dell'Adula, nelle Alpi svizzere; è lei a dare l'adularescenza della pietra di luna, che è un'intercrescita di ortoclasio e albite (la 'rainbow moonstone' è invece labradorite). Si altera con facilità in sericite o argilla; i cristalli alpini di adularia arrivano a 15 kg (Habachtal, Tirolo)."
+  proprieta:
+    durezza: "6 (minerale di riferimento della scala di Mohs)"
+    densita: "2,55–2,63"
+    lucentezza: "Vitrea, perlacea sulle facce di sfaldatura"
+    colore: "Incolore, bianco, grigio, giallo, rosa, arancio; raramente verde o azzurro"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta su {001}, buona su {010}, a circa 90°"
+    frattura: "Irregolare o concoide, fragile"
+  paragenesi: [Quarzo, Albite, Muscovite, Biotite, Tormalina, Berillo]
+  riconoscimento: "Durezza 6 e due sfaldature a circa 90° sono comuni a tutti i feldspati; i geminati di Carlsbad sono tipici dei feldspati potassici. Si distingue dai plagioclasi per l'assenza delle strie di geminazione polisintetica e dal quarzo per la sfaldatura. Da microclino (geminazione a graticcio, triclino) e sanidine (angolo 2V minore, mai opaca) si separa solo con strumenti."
+  etimologia: "Dal greco 'orthos' (retto) e 'klasis' (rottura): per le due sfaldature che formano un angolo quasi retto."
+  usi: "Vetro e ceramica (fonte di potassio e allumina), abrasivi soffici; pietra di luna in gioielleria; ortoclasio giallo trasparente (Madagascar) sfaccettato per collezionisti."
+  cura: "Due sfaldature perfette: evitare urti, e nei gioielli preferire castoni protettivi. Pulire con acqua tiepida e sapone neutro; ultrasuoni e vapore sono sconsigliati."
+  fluorescenza_uv: "Variabile: spesso rosso a onde corte (per Fe³⁺) e bianco-crema a onde lunghe; l'adularia e la pietra di luna possono dare rosa, viola, rosso, arancio o verdastro; l'ortoclasio verde piombifero di Broken Hill è bianco-azzurrino a onde corte e blu a onde lunghe. Alcuni campioni sono inerti."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile; radioattività trascurabile dovuta al potassio."
 
 # ── P ───────────────────────────────────────────────────────────────
 
@@ -486,46 +1279,113 @@ Pectolite:
   formula: "NaCa₂Si₃O₈(OH)"
   sistema: Triclino
   classe: Pinacoidale (1̄)
-  mohs: 4.5-5
   varietà:
     Larimar: { nome: "Larimar", nota: "Varietà azzurra, solo nella Repubblica Dominicana.", abito_default: fibroso }
   abiti:
     aciculare: { nome: "Aciculare", nota: "Aggregati di aghi bianchi o azzurri." }
     fibroso:   { nome: "Fibroso",   nota: "Aggregati a fibre raggiate." }
     massiccio: { nome: "Massiccio", nota: "Compatto, spesso in aggregati sferulitici." }
+  nota: "Inosilicato (pirossenoide) di sodio e calcio che forma aggregati fibrosi, aciculari o raggiati di colore dal bianco al grigio, più raramente cristalli tabulari. È un minerale idrotermale delle cavità di basalti, doleriti e andesiti, dove cresce spesso con le zeoliti, ma si trova anche in serpentiniti, rocce calcaree metamorfosate e, come minerale tardivo, nelle sieniti nefeliniche. La varietà blu, il larimar, deve il colore al rame che sostituisce il calcio: viene da un solo giacimento commerciale, in un basalto presso Baoruco, nella Repubblica Dominicana, scoperto nel 1974 come ciottoli levigati da un fiume; 'Larimar' è un nome commerciale e la pectolite blu di altre località non dovrebbe portarlo. Fra le altre località classiche ci sono Paterson (New Jersey), la contea di Lake (California) e Mont Saint-Hilaire (Québec)."
+  proprieta:
+    durezza: "4,5–5"
+    densita: "2,84–2,90 (alcune fonti per il larimar scendono a 2,62–2,7)"
+    lucentezza: "Setosa o subvitrea"
+    colore: "Bianco, grigio, giallastro; azzurro, turchese o verde-azzurro nel larimar, spesso con chiazze bianche"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta su {100} e {001}, in due direzioni quasi ad angolo retto"
+    frattura: "Irregolare o scheggiosa; fragile, tenace se compatta"
+  paragenesi: [Natrolite, Stilbite, Prehnite, Datolite, Calcite, Apofillite]
+  riconoscimento: "Aggregati fibrosi bianchi in cavità di basalto con zeoliti, fragili e con sfaldatura perfetta quasi ortogonale. Dall'okenite, che cresce negli stessi ambienti, si separa perché l'okenite è tenera e flessibile. Con gli acidi minerali si decompone in gel di silice. Nel larimar il blu con trame bianche 'a nuvola' è tipico, ma sul mercato circolano imitazioni in resina vendute come larimar."
+  etimologia: "Dal greco 'pektos' (rappreso, compatto), per la resistenza alla polverizzazione. Il nome commerciale 'Larimar' fu coniato da Mendez, che registrò le concessioni minerarie del giacimento."
+  usi: "Collezionistico; il larimar è pietra ornamentale (cabochon, perline, sculture) e pietra nazionale della Repubblica Dominicana."
+  cura: "Tenera e con sfaldatura perfetta: evitare urti, shock termici, ultrasuoni e vapore. Teme gli acidi (si decompone in gel di silice), quindi niente detergenti chimici: pulire con panno morbido e acqua tiepida."
+  fluorescenza_uv: "Variabile: nel larimar verde torbido a onde corte e verde gessoso a onde lunghe; altre fonti riportano giallo-arancio o blu-giallo, e altre ancora inerte."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile, nessun rischio nella manipolazione normale; evitare comunque la polvere di lavorazione."
 
 Pirite:
   formula: "FeS₂"
   sistema: Cubico
   classe: Diploidale (2/m 3̄)
-  mohs: 6-6.5
-  nota: "Chiamata 'oro degli stolti'. L'unico solfuro cubico comune."
+  nota: "Disolfuro di ferro, il solfuro più abbondante in natura, di un giallo ottone brillante che gli è valso il soprannome di 'oro degli stolti'. Il nome greco 'pietra che fa fuoco' ricorda le scintille che dà colpita con acciaio o selce: lo usavano già i Neandertaliani, l'uomo del Similaun e, molti secoli dopo, i fucili a ruota; nell'Ottocento e nelle guerre mondiali fu estratta soprattutto per l'acido solforico. Si forma in ambienti molto diversi, sedimentari, metamorfici e ignei, comune come accessorio e spesso segnale di altri minerali idrotermali. I cristalli cubici hanno facce striate che registrano l'alternarsi di crescita cubica e piritoedrica; esistono anche piritoedri, ottaedri, 'soli' discoidali (Sparta, Illinois) e masse. I campioni classici vengono dalla Spagna e dal Perù (Huanzalá). È instabile in presenza di ossigeno e acqua: si ossida liberando acido solforico e ferro, il che causa il drenaggio acido nelle miniere e, nelle collezioni, la cosiddetta 'malattia della pirite'."
   abiti:
     cubico:       { nome: "Cubico",       nota: "Cubi con facce striate. Il più comune." }
     piritoedrico: { nome: "Piritoedrico", nota: "12 facce pentagonali." }
     ottaedrico:   { nome: "Ottaedrico",   nota: "Ottaedri, meno comuni." }
     massiccio:    { nome: "Massiccio",    nota: "Granulare, senza forme distinte." }
+  proprieta:
+    durezza: "6–6,5"
+    densita: "4,95–5,10"
+    lucentezza: "Metallica, brillante"
+    colore: "Giallo ottone pallido; può ossidarsi a tonalità più scure, a volte iridescenti"
+    striscio: "Nero-verdastro o nero-brunastro"
+    sfaldatura: "Indistinta su {001}; partizione su {011} e {111}"
+    frattura: "Molto irregolare, a volte concoide; fragile"
+  paragenesi: [Quarzo, Calcopirite, Galena, Blenda, Marcasite, Fluorite]
+  riconoscimento: "La durezza (non si raya con il coltello), la fragilità, lo striscio nero-verdastro e le striature sulle facce cubiche la distinguono dall'oro, tenero e malleabile con striscio giallo, e dalla calcopirite, che si raya con la lama. La marcasite, polimorfa, è più pallida e di struttura fibroso-raggiata. La polvere ha odore di zolfo. I gioielli detti 'marcasite' sono in realtà quasi sempre pirite."
+  etimologia: "Dal greco 'pyrites lithos', 'pietra che fa fuoco', da 'pyr' (fuoco)."
+  usi: "Produzione di acido solforico e anidride solforosa, un tempo acciarino per accendere il fuoco e per le armi a ruota, gioielleria ('marcasite'), prime radio a rivelatore; collezionistico."
+  cura: "Instabile con l'umidità: conservare in ambiente asciutto, separata dagli altri campioni e dalle etichette di carta, perché l'ossidazione produce acido solforico e solfati. Pulire con panno asciutto o pennello morbido, senza acqua né detergenti aggressivi."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "bassa"
+    nota: "Il campione intero è poco pericoloso, ma ossidandosi libera acido solforico e solfati che danneggiano gli altri campioni; non inalare la polvere fine né sfregare il pezzo, e lavarsi le mani dopo la manipolazione."
 
 Piropo:
   gruppo: Granato
   formula: "Mg₃Al₂(SiO₄)₃"
   sistema: Cubico
   classe: Esottaedrico (4/m 3̄ 2/m)
-  mohs: 7-7.5
   abiti:
     dodecaedrico:  { nome: "Dodecaedrico",  nota: "Forma più comune, 12 facce a rombo." }
     trapezoedrico: { nome: "Trapezoedrico", nota: "24 facce, meno comune." }
     massiccio:     { nome: "Massiccio",     nota: "Granulare, senza cristalli distinti." }
+  nota: "Granato magnesiaco, l'unico a mostrarsi sempre rosso nei campioni naturali, da cui il nome. Forma una serie solida con almandino e spessartina (i granati 'piralspiti'): le miscele di circa il 70% di piropo con almandino sono la rodolite, rosso-violetta. Nasce soprattutto in rocce ultramafiche, in particolare nelle peridotiti del mantello e nelle xenoliti delle kimberliti anche diamantifere, dove il piropo ricco di cromo (Cr₂O₃ 3–8%), viola-porpora, è un minerale indicatore usato per trovare le pipe kimberlitiche; si forma anche in rocce metamorfiche di altissima pressione, come nel massiccio Dora-Maira, nelle Alpi occidentali, dove cristalli quasi puri raggiungono i 12 cm. Le gemme classiche vengono dalla Boemia (sfruttate dal 1500), dal Sudafrica e dalla Norvegia, oggi anche da Tanzania e Mozambico."
+  proprieta:
+    durezza: "7–7,5"
+    densita: "3,65–3,80"
+    lucentezza: "Vitrea, a volte grassa"
+    colore: "Rosso, rosso scuro, quasi nero; viola-porpora nel piropo cromifero; rosso-violetto nella rodolite"
+    striscio: "Bianco"
+    sfaldatura: "Assente"
+    frattura: "Concoide o irregolare"
+  paragenesi: [Olivina, Pirosseno, Orneblenda, Biotite, Diamante, Cromite]
+  riconoscimento: "Il rosso senza sfumature brune, l'assenza di sfaldatura e la forma dodecaedrica sono tipici dei granati. Dall'almandino, quasi indistinguibile a vista (il piropo ha di solito meno inclusioni), si separa con la densità (3,65–3,80 contro oltre 4,2) e l'indice di rifrazione (1,71–1,74, più basso). Dal rubino si distingue perché è isotropo, meno denso e con indice di rifrazione inferiore; dallo spinello rosso per l'indice più alto."
+  etimologia: "Dal greco 'pyropos', 'simile al fuoco' (da 'pyr', fuoco, e 'ops', occhio), per il rosso vivo."
+  usi: "Gemma (granato di Boemia, rodolite); il piropo cromifero è un indicatore per l'esplorazione dei diamanti; collezionistico."
+  cura: "Duro e poco fragile, adatto anche ai gioielli d'uso quotidiano; pulire con acqua tiepida e sapone neutro."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile e insolubile, non pericoloso nella manipolazione normale."
 
 Prehnite:
   formula: "Ca₂Al(AlSi₃O₁₀)(OH)₂"
   sistema: Ortorombico
   classe: Bipiramidale (mmm)
-  mohs: 6-6.5
   abiti:
     botroidale: { nome: "Botroidale", nota: "Superfici a grappoli, verde pallido, traslucido." }
     tabulare:   { nome: "Tabulare",   nota: "Cristalli tabulari, rari." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati compatti." }
+  nota: "Silicato idrato di calcio e alluminio, di struttura intermedia tra inosilicato e fillosilicato, dal verde chiaro al giallo (anche incolore, bianco, azzurro, rosa e, in un caso raro, arancio), in aggregati globulari, reniformi o stalattitici. Fu descritta nel 1788 su campioni delle doleriti del Karoo, vicino a Cradock (Sudafrica), e battezzata da Abraham Werner in onore del colonnello olandese Hendrik von Prehn, che la portò in Europa; si dice sia il primo minerale intitolato a una persona. È un minerale secondario che cresce nelle cavità e nelle vene di rocce vulcaniche, con zeoliti, datolite, apofillite e calcite, ed è anche il minerale indice del metamorfismo di grado più basso (facies a prehnite-pumpellyite). È celebre per le pseudomorfosi: riveste un minerale in dissoluzione e ne conserva un calco cavo."
+  proprieta:
+    durezza: "6–6,5"
+    densita: "2,80–2,95"
+    lucentezza: "Vitrea, perlacea sulla sfaldatura, a volte cerosa"
+    colore: "Verde chiaro, giallo-verde, giallo, grigio; incolore, bianco, raramente azzurro, rosa o arancio"
+    striscio: "Bianco"
+    sfaldatura: "Buona su {001}, povera su {110}"
+    frattura: "Irregolare; fragile"
+  paragenesi: [Epidoto, Calcite, Datolite, Apofillite, Stilbite, Quarzo]
+  riconoscimento: "Gli aggregati globulari o botroidali verde pallido, traslucidi, in cavità di basalto con zeoliti sono tipici; la durezza 6–6,5 la separa dalle zeoliti, più tenere, con cui cresce. Dalla giada si distingue per la tenacia minore e perché è più traslucida."
+  etimologia: "Dal colonnello olandese Hendrik von Prehn (1733–1785), comandante delle forze militari della colonia del Capo; nome dato da Werner nel 1788."
+  usi: "Collezionistico; cabochon, perline e piccole sculture."
+  cura: "Fragile lungo la sfaldatura: evitare urti e shock termici. Pulire con acqua tiepida e sapone neutro, senza ultrasuoni né vapore."
+  fluorescenza_uv: "Variabile: bianco-azzurra o pesca a onde corte e gialla a onde lunghe secondo alcune fonti; altre la danno inerte."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile, nessun rischio nella manipolazione normale."
 
 # ── Q ───────────────────────────────────────────────────────────────
 
@@ -533,7 +1393,6 @@ Quarzo:
   formula: "SiO₂"
   sistema: Trigonale
   classe: Trapezoedrico (32)
-  mohs: 7
   varietà:
     Quarzo:              { nome: "Quarzo",              nota: "Incolore o bianco, trasparente.",              abito_default: prismatico }
     Ametista:            { nome: "Ametista",            nota: "Viola, da tracce di Fe³⁺.",                    abito_default: prismatico }
@@ -551,38 +1410,106 @@ Quarzo:
     fibroso:    { nome: "Fibroso",    nota: "Aggregati di fibre parallele, aspetto setoso." }
     massiccio:  { nome: "Massiccio",  nota: "Nessuna forma cristallina distinta." }
     geodico:    { nome: "Geodico",    nota: "Cavità rivestita internamente di cristalli." }
+  nota: "Biossido di silicio, secondo minerale più abbondante della crosta continentale (circa il 12% della litosfera in massa) e minerale che definisce il valore 7 della scala di Mohs. Strutturalmente è un tectosilicato: il reticolo rigido di tetraedri di silice spiega durezza e resistenza all'alterazione. Si forma in quasi ogni ambiente, da graniti e pegmatiti a vene idrotermali, geodi, rocce metamorfiche e sabbie sedimentarie. Cristallizza in prismi esagonali con terminazione piramidale e quasi ogni cristallo è geminato (leggi del Delfinato, del Brasile e del Giappone, quest'ultima detta anche 'La Gardette'); è piezoelettrico, proprietà scoperta da Jacques e Pierre Curie nel 1880 e alla base degli oscillatori al quarzo. Le varietà si distinguono per colore (cristallo di rocca, ametista, citrino, quarzo fumé, quarzo rosa, dovuti a impurità o irradiazione) o per microstruttura: quelle macrocristalline sono trasparenti, quelle microcristalline come calcedonio, agata e diaspro sono traslucide o opache. L'ametista dei grandi geodi nei basalti viene da Brasile e Uruguay."
+  proprieta:
+    durezza: "7 (minerale di riferimento della scala di Mohs; più bassa nelle varietà impure)"
+    densita: "2,65 (2,59–2,63 nelle varietà impure)"
+    lucentezza: "Vitrea; cerosa o opaca nelle varietà massicce"
+    colore: "Incolore o bianco; viola (ametista), giallo (citrino), grigio-bruno-nero (fumé), rosa, e molti altri per impurità"
+    striscio: "Bianco"
+    sfaldatura: "Assente"
+    frattura: "Concoide, fragile"
+  paragenesi: [Feldspato, Muscovite, Biotite, Calcite, Tormalina, Fluorite]
+  riconoscimento: "Durezza 7 senza sfaldatura, frattura concoide e prismi esagonali con terminazione piramidale lo caratterizzano; più duro della calcite (che fa effervescenza) e dei feldspati. Il vetro, spesso venduto per cristallo di rocca, si riconosce con il polariscopio; l'ametista sintetica è venduta a volte come naturale. Sui feldspati può crescere in epitassia, con forme che somigliano ai geminati."
+  etimologia: "Dal tedesco 'Quarz' (medio alto tedesco 'quarz', 'twarc'), con ogni probabilità da una lingua slava occidentale (ceco 'tvrdý', polacco 'twardy', 'duro'); l'origine resta però discussa."
+  usi: "Elettronica e orologeria (oscillatori piezoelettrici, per lo più di quarzo sintetico), ottica, vetro, abrasivi; gemme e pietre dure (ametista, citrino, agata, occhio di tigre); collezionistico."
+  cura: "Molto duro e stabile; pulire con acqua e sapone neutro. L'ametista, il quarzo rosa e il fumé possono sbiadire con la luce solare prolungata: conservarli al riparo. Evitare l'acido fluoridrico."
+  fluorescenza_uv: "Generalmente inerte (l'ametista non fluoresce); rare eccezioni dipendono da inclusioni o da località."
+  tossicita:
+    livello: "media"
+    nota: "Il campione intero è innocuo, ma la polvere di silice cristallina prodotta da taglio, levigatura e lucidatura a secco, se inalata a lungo, causa silicosi: lavorare a umido, con maschera e aspirazione."
 
 # ── R ───────────────────────────────────────────────────────────────
 
 Rodocrosite:
   formula: "MnCO₃"
   sistema: Trigonale
-  classe: Romboedrico (3̄m)
-  mohs: 3.5-4
+  classe: Esagonale scalenoedrico (3̄m)
   abiti:
     romboedrico: { nome: "Romboedrico", nota: "Romboedri rosa-rosso, spesso con facce curve." }
     botroidale:  { nome: "Botroidale",  nota: "Aggregati a grappoli, rosa con bande." }
     massiccio:   { nome: "Massiccio",   nota: "Granulare o compatto." }
+  nota: "Carbonato di manganese dal rosa al rosso rubino, con bande rosa e bianche nelle forme botroidali e stalattitiche, e con ferro, magnesio e calcio che sostituiscono in parte il manganese. Fu battezzata nel 1813 da Hausmann; la località tipo è Cavnic, in Romania. Si forma in vene idrotermali e in depositi di manganese. I cristalli ben formati sono rarissimi: i migliori rombododri rosso rubino vengono dalla miniera Sweet Home, presso Alma (Colorado), aperta per l'argento nel 1872–73 e sfruttata per i campioni dagli anni Ottanta al 2004, da cui viene l''Alma King', il più grande cristallo noto (14 × 16,5 cm); altre località sono N'Chwaning (Sudafrica), Capillitas (Argentina), Pasto Bueno (Perù) e Mont Saint-Hilaire (Québec). Gli aggregati bandati di Capillitas, detti 'Inca Rose', sono usati in lapidaria."
+  proprieta:
+    durezza: "3,5–4 (fino a 4,5 secondo alcune fonti)"
+    densita: "3,5–3,7"
+    lucentezza: "Vitrea, perlacea"
+    colore: "Rosa, rosso rosa, rosso rubino; giallastro, grigio o bruno"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta romboedrica su {10̄11}, in tre direzioni"
+    frattura: "Irregolare o concoide, fragile"
+  paragenesi: [Quarzo, Fluorite, Tetraedrite, Blenda, Pirite, Calcite]
+  riconoscimento: "Il rosa-rosso, la sfaldatura romboedrica perfetta, la durezza bassa e l'effervescenza con acido cloridrico diluito a freddo sono diagnostici. Dalla rodonite si distingue perché questa è più dura (5,5–6,5), non fa effervescenza e ha venature nere di ossidi di manganese; dai feldspati rosa per durezza e sfaldatura."
+  etimologia: "Dal greco 'rhodon' (rosa) e 'chroma' (colore): per il colore; nome dato da Hausmann nel 1813."
+  usi: "Minerale di manganese, pietra ornamentale (cabochon, perline, sculture); i cristalli di Sweet Home sono tra i più ricercati dai collezionisti."
+  cura: "Tenera, con sfaldatura perfetta e sensibile agli acidi: evitare urti, aceto, limone, detergenti acidi e ultrasuoni. Pulire con panno morbido asciutto."
+  fluorescenza_uv: "Variabile: spesso inerte, a volte rosso opaco a onde lunghe e rosa a onde corte; altre fonti la danno non fluorescente."
+  tossicita:
+    livello: "media"
+    nota: "Il campione intero si maneggia senza problemi; la polvere di taglio o levigatura contiene manganese, nocivo se inalato a lungo: lavorare a umido, con maschera, e lavarsi le mani."
 
 Rodonite:
-  formula: "CaMn₃Si₅O₁₅"  # (Mn,Ca)Mn₄Si₅O₁₅ simplified
+  formula: "CaMn₄Si₅O₁₅"  # ideale (Mn,Fe,Mg,Ca)SiO₃
   sistema: Triclino
   classe: Pinacoidale (1̄)
-  mohs: 5.5-6.5
-  nota: "Formula completa: (Mn²⁺,Ca)Mn₄Si₅O₁₅. Spesso rosa-rosso con venature nere di ossidi di Mn."
+  nota: "Inosilicato (pirossenoide) di manganese di colore dal rosa al rosso, spesso attraversato da venature e chiazze nere di ossidi di manganese che nascono dall'alterazione del minerale stesso; all'aria può annerire o diventare bruno in superficie. Si forma in depositi di manganese metamorfici, di contatto o regionali, e in vene idrotermali, associata ad altri minerali di manganese; il materiale massiccio è di gran lunga il più comune e viene lavorato in cabochon, perline, sculture e intarsi, mentre i cristalli sono rari (Franklin, New Jersey). Le località ornamentali classiche sono gli Urali (Sverdlovsk), Morro da Mina (Brasile), Plainfield (Massachusetts) e Ambindavato (Madagascar). La varietà ricca di zinco è la fowlerite."
   abiti:
     tabulare:  { nome: "Tabulare",  nota: "Cristalli tabulari, rari." }
     massiccio: { nome: "Massiccio", nota: "Compatto, rosa-rosso con venature nere." }
+  proprieta:
+    durezza: "5,5–6,5"
+    densita: "3,4–3,7"
+    lucentezza: "Vitrea, perlacea sulle sfaldature"
+    colore: "Rosa, rosso rosa, bruno-rossastro; nero per gli ossidi di superficie; più raramente giallo o grigio"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta su {110} e {1̄10} (angolo di circa 92,5°), buona su {001}"
+    frattura: "Concoide o irregolare, fragile"
+  paragenesi: [Spessartina, Pirolusite, Calcite, Tefroite, Willemite, Franklinite]
+  riconoscimento: "Il rosa con venature nere di ossidi di manganese è tipico. Dalla rodocrosite si distingue perché è più dura e non fa effervescenza con gli acidi; dai feldspati rosa per le venature nere e il colore più intenso. Pirossmangite (indistinguibile senza analisi) e bustamite (rosa più chiaro) sono i casi di confusione."
+  etimologia: "Dal greco 'rhodon' (rosa), per il colore."
+  usi: "Pietra ornamentale e lapidaria (cabochon, perline, sculture, intarsi); collezionistico."
+  cura: "Può fondere in un vetro bruno o nero sotto la torcia di un gioielliere: evitare calore e fiamme. Perfetta sfaldatura e tenacia scarsa: evitare urti. Tende a ossidarsi a bruno o nero con l'aria; pulire con panno morbido e acqua, senza acidi né ultrasuoni."
+  fluorescenza_uv: "Variabile: in genere inerte; alcune fonti riportano fluorescenza rossa."
+  tossicita:
+    livello: "bassa"
+    nota: "Silicato di manganese poco solubile; il pezzo finito si maneggia senza problemi, ma la polvere di taglio e lucidatura contiene manganese: lavorare a umido, non inalare e lavarsi le mani."
 
 Rosasite:
   formula: "(Cu,Zn)₂(CO₃)(OH)₂"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 4
   abiti:
     botroidale: { nome: "Botroidale", nota: "Aggregati a grappoli, verde-azzurro." }
     aciculare:  { nome: "Aciculare",  nota: "Cristalli a aghi o fibre." }
     massiccio:  { nome: "Massiccio",  nota: "Incrostazioni." }
+  nota: "Carbonato basico di rame e zinco, dall'azzurro cielo al verde-azzurro, in sferule fibrose setose che formano croste mammellonari e, più raramente, pseudomorfosi su azzurrite. Fu descritta nel 1908 nella miniera Rosas, nel Sulcis (Sardegna), località tipo da cui prende il nome. È un minerale secondario raro delle zone ossidate di giacimenti di rame e zinco, associato a malachite, smithsonite, emimorfite, aurichalcite e limonite. I campioni migliori vengono dalla miniera Ojuela di Mapimí (Durango, Messico), dove sferule di pochi centimetri coprono ampie superfici; altre località sono Tsumeb (Namibia), Arizona, New Mexico e California."
+  proprieta:
+    durezza: "4–4,5"
+    densita: "4,0–4,2"
+    lucentezza: "Setosa o vitrea nei ciuffi fibrosi"
+    colore: "Azzurro cielo, blu-verde, verde-azzurro"
+    striscio: "Azzurro chiaro"
+    sfaldatura: "Perfetta su {010} e {100} secondo alcune fonti; non osservabile negli aggregati fibrosi"
+    frattura: "Fibrosa; fragile"
+  paragenesi: [Malachite, Smithsonite, Emimorfite, Aurichalcite, Calcite, Limonite]
+  riconoscimento: "Sferule fibrose azzurro-verdi su matrice ossidata, con effervescenza facile in acido cloridrico diluito a freddo. Somiglia molto all'aurichalcite, da cui si distingue per la durezza maggiore."
+  etimologia: "Dalla miniera Rosas (Sulcis, Sardegna), località tipo: nulla a che vedere con le rose, nonostante il colore."
+  usi: "Esclusivamente collezionistico."
+  cura: "Sensibile ad acidi, umidità e calore; gli aggregati fibrosi sono fragili. Non lavare né usare ultrasuoni; conservare in teca e spolverare solo con pennello morbido."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "media"
+    nota: "Contiene rame e zinco: il campione intero si maneggia senza problemi, ma la polvere (taglio, lucidatura) non va inalata né ingerita. Alcuni campioni di Ojuela hanno minerali arsenicali associati (per esempio l'austinite): lavarsi le mani dopo la manipolazione."
 
 # ── S ───────────────────────────────────────────────────────────────
 
@@ -591,80 +1518,165 @@ Scorl:
   formula: "NaFe²⁺₃Al₆(BO₃)₃Si₆O₁₈(OH)₄"
   sistema: Trigonale
   classe: Ditrigonale piramidale (3m)
-  mohs: 7
-  nota: "Il membro nero e ferroso del gruppo delle tormaline. Mai trasparente."
+  nota: "Termine ferroso della tormalina, nero da brunastro a bluastro e di gran lunga la tormalina più comune: può essere il 95% o più di tutta la tormalina in natura. Il nome era in uso già prima del 1400 per un villaggio della Sassonia (oggi Zschorlau) vicino a una miniera di stagno dove, insieme alla cassiterite, si trovava molta tormalina nera; la prima descrizione dettagliata ('schürl') è di Johannes Mathesius, nel 1562. Si trova in graniti e pegmatiti e come accessorio di rocce ignee e metamorfiche, spesso con microclino, albite, quarzo e muscovite; forma prismi neri a sezione triangolare arrotondata, con forti striature lungo l'asse, singoli o in gruppi paralleli o raggiati, fino ad aghi (anche inclusi nel quarzo). Come tutte le tormaline è piezoelettrica e piroelettrica: nel Settecento fu detta 'calamita di Ceylon' perché da calda attira e respinge la cenere."
   abiti:
     prismatico: { nome: "Prismatico", nota: "Prismi allungati con striature longitudinali, neri." }
     aciculare:  { nome: "Aciculare",  nota: "Aggregati di aghi neri." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati compatti o fibrosi." }
-
-Elbaite:
-  gruppo: Tormalina
-  formula: "Na(Li,Al)₃Al₆(BO₃)₃Si₆O₁₈(OH)₄"
-  sistema: Trigonale
-  classe: Ditrigonale piramidale (3m)
-  mohs: 7.5
-  nota: "Il membro litico delle tormaline. La specie che dà le tormaline gemme colorate."
-  varietà:
-    Verdelite:    { nome: "Verdelite",    nota: "Verde, da tracce di Fe²⁺.",                abito_default: prismatico }
-    Indicolite:   { nome: "Indicolite",   nota: "Blu, da tracce di Fe²⁺.",                  abito_default: prismatico }
-    Rubellite:    { nome: "Rubellite",    nota: "Rosa-rosso, da tracce di Mn²⁺.",           abito_default: prismatico }
-    Anguria:      { nome: "Anguria",      nota: "Nucleo rosa, bordo verde. Zonatura.",      abito_default: prismatico }
-  abiti:
-    prismatico: { nome: "Prismatico", nota: "Prismi allungati, striature longitudinali." }
-    aciculare:  { nome: "Aciculare",  nota: "Aggregati di aghi sottili." }
-    massiccio:  { nome: "Massiccio",  nota: "Aggregati compatti o fibrosi." }
+  proprieta:
+    durezza: "7–7,5"
+    densita: "3,0–3,25"
+    lucentezza: "Vitrea, a volte resinosa"
+    colore: "Nero, nero-brunastro, nero-bluastro o nero-verdastro"
+    striscio: "Bianco (alcune fonti indicano bruno chiaro)"
+    sfaldatura: "Assente o indistinta"
+    frattura: "Concoide o irregolare, fragile"
+  paragenesi: [Quarzo, Microclino, Albite, Muscovite, Cassiterite]
+  riconoscimento: "Nero, prismi a sezione triangolare arrotondata con forti striature longitudinali, durezza alta e matrice di granito o pegmatite sono quasi diagnostici: nessun altro minerale nero comune li riunisce. Dall'orneblenda si distingue perché non sfalda (l'orneblenda ha due sfaldature a 56° e 124°)."
+  etimologia: "Dal nome tedesco 'Schörl' del villaggio sassone (oggi Zschorlau) vicino alla miniera dove si trovava; il significato originale della parola è incerto, forse scandinavo. 'Tormalina' viene dal singalese 'turamali', 'pietra che attrae la cenere'."
+  usi: "Collezionistico; in gioielleria come 'tormalina nera'; per le proprietà piezoelettriche è stato usato in manometri e sensori di pressione."
+  cura: "Duro e stabile alla luce; pulire con acqua e sapone o con panno umido. Evitare urti secchi: anche se duro, è fragile e si può spezzare trasversalmente."
+  fluorescenza_uv: "Inerte"
+  tossicita:
+    livello: "nessuna"
+    nota: "Borosilicato stabile e insolubile; evitare comunque la polvere di lavorazione."
 
 Smithsonite:
   formula: "ZnCO₃"
   sistema: Trigonale
-  classe: Romboedrico (3̄m)
-  mohs: 4-4.5
-  nota: "Il colore varia da tracce: verde (Cu), rosa (Co), giallo (Cd), azzurro (Cu)."
+  classe: Esagonale scalenoedrico (3̄m)
   abiti:
     botroidale:  { nome: "Botroidale",  nota: "Aggregati a grappoli, spesso traslucidi." }
     romboedrico: { nome: "Romboedrico", nota: "Romboedri con facce curve." }
     massiccio:   { nome: "Massiccio",   nota: "Compatto o terroso." }
+  nota: "Carbonato di zinco, detto anche 'spato di zinco', che raramente forma cristalli ben definiti e si presenta di solito in croste botroidali, reniformi o stalattitiche. Per secoli fu confuso con l'emimorfite sotto il nome comune di calamina (già in Agricola, 1546): tra il 1802 e il 1803 James Smithson dimostrò con l'analisi chimica che erano un carbonato e un silicato, e nel 1832 François Beudant diede al carbonato il nome di smithsonite in suo onore; il lascito di Smithson fondò poi la Smithsonian Institution. Si forma come minerale secondario nella zona di ossidazione dei giacimenti di zinco, per alterazione della blenda in presenza di acque ricche di bicarbonato, e talvolta per sostituzione di rocce carbonatiche, dove può diventare minerale di zinco (fu la fonte principale prima del 1880). Il colore dipende da tracce: rame (verde, azzurro), cobalto (rosa, viola), cadmio (giallo), manganese (giallo-bruno pallido). I cristalli migliori vengono da Tsumeb e Grootfontein (Namibia) e da Broken Hill (Zambia)."
+  proprieta:
+    durezza: "4–4,5"
+    densita: "4,3–4,5"
+    lucentezza: "Vitrea, perlacea; a volte cerosa"
+    colore: "Bianco, grigio, verde, azzurro, giallo, rosa, viola, bruno"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta romboedrica su {10̄11}, in tre direzioni"
+    frattura: "Irregolare o subconcoide, fragile"
+  paragenesi: [Calcite, Blenda, Galena, Emimorfite, Rosasite, Malachite]
+  riconoscimento: "Il peso alto per un carbonato, la durezza bassa, la sfaldatura romboedrica e l'effervescenza con acido cloridrico diluito la distinguono; dalla calcite per densità, dall'emimorfite (silicato, ortorombico) per sfaldatura ed effervescenza. Le varietà verdi e azzurre sono state scambiate per crisoprasio, che però è molto più duro. Colore e aspetto dipendono da tracce, quindi non sono diagnostici."
+  etimologia: "Da James Smithson, chimico e mineralogista inglese morto nel 1829, il cui lascito fondò la Smithsonian Institution; nome dato da Beudant nel 1832. 'Calamina' è il nome antico, comune anche all'emimorfite."
+  usi: "Un tempo minerale di zinco; oggi collezionistico e, come pietra ornamentale, in cabochon e perline (poco usata in gioielleria per la tenerezza)."
+  cura: "Tenera, con sfaldatura perfetta e sensibile agli acidi (si scioglie nell'acido cloridrico) e al calore: evitare urti, aceto, limone, detergenti acidi, ultrasuoni e fonti di calore. Pulire con panno morbido asciutto o pennello."
+  fluorescenza_uv: "Variabile: spesso verde pallido o azzurro pallido, ma altre fonti riportano bianco, bianco-azzurro, rosa o bruno; alcuni campioni sono inerti."
+  tossicita:
+    livello: "bassa"
+    nota: "Il campione intero si maneggia senza problemi; la polvere di taglio o lucidatura contiene zinco (e a volte cadmio nei campioni gialli) e non va inalata né ingerita: lavorare a umido e lavarsi le mani."
 
 Spessartina:
   gruppo: Granato
   formula: "Mn₃Al₂(SiO₄)₃"
   sistema: Cubico
   classe: Esottaedrico (4/m 3̄ 2/m)
-  mohs: 6.5-7.5
   abiti:
-    dodecaedrico:  { nome: "Dodecaedrico",  nota: "Forma più comune, arancione-rosso." }
-    trapezoedrico: { nome: "Trapezoedrico", nota: "24 facce." }
-    massiccio:     { nome: "Massiccio",     nota: "Granulare." }
+    dodecaedrico:  { nome: "Dodecaedrico",  nota: "Forma più comune, 12 facce a rombo." }
+    trapezoedrico: { nome: "Trapezoedrico", nota: "24 facce, meno comune." }
+    massiccio:     { nome: "Massiccio",     nota: "Granulare, senza cristalli distinti." }
+  nota: "Granato di manganese, l'analogo manganesifero dell'almandino e del piropo, con i quali forma la serie 'piralspite'. Il colore va dall'arancio al rosso-bruno fino al rosso scuro; è il granato che più spesso mostra toni arancio-rosati accesi, soprattutto nelle varietà gemma. Si forma tipicamente in pegmatiti granitiche ricche di manganese e in rocce metamorfiche di contatto, associate a quarzo, feldspato e miche litiche. I cristalli ben formati vengono da Ramona (California), dallo Urali, dal Madagascar e, per i campioni su matrice, dalla Cina (Wushan, Fujian). Il nome deriva dai monti Spessart, in Baviera, dove fu riconosciuto per la prima volta."
+  proprieta:
+    durezza: "7–7,5"
+    densita: "4,12–4,19"
+    lucentezza: "Vitrea, tendente a grassa sulle fratture"
+    colore: "Arancio, giallo-arancio, rosso-bruno, rosso scuro, nerastro"
+    striscio: "Bianco"
+    sfaldatura: "Assente"
+    frattura: "Irregolare o subconcoide, fragile"
+  paragenesi: [Quarzo, Feldspato potassico, Albite, Muscovite, Biotite, Tormalina]
+  riconoscimento: "Il colore arancio-rosso e la forma dodecaedrica sono tipici dei granati. Dall'almandino si distingue per il tono più caldo (arancio anziché rosso-bruno-viola) e per la densità leggermente inferiore; dal piropo per la densità maggiore e l'indice di rifrazione più alto. La distinzione certa richiede analisi chimica o spettroscopica."
+  etimologia: "Dai monti Spessart (Spessartgebirge), in Baviera, dove il minerale fu identificato; il nome fu introdotto nell'Ottocento. In passato era detto anche 'spessartite'."
+  usi: "Gemma (spessartina arancio, apprezzata per il colore caldo); abrasivo; collezionistico."
+  cura: "Duro e stabile, adatto ai gioielli; pulire con acqua tiepida e sapone neutro."
+  fluorescenza_uv: "Inerte (nessuna fluorescenza nota)."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile e insolubile; nessun rischio nella manipolazione normale."
 
 Spodumene:
   formula: "LiAlSi₂O₆"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 6.5-7
-  nota: "Varietà gemme: kunzite (rosa) e hiddenite (verde)."
+  varietà:
+    Kunzite:   { nome: "Kunzite",   nota: "Rosa-lilla, da tracce di Mn²⁺.", abito_default: prismatico }
+    Hiddenite: { nome: "Hiddenite", nota: "Verde smeraldo, da tracce di Cr³⁺.", abito_default: prismatico }
   abiti:
-    prismatico: { nome: "Prismatico", nota: "Prismi appiattiti, spesso striati." }
+    prismatico: { nome: "Prismatico", nota: "Prismi appiattiti e allungati, spesso striati longitudinalmente." }
     massiccio:  { nome: "Massiccio",  nota: "Aggregati lamellari o compatti." }
+  nota: "Pirosseno di litio e alluminio, importante minerale di litio e una delle principali gemme di colore. Si presenta in cristalli prismatici appiattiti, di solito bianchi o grigi, ma le varietà trasparenti danno gemme: la kunzite (rosa-lilla, per manganese) e la hiddenite (verde smeraldo, per cromo). Cristallizza in pegmatiti granitiche ricche di litio, con albite, microclino, muscovite, tormalina e berillo; la località classica è la pegmatite di Pala, in California, ma oggi i campioni gemmiferi vengono da Afghanistan, Brasile, Madagascar e Pakistan. Il nome greco 'spodumenos' significa 'bruciato in cenere', per il colore grigio-cenere della varietà comune non gemma."
+  proprieta:
+    durezza: "6,5–7"
+    densita: "3,17–3,19"
+    lucentezza: "Vitrea"
+    colore: "Bianco, grigio, incolore; rosa-lilla (kunzite), verde (hiddenite), giallo"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta prismatica, in due direzioni quasi ortogonali"
+    frattura: "Subconcoide, fragile"
+  paragenesi: [Albite, Microclino, Muscovite, Tormalina, Berillo, Quarzo]
+  riconoscimento: "I prismi appiattiti con sfaldatura prismatica perfetta e la durezza 6,5–7 lo distinguono dai feldspati e dal quarzo. La kunzite ha un forte pleocroismo (rosa/violetto secondo la direzione) ed è spesso fluorescente; la hiddenite è verde e pleocroica dal giallo-verde al blu-verde."
+  etimologia: "Dal greco 'spodoumenos' (bruciato in cenere), per il colore grigio-cenere del materiale non gemmo. 'Kunzite' da George F. Kunz, gemmologo di Tiffany; 'hiddenite' da William E. Hidden, che la scoprì in Carolina del Nord."
+  usi: "Minerale di litio (batterie, ceramiche, vetri); gemma (kunzite, hiddenite); collezionistico."
+  cura: "La kunzite può sbiadire con luce solare intensa e prolungata; conservarla al riparo. Fragile lungo la sfaldatura: evitare urti e ultrasuoni."
+  fluorescenza_uv: "La kunzite è spesso fluorescente: arancio-rosa o violetto a onde lunghe, più debole a onde corte; lo spodumene comune e la hiddenite sono in genere inerti."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile e insolubile; evitare comunque la polvere di lavorazione."
 
 Stibnite:
   formula: "Sb₂S₃"
   sistema: Ortorombico
   classe: Bipiramidale (mmm)
-  mohs: 2
   abiti:
-    prismatico: { nome: "Prismatico", nota: "Prismi allungati, lucentezza metallica grigia." }
-    aciculare:  { nome: "Aciculare",  nota: "Aggregati di aghi, spesso raggiati." }
+    prismatico: { nome: "Prismatico", nota: "Prismi allungati e striati, grigio-piombo, lucentezza metallica." }
+    aciculare:  { nome: "Aciculare",  nota: "Aggregati di aghi sottili, spesso raggiati o in ciuffi." }
+  nota: "Solfuro di antimonio, il minerale di antimonio più importante e quasi l'unico sfruttato. Si presenta in prismi sottili, spesso incurvati o aghiformi, di colore grigio-piombo con lucentezza metallica che si appanna rapidamente; è tenerissimo e si può incidere con l'unghia. Si forma in vene idrotermali di bassa temperatura, spesso con quarzo, realgar, orpimento e pirite, e in depositi di sostituzione in rocce carbonatiche. I cristalli più spettacolari, fino a decine di centimetri, vengono dalla miniera di Xikuangshan (Cina), dalla Romania e dal Giappone. Il nome latino 'stibium' è all'origine del simbolo chimico Sb."
+  proprieta:
+    durezza: "2 (minerale di riferimento della scala di Mohs)"
+    densita: "4,6–4,7"
+    lucentezza: "Metallica, con riflessi iridescenti sull'alterazione"
+    colore: "Grigio-piombo, grigio-acciaio, a volte con patine iridescenti"
+    striscio: "Grigio-piombo"
+    sfaldatura: "Perfetta su {010}, imperfetta su {100} e {110}"
+    frattura: "Irregolare, subconcoide, fragile"
+  paragenesi: [Quarzo, Realgar, Orpimento, Pirite, Calcite, Barite]
+  riconoscimento: "La durezza bassissima (si riga con l'unghia), il colore grigio-piombo e l'abito aghiforme/prismatico sono diagnostici. Dal bismuto nativo si distingue per la sfaldatura perfetta e la fragilità; dalla galena per la durezza molto inferiore e l'abito."
+  etimologia: "Dal latino 'stibium', nome con cui Plinio indicava il solfuro di antimonio (e da cui deriva il simbolo chimico Sb). Il termine 'antimonite' è sinonimo."
+  usi: "Principale minerale di antimonio (leghe, ritardanti di fiamma, batterie); in passato nei cosmetici (kohl) e nei composti per fuochi d'artificio, usi abbandonati per tossicità."
+  cura: "Tenero e fragile: non toccare i cristalli, conservare in teca. Evitare umidità e acidi, che possono alterarlo; lavarsi le mani dopo la manipolazione."
+  fluorescenza_uv: "Inerte."
+  tossicita:
+    livello: "alta"
+    nota: "Contiene antimonio, tossico per inalazione e ingestione; il campione compatto si maneggia con guanti e lavandosi le mani, ma non va limato, tagliato o lucidato a secco. Tenere lontano da bambini e animali."
 
 Stilbite:
-  formula: "NaCa₄(Si₂₇Al₉)O₇₂·28H₂O"
+  formula: "NaCa₄(Si₂₇Al₉)O₇₂·28H₂O (stilbite-Ca); Na₉(Si₂₇Al₉)O₇₂·28H₂O (stilbite-Na)"
   sistema: Monoclino
   classe: Prismatico (2/m)
-  mohs: 3.5-4
   abiti:
-    tabulare:      { nome: "Tabulare",      nota: "Cristalli tabulari, a volte a 'cravatta'." }
-    raggiate:      { nome: "Raggiato",      nota: "Aggregati a rosetta o emisferici." }
-    massiccio:     { nome: "Massiccio",     nota: "Aggregati compatti." }
+    tabulare:  { nome: "Tabulare",  nota: "Cristalli tabulari sottili, spesso geminati a 'cravatta' o a croce." }
+    raggiato:  { nome: "Raggiato",  nota: "Aggregati raggiati, a rosetta o emisferici." }
+    massiccio: { nome: "Massiccio", nota: "Aggregati compatti o terrosi." }
+  nota: "Zeolite di calcio (stilbite-Ca, la più comune) o di sodio (stilbite-Na, molto rara), che cristallizza in cavità e fratture di rocce vulcaniche basiche e acide (basalti, andesiti, rioliti) a bassa temperatura, intorno ai 100 °C. Forma tipici aggregati a 'cravatta' o a rosetta, di colore bianco, crema, giallastro, arancio o rosa, con lucentezza perlacea sulle facce di sfaldatura. È un minerale secondario comunissimo nelle zeolititi e si associa a quarzo, calcedonio, calcite, apofillite, prehnite, datolite e altre zeoliti. I campioni più belli vengono dalle cave del Maharashtra (India), dall'Islanda, dalle Fær Øer e dalla Scozia. Il nome greco 'stilbein' (brillare) allude alla lucentezza."
+  proprieta:
+    durezza: "3,5–4"
+    densita: "2,19–2,25"
+    lucentezza: "Vitrea, perlacea sulla sfaldatura"
+    colore: "Bianco, crema, giallo, arancio, rosa, bruno chiaro"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta su {010}"
+    frattura: "Irregolare, fragile"
+  paragenesi: [Quarzo, Calcedonio, Calcite, Apofillite, Prehnite, Datolite, Heulandite, Altre zeoliti]
+  riconoscimento: "Gli aggregati a 'cravatta' o a rosetta di cristalli tabulari, la durezza 3,5–4 e la sfaldatura basale perlacea sono tipici. Si distingue dalle altre zeoliti per l'abito e per l'associazione; la distinzione tra stilbite-Ca e stilbite-Na richiede analisi chimica."
+  etimologia: "Dal greco 'stilbein' (brillare, splendere), per la lucentezza perlacea. Il sinonimo 'desmina' deriva dal greco 'desme' (fascio), per l'abito in fasci."
+  usi: "Esclusivamente collezionistico; le zeoliti in generale hanno applicazioni come setacci molecolari e scambiatori ionici, ma la stilbite non è sfruttata industrialmente."
+  cura: "Fragile e tenera: evitare urti, ultrasuoni e sbalzi di umidità. Pulire con acqua e spazzolino morbido; non usare acidi."
+  fluorescenza_uv: "Generalmente inerte; alcuni campioni mostrano debole fluorescenza gialla o bianco-crema a onde lunghe."
+  tossicita:
+    livello: "bassa"
+    nota: "Nessun rischio chimico noto; evitare di inalare la polvere durante la lavorazione e lavarsi le mani."
 
 # ── T ───────────────────────────────────────────────────────────────
 
@@ -672,10 +1684,27 @@ Topazio:
   formula: "Al₂SiO₄(F,OH)₂"
   sistema: Ortorombico
   classe: Bipiramidale (mmm)
-  mohs: 8
   abiti:
-    prismatico: { nome: "Prismatico", nota: "Prismi con striature longitudinali, terminazioni a cuneo." }
-    massiccio:  { nome: "Massiccio",  nota: "Granulare, raro." }
+    prismatico: { nome: "Prismatico", nota: "Prismi con striature longitudinali e terminazioni a cuneo o bipiramidali." }
+    massiccio:  { nome: "Massiccio",  nota: "Granulare o compatto, raro." }
+  nota: "Nesosilicato di alluminio con fluoro e ossidrile, una delle gemme più note e apprezzate, in una vasta gamma di colori: incolore, giallo, azzurro, rosa, arancio (imperial topaz), bruno, verde. Si forma in vene idrotermali ad alta temperatura ricche di volatili, in pegmatiti granitiche, greisen e rioliti, e per metamorfismo di sedimenti alluminosi ricchi di fluoro; si trova anche come minerale detritico pesante nei placers. I cristalli possono raggiungere dimensioni notevoli (decine di centimetri) e sono spesso limpidi. Le località classiche sono Minas Gerais (Brasile), Urali (Russia), Pakistan, Afghanistan, Nigeria e Sri Lanka. Il nome deriva dall'isola di Zabargad (Topazos) nel Mar Rosso, nota nell'antichità per una pietra gialla che era però probabilmente olivina."
+  proprieta:
+    durezza: "8 (minerale di riferimento della scala di Mohs)"
+    densita: "3,4–3,6"
+    lucentezza: "Vitrea"
+    colore: "Incolore, giallo, azzurro, rosa, arancio, bruno, verde; raramente rosso"
+    striscio: "Bianco"
+    sfaldatura: "Perfetta su {001}"
+    frattura: "Subconcoide o irregolare, fragile"
+  paragenesi: [Microclino, Albite, Tormalina, Berillo, Fluorite, Muscovite, Quarzo, Cassiterite]
+  riconoscimento: "La durezza 8, la sfaldatura basale perfetta e i prismi striati con terminazione a cuneo lo distinguono dal quarzo (durezza 7, frattura concoide) e dal berillo (abito esagonale). Il topazio è più duro del quarzo ma più tenero del corindone. I cristalli limpidi incolori possono essere confusi con il quarzo solo a un esame superficiale."
+  etimologia: "Dal greco 'topazos', nome di un'isola del Mar Rosso (Zabargad) da cui anticamente si importava una pietra gialla; il minerale attuale fu probabilmente confuso con l'olivina. Il nome moderno fu fissato nel Settecento."
+  usi: "Gemma di alto valore (topazio imperiale, topazio azzurro); in passato come pietra da taglio; collezionistico. Il topazio azzurro sul mercato è spesso ottenuto per irradiazione di materiale incolore."
+  cura: "La sfaldatura basale perfetta lo rende fragile agli urti: evitare colpi secchi e ultrasuoni. La luce solare intensa può sbiadire alcune tinte; conservare al riparo. Pulire con acqua tiepida e sapone neutro."
+  fluorescenza_uv: "Variabile e generalmente debole: giallo-oro o crema a onde corte, crema o giallastro a onde lunghe; molti campioni sono inerti."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile; la polvere di lavorazione può irritare le vie respiratorie, evitare di inalarla."
 
 # ── U ───────────────────────────────────────────────────────────────
 
@@ -684,62 +1713,160 @@ Uvarovite:
   formula: "Ca₃Cr₂(SiO₄)₃"
   sistema: Cubico
   classe: Esottaedrico (4/m 3̄ 2/m)
-  mohs: 6.5-7
   abiti:
-    dodecaedrico: { nome: "Dodecaedrico", nota: "Piccoli cristalli verde smeraldo brillante." }
-    massiccio:    { nome: "Massiccio",    nota: "Croste microcristalline." }
+    dodecaedrico: { nome: "Dodecaedrico", nota: "Piccoli cristalli ottaedrici/dodecaedrici, verde smeraldo brillante." }
+    massiccio:    { nome: "Massiccio",    nota: "Croste microcristalline o granulari." }
+  nota: "Granato di calcio e cromo, l'unico granato comunemente verde smeraldo, per via del cromo trivalente. È raro in cristalli ben formati: si presenta di solito in piccole druse o croste microcristalline verde brillante su matrice di cromite o serpentino. Si forma in rocce ultramafiche serpentinizzate e in skarn ricchi di cromo, associate a cromite, clorite, serpentino e calcite. I campioni più celebri vengono da Saranovskii (Urali, Russia), dalla Finlandia (Outokumpu) e dal Québec. Fu scoperta nel 1832 da Germain Henri Hess e dedicata al conte Sergej Uvarov, statista e mineralogista amatoriale russo."
+  proprieta:
+    durezza: "6,5–7,5"
+    densita: "3,77–3,81"
+    lucentezza: "Vitrea"
+    colore: "Verde smeraldo, verde scuro, verde-nero"
+    striscio: "Bianco"
+    sfaldatura: "Assente"
+    frattura: "Irregolare o concoide, fragile"
+  paragenesi: [Cromite, Serpentino, Clorite, Calcite, Diopside, Tremolite]
+  riconoscimento: "Il colore verde smeraldo intenso, la lucentezza vitrea e l'abito dodecaedrico (quando visibile) sono tipici. Si distingue dagli altri granati verdi (andradite demantoide) per il colore più puro e brillante e per l'associazione con rocce ultramafiche; la distinzione certa richiede analisi chimica."
+  etimologia: "Dedicata al conte Sergej Semënovič Uvarov (1765–1855), statista russo e mineralogista amatoriale; nome dato da Germain Henri Hess nel 1832."
+  usi: "Esclusivamente collezionistico e gemmologico (rarissime sfaccettature per collezionisti); è il granato più raro."
+  cura: "Fragile come tutti i granati: evitare urti. Le croste microcristalline si staccano facilmente dalla matrice; maneggiare con delicatezza."
+  fluorescenza_uv: "Può mostrare fluorescenza rossa sia a onde corte sia a onde lunghe, ma il fenomeno non è diagnostico."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile e insolubile; il cromo è legato nella struttura e non è biodisponibile. Evitare comunque la polvere di lavorazione."
 
 # ── V ───────────────────────────────────────────────────────────────
 
 Vanadinite:
   formula: "Pb₅(VO₄)₃Cl"
   sistema: Esagonale
-  classe: Di-esagonale bipiramidale (6/mmm)
-  mohs: 2.5-3
+  classe: Bipiramidale esagonale (6/m)
   abiti:
-    prismatico: { nome: "Prismatico", nota: "Prismi esagonali, rosso-arancio o bruno." }
+    prismatico: { nome: "Prismatico", nota: "Prismi esagonali tozzi, rosso-arancio o bruno." }
     aciculare:  { nome: "Aciculare",  nota: "Aggregati di aghi sottili." }
-    botroidale: { nome: "Botroidale", nota: "Aggregati a grappoli." }
-    tabulare:   { nome: "Tabulare",   nota: "Cristalli tabulari esagonali, rosso-arancio o bruno." }
+    botroidale: { nome: "Botroidale", nota: "Aggregati a grappoli o croste." }
+    tabulare:   { nome: "Tabulare",   nota: "Cristalli tabulari esagonali." }
+  nota: "Clorovanadato di piombo del gruppo dell'apatite, di un rosso-arancio vivo che lo rende tra i minerali più appariscenti. È un minerale secondario che si forma nella zona di ossidazione dei giacimenti di piombo (galena) quando è disponibile vanadio, spesso in climi aridi; si trova in druse e croste su matrice limonitica o calcarea. È stato scoperto in Messico nel 1801 e riconosciuto come specie a sé nel 1838. I campioni più belli vengono dalla miniera Apache (Arizona), da Mibladen (Marocco) e da Ojo Caliente (Messico). È un minerale importante di vanadio e minore di piombo."
+  proprieta:
+    durezza: "3–4"
+    densita: "6,6–7,2"
+    lucentezza: "Resinosa o subadamantina"
+    colore: "Rosso vivo, rosso-arancio, bruno-rossastro, giallo, biancastro"
+    striscio: "Giallo-brunastro o giallo pallido"
+    sfaldatura: "Assente"
+    frattura: "Irregolare o concoide, fragile"
+  paragenesi: [Galena, Cerussite, Piromorfite, Mimetite, Limonite, Calcite, Barite]
+  riconoscimento: "Il colore rosso-arancio intenso, la densità molto alta (6,6–7,2) e la durezza bassa (3–4) sono diagnostici per un minerale così chiaro. Si distingue dalla piromorfite (verde, esagonale) e dalla mimetite (giallo-arancio, ma con fosforo o arsenico) solo con analisi chimica; la vanadinite è la più rossa e la più densa del gruppo."
+  etimologia: "Dal vanadio, l'elemento chimico che contiene; il nome fu dato nel 1838 in riferimento alla sua composizione."
+  usi: "Minerale di vanadio (leghe speciali, catalizzatori) e fonte minore di piombo; collezionistico."
+  cura: "Fragile e tenera: evitare urti e abrasioni. Contiene piombo: non limare né tagliare a secco; lavarsi le mani dopo la manipolazione."
+  fluorescenza_uv: "Generalmente inerte; alcuni campioni mostrano una debole fluorescenza rosso-arancio sotto UV a onde corte o near-UV (405 nm)."
+  tossicita:
+    livello: "alta"
+    nota: "Contiene piombo e vanadio: il campione intero si può maneggiare con cautela, ma la polvere (taglio, lucidatura) è tossica per inalazione e ingestione. Non lavorare a secco, lavarsi le mani, tenere lontano da bambini e animali."
 
 Vesuvianite:
-  formula: "Ca₁₀(Mg,Fe)₂Al₄(SiO₄)₅(Si₂O₇)₂(OH)₄"
+  formula: "Ca₁₀(Mg,Fe)₂Al₄(SiO₄)₅(Si₂O₇)₂(OH,F)₄"
   sistema: Tetragonale
   classe: Ditetragonale bipiramidale (4/mmm)
-  mohs: 6.5
-  nota: "Chiamata anche idocrase."
   abiti:
     prismatico: { nome: "Prismatico", nota: "Prismi tozzi a sezione quadrata, verde o bruno." }
     massiccio:  { nome: "Massiccio",  nota: "Granulare, senza cristalli distinti." }
+  nota: "Sorosilicato di calcio, alluminio, magnesio e ferro, noto anche come idocrase. Forma cristalli prismatici tozzi a sezione quadrata, spesso striati, di colore verde, bruno, giallo o blu, oppure masse granulari. È un minerale tipico di skarn e di rocce carbonatiche metamorfosate al contatto con intrusioni, dove si associa a granato (andradite), diopside, wollastonite, epidoto e calcite; si trova anche in serpentiniti e in rocce alcaline. I cristalli più celebri vengono dal Vesuvio (da cui il nome), dal Monzoni (Trentino), da Ala (Piemonte), dalla Sierra de la Cruz (Messico) e dal Québec. La varietà gemma verde è chiamata 'idocrase' o 'vesuvianite' ed è talvolta sfaccettata per collezionisti."
+  proprieta:
+    durezza: "6,5–7"
+    densita: "3,32–3,45"
+    lucentezza: "Vitrea, resinosa sulle fratture"
+    colore: "Verde, bruno, giallo, blu, rosa, incolore"
+    striscio: "Bianco"
+    sfaldatura: "Povera su {110}, molto povera su {100} e {001}"
+    frattura: "Subconcoide o irregolare, fragile"
+  paragenesi: [Andradite, Diopside, Wollastonite, Epidoto, Calcite, Clorite]
+  riconoscimento: "I prismi tozzi a sezione quadrata, spesso striati, e il colore verde o bruno in ambiente di skarn sono tipici. Si distingue dal granato verde (andradite) per la sfaldatura, anche se povera, e per l'abito prismatico; dal diopside per il sistema tetragonale e la minore sfaldatura."
+  etimologia: "Dal Vesuvio, dove fu scoperta nel 1795; il sinonimo 'idocrase' deriva dal greco 'eidos' (aspetto) e 'krasis' (miscela), per la varietà di forme e composizioni."
+  usi: "Collezionistico; raramente gemma (idocrase); la vesuvianite è talvolta usata come pietra ornamentale."
+  cura: "Fragile: evitare urti. Pulire con acqua e sapone neutro; ultrasuoni sconsigliati."
+  fluorescenza_uv: "In genere inerte; rari campioni possono mostrare debole fluorescenza (arancio o verde) secondo la località."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile e insolubile; evitare la polvere di lavorazione."
 
 # ── W ───────────────────────────────────────────────────────────────
 
 Wulfenite:
   formula: "PbMoO₄"
   sistema: Tetragonale
-  classe: Ditetragonale bipiramidale (4/m)
-  mohs: 2.5-3
+  classe: Bipiramidale tetragonale (4/m)
   abiti:
-    tabulare:   { nome: "Tabulare",   nota: "Cristalli tabulari, arancione o giallo miele." }
-    prismatico: { nome: "Prismatico", nota: "Prismi tozzi." }
+    tabulare:   { nome: "Tabulare",   nota: "Cristalli tabulari sottili, quadrati o rettangolari, arancione o giallo miele." }
+    prismatico: { nome: "Prismatico", nota: "Prismi tozzi, meno comuni." }
+  nota: "Molibdato di piombo, famoso per i cristalli tabulari sottili di un arancio-rosso o giallo miele brillante, spesso traslucidi. È un minerale secondario che si forma nella zona di ossidazione dei giacimenti di piombo e molibdeno, in climi aridi, associato a galena, cerussite, vanadinite, mimetite e limonite. I campioni più spettacolari vengono dalla miniera Red Cloud (Arizona), da Los Lamentos (Messico), da Tsumeb (Namibia) e dalla Slovenia. Fu descritto nel 1845 e dedicato a Franz Xaver von Wulfen, mineralogista austriaco. È un minerale minore di molibdeno e piombo."
+  proprieta:
+    durezza: "3 (a volte riportata 2,5–3)"
+    densita: "6,5–7,0"
+    lucentezza: "Adamantina o resinosa"
+    colore: "Arancio-rosso, giallo miele, giallo, bruno, grigio, incolore"
+    striscio: "Bianco"
+    sfaldatura: "Distinta su {011}, indistinta su {001} e {013}"
+    frattura: "Irregolare o subconcoide, fragile"
+  paragenesi: [Galena, Cerussite, Vanadinite, Mimetite, Limonite, Calcite]
+  riconoscimento: "I cristalli tabulari sottili, quadrati, di colore arancio-rosso o giallo miele, con lucentezza adamantina e densità elevatissima, sono diagnostici. Si distingue dalla vanadinite (esagonale, più rossa) e dalla piromorfite (esagonale, verde) per la simmetria tetragonale e l'abito tabulare."
+  etimologia: "Dedicata a Franz Xaver von Wulfen (1728–1805), gesuita, botanico e mineralogista austriaco; nome dato nel 1845."
+  usi: "Minerale minore di molibdeno e piombo; esclusivamente collezionistico per la bellezza dei cristalli."
+  cura: "Tenera e fragile: non toccare i cristalli, conservare in teca. Contiene piombo: non limare né tagliare a secco."
+  fluorescenza_uv: "Inerte (nessuna fluorescenza nota)."
+  tossicita:
+    livello: "alta"
+    nota: "Contiene piombo: il campione intero si maneggia con cautela, ma la polvere è tossica per inalazione e ingestione. Non lavorare a secco, lavarsi le mani e tenere lontano da bambini e animali."
 
 # ── Z ───────────────────────────────────────────────────────────────
 
 Zirconia:
   categoria: sintetico
-  formula: "ZrO₂"
+  formula: "ZrO₂ (stabilizzata con CaO o Y₂O₃)"
   sistema: Cubico (stabilizzato)
   classe: Esottaedrico (4/m 3̄ 2/m)
-  mohs: 8-8.5
-  nota: "Zirconia cubica sintetica (CZ). Non è il minerale naturale Zircone (ZrSiO₄). Usata come simulante del diamante."
-  abiti:
-    cubico: { nome: "Cubico", nota: "Cubi sintetici, incolori o colorati artificialmente." }
+  nota: "La zirconia cubica (spesso abbreviata CZ) è un materiale sintetico, prodotto per fusione di biossido di zirconio con stabilizzanti come ossido di calcio o ossido di ittrio. Non è un minerale naturale: è la controparte artificiale dello zircone (ZrSiO₄), minerale naturali di zirconio, ed è ampiamente usata come simulante del diamante per la sua durezza elevata, la lucentezza adamantina e la dispersione ottica. Fu sviluppata negli anni Settanta e da allora ha soppiantato quasi tutti gli altri simulanti. Può essere incolore o colorata artificialmente in quasi ogni tinta; la fluorescenza e il peso specifico la distinguono dal diamante."
+  proprieta:
+    durezza: "8–8,5"
+    densita: "5,6–6,0"
+    lucentezza: "Adamantina o subadamantina"
+    colore: "Incolore o artificialmente in molti colori (rosa, rosso, giallo, blu, verde, viola)"
+    striscio: "Bianco (polvere)"
+    sfaldatura: "Assente"
+    frattura: "Concoide, fragile"
+  paragenesi: "Non applicabile (materiale sintetico)."
+  riconoscimento: "La durezza 8–8,5, la densità molto alta (5,6–6,0, circa 1,6 volte il diamante) e l'assenza di sfaldatura la distinguono dal vetro e dalla maggior parte delle gemme naturali. Dal diamante si distingue per la durezza inferiore (8–8,5 contro 10), la densità maggiore e la fluorescenza variabile."
+  etimologia: "Da 'zirconia', il nome del biossido di zirconio (ZrO₂), a sua volta derivato dallo zircone (ZrSiO₄)."
+  usi: "Simulante del diamante in gioielleria; in campo tecnico come ceramica avanzata, elettrolita solido, rivestimenti termici e materiale dentale."
+  cura: "Duro ma fragile: evitare urti. Si può graffiare con diamante o corindone; pulire con acqua e sapone neutro."
+  fluorescenza_uv: "Variabile: molti campioni mostrano fluorescenza giallo-arancio o verde a onde lunghe; altri sono inerti. La fluorescenza dipende dallo stabilizzante e dalle impurità."
+  tossicita:
+    livello: "bassa"
+    nota: "Materiale chimicamente stabile e biocompatibile; il rischio, se c'è, è legato alla polvere di zirconia prodotta durante taglio e lucidatura, che può irritare le vie respiratorie. Lavorare a umido e con maschera."
 
 Zolfo:
-  formula: "S"
+  formula: "S (S₈)"
   sistema: Ortorombico
   classe: Bipiramidale (mmm)
-  mohs: 1.5-2.5
   abiti:
-    bipiramidale: { nome: "Bipiramidale", nota: "Cristalli gialli, a volte trasparenti." }
-    massiccio:    { nome: "Massiccio",    nota: "Compatto o terroso." }
+    bipiramidale: { nome: "Bipiramidale", nota: "Cristalli gialli, a volte trasparenti, a bipiramide rombica." }
+    massiccio:    { nome: "Massiccio",    nota: "Compatto, terroso o in croste." }
+  nota: "Zolfo nativo, l'unico non-metallo comune allo stato elementare in natura. Di colore giallo vivo, tenerissimo e leggerissimo, si presenta in cristalli bipiramidali o tabulari, oppure in masse terrose e croste. Si forma per attività vulcanica (sublimati e fumarole), per riduzione batterica dei solfati in ambienti sedimentari e per alterazione di solfuri (pirite, gesso). I giacimenti più celebri sono quelli siciliani (Agrigento, Caltanissetta), sfruttati fin dall'antichità, e quelli vulcanici del Vesuvio, dell'Islanda e dell'Indonesia. Lo zolfo è anche un componente essenziale degli amminoacidi e ha un ruolo centrale nel ciclo biogeochimico."
+  proprieta:
+    durezza: "1,5–2,5"
+    densita: "2,05–2,09"
+    lucentezza: "Resinosa o grassa; terrosa nelle masse"
+    colore: "Giallo vivo, giallo-arancio, giallo-verde; a volte bruno o nerastro per impurità"
+    striscio: "Bianco o giallo pallido"
+    sfaldatura: "Assente o indistinta"
+    frattura: "Concoide o irregolare; fragile"
+  paragenesi: [Gesso, Calcite, Aragonite, Celestina, Pirite, Realgar, Orpimento]
+  riconoscimento: "Il colore giallo vivo, la durezza bassissima (si riga con l'unghia), la densità molto bassa (2,05–2,09) e la frattura concoide sono diagnostici. Si distingue dall'orpimento (giallo-arancio, più duro e contenente arsenico) per la durezza e la densità; brucia con fiamma blu e odore soffocante di anidride solforosa."
+  etimologia: "Dal latino 'sulphur' (zolfo), termine di origine incerta, forse legato a una radice indoeuropea che significa 'bruciare'."
+  usi: "Produzione di acido solforico (il composto chimico più prodotto al mondo), vulcanizzazione della gomma, fungicidi e fertilizzanti; in passato come polvere da sparo e medicinale; collezionistico per i cristalli siciliani."
+  cura: "Tenero e fragile: evitare urti e graffi. Fonde a bassa temperatura (circa 113 °C): tenere lontano da fonti di calore. Evitare il contatto con oggetti d'argento (annerisce). Conservare in luogo asciutto."
+  fluorescenza_uv: "Inerte."
+  tossicita:
+    livello: "bassa"
+    nota: "Lo zolfo elementare è poco tossico per contatto, ma la polvere fine può irritare la pelle e le vie respiratorie; non ingerire. La combustione produce anidride solforosa, gas irritante: non bruciare i campioni."
