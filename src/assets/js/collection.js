@@ -429,14 +429,21 @@
       + '<div class="mt-sort"><button type="button" data-order="name" aria-pressed="true">A–Z</button>'
       + '<button type="button" data-order="habit" aria-pressed="false">By habit</button></div>';
 
+    // by the name of the mineral, or by habit and then by name
+    const mineral = card => $('.model-name', card).textContent;
+    function sortCrystals(order) {
+      crystals.sort((a, b) => (order === 'habit' && collator.compare(a.dataset.habit, b.dataset.habit)) || collator.compare(mineral(a), mineral(b)));
+      crystals[0].parentElement.append(...crystals);
+    }
+    sortCrystals('name');
+
     tools.addEventListener('click', e => {
       const button = e.target.closest('button');
       if (!button) return;
       const { shape, order } = button.dataset;
       if (order) {
         $$('.mt-sort button').forEach(b => press(b, b === button));
-        const list = order === 'habit' ? crystals.slice().sort((a, b) => a.dataset.habit.localeCompare(b.dataset.habit)) : crystals;
-        list[0].parentElement.append(...list);
+        sortCrystals(order);
       } else {
         state.shape = shape;
         showCount();
@@ -448,16 +455,6 @@
   /* ══════════════════════════════════════════════════════════════
      7. POINTER EFFECTS
      ══════════════════════════════════════════════════════════════ */
-
-  /* ---- No hover effects while the page scrolls under the pointer ---- */
-  let scrolling = false, scrollTimer = 0;
-  window.addEventListener('scroll', () => {
-    if (!scrolling) document.body.classList.add('is-scrolling');
-    scrolling = true;
-    hidePeek();
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => { scrolling = false; document.body.classList.remove('is-scrolling'); }, 140);
-  }, { passive: true });
 
   /* ---- Photo of the row under the pointer ---- */
   const peek       = $('#peek');
@@ -492,21 +489,22 @@
   }
   peekImg.addEventListener('error', () => peek.classList.add('noimg'));
 
-  /* ---- The title of a row starts to shimmer once the mouse has rested on it ---- */
-  let restRow = null, restTimer = 0;
+  /* ---- Nothing in a row moves until the mouse rests on it: crossing the table or scrolling it has to stay smooth ---- */
+  let restRow = null, restTimer = 0, scrolledAt = -1000;
   function rest(tr) {
     if (tr === restRow) return;
     clearTimeout(restTimer);
-    if (restRow) restRow.classList.remove('settled');
+    if (restRow) restRow.classList.remove('rest');
     restRow = tr;
-    if (tr) restTimer = setTimeout(() => tr.classList.add('settled'), 250);
+    if (tr) restTimer = setTimeout(() => tr.classList.add('rest'), 90);
   }
+  window.addEventListener('scroll', () => { scrolledAt = performance.now(); rest(null); hidePeek(); }, { passive: true });
 
   tbody.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || performance.now() - scrolledAt < 140) return;
     const tr = e.target.closest('tr');
     rest(tr);
-    if (!peekOn || scrolling || !tr) return;
+    if (!peekOn || !tr) return;
     mouseX = e.clientX;
     mouseY = e.clientY;
     if (tr !== peekRow) showPeek(tr);
