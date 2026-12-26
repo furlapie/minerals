@@ -9,8 +9,23 @@ backend:
 
 logo_url: /assets/favicon.svg
 
+# The colors and the font of the site (src/assets/css/base.css). The CMS makes all other
+# shades from these, and shows its light or dark theme like the system or as set in Settings.
+theme:
+  colors:
+    accent: { light: "#a67c00", dark: "#ffd700" }
+    neutral: "#8c8a82"
+    background: { light: "#e6e2d8", dark: "#111111" }
+  fonts:
+    body: 'Consolas, "Courier New", monospace'
+  border_radius: 6
+
 media_folder: "src/images/the_collection/display"
 public_folder: "/images/the_collection/display"
+
+# The fields take the whole width. A preview next to them would only repeat their values.
+editor:
+  preview: false
 
 collections:
   - name: "specimens"
@@ -18,7 +33,8 @@ collections:
     label_singular: "Specimen"
     file: "src/_data/specimens.json"
     identifier_field: "slug"
-    summary: "S{{shelf}} B{{box}} #{{number}} · {{name}} · {{quantity}} · {{type}} · {{date_acquired}} · {{price}} · T{{tier}}"
+    # Without date('YYYY') the year would be written like an amount: 2,022.
+    summary: "S{{shelf}} B{{box}} #{{number}} · {{name}} · {{quantity}} · {{type}} · {{date_acquired | date('YYYY')}} · {{price}} · T{{tier}}"
     sortable_fields: [slug, name, type, tier, date_acquired, weight_g, price]
     view_filters:
       - { label: Shiny, field: shiny, pattern: true }
@@ -90,4 +106,4 @@ collections:
         # derive.py picks new photos up from this folder: keep the two in step.
         media_folder: "/src/_uploads"
         public_folder: "/src/_uploads"
-        hint: "Drop the original photo here. It will be renamed and optimized automatically."
+        hint: "Drop the original photo here. It will be renamed and optimized automatically. If a file with the same name already exists, choose Keep Both."
