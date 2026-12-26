@@ -151,11 +151,11 @@ html.coll-boot :is(.coll-toolbar, .rail, .table-responsive, .coll-footer) { opac
 
 /* ══ 4. TABLE ════════════════════════════════════════════════ */
 .table-responsive { overflow-x: auto; min-height: 320px; border-radius: 10px; }
-.specimen-table { width: 100%; min-width: 1220px; border-collapse: separate; border-spacing: 0; font-size: 15px; table-layout: fixed; }
-html:not(.values-hidden) .specimen-table { min-width: 1300px; }
+.specimen-table { width: 100%; min-width: 1262px; border-collapse: separate; border-spacing: 0; font-size: 15px; table-layout: fixed; }
+html:not(.values-hidden) .specimen-table { min-width: 1344px; }
 /* Where every column fits the table has no scroll box, so its titles can stay at the top of the window */
-@media (min-width: 1300px) { html.values-hidden .table-responsive { overflow: clip; } }
-@media (min-width: 1380px) { .table-responsive { overflow: clip; } }
+@media (min-width: 1345px) { html.values-hidden .table-responsive { overflow: clip; } }
+@media (min-width: 1425px) { .table-responsive { overflow: clip; } }
 
 .specimen-table :is(th, td) { text-align: left; padding: 7px 12px; vertical-align: middle; white-space: nowrap; }
 .specimen-table td { position: relative; overflow: hidden; text-overflow: ellipsis; box-shadow: inset 0 -1px 0 var(--line); }
@@ -170,18 +170,19 @@ html:not(.values-hidden) .specimen-table { min-width: 1300px; }
 /* The description takes the space that is left */
 th[data-col="locate"] { width: 134px; }
 th[data-col="color"]  { width: 84px; }
-th[data-col="title"]  { width: 200px; }
-th[data-col="from"]   { width: 148px; }
-th[data-col="origin"] { width: 160px; }
+th[data-col="title"]  { width: 190px; }
+th[data-col="from"]   { width: 134px; }
+th[data-col="origin"] { width: 150px; }
 th[data-col="date"]   { width: 76px; }
 th[data-col="type"]   { width: 50px; }
+th[data-col="mohs"]   { width: 110px; }
 th[data-col="weight"] { width: 88px; }
 th[data-col="qty"]    { width: 62px; }
 th[data-col="price"]  { width: 82px; }
 th[data-col="tier"]   { width: 74px; }
 
 .th-content { display: flex; align-items: center; gap: 6px; }
-th:is([data-col="weight"], [data-col="qty"], [data-col="price"]) .th-content { justify-content: flex-end; }
+th:is([data-col="mohs"], [data-col="weight"], [data-col="qty"], [data-col="price"]) .th-content { justify-content: flex-end; }
 th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: center; }
 
 .filter-toggle { display: grid; place-items: center; flex-shrink: 0; padding: 0; background: none; border: 0; color: var(--muted); cursor: pointer; transform: translateY(1px); transition: color .15s ease; }
@@ -270,7 +271,8 @@ th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: cente
 .specimen-table td.num-cell { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
 .num-cell small { font-size: 10px; margin-left: 2px; opacity: .7; }
 .num-cell .dash { color: var(--muted); opacity: .5; }
-.weight-cell { color: var(--muted); }
+:is(.mohs-cell, .weight-cell) { color: var(--muted); }
+.specimen-table td.mohs-cell { padding-inline: 4px 12px; font-size: 12px; }
 
 .specimen-table td.tier-cell { padding: 0; }
 .tier-value { display: grid; place-items: center; width: 20px; height: 34px; margin-inline: auto; background: var(--t); color: #fff; font-weight: 700; font-size: 13px; }

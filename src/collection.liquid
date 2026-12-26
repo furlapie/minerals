@@ -166,6 +166,7 @@ permalink: /collection/
       <tbody>
         {% for s in specimens -%}
         {% assign colors = s.colors | uniq -%}
+        {% assign hardness = s | hardness: minerali, materiali -%}
         <tr data-type="{{ s.type }}" data-tier="{{ s.tier }}" data-colors="{{ colors | join: "|" }}" data-main="{{ s.main }}" data-habit="{{ s.habit }}" data-img="/images/the_collection/thumb/{{ s.box }}.{{ s.number }}.jpg"{% if s.shiny %} data-shiny{% endif %}{% if s.wip %} data-wip{% endif %} style="--i:{{ forloop.index0 }};--row-tint:{{ s.colors | swatch: "26" | default: "none" }}">
           <td class="locate-cell"><span class="locate-dot"></span><span class="locate-txt">S{{ s.shelf }} · B{{ s.box }} <span class="locate-hash">#</span>{{ s.number }}</span></td>
           <td class="color-cell" style="background:{{ s.colors | swatch | default: "var(--surface-2)" }}" title="{% for hex in colors %}{{ hex | colorName }}{% unless forloop.last %}, {% endunless %}{% endfor %}">{% if s.shiny %}<span class="shiny-fx"></span>{% endif %}</td>
@@ -175,6 +176,7 @@ permalink: /collection/
           <td class="desc-cell" title="{{ s.description | escape }}">{{ s.description | escape }}</td>
           <td class="date-cell" data-value="{{ s.date_acquired }}">{{ s.date_acquired }}</td>
           <td class="type-cell" title="{{ s.type }}"><svg class="ti" aria-hidden="true"><use href="#ti-{{ s.type }}"/></svg></td>
+          <td class="num-cell mohs-cell" data-value="{% for h in hardness %}{{ h.low }}-{{ h.high }}{% unless forloop.last %}|{% endunless %}{% endfor %}" title="{% for h in hardness %}{{ h.mineral | escape }} {{ h.text }}{% unless forloop.last %}, {% endunless %}{% endfor %}">{{ hardness | map: "text" | join: " · " }}</td>
           <td class="num-cell weight-cell" data-value="{{ s.weight_g }}">{{ s.weight_g }}<small>g</small></td>
           <td class="num-cell qty-cell" data-value="{{ s.quantity }}">{{ s.quantity }}</td>
           <td class="num-cell price-cell" data-value="{{ s.price }}">{% if s.price > 0 %}€{{ s.price }}{% else %}<span class="dash">—</span>{% endif %}</td>

@@ -5,7 +5,7 @@ and modelgallery.json (one entry per unique 3D shape).
 Expected CSV headers (any order):
 shelf, box, number, color, shiny, type, display_name, main, habit, matrix,
 from_who, from_where, country, date_acquired, weight_g,
-quantity, price, tier, description, wip
+quantity, price, tier, description, wip, mohs
 
 Usage:
 python csv_to_json.py specimens.csv specimens.json
@@ -90,6 +90,7 @@ def convert(csv_path, json_path):
                 "name": (row.get("display_name") or row.get("name") or "").strip(),
                 "main": (row.get("main") or "").strip(),
                 "habit": (row.get("habit") or "").strip(),
+                "mohs": (row.get("mohs") or "").strip(),
                 "matrix": (row.get("matrix") or "").strip(),
                 "from_who": (row.get("from_who") or "").strip(),
                 "from_where": build_origin(row.get("from_where"), row.get("country")),

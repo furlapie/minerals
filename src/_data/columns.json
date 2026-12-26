@@ -7,6 +7,7 @@
   { "key": "description", "label": "Description", "filter": "text",   "hint": "Filter description…",   "sort": ["A → Z", "Z → A"] },
   { "key": "date",        "label": "Date",        "filter": "number", "hint": "Year",  "step": 1,      "sort": ["Old → New", "New → Old"] },
   { "key": "type",        "label": "T",           "filter": "type",   "name": "Type" },
+  { "key": "mohs",        "label": "Mohs",        "filter": "number", "hint": "Value", "step": 0.5,    "sort": ["Soft → Hard", "Hard → Soft"] },
   { "key": "weight",      "label": "Weight",      "filter": "number", "hint": "Value", "step": 0.1,    "sort": ["Low → High", "High → Low"] },
   { "key": "qty",         "label": "Qty",         "filter": "number", "hint": "Value", "step": 1,      "sort": ["Low → High", "High → Low"] },
   { "key": "price",       "label": "Price",       "filter": "number", "hint": "Value", "step": 0.01,   "sort": ["Low → High", "High → Low"] },

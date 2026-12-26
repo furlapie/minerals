@@ -1,5 +1,5 @@
 const yaml = require("js-yaml");
-const { splitList, colorName, swatch, regionOf, modelFile } = require("./lib/collection");
+const { splitList, colorName, swatch, regionOf, modelFile, hardnessOf } = require("./lib/collection");
 
 module.exports = function (eleventyConfig) {
 
@@ -19,6 +19,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("swatch", swatch);         // ["#2FA8A0", "#1A1A1A"] -> CSS gradient
   eleventyConfig.addFilter("region", regionOf);       // "Lago Blu, VdA, Italia" -> { id: "IT", name: "Italy" }
   eleventyConfig.addFilter("modelFile", modelFile);   // specimen | modelFile: "Pirite", "cubico" -> "cubico"
+  eleventyConfig.addFilter("hardness", hardnessOf);   // specimen | hardness: minerali, materiali -> [{ mineral, low, high, text, … }]
 
   // A random selection, for "More … specimens"
   eleventyConfig.addFilter("pickRandom", function (arr, n) {

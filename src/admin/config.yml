@@ -67,6 +67,12 @@ collections:
       - { label: Type, name: type, widget: select, options: [Crystal, Gem, Rock, Mineral, Geode, Fossil], required: false }
       - { label: Main, name: main, widget: string, required: false, hint: "Comma + space separated, e.g. Pirite, Quarzo" }
       - { label: Habit, name: habit, widget: string, required: false, hint: "Same order as Main" }
+      - label: Hardness (Mohs)
+        name: mohs
+        widget: string
+        required: false
+        pattern: ["^[0-9.,? -]*$", "Only numbers, ranges such as 6-6.5, commas and ?"]
+        hint: "Same order as Main, e.g. 6-6.5, 7. Leave it empty for the usual value of the mineral, write ? if it is not known."
       - { label: Matrix, name: matrix, widget: string, required: false }
       - { label: From who, name: from_who, widget: string, required: false }
       - { label: From where, name: from_where, widget: string, required: false, hint: "Include the country, e.g. Lago Blu, VdA, Italia" }

@@ -10,12 +10,13 @@ eleventyComputed:
 ---
 {%- comment -%}
   One page for each specimen. `minerali` and `materiali` hold what is known about each species.
-  The filters list, colorName, region, modelFile and pickRandom are defined in eleventy.config.js.
+  The filters list, colorName, region, modelFile, hardness and pickRandom are in eleventy.config.js.
 {%- endcomment -%}
 {%- assign name     = specimen.name | escape -%}
 {%- assign colors   = specimen.colors | uniq -%}
 {%- assign minerals = specimen.main | list -%}
 {%- assign habits   = specimen.habit | list -%}
+{%- assign hardness = specimen | hardness: minerali, materiali -%}
 {%- assign region   = specimen.from_where | region -%}
 {%- assign related  = specimens | where: "type", specimen.type | where_exp: "m", "m.slug != specimen.slug" | pickRandom: 5 -%}
 {%- capture photo -%}{{ specimen.box }}.{{ specimen.number }}.jpg{%- endcapture -%}
@@ -99,7 +100,7 @@ eleventyComputed:
         {% assign habit   = habits[forloop.index0] %}
         {% assign shape   = specimen | modelFile: mineral, habit %}
         {% assign formula = m.formula | default: "" | size %}
-        {% assign facts   = m.sistema | append: m.classe | size %}
+        {% assign mohs    = hardness | where: "mineral", mineral | first %}
         <div class="comp-slide"{% unless forloop.first %} hidden{% endunless %}>
           <div>
             <span class="comp-name">{{ mineral | escape }}</span>
@@ -110,11 +111,12 @@ eleventyComputed:
             {% endif %}
           </div>
 
-          {% if m.sistema or m.classe or m.categoria %}
-          <div class="comp-facts{% if facts > 58 %} xlong{% elsif facts > 42 %} long{% endif %}">
+          {% if m %}
+          <div class="comp-facts">
             {% if m.sistema %}<span class="fact"><em>System</em>{{ m.sistema | escape }}</span>{% endif %}
             {% if m.classe %}<span class="fact"><em>Class</em>{{ m.classe | escape }}</span>{% endif %}
             {% unless m.sistema or m.classe %}<span class="fact"><em>Category</em>{{ m.categoria | escape }}</span>{% endunless %}
+            {% if mohs %}<span class="fact fact-mohs" title="On the Mohs scale, from 1 to 10{% if mohs.approximate %}. Approximate: this is not a single mineral{% endif %}"><em>Hardness</em>{{ mohs.text }}<i style="--low:{{ mohs.low }};--high:{{ mohs.high }}" aria-hidden="true"></i></span>{% endif %}
           </div>
           {% endif %}
 

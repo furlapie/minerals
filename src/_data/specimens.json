@@ -14,6 +14,7 @@
     "name": "Pirite, Quarzo",
     "main": "Pirite, Quarzo",
     "habit": "cubico, massiccio",
+    "mohs": "6-6.5, 7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -24,7 +25,6 @@
     "tier": 2,
     "description": "Cristallo di pirite, formato su quarzite e matrice grigio scura.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Pirite",
@@ -52,6 +52,7 @@
     "name": "Vesuvianite",
     "main": "Vesuvianite",
     "habit": "prismatico",
+    "mohs": "6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -62,7 +63,6 @@
     "tier": 3,
     "description": "Cristalli di piccola grandezza, color verdastro scuro, matrice danneggiata.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -85,6 +85,7 @@
     "name": "Orneblenda",
     "main": "Orneblenda",
     "habit": "massiccio",
+    "mohs": "5-6",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "Marocco",
@@ -95,7 +96,6 @@
     "tier": 2,
     "description": "Sfera levigata, l’agglomerato si chiama Dalmantina dal pattern di puà neri di Orneblenda sulla matrice beige.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Orneblenda",
@@ -118,6 +118,7 @@
     "name": "Agata",
     "main": "Quarzo",
     "habit": "botroidale",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "Champoluc, VdA, Italia",
@@ -128,7 +129,6 @@
     "tier": 2,
     "description": "Agata piramidale levigata color marrone e grigia. Non conosco l’attuale origine del pezzo.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -150,6 +150,7 @@
     "name": "Agata",
     "main": "Quarzo",
     "habit": "botroidale",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Lauren",
     "from_where": "Rio Grande do Sul, Brasile",
@@ -160,7 +161,6 @@
     "tier": 1,
     "description": "Scaglia di agata colore blu scuro, comprata al museo di storia naturale di londra, non conosco l’attuale origine.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -182,6 +182,7 @@
     "name": "Ametista",
     "main": "Quarzo",
     "habit": "massiccio",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -192,7 +193,6 @@
     "tier": 1,
     "description": "Matrice color verde, poco colorito viola.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -215,6 +215,7 @@
     "name": "Topazio",
     "main": "Topazio",
     "habit": "prismatico",
+    "mohs": "8",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "",
@@ -225,7 +226,6 @@
     "tier": 1,
     "description": "Gemma di topazio giallo rotta da un vecchio anello di mia mamma comprato da Pomellato.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Topazio",
@@ -247,6 +247,7 @@
     "name": "Occhio di Tigre",
     "main": "Quarzo",
     "habit": "fibroso",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -257,7 +258,6 @@
     "tier": 2,
     "description": "Cristallo lungo, con appiglio per ciondolo.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -279,6 +279,7 @@
     "name": "Larimar",
     "main": "Pectolite",
     "habit": "massiccio",
+    "mohs": "4.5-5",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "Laromana, Repubblica Domenicana",
@@ -289,7 +290,6 @@
     "tier": 2,
     "description": "Minerale azzurro cielo, trasparente se preso sotto luce, matrice grigio scuro.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Pectolite",
@@ -311,6 +311,7 @@
     "name": "Larimar",
     "main": "Pectolite",
     "habit": "massiccio",
+    "mohs": "4.5-5",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "Puerto Plata, Repubblica Domenicana",
@@ -321,7 +322,6 @@
     "tier": 4,
     "description": "Scaglia di larimar, con inclusioni di matrice, trasparente se preso sotto luce, matrice grigio scuro.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Pectolite",
@@ -344,6 +344,7 @@
     "name": "Geode Quarzo",
     "main": "Quarzo",
     "habit": "geodico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -354,7 +355,6 @@
     "tier": 2,
     "description": "Scaglia spessa di agata, con all'interno un inclusione raggruppata a cerchio di quarzo semitrasparente",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -376,6 +376,7 @@
     "name": "Smithsonite",
     "main": "Smithsonite",
     "habit": "botroidale",
+    "mohs": "4-4.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Grecia",
@@ -386,7 +387,6 @@
     "tier": 2,
     "description": "Cristallo molto spesso, attaccato ancora alla matrice di sabbia indurita e roccia scura, infiltrazioni ferrose (magnetite) la colorano di grigio",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Smithsonite",
@@ -409,6 +409,7 @@
     "name": "Rodonite",
     "main": "Rodonite",
     "habit": "massiccio",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Valsesia, Italia",
@@ -419,7 +420,6 @@
     "tier": 2,
     "description": "Cristallo rosa, con inclusioni di un altro minerale color beige sul lato opposto, accompagnato da un mantello scuro che potrebbe essere un'altra specie.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Rodonite",
@@ -442,6 +442,7 @@
     "name": "Piropo",
     "main": "Piropo",
     "habit": "dodecaedrico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Messina, Italia",
@@ -452,7 +453,6 @@
     "tier": 3,
     "description": "Cristalli di grossularia rosso intenso, abbinati da clorite (grigia) su matrice arancione e a tratti bianca",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Piropo",
@@ -474,6 +474,7 @@
     "name": "Smithsonite",
     "main": "Smithsonite",
     "habit": "botroidale",
+    "mohs": "4-4.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Messico",
@@ -484,7 +485,6 @@
     "tier": 2,
     "description": "Smithsonite circolare, rosa agli estremi e bianca all'interno, tracce interne di cobalto le donano il colore rosa.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Smithsonite",
@@ -507,6 +507,7 @@
     "name": "Ossidiana",
     "main": "Ossidiana",
     "habit": "",
+    "mohs": "5-5.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -517,7 +518,6 @@
     "tier": 2,
     "description": "Ossidiana varietà fiocco di neve",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -533,6 +533,7 @@
     "name": "Rubino",
     "main": "Corindone",
     "habit": "prismatico",
+    "mohs": "9",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Winza Region, Tanzania",
@@ -543,7 +544,6 @@
     "tier": 3,
     "description": "Rubino Grezzo",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Corindone",
@@ -565,6 +565,7 @@
     "name": "Apatite",
     "main": "Apatite",
     "habit": "prismatico",
+    "mohs": "5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Myanmar",
@@ -575,7 +576,6 @@
     "tier": 5,
     "description": "Monocristallo di apatite blu, accompagnato su uno dei lati da un altro cristallo semiformato",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Apatite",
@@ -598,6 +598,7 @@
     "name": "Pietra Paesina",
     "main": "Pietra Paesina",
     "habit": "",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Sardegna, Italia",
@@ -608,7 +609,6 @@
     "tier": 2,
     "description": "Scaglia di pietra giallo-arancio con formazione dendridica grigio scura",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -625,6 +625,7 @@
     "name": "Vesuvianite, Piropo",
     "main": "Vesuvianite, Piropo",
     "habit": "prismatico, dodecaedrico",
+    "mohs": "6.5, 7-7.5",
     "matrix": "",
     "from_who": "Guido",
     "from_where": "",
@@ -635,7 +636,6 @@
     "tier": 3,
     "description": "Cristalli scuri di piccola grandezza, probabile ci siano anche dei granati, su matrice piena di dettagli e inclusioni, possibilità clorite.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -662,6 +662,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -672,7 +673,6 @@
     "tier": 1,
     "description": "Aggruppamento di cristalli trasparenti, WIP",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -695,6 +695,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -705,7 +706,6 @@
     "tier": 1,
     "description": "Aggruppamento di cristalli non trasparenti, WIP",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -727,6 +727,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -737,7 +738,6 @@
     "tier": 1,
     "description": "Coppia di cristalli trasparenti, WIP",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -760,6 +760,7 @@
     "name": "Calcite, Smithsonite",
     "main": "Calcite, Smithsonite",
     "habit": "romboedrico, botroidale",
+    "mohs": "3, 4-4.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -770,7 +771,6 @@
     "tier": 4,
     "description": "Cristalli cubici e non, di calcite su smithsonite verde (credo), la smithsonite ha colore verde date le tracce di rame.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -798,6 +798,7 @@
     "name": "Bornite",
     "main": "Bornite",
     "habit": "massiccio",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Nonna Franca",
     "from_where": "",
@@ -808,7 +809,6 @@
     "tier": 4,
     "description": "Cristallo grigio scuro/nero, con una texture arcobaleno petrolea quando esposta alla luce, chiamato anche peacock ore.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Bornite",
@@ -830,6 +830,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -840,7 +841,6 @@
     "tier": 2,
     "description": "Una costellazione con un cristallo eretto tutto su matrice, WIP",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -862,6 +862,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "massiccio",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Zia Pia",
     "from_where": "Vulcano, Italia",
@@ -872,7 +873,6 @@
     "tier": 1,
     "description": "Calcite senza cristalli visibili",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -894,6 +894,7 @@
     "name": "Tufo Giallo",
     "main": "Tufo Giallo",
     "habit": "",
+    "mohs": "4-5",
     "matrix": "",
     "from_who": "Zia Pia",
     "from_where": "Vulcano, Italia",
@@ -904,7 +905,6 @@
     "tier": 1,
     "description": "Pietra lavica",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -920,6 +920,7 @@
     "name": "Zolfo",
     "main": "Zolfo",
     "habit": "massiccio",
+    "mohs": "1.5-2.5",
     "matrix": "",
     "from_who": "Zia Pia",
     "from_where": "Vulcano, Italia",
@@ -930,7 +931,6 @@
     "tier": 1,
     "description": "Cheese",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Zolfo",
@@ -952,6 +952,7 @@
     "name": "Pomice",
     "main": "Pomice",
     "habit": "",
+    "mohs": "5-5.5",
     "matrix": "",
     "from_who": "Zia Pia",
     "from_where": "Vulcano, Italia",
@@ -962,7 +963,6 @@
     "tier": 1,
     "description": "Pietra lavica",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -978,6 +978,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Zia Pia",
     "from_where": "Vulcano, Italia",
@@ -988,7 +989,6 @@
     "tier": 1,
     "description": "Si notano inclusioni di un minerale scuro",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -1005,6 +1005,7 @@
     "name": "Cenere Vulcanica, Zolfo",
     "main": "Cenere Vulcanica, Zolfo",
     "habit": "botroidale, massiccio",
+    "mohs": "5-6.5, 1.5-2.5",
     "matrix": "",
     "from_who": "Zia Pia",
     "from_where": "Vulcano, Italia",
@@ -1015,7 +1016,6 @@
     "tier": 2,
     "description": "Fiala con all'interno pezzi piccoli di zolfo e cenere solifificata",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Cenere Vulcanica",
@@ -1042,6 +1042,7 @@
     "name": "Amazzonite",
     "main": "Microclino",
     "habit": "massiccio",
+    "mohs": "6-6.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Colorado, U.S.A.",
@@ -1052,7 +1053,6 @@
     "tier": 3,
     "description": "Semiovale levigata, azzurra",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Microclino",
@@ -1074,6 +1074,7 @@
     "name": "Stibnite",
     "main": "Stibnite",
     "habit": "prismatico",
+    "mohs": "2",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -1084,7 +1085,6 @@
     "tier": 5,
     "description": "Cristalli colore argento originanti da un singolo punto di matrice",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Stibnite",
@@ -1106,6 +1106,7 @@
     "name": "Quarzo Fumé",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -1116,7 +1117,6 @@
     "tier": 3,
     "description": "Costellazione di cristalli fumé",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -1138,6 +1138,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -1148,7 +1149,6 @@
     "tier": 4,
     "description": "Cristallo con doppia punta.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -1170,6 +1170,7 @@
     "name": "Vesuvianite",
     "main": "Vesuvianite",
     "habit": "prismatico",
+    "mohs": "6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -1180,7 +1181,6 @@
     "tier": 3,
     "description": "Primo grande su matrice grigia scura presenta numerosi cristalli anche ben formati, gli altri due sono manifestazioni di cristalli singoli",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -1202,6 +1202,7 @@
     "name": "Magnetite",
     "main": "Magnetite",
     "habit": "ottaedrico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Sarezza, VdA, Italia",
@@ -1212,7 +1213,6 @@
     "tier": 3,
     "description": "Vari cristalli ben formati su matrice",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Magnetite",
@@ -1234,6 +1234,7 @@
     "name": "Pirite",
     "main": "Pirite",
     "habit": "cubico",
+    "mohs": "6-6.5",
     "matrix": "",
     "from_who": "Cantina di Muie",
     "from_where": "",
@@ -1244,7 +1245,6 @@
     "tier": 1,
     "description": "Monocristallo di pirite sfasciato",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Pirite",
@@ -1266,6 +1266,7 @@
     "name": "Aragonite",
     "main": "Aragonite",
     "habit": "prismatico",
+    "mohs": "3.5-4",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -1276,7 +1277,6 @@
     "tier": 3,
     "description": "Costellazione di cristalli arancioni",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Aragonite",
@@ -1298,6 +1298,7 @@
     "name": "Bixbite",
     "main": "Berillo",
     "habit": "prismatico",
+    "mohs": "7.5-8",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -1308,7 +1309,6 @@
     "tier": 5,
     "description": "Bixbite doppia, cristalli rossi grezzi definiti, naturali, bixbite è lo smeraldo rosso",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Berillo",
@@ -1330,6 +1330,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Lolo",
     "from_where": "",
@@ -1340,7 +1341,6 @@
     "tier": 1,
     "description": "Grigia, sconosciuta la località",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -1356,6 +1356,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Lolo",
     "from_where": "",
@@ -1366,7 +1367,6 @@
     "tier": 1,
     "description": "Rossa, sconosciuta la località",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -1382,6 +1382,7 @@
     "name": "Sconosciuto",
     "main": "Sconosciuto",
     "habit": "",
+    "mohs": "",
     "matrix": "",
     "from_who": "Lolo",
     "from_where": "",
@@ -1392,7 +1393,6 @@
     "tier": 3,
     "description": "Pietra Opaca Traslucida Bianca",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -1408,6 +1408,7 @@
     "name": "Pirite",
     "main": "Pirite",
     "habit": "massiccio",
+    "mohs": "6-6.5",
     "matrix": "",
     "from_who": "Lolo",
     "from_where": "",
@@ -1418,7 +1419,6 @@
     "tier": 3,
     "description": "Cristallo di pirite indefinito, molto lucente",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Pirite",
@@ -1440,6 +1440,7 @@
     "name": "Pirite",
     "main": "Pirite",
     "habit": "cubico",
+    "mohs": "6-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Sarezza, VdA, Italia",
@@ -1450,7 +1451,6 @@
     "tier": 1,
     "description": "Cubo con innessi altri cubi più piccoli, molto ossidata; il secondo pezzo ha 3 buone faccie presenti",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Pirite",
@@ -1472,6 +1472,7 @@
     "name": "Crisocolla",
     "main": "Crisocolla",
     "habit": "massiccio",
+    "mohs": "2.5-3.5",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "Nevada, U.S.A.",
@@ -1482,7 +1483,6 @@
     "tier": 1,
     "description": "Pietra azzurra con innessi tratti marroni",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Crisocolla",
@@ -1505,6 +1505,7 @@
     "name": "Sconosciuto",
     "main": "Sconosciuto",
     "habit": "",
+    "mohs": "",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -1515,7 +1516,6 @@
     "tier": 1,
     "description": "Pietra bianca e arancione semitrasparente",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -1532,6 +1532,7 @@
     "name": "Calcedonio Dendridico",
     "main": "Quarzo",
     "habit": "dendritico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -1542,7 +1543,6 @@
     "tier": 2,
     "description": "Scaglia di calcedonio con incluso un albero",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -1564,6 +1564,7 @@
     "name": "Argento",
     "main": "Argento",
     "habit": "dendritico",
+    "mohs": "2.5-3",
     "matrix": "",
     "from_who": "Lolo",
     "from_where": "",
@@ -1574,7 +1575,6 @@
     "tier": 3,
     "description": "Argento grezzo",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Argento",
@@ -1596,6 +1596,7 @@
     "name": "Zaffiro",
     "main": "Corindone",
     "habit": "prismatico",
+    "mohs": "9",
     "matrix": "",
     "from_who": "Lolo",
     "from_where": "",
@@ -1606,7 +1607,6 @@
     "tier": 3,
     "description": "Zaffiro sintetico",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Corindone",
@@ -1628,6 +1628,7 @@
     "name": "Rubino",
     "main": "Corindone",
     "habit": "prismatico",
+    "mohs": "9",
     "matrix": "",
     "from_who": "Lolo",
     "from_where": "",
@@ -1638,7 +1639,6 @@
     "tier": 3,
     "description": "Rubino sintetico",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Corindone",
@@ -1660,6 +1660,7 @@
     "name": "Piropo",
     "main": "Piropo",
     "habit": "dodecaedrico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "",
@@ -1670,7 +1671,6 @@
     "tier": 3,
     "description": "Granato naturale",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Piropo",
@@ -1692,6 +1692,7 @@
     "name": "Muscovite",
     "main": "Muscovite",
     "habit": "lamellare",
+    "mohs": "2.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -1702,7 +1703,6 @@
     "tier": 2,
     "description": "Due pezzi che formano un cuore",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Muscovite",
@@ -1724,6 +1724,7 @@
     "name": "Vesuvianite",
     "main": "Vesuvianite",
     "habit": "prismatico",
+    "mohs": "6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -1734,7 +1735,6 @@
     "tier": 2,
     "description": "Monocristallo varietà rosso scura",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -1756,6 +1756,7 @@
     "name": "Magnetite",
     "main": "Magnetite",
     "habit": "ottaedrico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Sarezza, VdA, Italia",
@@ -1766,7 +1767,6 @@
     "tier": 1,
     "description": "Numerosi cristalli su ambe facciate",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Magnetite",
@@ -1788,6 +1788,7 @@
     "name": "Magnetite",
     "main": "Magnetite",
     "habit": "ottaedrico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Sarezza, VdA, Italia",
@@ -1798,7 +1799,6 @@
     "tier": 1,
     "description": "Due cristalli definiti",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Magnetite",
@@ -1820,6 +1820,7 @@
     "name": "Zirconia",
     "main": "Zirconia",
     "habit": "",
+    "mohs": "8-8.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -1830,7 +1831,6 @@
     "tier": 5,
     "description": "Brillante di zirconia cubica sintetica, taglio brillante, nota della nonna: \"con cccc\"",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -1847,6 +1847,7 @@
     "name": "Ametista, Okenite",
     "main": "Quarzo, Okenite",
     "habit": "prismatico, aciculare",
+    "mohs": "7, 4.5-5",
     "matrix": "",
     "from_who": "BDP",
     "from_where": "Nasik, Maharastra, India",
@@ -1857,7 +1858,6 @@
     "tier": 4,
     "description": "Geode di ametista con uno splatter di okenite",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -1886,6 +1886,7 @@
     "name": "Orneblenda",
     "main": "Orneblenda",
     "habit": "prismatico",
+    "mohs": "5-6",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -1896,7 +1897,6 @@
     "tier": 4,
     "description": "Pietra di epidoto (verde) con cristalli di horneblenda inclusi sulla matrice",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Orneblenda",
@@ -1918,6 +1918,7 @@
     "name": "Orneblenda",
     "main": "Orneblenda",
     "habit": "prismatico",
+    "mohs": "5-6",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -1928,7 +1929,6 @@
     "tier": 2,
     "description": "Pezzo piccolo di matrice verde/grigia, con cristalli evidenti di orneblenda",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Orneblenda",
@@ -1951,6 +1951,7 @@
     "name": "Diopside",
     "main": "Diopside",
     "habit": "prismatico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Saint Marcel, VdA, Italia",
@@ -1961,7 +1962,6 @@
     "tier": 3,
     "description": "Diopside manganesifero varietà violano, pietra rarissima dall'unico giacimento in Valle d'Aosta",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Diopside",
@@ -1983,6 +1983,7 @@
     "name": "Ametista",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "",
@@ -1993,7 +1994,6 @@
     "tier": 1,
     "description": "Cristalli chiari di ametista su matrice verde",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -2015,6 +2015,7 @@
     "name": "Rosa del Deserto",
     "main": "Gesso",
     "habit": "massiccio",
+    "mohs": "2",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "Algeria",
@@ -2025,7 +2026,6 @@
     "tier": 1,
     "description": "Molto sformata e insabbiata",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Gesso",
@@ -2048,6 +2048,7 @@
     "name": "Azzurrite",
     "main": "Azzurrite",
     "habit": "prismatico",
+    "mohs": "3.5-4",
     "matrix": "",
     "from_who": "MSN",
     "from_where": "Kerrouchen, Marocco",
@@ -2058,7 +2059,6 @@
     "tier": 2,
     "description": "Cristalli blu e azzurri scuro sopra matrice grigia scura e verde, comprato al museo di storia naturale di Milano.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Azzurrite",
@@ -2082,6 +2082,7 @@
     "name": "Smeraldo",
     "main": "Berillo",
     "habit": "prismatico",
+    "mohs": "7.5-8",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Alpi Austriache, Austria",
@@ -2092,7 +2093,6 @@
     "tier": 5,
     "description": "Cristalli a forma esagonale su pietra scistosa",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Berillo",
@@ -2114,6 +2114,7 @@
     "name": "Quarzo Rosa",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Zia Myriam",
     "from_where": "",
@@ -2124,7 +2125,6 @@
     "tier": 3,
     "description": "Monocristallo molto rosa",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -2148,6 +2148,7 @@
     "name": "Aragonite",
     "main": "Aragonite",
     "habit": "prismatico",
+    "mohs": "3.5-4",
     "matrix": "",
     "from_who": "BDP",
     "from_where": "Tazouta, Marocco",
@@ -2158,7 +2159,6 @@
     "tier": 4,
     "description": "Cristalli Grigi, bianchi e arancioni",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Aragonite",
@@ -2180,6 +2180,7 @@
     "name": "Aragonite",
     "main": "Aragonite",
     "habit": "prismatico",
+    "mohs": "3.5-4",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -2190,7 +2191,6 @@
     "tier": 3,
     "description": "Cristalli verdi",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Aragonite",
@@ -2214,6 +2214,7 @@
     "name": "Rodocrosite, Quarzo",
     "main": "Rodocrosite, Quarzo",
     "habit": "romboedrico, prismatico",
+    "mohs": "3.5-4, 7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -2224,7 +2225,6 @@
     "tier": 4,
     "description": "Cristalli di quarzo piccoli e appuntiti evidenti su rodocrosite e presenza di magnetite, tutto su una matrice gialla",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Rodocrosite",
@@ -2252,6 +2252,7 @@
     "name": "Sconosciuto",
     "main": "Sconosciuto",
     "habit": "",
+    "mohs": "",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Champoluc, VdA, Italia",
@@ -2262,7 +2263,6 @@
     "tier": 3,
     "description": "Struttura cristallinea, robusto",
     "wip": true,
-    "has_specific": false,
     "models": []
   },
   {
@@ -2279,6 +2279,7 @@
     "name": "Sconosciuto",
     "main": "Sconosciuto",
     "habit": "",
+    "mohs": "",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -2289,7 +2290,6 @@
     "tier": 3,
     "description": "Pietra strana grigio blu chiara rustica",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -2307,6 +2307,7 @@
     "name": "Spessartina",
     "main": "Spessartina",
     "habit": "dodecaedrico",
+    "mohs": "6.5-7.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Liguria, Italia",
@@ -2317,7 +2318,6 @@
     "tier": 4,
     "description": "Concentrazione di cristalli arancioni di grossularia con punte rosse, liguria passo del faiollo.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Spessartina",
@@ -2340,6 +2340,7 @@
     "name": "Legno Pietrificato",
     "main": "Legno Pietrificato",
     "habit": "",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Papà",
     "from_where": "Arizona, U.S.A.",
@@ -2350,7 +2351,6 @@
     "tier": 2,
     "description": "Legno pietrificato dal viaggio in America 2010, questo ha un colore grigio marrone.",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -2366,6 +2366,7 @@
     "name": "Vesuvianite",
     "main": "Vesuvianite",
     "habit": "prismatico",
+    "mohs": "6.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -2376,7 +2377,6 @@
     "tier": 4,
     "description": "Vesuvianite di varietà verde scura, un paio di cristalli ben formati e visibili",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -2398,6 +2398,7 @@
     "name": "Epidoto",
     "main": "Epidoto",
     "habit": "prismatico",
+    "mohs": "6",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -2408,7 +2409,6 @@
     "tier": 4,
     "description": "Cristalli visibili molto lucenti di piccole e medie dimensioni, su matrice verde chiara",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Epidoto",
@@ -2430,6 +2430,7 @@
     "name": "Epidoto",
     "main": "Epidoto",
     "habit": "prismatico",
+    "mohs": "6",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -2440,7 +2441,6 @@
     "tier": 2,
     "description": "Lastra di epidoto su matrice verde chiara",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Epidoto",
@@ -2462,6 +2462,7 @@
     "name": "Piropo",
     "main": "Piropo",
     "habit": "dodecaedrico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -2472,7 +2473,6 @@
     "tier": 5,
     "description": "Costellazione di granati grossularia rossi intenso, più un cristallo vagante WIP",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Piropo",
@@ -2496,6 +2496,7 @@
     "name": "Spessartina",
     "main": "Spessartina",
     "habit": "dodecaedrico",
+    "mohs": "6.5-7.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -2506,7 +2507,6 @@
     "tier": 2,
     "description": "Granato almandino chiaro su quarzite e matrice grigia",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Spessartina",
@@ -2530,6 +2530,7 @@
     "name": "Spessartina",
     "main": "Spessartina",
     "habit": "dodecaedrico",
+    "mohs": "6.5-7.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -2540,7 +2541,6 @@
     "tier": 2,
     "description": "Granato almandino chiaro su matrice rossa e grigia",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Spessartina",
@@ -2563,6 +2563,7 @@
     "name": "Agata",
     "main": "Quarzo",
     "habit": "botroidale",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -2573,7 +2574,6 @@
     "tier": 1,
     "description": "Infiltrazioni dendridiche su agata rossa e grigia",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -2596,6 +2596,7 @@
     "name": "Ambra",
     "main": "Ambra",
     "habit": "",
+    "mohs": "2-2.5",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "",
@@ -2606,7 +2607,6 @@
     "tier": 1,
     "description": "Cristalli di ambra",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -2622,6 +2622,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "Etna, Italia",
@@ -2632,7 +2633,6 @@
     "tier": 1,
     "description": "Pietra nera piccola",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -2648,6 +2648,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "Etna, Italia",
@@ -2658,7 +2659,6 @@
     "tier": 1,
     "description": "Ceneri nere su matrice",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -2674,6 +2674,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -2684,7 +2685,6 @@
     "tier": 1,
     "description": "Pietra rossa vulcanica",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -2700,6 +2700,7 @@
     "name": "Sale",
     "main": "Halite",
     "habit": "cubico",
+    "mohs": "2.5",
     "matrix": "",
     "from_who": "Guido",
     "from_where": "Milano, Italia",
@@ -2710,7 +2711,6 @@
     "tier": 1,
     "description": "Singoli cristalli di sale",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Halite",
@@ -2733,6 +2733,7 @@
     "name": "Ametista",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Professore",
     "from_where": "",
@@ -2743,7 +2744,6 @@
     "tier": 3,
     "description": "Monocristallo con sfumatura dalla base bianca in un intenso viola sulla punta",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -2765,6 +2765,7 @@
     "name": "Cianite",
     "main": "Cianite",
     "habit": "tabulare",
+    "mohs": "5.5-7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Alpi Svizzere, Switzerland",
@@ -2775,7 +2776,6 @@
     "tier": 4,
     "description": "Cianite dalle alpi svizzere, un monocristallo lungo e blu azzuro lucente",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Cianite",
@@ -2798,6 +2798,7 @@
     "name": "Agata",
     "main": "Quarzo",
     "habit": "botroidale",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -2808,7 +2809,6 @@
     "tier": 1,
     "description": "Lastra di agata rosa con infiltrazioni bianche, potrebbe esser finta",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -2831,6 +2831,7 @@
     "name": "Quarzo Fumé",
     "main": "Quarzo",
     "habit": "massiccio",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -2841,7 +2842,6 @@
     "tier": 3,
     "description": "Cristallo di quarzo fumé spaccato su matrice, buon colore scuro",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -2863,6 +2863,7 @@
     "name": "Ametista",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Guido",
     "from_where": "",
@@ -2873,7 +2874,6 @@
     "tier": 1,
     "description": "Ametista levigata",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -2896,6 +2896,7 @@
     "name": "Agata",
     "main": "Quarzo",
     "habit": "botroidale",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Guido",
     "from_where": "",
@@ -2906,7 +2907,6 @@
     "tier": 1,
     "description": "Agata levigata di colore rosa",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -2928,6 +2928,7 @@
     "name": "Agata",
     "main": "Quarzo",
     "habit": "botroidale",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Guido",
     "from_where": "",
@@ -2938,7 +2939,6 @@
     "tier": 1,
     "description": "Agata levigata di colore blu",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -2960,6 +2960,7 @@
     "name": "Agata",
     "main": "Quarzo",
     "habit": "botroidale",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Guido",
     "from_where": "",
@@ -2970,7 +2971,6 @@
     "tier": 1,
     "description": "Agata levigata di colore viola",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -2994,6 +2994,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "massiccio",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Moscatelli",
     "from_where": "",
@@ -3004,7 +3005,6 @@
     "tier": 2,
     "description": "Cristalli chiari su matrice rossa",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -3026,6 +3026,7 @@
     "name": "Zolfo",
     "main": "Zolfo",
     "habit": "bipiramidale",
+    "mohs": "1.5-2.5",
     "matrix": "",
     "from_who": "MSN",
     "from_where": "Agrigento, Sicilia, Italia",
@@ -3036,7 +3037,6 @@
     "tier": 1,
     "description": "Cristalli su matrice chiara, comprato al museo di storia naturale di Milano.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Zolfo",
@@ -3059,6 +3059,7 @@
     "name": "Celestina",
     "main": "Celestina",
     "habit": "prismatico",
+    "mohs": "3-3.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -3069,7 +3070,6 @@
     "tier": 3,
     "description": "Cristalli piccoli brillanti",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Celestina",
@@ -3091,6 +3091,7 @@
     "name": "Datolite",
     "main": "Datolite",
     "habit": "prismatico",
+    "mohs": "5-5.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Reggio Emilia, Italia",
@@ -3101,7 +3102,6 @@
     "tier": 3,
     "description": "Cristalli opachi bianchi su matrice",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Datolite",
@@ -3125,6 +3125,7 @@
     "name": "Chalcopirite",
     "main": "Calcopirite",
     "habit": "massiccio",
+    "mohs": "3.5-4",
     "matrix": "",
     "from_who": "MSN",
     "from_where": "Dalnegorsk, Primorsky Krai, Russia",
@@ -3135,7 +3136,6 @@
     "tier": 3,
     "description": "Pietra nera con sfumature di chalcolopirite anche alterata al blu, comprato al museo di storia naturale di Milano.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcopirite",
@@ -3157,6 +3157,7 @@
     "name": "Geode di Ametista",
     "main": "Quarzo",
     "habit": "massiccio",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Tunisia",
@@ -3167,7 +3168,6 @@
     "tier": 1,
     "description": "Cristalli finti di ametista su matrice sabbiosa beige",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -3189,6 +3189,7 @@
     "name": "Geode di Calcite",
     "main": "Calcite",
     "habit": "geodico",
+    "mohs": "3",
     "matrix": "",
     "from_who": "MSN",
     "from_where": "Marrakesh-Safi, Marocco",
@@ -3199,7 +3200,6 @@
     "tier": 3,
     "description": "Cristalli ben definiti su matrice fragile, ho paura sia finta, comprato al museo di storia naturale di Milano.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -3221,6 +3221,7 @@
     "name": "Magnetite",
     "main": "Magnetite",
     "habit": "ottaedrico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Me, Papà",
     "from_where": "Sarezza, VdA, Italia",
@@ -3231,7 +3232,6 @@
     "tier": 4,
     "description": "Monocristalli di grandezza mini, piccola e media",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Magnetite",
@@ -3253,6 +3253,7 @@
     "name": "Mesolite",
     "main": "Mesolite",
     "habit": "aciculare",
+    "mohs": "5",
     "matrix": "",
     "from_who": "Fiera Minerali",
     "from_where": "Jalgaon, Maharastra, India",
@@ -3263,7 +3264,6 @@
     "tier": 2,
     "description": "Cristalli sfusi caduti dall’esemplare di Mesolite S2 B20.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Mesolite",
@@ -3285,6 +3285,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -3295,7 +3296,6 @@
     "tier": 1,
     "description": "Sezione Work In Progress, cristalli ancora da processare meglio.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -3317,6 +3317,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -3327,7 +3328,6 @@
     "tier": 1,
     "description": "Qualità D, cristalli di varie grandezze, infiltrazioni aurifere, WIP",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -3349,6 +3349,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -3359,7 +3360,6 @@
     "tier": 2,
     "description": "Qualità C, cristalli di varie grandezze, infiltrazioni aurifere, WIP",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -3381,6 +3381,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -3391,7 +3392,6 @@
     "tier": 3,
     "description": "Qualità B, cristalli di varie grandezze, principalmente opachi, colorito più giallastro, meno trasparenti ma non del tutto opachi, WIP",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -3413,6 +3413,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -3423,7 +3424,6 @@
     "tier": 4,
     "description": "Qualità A, cristalli di varie grandezze, include punte cristalline ma basi opache",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -3445,6 +3445,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -3455,7 +3456,6 @@
     "tier": 5,
     "description": "Qualità A+, cristalli di varie grandezze, il quarzo più ialino della collezione",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -3477,6 +3477,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -3487,7 +3488,6 @@
     "tier": 5,
     "description": "Qualità S, cristalli più grossi del normale, fuori dalla scala della qualità",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -3509,6 +3509,7 @@
     "name": "Quarzo Fumé",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -3519,7 +3520,6 @@
     "tier": 2,
     "description": "Punta grossa di quarzo fumé, superficie ruvida al tatto",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -3541,6 +3541,7 @@
     "name": "Ametista",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -3551,7 +3552,6 @@
     "tier": 2,
     "description": "Punta grossa di ametista, il viola si innebbia verso la base",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -3573,6 +3573,7 @@
     "name": "Rosa del Deserto",
     "main": "Gesso",
     "habit": "massiccio",
+    "mohs": "2",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "Djerba, Tunisia",
@@ -3583,7 +3584,6 @@
     "tier": 4,
     "description": "Molto Definita, molto articolata",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Gesso",
@@ -3605,6 +3605,7 @@
     "name": "Rosa del Deserto",
     "main": "Gesso",
     "habit": "massiccio",
+    "mohs": "2",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "Djerba, Tunisia",
@@ -3615,7 +3616,6 @@
     "tier": 2,
     "description": "Poco definita",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Gesso",
@@ -3638,6 +3638,7 @@
     "name": "Piropo",
     "main": "Piropo",
     "habit": "dodecaedrico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -3648,7 +3649,6 @@
     "tier": 3,
     "description": "Cristallo definito di granato grossularia, matrice marrone chiara",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Piropo",
@@ -3672,6 +3672,7 @@
     "name": "Legno Pietrificato",
     "main": "Legno Pietrificato",
     "habit": "",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Guido",
     "from_where": "Arizona, U.S.A.",
@@ -3682,7 +3683,6 @@
     "tier": 3,
     "description": "Legno pietrificato dal viaggio in America 2010, questo ha un colore grigio marrone/scuro, a tratti nero.",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -3698,6 +3698,7 @@
     "name": "Ossidiana",
     "main": "Ossidiana",
     "habit": "",
+    "mohs": "5-5.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -3708,7 +3709,6 @@
     "tier": 3,
     "description": "Ossidiana di lipari, non levigata quindi molto pungente e vetrosa, a sugli estremi anche trasparente",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -3725,6 +3725,7 @@
     "name": "Pirite, Quarzite",
     "main": "Pirite, Quarzite",
     "habit": "cubico",
+    "mohs": "6-6.5, 7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -3735,7 +3736,6 @@
     "tier": 3,
     "description": "Quarzite con piccolo cristallo di pirite ben formato ed ossidato",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Pirite",
@@ -3758,6 +3758,7 @@
     "name": "Ametista",
     "main": "Quarzo",
     "habit": "massiccio",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -3768,7 +3769,6 @@
     "tier": 1,
     "description": "Ametista levigata su alcuni lati e semitagliata al centro, mostrando la struttura di crescita del cristallo a livelli bianchi e viola",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -3790,6 +3790,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Islanda",
@@ -3800,7 +3801,6 @@
     "tier": 1,
     "description": "Incrostazione di cenere lavica attaccata sopra ad un flusso grigio solidificato, islanda settentrionale.",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -3818,6 +3818,7 @@
     "name": "Fluorite",
     "main": "Fluorite",
     "habit": "cubico",
+    "mohs": "4",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -3828,7 +3829,6 @@
     "tier": 3,
     "description": "Minerale rosa scuro, tendente al magenta, molto scura non è molto traslucente",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Fluorite",
@@ -3850,6 +3850,7 @@
     "name": "Agata",
     "main": "Quarzo",
     "habit": "botroidale",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -3860,7 +3861,6 @@
     "tier": 1,
     "description": "Scaglie di agata",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -3882,6 +3882,7 @@
     "name": "Sconosciuto",
     "main": "Sconosciuto",
     "habit": "",
+    "mohs": "",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -3892,7 +3893,6 @@
     "tier": 1,
     "description": "Pietra rossa, arancione e bianca a tratti in forma ovale-circolare",
     "wip": true,
-    "has_specific": false,
     "models": []
   },
   {
@@ -3910,6 +3910,7 @@
     "name": "Epidoto",
     "main": "Epidoto",
     "habit": "prismatico",
+    "mohs": "6",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Guide d'Ayas, VdA, Italia",
@@ -3920,7 +3921,6 @@
     "tier": 3,
     "description": "Cristalli verdi e semidefiniti su matrice verde/quarzite",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Epidoto",
@@ -3942,6 +3942,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -3952,7 +3953,6 @@
     "tier": 1,
     "description": "Sezione di cristallo opaco poco definita",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -3974,6 +3974,7 @@
     "name": "Pirite",
     "main": "Pirite",
     "habit": "massiccio",
+    "mohs": "6-6.5",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "Perù",
@@ -3984,7 +3985,6 @@
     "tier": 3,
     "description": "Costellazione di cristalli semiformati, non cubi definiti",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Pirite",
@@ -4006,6 +4006,7 @@
     "name": "Danburite",
     "main": "Danburite",
     "habit": "prismatico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Professore",
     "from_where": "St. Luis Potosi, Messico",
@@ -4016,7 +4017,6 @@
     "tier": 4,
     "description": "E' un borosilcato di calcio, il suo abito cristallino è quella del topazio (rombica), con durezza 7,2",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Danburite",
@@ -4038,6 +4038,7 @@
     "name": "Danburite",
     "main": "Danburite",
     "habit": "prismatico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Professore",
     "from_where": "St. Luis Potosi, Messico",
@@ -4048,7 +4049,6 @@
     "tier": 4,
     "description": "Cristallo chiaro sulla punta ma giallo alla base",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Danburite",
@@ -4070,6 +4070,7 @@
     "name": "Danburite",
     "main": "Danburite",
     "habit": "prismatico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Professore",
     "from_where": "St. Luis Potosi, Messico",
@@ -4080,7 +4081,6 @@
     "tier": 4,
     "description": "Tris di cristalli paralleli con base opaca e punta trasparente",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Danburite",
@@ -4102,6 +4102,7 @@
     "name": "Danburite",
     "main": "Danburite",
     "habit": "prismatico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Professore",
     "from_where": "St. Luis Potosi, Messico",
@@ -4112,7 +4113,6 @@
     "tier": 4,
     "description": "Coppia di cristalli che si intrecciano",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Danburite",
@@ -4134,6 +4134,7 @@
     "name": "Danburite",
     "main": "Danburite",
     "habit": "prismatico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Professore",
     "from_where": "St. Luis Potosi, Messico",
@@ -4144,7 +4145,6 @@
     "tier": 4,
     "description": "Monocristallo trasparente con struttura rombica",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Danburite",
@@ -4166,6 +4166,7 @@
     "name": "Sconosciuto",
     "main": "Sconosciuto",
     "habit": "",
+    "mohs": "",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -4176,7 +4177,6 @@
     "tier": 2,
     "description": "Cristallo sembra vetro rotto rosa, quasi come un'ossidiana ma rosa/bianca trasparente",
     "wip": true,
-    "has_specific": false,
     "models": []
   },
   {
@@ -4192,6 +4192,7 @@
     "name": "Epidoto",
     "main": "Epidoto",
     "habit": "prismatico",
+    "mohs": "6",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -4202,7 +4203,6 @@
     "tier": 2,
     "description": "Cristalli piccoli sopra matrice verde/grigia",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Epidoto",
@@ -4225,6 +4225,7 @@
     "name": "Dolomite",
     "main": "Dolomite",
     "habit": "romboedrico",
+    "mohs": "3.5-4",
     "matrix": "",
     "from_who": "BDP",
     "from_where": "Bou Azzer, Marocco",
@@ -4235,7 +4236,6 @@
     "tier": 4,
     "description": "Minerali rosa acceso su matrice beige rocciosa",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Dolomite",
@@ -4257,6 +4257,7 @@
     "name": "Dioptasio",
     "main": "Dioptasio",
     "habit": "prismatico",
+    "mohs": "5",
     "matrix": "",
     "from_who": "BDP",
     "from_where": "Karaganda Region, Kazakhstan",
@@ -4267,7 +4268,6 @@
     "tier": 5,
     "description": "Cristallo verde ben definito su matrice grigio chiaro accompagnata da calcite",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Dioptasio",
@@ -4289,6 +4289,7 @@
     "name": "Lapislazulo, Pirite",
     "main": "Lapislazzuli, Pirite",
     "habit": "massiccio, cubico",
+    "mohs": "5-5.5, 6-6.5",
     "matrix": "",
     "from_who": "BDP",
     "from_where": "Saar-e-Sang, Afghanistan",
@@ -4299,7 +4300,6 @@
     "tier": 4,
     "description": "Cristallo a natura esagonale blu intenso sopra quarzite infestata da pirite",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Lapislazzuli",
@@ -4326,6 +4326,7 @@
     "name": "Charoite",
     "main": "Charoite",
     "habit": "massiccio",
+    "mohs": "5-6",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Siberia, Russia",
@@ -4336,7 +4337,6 @@
     "tier": 4,
     "description": "Rettangolo di Charoite mostrando il tradizionale viola e motivi a van ghogh",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Charoite",
@@ -4358,6 +4358,7 @@
     "name": "Fluorite",
     "main": "Fluorite",
     "habit": "cubico",
+    "mohs": "4",
     "matrix": "",
     "from_who": "BDP",
     "from_where": "Tanfit, Marocco",
@@ -4368,7 +4369,6 @@
     "tier": 5,
     "description": "Cristalli di fluorite ben formati su una rosa senza matrice, color viola intenso e molto lucente sotto la luce",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Fluorite",
@@ -4390,6 +4390,7 @@
     "name": "Acquamarina",
     "main": "Berillo",
     "habit": "prismatico",
+    "mohs": "7.5-8",
     "matrix": "",
     "from_who": "BDP",
     "from_where": "Valle di Shigar, Pakistan",
@@ -4400,7 +4401,6 @@
     "tier": 5,
     "description": "Cristallo di acquamarina poco colorato ma fa il suo sporco lavoro, senza imperfezioni di grande livello",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Berillo",
@@ -4422,6 +4422,7 @@
     "name": "Covellite",
     "main": "Covellite",
     "habit": "tabulare",
+    "mohs": "1.5-2",
     "matrix": "",
     "from_who": "Zia Pia",
     "from_where": "Vulcano, Italia",
@@ -4432,7 +4433,6 @@
     "tier": 5,
     "description": "Cristalli azzurrissimi su matrice scura, presenza di un'altra rosa sotto",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Covellite",
@@ -4454,6 +4454,7 @@
     "name": "Vesuvianite",
     "main": "Vesuvianite",
     "habit": "prismatico",
+    "mohs": "6.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Bellecombe, VdA, Italia",
@@ -4464,7 +4465,6 @@
     "tier": 4,
     "description": "Cristalli di vesuvianite varietà verde scuro ben formati su una matrice verde simile epidoto",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -4486,6 +4486,7 @@
     "name": "Oro",
     "main": "Oro",
     "habit": "lamellare",
+    "mohs": "2.5-3",
     "matrix": "",
     "from_who": "Lolo",
     "from_where": "",
@@ -4496,7 +4497,6 @@
     "tier": 2,
     "description": "Boccetta d'oro non so da quanti grammi",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Oro",
@@ -4518,6 +4518,7 @@
     "name": "Oro",
     "main": "Oro",
     "habit": "lamellare",
+    "mohs": "2.5-3",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "Spagna",
@@ -4528,7 +4529,6 @@
     "tier": 4,
     "description": "Boccetta d'oro non so da quanti grammi",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Oro",
@@ -4550,6 +4550,7 @@
     "name": "Quarzo Rosa",
     "main": "Quarzo",
     "habit": "massiccio",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "Brasile",
@@ -4560,7 +4561,6 @@
     "tier": 1,
     "description": "Quarzo rosa molto infimo, da chiamare quarzite tra poco",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -4582,6 +4582,7 @@
     "name": "Ametista",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Guido",
     "from_where": "Brasile",
@@ -4592,7 +4593,6 @@
     "tier": 3,
     "description": "Cristalli ben definiti e colorati sopra matrice verde scura",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -4614,6 +4614,7 @@
     "name": "Occhio di Tigre",
     "main": "Quarzo",
     "habit": "fibroso",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "",
@@ -4624,7 +4625,6 @@
     "tier": 2,
     "description": "Semplice occhio di tigre, non molto definito",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -4646,6 +4646,7 @@
     "name": "Occhio di Tigre",
     "main": "Quarzo",
     "habit": "fibroso",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Guido",
     "from_where": "",
@@ -4656,7 +4657,6 @@
     "tier": 2,
     "description": "Il più bello della collezione credo",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -4678,6 +4678,7 @@
     "name": "Occhio di Tigre",
     "main": "Quarzo",
     "habit": "fibroso",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -4688,7 +4689,6 @@
     "tier": 2,
     "description": "Semplice rettangolo di occhio di tigre",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -4710,6 +4710,7 @@
     "name": "Occhio di Tigre",
     "main": "Quarzo",
     "habit": "fibroso",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Namibia",
@@ -4720,7 +4721,6 @@
     "tier": 2,
     "description": "Il più grosso ma meno carino secondo me",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -4742,6 +4742,7 @@
     "name": "Rosa del Deserto",
     "main": "Gesso",
     "habit": "massiccio",
+    "mohs": "2",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "Djerba, Tunisia",
@@ -4752,7 +4753,6 @@
     "tier": 3,
     "description": "Rosa ben definita, senza grosse imperfezioni e lastre molto larghe",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Gesso",
@@ -4776,6 +4776,7 @@
     "name": "Galena",
     "main": "Galena",
     "habit": "cubico",
+    "mohs": "2.5",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "Spagna",
@@ -4786,7 +4787,6 @@
     "tier": 3,
     "description": "Cristalli color metallo scuro, infatti deriva dal gruppo ferroso, sopra quarzite e alla base di tutto un'altra rosa di galena",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Galena",
@@ -4808,6 +4808,7 @@
     "name": "Agata",
     "main": "Quarzo",
     "habit": "botroidale",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "Brasile",
@@ -4818,7 +4819,6 @@
     "tier": 2,
     "description": "Agata blu scura levigata",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -4841,6 +4841,7 @@
     "name": "Fucsite",
     "main": "Muscovite",
     "habit": "massiccio",
+    "mohs": "2.5",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "Brasile",
@@ -4851,7 +4852,6 @@
     "tier": 2,
     "description": "Pietra riflettente dato dalla proprietà della fucsite",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Muscovite",
@@ -4874,6 +4874,7 @@
     "name": "Rodonite",
     "main": "Rodonite",
     "habit": "massiccio",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "Namibia",
@@ -4884,7 +4885,6 @@
     "tier": 2,
     "description": "Pietra levigata con colori rosa scuro, marrone scuro e a tratti anche grigia, molto pensante",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Rodonite",
@@ -4907,6 +4907,7 @@
     "name": "Celestina",
     "main": "Celestina",
     "habit": "prismatico",
+    "mohs": "3-3.5",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "Madagascar",
@@ -4917,7 +4918,6 @@
     "tier": 3,
     "description": "Cristalli chiari azzurri cielo su matrice grigia chiara",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Celestina",
@@ -4939,6 +4939,7 @@
     "name": "Pirite",
     "main": "Pirite",
     "habit": "cubico",
+    "mohs": "6-6.5",
     "matrix": "",
     "from_who": "Professore",
     "from_where": "Gavorrano, Italia",
@@ -4949,7 +4950,6 @@
     "tier": 4,
     "description": "Costellazione di piriti ben definite, non presenta matrice bensì si situa sopra una patina di pirite stessa",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Pirite",
@@ -4972,6 +4972,7 @@
     "name": "Fluorite",
     "main": "Fluorite",
     "habit": "cubico",
+    "mohs": "4",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "Argentina",
@@ -4982,7 +4983,6 @@
     "tier": 3,
     "description": "Cristallo di fluorite verdastro chiara, molto lucente sottoluce",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Fluorite",
@@ -5004,6 +5004,7 @@
     "name": "Diaspro Rosso",
     "main": "Quarzo",
     "habit": "massiccio",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "Brasile",
@@ -5014,7 +5015,6 @@
     "tier": 1,
     "description": "Pietra levigata con colori rossi, arancione scuro e linee scure color nero o grigio scuro",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -5036,6 +5036,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "romboedrico",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Edicola",
     "from_where": "Messico",
@@ -5046,7 +5047,6 @@
     "tier": 3,
     "description": "Cristallo definito di calcite, rinominato spato d'Islanda e dona all'occhio un effetto strano",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -5068,6 +5068,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "romboedrico",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Alessandra Maspero",
     "from_where": "Namibia",
@@ -5078,7 +5079,6 @@
     "tier": 3,
     "description": "Singolo cristallo definito, struttura rettangolare accompagnato da altre formazioni di cristalli",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -5100,6 +5100,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "romboedrico",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -5110,7 +5111,6 @@
     "tier": 2,
     "description": "Cristalli singoli di calcite",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -5132,6 +5132,7 @@
     "name": "Smithsonite",
     "main": "Smithsonite",
     "habit": "botroidale",
+    "mohs": "4-4.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Sardegna, Italia",
@@ -5142,7 +5143,6 @@
     "tier": 3,
     "description": "Rose di smithsonite gialla e sotto la superficie tratti grigi; le infiltrazioni di ferro le donano il colore giallo.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Smithsonite",
@@ -5164,6 +5164,7 @@
     "name": "Malachite",
     "main": "Malachite",
     "habit": "massiccio",
+    "mohs": "3.5-4",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -5174,7 +5175,6 @@
     "tier": 4,
     "description": "Taglio di malachite bubbonica",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Malachite",
@@ -5196,6 +5196,7 @@
     "name": "Malachite",
     "main": "Malachite",
     "habit": "massiccio",
+    "mohs": "3.5-4",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Congo",
@@ -5206,7 +5207,6 @@
     "tier": 3,
     "description": "Pezzo grezzo e ruvido su certi punti, e cristalli evidenti ma minuscuni su un lato",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Malachite",
@@ -5228,6 +5228,7 @@
     "name": "Malachite",
     "main": "Malachite",
     "habit": "massiccio",
+    "mohs": "3.5-4",
     "matrix": "",
     "from_who": "Professore",
     "from_where": "Africa",
@@ -5238,7 +5239,6 @@
     "tier": 3,
     "description": "Taglio di malachite mostrando le sezioni di un pezzo di bubbonica",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Malachite",
@@ -5260,6 +5260,7 @@
     "name": "Malachite",
     "main": "Malachite",
     "habit": "massiccio",
+    "mohs": "3.5-4",
     "matrix": "",
     "from_who": "Zia Titta",
     "from_where": "Kolwezi, Congo",
@@ -5270,7 +5271,6 @@
     "tier": 3,
     "description": "Minerale grezzo, ruvido; comprato al museo di storia naturale a Kolwezi.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Malachite",
@@ -5294,6 +5294,7 @@
     "name": "Cianite",
     "main": "Cianite",
     "habit": "tabulare",
+    "mohs": "5.5-7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Alpi Svizzere, Switzerland",
@@ -5304,7 +5305,6 @@
     "tier": 4,
     "description": "Cristalli definiti di cianite su quarzite",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Cianite",
@@ -5328,6 +5328,7 @@
     "name": "Apofillite",
     "main": "Apofillite",
     "habit": "prismatico",
+    "mohs": "4.5-5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "India",
@@ -5338,7 +5339,6 @@
     "tier": 3,
     "description": "Cristalli molto chiari di apofillite su matrice di basalto",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Apofillite",
@@ -5360,6 +5360,7 @@
     "name": "Rodocrosite",
     "main": "Rodocrosite",
     "habit": "massiccio",
+    "mohs": "3.5-4",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Argentina",
@@ -5370,7 +5371,6 @@
     "tier": 3,
     "description": "Minerale rosa brillante bianco chiaro, tagliato su un lato",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Rodocrosite",
@@ -5394,6 +5394,7 @@
     "name": "Elbaite",
     "main": "Elbaite",
     "habit": "prismatico",
+    "mohs": "7.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Brasile",
@@ -5404,7 +5405,6 @@
     "tier": 4,
     "description": "Cristalli di tormalina verde chiari su base di quarzite, varietà verdilite.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Elbaite",
@@ -5426,6 +5426,7 @@
     "name": "Scorl",
     "main": "Scorl",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "MSN",
     "from_where": "Minas Gerais, Brasile",
@@ -5436,7 +5437,6 @@
     "tier": 2,
     "description": "Tormalina nera Scorl, non ha lucentezza, comprato al museo di storia naturale di Milano.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Scorl",
@@ -5458,6 +5458,7 @@
     "name": "Elbaite",
     "main": "Elbaite",
     "habit": "prismatico",
+    "mohs": "7.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -5468,7 +5469,6 @@
     "tier": 3,
     "description": "Tormalina verde scura, lucente quando messa controluce, varietà verdilite.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Elbaite",
@@ -5490,6 +5490,7 @@
     "name": "Elbaite",
     "main": "Elbaite",
     "habit": "prismatico",
+    "mohs": "7.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -5500,7 +5501,6 @@
     "tier": 3,
     "description": "Tormalina blu, esponendo un forte colore blu quando messa controluce, varietà indicolite.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Elbaite",
@@ -5523,6 +5523,7 @@
     "name": "Elbaite",
     "main": "Elbaite",
     "habit": "prismatico",
+    "mohs": "7.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Brasile",
@@ -5533,7 +5534,6 @@
     "tier": 3,
     "description": "Tormalina nobile, con effetto anguria quando messa controluce (Watermelon Tourmaline).",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Elbaite",
@@ -5556,6 +5556,7 @@
     "name": "Ossidiana",
     "main": "Ossidiana",
     "habit": "",
+    "mohs": "5-5.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -5566,7 +5567,6 @@
     "tier": 2,
     "description": "Ossidiana varietà fiocco di neve, molte infiltrazioni di ceneri",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -5582,6 +5582,7 @@
     "name": "Crocoite",
     "main": "Crocoite",
     "habit": "aciculare",
+    "mohs": "2.5-3",
     "matrix": "",
     "from_who": "Guido e Lolo",
     "from_where": "",
@@ -5592,7 +5593,6 @@
     "tier": 5,
     "description": "Cristalli rossi fuoco intensi, sottili ma lunghi su una matrice rocciosa gialla scura e marrone",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Crocoite",
@@ -5614,6 +5614,7 @@
     "name": "Vesuvianite",
     "main": "Vesuvianite",
     "habit": "prismatico",
+    "mohs": "6.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Valle d’Aosta, Italia",
@@ -5624,7 +5625,6 @@
     "tier": 4,
     "description": "Vasuvianite Verde, cristallo definito",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -5646,6 +5646,7 @@
     "name": "Spodumene",
     "main": "Spodumene",
     "habit": "prismatico",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Professore",
     "from_where": "Brasile",
@@ -5656,7 +5657,6 @@
     "tier": 4,
     "description": "Varietà Kunzite, buon colore rosa riprodotto alla luce, è silicato di alluminio e litio",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Spodumene",
@@ -5678,6 +5678,7 @@
     "name": "Spodumene",
     "main": "Spodumene",
     "habit": "prismatico",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -5688,7 +5689,6 @@
     "tier": 4,
     "description": "Varietà Kunzite, Cristallo Rosa più tendente al viola",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Spodumene",
@@ -5711,6 +5711,7 @@
     "name": "Labradorite",
     "main": "Labradorite",
     "habit": "massiccio",
+    "mohs": "6-6.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Madagascar",
@@ -5721,7 +5722,6 @@
     "tier": 4,
     "description": "Simile proprietà all'occhio di tigre, visibili le lastre",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Labradorite",
@@ -5743,6 +5743,7 @@
     "name": "Morganite",
     "main": "Berillo",
     "habit": "massiccio",
+    "mohs": "7.5-8",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -5753,7 +5754,6 @@
     "tier": 3,
     "description": "Berillo varietà morganite rosa, lucido e trasparente alla luce",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Berillo",
@@ -5775,6 +5775,7 @@
     "name": "Actinolite",
     "main": "Actinolite",
     "habit": "massiccio",
+    "mohs": "5-6",
     "matrix": "",
     "from_who": "Professore",
     "from_where": "Col D'Olen, 2800mt, Italia",
@@ -5785,7 +5786,6 @@
     "tier": 2,
     "description": "Minerale color azzurro-verde",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Actinolite",
@@ -5807,6 +5807,7 @@
     "name": "Topazio",
     "main": "Topazio",
     "habit": "prismatico",
+    "mohs": "8",
     "matrix": "",
     "from_who": "Professore",
     "from_where": "Ouro Preto, Brasile",
@@ -5817,7 +5818,6 @@
     "tier": 4,
     "description": "Cristallo rombico, fluoro silicato basico d'alluminio",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Topazio",
@@ -5839,6 +5839,7 @@
     "name": "Topazio",
     "main": "Topazio",
     "habit": "prismatico",
+    "mohs": "8",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -5849,7 +5850,6 @@
     "tier": 4,
     "description": "Cristallo unico, trasparente",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Topazio",
@@ -5871,6 +5871,7 @@
     "name": "Apofillite",
     "main": "Apofillite",
     "habit": "massiccio",
+    "mohs": "4.5-5",
     "matrix": "",
     "from_who": "Professore",
     "from_where": "Poona, Bombai, India",
@@ -5881,7 +5882,6 @@
     "tier": 2,
     "description": "Cristalli arancioni e bianchi tetragonali pseudocubici",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Apofillite",
@@ -5905,6 +5905,7 @@
     "name": "Sconosciuto",
     "main": "Sconosciuto",
     "habit": "",
+    "mohs": "",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -5915,7 +5916,6 @@
     "tier": 2,
     "description": "Cristalli visibili rosa, su minerale rosa, con anche tratti esposti di cristallini bianchi non definiti ma brillanti",
     "wip": true,
-    "has_specific": false,
     "models": []
   },
   {
@@ -5931,6 +5931,7 @@
     "name": "Datolite",
     "main": "Datolite",
     "habit": "prismatico",
+    "mohs": "5-5.5",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Appennino Modenese, Italia",
@@ -5941,7 +5942,6 @@
     "tier": 3,
     "description": "Cristalli opachi bianchi",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Datolite",
@@ -5963,6 +5963,7 @@
     "name": "Adularia",
     "main": "Ortoclasio",
     "habit": "prismatico",
+    "mohs": "6",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "India",
@@ -5973,7 +5974,6 @@
     "tier": 2,
     "description": "Pietra di luna, trasparente alla luce ma allo stesso tempo molto opaca, al giusto angolo si vedono colori petrolei",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Ortoclasio",
@@ -5996,6 +5996,7 @@
     "name": "Rodonite",
     "main": "Rodonite",
     "habit": "massiccio",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Professore",
     "from_where": "Vallone d'Otro, Alagna, Italia",
@@ -6006,7 +6007,6 @@
     "tier": 4,
     "description": "Rodonite è silicato di manganese con calcio, da notare la crosta nera esterna di ossido di manganese.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Rodonite",
@@ -6029,6 +6029,7 @@
     "name": "Magnetite",
     "main": "Magnetite",
     "habit": "ottaedrico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Sarezza, VdA, Italia",
@@ -6039,7 +6040,6 @@
     "tier": 2,
     "description": "Cristalli di magnetite su matrice marrone e grigia, erano esposti ad erosione quindi molto rotti e ancora fragili",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Magnetite",
@@ -6063,6 +6063,7 @@
     "name": "Magnetite",
     "main": "Magnetite",
     "habit": "ottaedrico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Sarezza, VdA, Italia",
@@ -6073,7 +6074,6 @@
     "tier": 2,
     "description": "Cristalli di magnetite su matrice marrone e grigia, un paio di cristalli ben definiti son presenti ma a causa dell'erosione sono pochi e ancora fragili",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Magnetite",
@@ -6097,6 +6097,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "romboedrico",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -6107,7 +6108,6 @@
     "tier": 3,
     "description": "Cristalli di calcite poco definiti ma presenti in grande quantità, appoggiati su in parte tremolite e matrice verde come epidoto",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -6130,6 +6130,7 @@
     "name": "Epidoto",
     "main": "Epidoto",
     "habit": "prismatico",
+    "mohs": "6",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -6140,7 +6141,6 @@
     "tier": 4,
     "description": "Cristalli ben definiti e lucenti di epidoto raggruppati da un lato, su matrice verde/grigio chiara con presente anche mica dall'lato opposto",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Epidoto",
@@ -6163,6 +6163,7 @@
     "name": "Hedenbergite",
     "main": "Hedenbergite",
     "habit": "prismatico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Colle Bettaforca, VdA, Italia",
@@ -6173,7 +6174,6 @@
     "tier": 3,
     "description": "Cristalli neri, lunghi e corti, struttura cristallinea credo esagonale ma da meglio esaminare, cristalli appoggiati sulla matrice nera/grigio scura e a tratti verde come se fosse epidoto",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Hedenbergite",
@@ -6196,6 +6196,7 @@
     "name": "Hedenbergite",
     "main": "Hedenbergite",
     "habit": "prismatico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Colle Bettaforca, VdA, Italia",
@@ -6206,7 +6207,6 @@
     "tier": 3,
     "description": "Cristalli neri, lunghi e corti, struttura cristallinea credo esagonale ma da meglio esaminare, cristalli appoggiati sulla matrice nera/grigio scura e a tratti verde come se fosse epidoto",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Hedenbergite",
@@ -6229,6 +6229,7 @@
     "name": "Hedenbergite",
     "main": "Hedenbergite",
     "habit": "prismatico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Colle Bettaforca, VdA, Italia",
@@ -6239,7 +6240,6 @@
     "tier": 3,
     "description": "Cristalli neri, lunghi e corti, struttura cristallinea credo esagonale ma da meglio esaminare, cristalli appoggiati sulla matrice nera/grigio scura e a tratti verde come se fosse epidoto",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Hedenbergite",
@@ -6262,6 +6262,7 @@
     "name": "Hedenbergite",
     "main": "Hedenbergite",
     "habit": "prismatico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Colle Bettaforca, VdA, Italia",
@@ -6272,7 +6273,6 @@
     "tier": 3,
     "description": "Cristalli neri, lunghi e corti, struttura cristallinea credo esagonale ma da meglio esaminare, cristalli appoggiati sulla matrice nera/grigio scura e a tratti verde come se fosse epidoto",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Hedenbergite",
@@ -6295,6 +6295,7 @@
     "name": "Hedenbergite",
     "main": "Hedenbergite",
     "habit": "prismatico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Colle Bettaforca, VdA, Italia",
@@ -6305,7 +6306,6 @@
     "tier": 3,
     "description": "Cristalli neri, lunghi e corti, struttura cristallinea credo esagonale ma da meglio esaminare, cristalli appoggiati sulla matrice nera/grigio scura e a tratti verde come se fosse epidoto",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Hedenbergite",
@@ -6327,6 +6327,7 @@
     "name": "Magnetite",
     "main": "Magnetite",
     "habit": "ottaedrico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Sarezza, VdA, Italia",
@@ -6337,7 +6338,6 @@
     "tier": 3,
     "description": "Roccia compatta di colore grigio e marrone a tratti, con varie istanze di magnetite presenti su ogni lato, cristalli visibili e alcuni anche definiti",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Magnetite",
@@ -6359,6 +6359,7 @@
     "name": "Magnetite",
     "main": "Magnetite",
     "habit": "ottaedrico",
+    "mohs": "5.5-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Sarezza, VdA, Italia",
@@ -6369,7 +6370,6 @@
     "tier": 4,
     "description": "Matrice lunga di colore grigio e poco marrone, cristalli di magnetite presenti maggiormente su uno dei lati e alcuni cristalli sono ben definiti, purtroppo molti di essi son saltati, lasciando buchi quadrati",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Magnetite",
@@ -6391,6 +6391,7 @@
     "name": "Vesuvianite",
     "main": "Vesuvianite",
     "habit": "prismatico",
+    "mohs": "6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -6401,7 +6402,6 @@
     "tier": 1,
     "description": "Cristalli di vesuvianite varietà verde, ben lucenti ma poco definiti, su matrice grigio/verde",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -6423,6 +6423,7 @@
     "name": "Vesuvianite",
     "main": "Vesuvianite",
     "habit": "prismatico",
+    "mohs": "6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -6433,7 +6434,6 @@
     "tier": 1,
     "description": "Cristalli abbastanza definiti di vesuvianite verde, attenzione all'erosione sui bordi",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -6456,6 +6456,7 @@
     "name": "Mesolite, Stilbite",
     "main": "Mesolite, Stilbite",
     "habit": "aciculare, tabulare",
+    "mohs": "5, 3.5-4",
     "matrix": "",
     "from_who": "Fiera Minerali",
     "from_where": "Jalgaon, Maharastra, India",
@@ -6466,7 +6467,6 @@
     "tier": 5,
     "description": "Mesolite bianca chiara a forma di sfera sopra matrice di stilbite rosa/arancione.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Mesolite",
@@ -6493,6 +6493,7 @@
     "name": "Vesuvianite",
     "main": "Vesuvianite",
     "habit": "prismatico",
+    "mohs": "6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -6503,7 +6504,6 @@
     "tier": 4,
     "description": "Cristalli di vesuvianite rossi scuri / neri, ce ne sono due piccoli e ben definiti e accanto un grande cristallo tristemente spaccato, la matrice è molto grossa sarebbe da tagliare, WIP",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -6525,6 +6525,7 @@
     "name": "Ossido di Ferro",
     "main": "Ossido di Ferro",
     "habit": "",
+    "mohs": "5-6",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Sarezza, VdA, Italia",
@@ -6535,7 +6536,6 @@
     "tier": 3,
     "description": "Rose ferrose su parete scura, aggiunta di di muschi verdi sulla stessa superficie",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -6551,6 +6551,7 @@
     "name": "Roccia Calcare",
     "main": "Roccia Calcare",
     "habit": "",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Porto Roxa, Zante, Grecia",
@@ -6561,7 +6562,6 @@
     "tier": 1,
     "description": "Roccia calcare per ricordarmi della grecia",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -6578,6 +6578,7 @@
     "name": "Piropo",
     "main": "Piropo",
     "habit": "dodecaedrico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -6588,7 +6589,6 @@
     "tier": 4,
     "description": "Cristalli piccoli solo su una singola parete, su matrice marrone chiara, presenza di cristalli neri definiti ma sconosciuti",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Piropo",
@@ -6611,6 +6611,7 @@
     "name": "Piropo",
     "main": "Piropo",
     "habit": "dodecaedrico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -6621,7 +6622,6 @@
     "tier": 3,
     "description": "Cristalli di piccolo calibro su matrice marrone chiara e a tratti grigia, presenza di cristalli sembra vesuvianite rossa e altri cristalli neri sconosciuti",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Piropo",
@@ -6643,6 +6643,7 @@
     "name": "Vesuvianite",
     "main": "Vesuvianite",
     "habit": "prismatico",
+    "mohs": "6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -6653,7 +6654,6 @@
     "tier": 4,
     "description": "Cristalli verdi anche ben definiti, di vesuvianite varietà verde anche se penso sia tendende anche al rosso, quindi una via di mezzo, su una matrice grigia",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -6677,6 +6677,7 @@
     "name": "Pirite",
     "main": "Pirite",
     "habit": "massiccio",
+    "mohs": "6-6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -6687,7 +6688,6 @@
     "tier": 2,
     "description": "Cristalli di pirite poco formati ma ben lucenti, su matrice grigia/verde e minerale marrone sconosciuto",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Pirite",
@@ -6711,6 +6711,7 @@
     "name": "Epidoto, Sconosciuto",
     "main": "Epidoto, Sconosciuto",
     "habit": "prismatico",
+    "mohs": "6, ?",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -6721,7 +6722,6 @@
     "tier": 4,
     "description": "Molti cristalli di epidoto fissati su una matrice fragile verde/grigia chiara, non sono cristalli trasparenti perché esposti ad erosione per chissà quanto tempo.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Epidoto",
@@ -6744,6 +6744,7 @@
     "name": "Epidoto",
     "main": "Epidoto",
     "habit": "prismatico",
+    "mohs": "6",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -6754,7 +6755,6 @@
     "tier": 3,
     "description": "Numerosi cristalli che patinano un lato, un paio di questi cristalli sono più definiti e lucenti rispetto ad altri, su matrice verde",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Epidoto",
@@ -6778,6 +6778,7 @@
     "name": "Sconosciuto",
     "main": "Sconosciuto",
     "habit": "",
+    "mohs": "",
     "matrix": "",
     "from_who": "Sara Rescalli",
     "from_where": "",
@@ -6788,7 +6789,6 @@
     "tier": 3,
     "description": "Cristalli neri lunghi, incastonati nella matrice grigia, struttura rombica, opachi",
     "wip": true,
-    "has_specific": false,
     "models": []
   },
   {
@@ -6805,6 +6805,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "romboedrico",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -6815,7 +6816,6 @@
     "tier": 4,
     "description": "Cristalli di calcite ben formati su matrice scistosa (Pz. 2).",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -6838,6 +6838,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "romboedrico",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -6848,7 +6849,6 @@
     "tier": 4,
     "description": "Cristalli ben formati su matrice grigia, marrone scistosa (Pz. 3).",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -6871,6 +6871,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "romboedrico",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -6881,7 +6882,6 @@
     "tier": 1,
     "description": "Due cristalli opachi parte del pezzo grosso di calcite (Pz. 4, 5).",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -6903,6 +6903,7 @@
     "name": "Pietra",
     "main": "Pietra",
     "habit": "",
+    "mohs": "",
     "matrix": "",
     "from_who": "Papà",
     "from_where": "Islanda",
@@ -6913,7 +6914,6 @@
     "tier": 1,
     "description": "Pietra senza evidenti faccie cristalline, presa da una spiaggia",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -6929,6 +6929,7 @@
     "name": "Pietra",
     "main": "Pietra",
     "habit": "",
+    "mohs": "",
     "matrix": "",
     "from_who": "Papà",
     "from_where": "Islanda",
@@ -6939,7 +6940,6 @@
     "tier": 3,
     "description": "Pietra articolata con pietre di colore grigio scure annesse, presenza di muschio verde",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -6955,6 +6955,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Papà",
     "from_where": "Islanda",
@@ -6965,7 +6966,6 @@
     "tier": 1,
     "description": "Pietra vulcanica grance, presenza di sabbia marrone chiara",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -6981,6 +6981,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Papà",
     "from_where": "Islanda",
@@ -6991,7 +6992,6 @@
     "tier": 1,
     "description": "Pietra grigio scura, presenza di muschio verde",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -7007,6 +7007,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Papà",
     "from_where": "Islanda",
@@ -7017,7 +7018,6 @@
     "tier": 1,
     "description": "Pietra grigia, con un pò di muschio verde",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -7033,6 +7033,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Papà",
     "from_where": "Islanda",
@@ -7043,7 +7044,6 @@
     "tier": 1,
     "description": "Pietra vulcanica rossa, molto leggera",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -7059,6 +7059,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Papà",
     "from_where": "Islanda",
@@ -7069,7 +7070,6 @@
     "tier": 1,
     "description": "Pietra vulcanica rossa, molto leggera",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -7085,6 +7085,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Papà",
     "from_where": "Islanda",
@@ -7095,7 +7096,6 @@
     "tier": 1,
     "description": "Matrice verde con annesse delle pietre di piccolo calibro grigie scure",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -7111,6 +7111,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Papà",
     "from_where": "Islanda",
@@ -7121,7 +7122,6 @@
     "tier": 1,
     "description": "Pietra ovale, grigia",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -7137,6 +7137,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Papà",
     "from_where": "Islanda",
@@ -7147,7 +7148,6 @@
     "tier": 1,
     "description": "Pietra grigia e ruvida",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -7163,6 +7163,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "Papà",
     "from_where": "Islanda",
@@ -7173,7 +7174,6 @@
     "tier": 1,
     "description": "Pietra grigia",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -7189,6 +7189,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "",
     "from_where": "",
@@ -7199,7 +7200,6 @@
     "tier": 1,
     "description": "Pietra vulcanica grigia scura",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -7215,6 +7215,7 @@
     "name": "Pietra Lavica",
     "main": "Pietra Lavica",
     "habit": "",
+    "mohs": "5-6.5",
     "matrix": "",
     "from_who": "",
     "from_where": "",
@@ -7225,7 +7226,6 @@
     "tier": 1,
     "description": "Pietra vulcanica grigia scura",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -7242,6 +7242,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, Italia",
@@ -7252,7 +7253,6 @@
     "tier": 5,
     "description": "Minerali rosa acceso su matrice beige rocciosa",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -7275,6 +7275,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, Italia",
@@ -7285,7 +7286,6 @@
     "tier": 5,
     "description": "Cristalli interrati ancora da pulire bene",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -7307,6 +7307,7 @@
     "name": "Barite",
     "main": "Barite",
     "habit": "tabulare",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Fiera Minerali",
     "from_where": "Civitella Paganico, Grosseto, Toscana, Italia",
@@ -7317,7 +7318,6 @@
     "tier": 3,
     "description": "Sfogliettature di barite chiara su matrice grigia scura.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Barite",
@@ -7339,6 +7339,7 @@
     "name": "Argilla",
     "main": "Argilla",
     "habit": "",
+    "mohs": "1-2.5",
     "matrix": "",
     "from_who": "Fiera Minerali",
     "from_where": "Toscana, Italia",
@@ -7349,7 +7350,6 @@
     "tier": 3,
     "description": "Non identificabile ulteriormente, cristalli grigi.",
     "wip": true,
-    "has_specific": false,
     "models": []
   },
   {
@@ -7365,6 +7365,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -7375,7 +7376,6 @@
     "tier": 3,
     "description": "Monocristallo chiaro ialino su matrice grigia bianca.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -7399,6 +7399,7 @@
     "name": "Cavansite",
     "main": "Cavansite",
     "habit": "prismatico",
+    "mohs": "3-4",
     "matrix": "",
     "from_who": "Fiera Minerali",
     "from_where": "India",
@@ -7409,7 +7410,6 @@
     "tier": 4,
     "description": "Cristalli blu sopra matrice chiara calcite/quarzo.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Cavansite",
@@ -7431,6 +7431,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -7441,7 +7442,6 @@
     "tier": 2,
     "description": "Cristalli chiari su matrice non formati",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -7463,6 +7463,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Bechaz, VdA, Italia",
@@ -7473,7 +7474,6 @@
     "tier": 2,
     "description": "Cristalli ialini intersecati nel quarzo massivo.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -7495,6 +7495,7 @@
     "name": "Vesuvianite",
     "main": "Vesuvianite",
     "habit": "prismatico",
+    "mohs": "6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, Italia",
@@ -7505,7 +7506,6 @@
     "tier": 3,
     "description": "Cristallo chiaro brillante trovato nella pietraia sciolto, colorito marron scuro.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -7529,6 +7529,7 @@
     "name": "Galena",
     "main": "Galena",
     "habit": "massiccio",
+    "mohs": "2.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, Italia",
@@ -7539,7 +7540,6 @@
     "tier": 3,
     "description": "Vena di galena, forte magnetismo sull’esemplare.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Galena",
@@ -7563,6 +7563,7 @@
     "name": "Vesuvianite, Calcite",
     "main": "Vesuvianite, Calcite",
     "habit": "prismatico, romboedrico",
+    "mohs": "6.5, 3",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, Italia",
@@ -7573,7 +7574,6 @@
     "tier": 3,
     "description": "Tratti di vesuvianite nera e tratti di insenature di calcite attorno l’esemplare.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -7600,6 +7600,7 @@
     "name": "Vesuvianite",
     "main": "Vesuvianite",
     "habit": "prismatico",
+    "mohs": "6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, Italia",
@@ -7610,7 +7611,6 @@
     "tier": 3,
     "description": "Cristalli lunghi massivi non totalmente formati, lungo la matrice non sporgono.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -7633,6 +7633,7 @@
     "name": "Piropo, Muscovite",
     "main": "Piropo, Muscovite",
     "habit": "dodecaedrico, lamellare",
+    "mohs": "7-7.5, 2.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, Italia",
@@ -7643,7 +7644,6 @@
     "tier": 2,
     "description": "Cristalli rossi fuoco di granato attorno a muscovite grigia.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Piropo",
@@ -7671,6 +7671,7 @@
     "name": "Spessartina, Muscovite",
     "main": "Spessartina, Muscovite",
     "habit": "dodecaedrico, lamellare",
+    "mohs": "6.5-7.5, 2.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, Italia",
@@ -7681,7 +7682,6 @@
     "tier": 3,
     "description": "Cristalli arancioni di granato attorno a muscovite grigia.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Spessartina",
@@ -7709,6 +7709,7 @@
     "name": "Muscovite, Piropo",
     "main": "Muscovite, Piropo",
     "habit": "lamellare, dodecaedrico",
+    "mohs": "2.5, 7-7.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, Italia",
@@ -7719,7 +7720,6 @@
     "tier": 2,
     "description": "Cristalli di muscovite ben formati e cristalli non formati di granato attorno.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Muscovite",
@@ -7747,6 +7747,7 @@
     "name": "Forsterite",
     "main": "Forsterite",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, Italia",
@@ -7757,7 +7758,6 @@
     "tier": 2,
     "description": "Cristalli verde chiaro/gialli di olivina su matrice beige.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Forsterite",
@@ -7780,6 +7780,7 @@
     "name": "Orneblenda",
     "main": "Orneblenda",
     "habit": "prismatico",
+    "mohs": "5-6",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, Italia",
@@ -7790,7 +7791,6 @@
     "tier": 4,
     "description": "Cristalli lunghi neri ben formati su matrice soffice al tatto.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Orneblenda",
@@ -7813,6 +7813,7 @@
     "name": "Orneblenda",
     "main": "Orneblenda",
     "habit": "prismatico",
+    "mohs": "5-6",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, Italia",
@@ -7823,7 +7824,6 @@
     "tier": 4,
     "description": "Cristalli lunghi neri ben formati su matrice soffice al tatto.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Orneblenda",
@@ -7846,6 +7846,7 @@
     "name": "Orneblenda",
     "main": "Orneblenda",
     "habit": "prismatico",
+    "mohs": "5-6",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, Italia",
@@ -7856,7 +7857,6 @@
     "tier": 3,
     "description": "Cristalli lunghi neri ben formati su matrice soffice al tatto.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Orneblenda",
@@ -7879,6 +7879,7 @@
     "name": "Orneblenda",
     "main": "Orneblenda",
     "habit": "prismatico",
+    "mohs": "5-6",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, Italia",
@@ -7889,7 +7890,6 @@
     "tier": 3,
     "description": "Cristalli lunghi neri su pietra grigia.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Orneblenda",
@@ -7913,6 +7913,7 @@
     "name": "Piropo",
     "main": "Piropo",
     "habit": "dodecaedrico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, Italia",
@@ -7923,7 +7924,6 @@
     "tier": 3,
     "description": "Cristalli di piropo rossi intenso non ben formati.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Piropo",
@@ -7946,6 +7946,7 @@
     "name": "Geode di Agata",
     "main": "Quarzo",
     "habit": "geodico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "",
@@ -7956,7 +7957,6 @@
     "tier": 1,
     "description": "Geode di agata colorato di blu artificialmente",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -7979,6 +7979,7 @@
     "name": "Geode di Agata",
     "main": "Quarzo",
     "habit": "geodico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "",
@@ -7989,7 +7990,6 @@
     "tier": 1,
     "description": "Geode di agata colorato di viola artificialmente",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -8011,6 +8011,7 @@
     "name": "Agata",
     "main": "Quarzo",
     "habit": "botroidale",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Zia Myriam",
     "from_where": "Egitto",
@@ -8021,7 +8022,6 @@
     "tier": 1,
     "description": "Sezioni di agate incollate levigate a forma di piramide",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -8043,6 +8043,7 @@
     "name": "Vesuvianite",
     "main": "Vesuvianite",
     "habit": "prismatico",
+    "mohs": "6.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, Italia",
@@ -8053,7 +8054,6 @@
     "tier": 2,
     "description": "Cristalli sfusi di vesuvianite raccolti al lago blu durante lo spaccamento di una vena.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Vesuvianite",
@@ -8075,6 +8075,7 @@
     "name": "Selenite",
     "main": "Gesso",
     "habit": "massiccio",
+    "mohs": "2",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "Brasile",
@@ -8085,7 +8086,6 @@
     "tier": 2,
     "description": "Sfera di selenite, opaca e lucente a tratti.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Gesso",
@@ -8109,6 +8109,7 @@
     "name": "Apofillite, Prenhite, Stilbite",
     "main": "Apofillite, Prehnite, Stilbite",
     "habit": "prismatico, botroidale, tabulare",
+    "mohs": "4.5-5, 6-6.5, 3.5-4",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "India",
@@ -8119,7 +8120,6 @@
     "tier": 5,
     "description": "Cristallo di stilbite rosa ben definito, appoggiato sopra cristalli di prehnite (piccola e ruvida) e su cristalli cubici di apofillite bianca.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Apofillite",
@@ -8152,6 +8152,7 @@
     "name": "Ematite",
     "main": "Ematite",
     "habit": "tabulare",
+    "mohs": "5-6",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "Isola d'Elba, Italia",
@@ -8162,7 +8163,6 @@
     "tier": 4,
     "description": "Ematite ricoperta da cristalli e formazioni cristallinee ferrose, molto pesante al tatto.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Ematite",
@@ -8185,6 +8185,7 @@
     "name": "Piropo",
     "main": "Piropo",
     "habit": "dodecaedrico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Guido",
     "from_where": "",
@@ -8195,7 +8196,6 @@
     "tier": 4,
     "description": "Cristalli ben definiti di granato grossularia su matrice marron/grigia accompagnata da formazione di cristalli grigi.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Piropo",
@@ -8218,6 +8218,7 @@
     "name": "Almandino",
     "main": "Almandino",
     "habit": "dodecaedrico",
+    "mohs": "7-7.5",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "Bolzano, Italia",
@@ -8228,7 +8229,6 @@
     "tier": 4,
     "description": "Monocristallo di granato almandino opaco, su pietra micosa e scistosa.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Almandino",
@@ -8250,6 +8250,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "romboedrico",
+    "mohs": "3",
     "matrix": "",
     "from_who": "BDP, Zia Myriam",
     "from_where": "Hunan, Cina",
@@ -8260,7 +8261,6 @@
     "tier": 4,
     "description": "Monocristallo di calcite, effetto all'occhio.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -8284,6 +8284,7 @@
     "name": "Rosasite, Malachite, Selenite, Dolomite",
     "main": "Rosasite, Malachite, Gesso, Dolomite",
     "habit": "botroidale, botroidale, prismatico, romboedrico",
+    "mohs": "4, 3.5-4, 2, 3.5-4",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "Marocco",
@@ -8294,7 +8295,6 @@
     "tier": 5,
     "description": "Questo coloratissimo campione contiene piccoli aggregati di rosasite blu-verde brillante, intervallati da gesso trasparente e malachite fibrosa di un verde più intenso, il tutto adagiato su un letto di dolomite ferroasifera (o dolomite ferroan) di un colore violaceo scuro.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Rosasite",
@@ -8332,6 +8332,7 @@
     "name": "Legno Pietrificato",
     "main": "Legno Pietrificato",
     "habit": "",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "BDP, Zia Myriam",
     "from_where": "Madagascar",
@@ -8342,7 +8343,6 @@
     "tier": 3,
     "description": "Sezione di legno fossile, datato a 225 milioni di ann. Proviene dall’Araucaria.",
     "wip": false,
-    "has_specific": false,
     "models": []
   },
   {
@@ -8360,6 +8360,7 @@
     "name": "Geode di Agata",
     "main": "Quarzo",
     "habit": "geodico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "",
     "from_where": "",
@@ -8370,7 +8371,6 @@
     "tier": 3,
     "description": "Agata marrone scuro agli estremi, quarzo all’interno e al centro marrone chiara.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -8393,6 +8393,7 @@
     "name": "Vanadinite, Barite",
     "main": "Vanadinite, Barite",
     "habit": "tabulare, tabulare",
+    "mohs": "2.5-3, 3",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "Marocco",
@@ -8403,7 +8404,6 @@
     "tier": 5,
     "description": "Vanadinite rossi fuoco situata su cristalli di barite.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Vanadinite",
@@ -8430,6 +8430,7 @@
     "name": "Wulfenite",
     "main": "Wulfenite",
     "habit": "tabulare",
+    "mohs": "2.5-3",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "Marocco",
@@ -8440,7 +8441,6 @@
     "tier": 5,
     "description": "Wulfeinite gialla intenso su matrice beige.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Wulfenite",
@@ -8464,6 +8464,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "romboedrico",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "Marocco",
@@ -8474,7 +8475,6 @@
     "tier": 3,
     "description": "Cristalli di calcite posizionati su cristalli di ferro bianchi trasparenti, a tratti opachi o verso il rosso, colore del ferro.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -8498,6 +8498,7 @@
     "name": "Rosa di Ferro",
     "main": "Ematite",
     "habit": "tabulare",
+    "mohs": "5-6",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "Marocco",
@@ -8508,7 +8509,6 @@
     "tier": 4,
     "description": "Cristalli ferrosi in un geode, da notare 3 pilastri di ferro che sporgono dal fondo del geode verso l’esterno, formati similmente alle stalattiti.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Ematite",
@@ -8530,6 +8530,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "romboedrico",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -8540,7 +8541,6 @@
     "tier": 5,
     "description": "Cristalli di calcite opachi estesi (Pz. 1).",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -8562,6 +8562,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "romboedrico",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, VdA, Italia",
@@ -8572,7 +8573,6 @@
     "tier": 5,
     "description": "Cristalli di calcite opachi estesi (Pz. 2).",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -8594,6 +8594,7 @@
     "name": "Okenite",
     "main": "Okenite",
     "habit": "aciculare",
+    "mohs": "4.5-5",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "India",
@@ -8604,7 +8605,6 @@
     "tier": 5,
     "description": "Cristalli microscopici non visibili all’occhio nudo situati su una sfera. La matrice dimostra la presenza di quarzi e altre formazioni.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Okenite",
@@ -8627,6 +8627,7 @@
     "name": "Pirite",
     "main": "Pirite",
     "habit": "cubico",
+    "mohs": "6-6.5",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "Marocco",
@@ -8637,7 +8638,6 @@
     "tier": 5,
     "description": "Cristalli definiti su matrice beige, presenza di buchi per altri esemplari di pirite caduti.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Pirite",
@@ -8661,6 +8661,7 @@
     "name": "Quarzo Fumé, Ortoclasio",
     "main": "Quarzo, Ortoclasio",
     "habit": "prismatico, prismatico",
+    "mohs": "7, 6",
     "matrix": "",
     "from_who": "Margherita Rei",
     "from_where": "Malawi",
@@ -8671,7 +8672,6 @@
     "tier": 5,
     "description": "Quarzi fumé formati su ortoclasio color beige, sul retro una formazione di tormalina nera che taglia l'ortoclasio.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -8698,6 +8698,7 @@
     "name": "Agata",
     "main": "Quarzo",
     "habit": "botroidale",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Zia Myriam (BDP)",
     "from_where": "Brasile",
@@ -8708,7 +8709,6 @@
     "tier": 4,
     "description": "Agata verde scura tendente al verde acqua con crosta nero metallica.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -8731,6 +8731,7 @@
     "name": "Quarzo",
     "main": "Quarzo",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Alpi Occidentali, Italia",
@@ -8741,7 +8742,6 @@
     "tier": 4,
     "description": "Cristalli di quarzo con infiltrazioni di clorite (in verde).",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Quarzo",
@@ -8765,6 +8765,7 @@
     "name": "Calcite",
     "main": "Calcite",
     "habit": "romboedrico",
+    "mohs": "3",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -8775,7 +8776,6 @@
     "tier": 4,
     "description": "Cristalli opachi su matrice grigia (Pz. 1).",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Calcite",
@@ -8799,6 +8799,7 @@
     "name": "Cavansite",
     "main": "Cavansite",
     "habit": "prismatico",
+    "mohs": "3-4",
     "matrix": "",
     "from_who": "Fiera Minerali",
     "from_where": "India",
@@ -8809,7 +8810,6 @@
     "tier": 5,
     "description": "Cristalli blu sopra matrice chiara calcite/quarzo.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Cavansite",
@@ -8833,6 +8833,7 @@
     "name": "Apofillite",
     "main": "Apofillite",
     "habit": "prismatico",
+    "mohs": "4.5-5",
     "matrix": "",
     "from_who": "Fiera Minerali",
     "from_where": "India",
@@ -8843,7 +8844,6 @@
     "tier": 5,
     "description": "Cristalli verdi chiaro su matrice grigia/bianca.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Apofillite",
@@ -8865,6 +8865,7 @@
     "name": "Uvarovite",
     "main": "Uvarovite",
     "habit": "dodecaedrico",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Fiera Minerali",
     "from_where": "Russia",
@@ -8875,7 +8876,6 @@
     "tier": 5,
     "description": "Saranovskli Mine, Sarany, Gornozavodskli Distr., Perm Krai. Cristalli di granato verdi su matrice scura",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Uvarovite",
@@ -8897,6 +8897,7 @@
     "name": "Vanadinite",
     "main": "Vanadinite",
     "habit": "tabulare",
+    "mohs": "2.5-3",
     "matrix": "",
     "from_who": "Fiera Minerali",
     "from_where": "Mibladen, Midelt, Marocco",
@@ -8907,7 +8908,6 @@
     "tier": 5,
     "description": "Cristalli rosso fuoco esagonali sopra matrice marron chiaro con puà neri, ossido di ferro?",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Vanadinite",
@@ -8929,6 +8929,7 @@
     "name": "Vanadinite",
     "main": "Vanadinite",
     "habit": "tabulare",
+    "mohs": "2.5-3",
     "matrix": "",
     "from_who": "Fiera Minerali",
     "from_where": "Mibladen, Midelt, Marocco",
@@ -8939,7 +8940,6 @@
     "tier": 5,
     "description": "Cristalli rosso fuoco esagonali sopra matrice marron chiaro.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Vanadinite",
@@ -8963,6 +8963,7 @@
     "name": "Dioptasio",
     "main": "Dioptasio",
     "habit": "prismatico",
+    "mohs": "5",
     "matrix": "",
     "from_who": "Muie",
     "from_where": "Congo",
@@ -8973,7 +8974,6 @@
     "tier": 5,
     "description": "Cristalli verdi scuri su matrice beige",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Dioptasio",
@@ -8997,6 +8997,7 @@
     "name": "Scorl",
     "main": "Scorl",
     "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Fiera Minerali",
     "from_where": "Giligit Baltistan, Pakistan",
@@ -9007,7 +9008,6 @@
     "tier": 4,
     "description": "Tormalina Scorl definita su quarzite.",
     "wip": true,
-    "has_specific": true,
     "models": [
       {
         "main": "Scorl",
@@ -9029,6 +9029,7 @@
     "name": "Galena",
     "main": "Galena",
     "habit": "massiccio",
+    "mohs": "2.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Lago Blu, Italia",
@@ -9039,7 +9040,6 @@
     "tier": 4,
     "description": "Cristallo massivo di galena, date le dimensioni ridotte il proprio peso è molto sproporzionato. Forte magnetismo.",
     "wip": false,
-    "has_specific": true,
     "models": [
       {
         "main": "Galena",

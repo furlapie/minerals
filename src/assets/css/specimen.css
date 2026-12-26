@@ -117,11 +117,15 @@ main { max-width: 1861px; padding-inline: 2rem; }
 .comp-formula.xlong { font-size: 19px; }
 .comp-text { font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
 
-.comp-facts { display: flex; gap: 4px 18px; font-size: 15px; line-height: 1.2; white-space: nowrap; }
-.comp-facts.long  { font-size: 13.5px; }
-.comp-facts.xlong { font-size: 12px; }
+.comp-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; line-height: 1.2; white-space: nowrap; }
 .fact { overflow: hidden; text-overflow: ellipsis; }
 .fact em { display: block; margin-bottom: 2px; font-style: normal; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); opacity: .7; }
+
+/* The hardness, and where it is between 1 and 10 */
+.fact-mohs { display: grid; grid-template-columns: auto 72px; align-items: center; column-gap: 9px; }
+.fact-mohs em { grid-column: 1 / -1; }
+.fact-mohs i { position: relative; height: 3px; border-radius: 2px; background: var(--border); }
+.fact-mohs i::before { content: ""; position: absolute; top: -2px; left: calc((var(--low) + var(--high) - 2) / 18 * 100%); width: max(7px, calc((var(--high) - var(--low)) / 9 * 100%)); height: 7px; border-radius: 4px; background: var(--c); transform: translateX(-50%); }
 
 .comp-habit { font-size: 15px; line-height: 1.35; }
 .comp-habit em { font-style: normal; font-size: 14px; color: var(--muted); }
@@ -333,8 +337,6 @@ main { max-width: 1861px; padding-inline: 2rem; }
   .comp-text, .comp-habit { font-size: 14px; }
   .comp-habit em, .comp-note { font-size: 13px; }
   .comp-facts { font-size: 13px; column-gap: 14px; }
-  .comp-facts.long { font-size: 12px; }
-  .comp-facts.xlong { font-size: 10.5px; }
   .fact em { font-size: 8.5px; }
 
   .stat-strip { margin-top: .5rem; border-radius: 10px; }
