@@ -344,6 +344,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .lens.grown { z-index: 2; }
 .lens.grown .lens-box { margin-bottom: calc(-1 * var(--room)); }
 .lens.grown .chart-stage { --hidden: calc(var(--room) * (1 - var(--flown))); padding-bottom: var(--room); outline: none; }
+.lens.grown .lens-corners { bottom: calc(5px + var(--hidden)); }
 .lens.grown .chart-view { clip-path: inset(calc(1px * var(--k)) calc(1px * var(--k)) calc((1px + var(--hidden)) * var(--k)) round calc(9px * var(--k))); }
 
 /* The 3D chart covers the flat one. Its view has the size that it has on screen (--k is how much the page is enlarged),
@@ -429,6 +430,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 #tiers.grown .tier-stage { padding: 8px 16px calc(8px + var(--room)); }
 #tiers.grown .tier-stage::before { opacity: calc(6 * var(--flown)); }
 .lens:not(.open) .tier-stage .lens-corners { inset: 0 -6px -6px; }
+#tiers.grown .lens-corners { inset: calc(8px - 3px * var(--flown)) calc(10px - 5px * var(--flown)) calc(2px + 3px * var(--flown) + var(--hidden)); }   /* from the columns to the frame */
 
 .chart-tag[data-tier] { padding: 0; background: none; font-size: 15px; font-weight: 700; }
 .chart-tag .tier-tag { width: 30px; height: 30px; }
