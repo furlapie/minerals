@@ -1,0 +1,14 @@
+[
+  { "key": "locate",      "label": "Locate",      "filter": "text",   "hint": "e.g. S1, B7, #13…",     "sort": ["Low → High", "High → Low"] },
+  { "key": "color",       "label": "Color",       "filter": "color",                                   "sort": ["Top → Bottom", "Bottom → Top"] },
+  { "key": "title",       "label": "Title",       "filter": "text",   "hint": "Filter title…",         "sort": ["A → Z", "Z → A"] },
+  { "key": "from",        "label": "From",        "filter": "text",   "hint": "Filter from…",          "sort": ["A → Z", "Z → A"] },
+  { "key": "origin",      "label": "Origin",      "filter": "text",   "hint": "Filter origin…",        "sort": ["A → Z", "Z → A"] },
+  { "key": "description", "label": "Description", "filter": "text",   "hint": "Filter description…",   "sort": ["A → Z", "Z → A"] },
+  { "key": "date",        "label": "Date",        "filter": "number", "hint": "Year",  "step": 1,      "sort": ["Old → New", "New → Old"] },
+  { "key": "type",        "label": "T",           "filter": "type",   "name": "Type" },
+  { "key": "weight",      "label": "Weight",      "filter": "number", "hint": "Value", "step": 0.1,    "sort": ["Low → High", "High → Low"] },
+  { "key": "qty",         "label": "Qty",         "filter": "number", "hint": "Value", "step": 1,      "sort": ["Low → High", "High → Low"] },
+  { "key": "price",       "label": "Price",       "filter": "number", "hint": "Value", "step": 0.01,   "sort": ["Low → High", "High → Low"] },
+  { "key": "tier",        "label": "Tier",        "filter": "number", "hint": "Value", "step": 1,      "sort": ["Low → High", "High → Low"] }
+]
