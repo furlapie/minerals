@@ -11,7 +11,7 @@ Last full revision: December 2026. Statements of earlier versions that are no lo
 TODO LIST:
 - [x] Fix `data-large` attribute in `specimen.liquid`. DONE (this entry was OUTDATED: it had already been fixed in October 2026). The page now writes the file name `{{ specimen.box }}.{{ specimen.number }}.jpg` once and uses it for both the main photo and the lightbox.
 - [ ] The hardness is not known yet for 3-3, 3-7, 5-10, 5-11, 10-13, 10-22, 14-10 and 15-10 (all "Sconosciuto"), for 16-1 and 16-2 ("Pietra"), and for the second mineral of 15-8. Once a specimen is identified, change its main mineral, and the usual hardness of that mineral appears by itself (in 15-8 also remove the "?" from the hardness field).
-- [ ] The reasons for the five tiers in `src/_data/tiers.yml` are placeholder texts. They are shown when "By tier" is opened on the homepage, and wait for the real ones.
+- [x] The reasons for the five tiers in `src/_data/tiers.yml` were placeholder texts. DONE: the real ones are there, in Italian like the texts of the minerals.
 - [ ] Specimen 2-31 (Bixbite) has a weight of 0 g. It is shown as "—" and does not count in the total weight.
 - [ ] `src/habits` also contains 48 .glb and 7 .svg files. Nothing on the site uses them and they are not deployed. They are kept as sources, and can be deleted if they are not needed.
 
@@ -63,12 +63,12 @@ src/
 --- index.html (Sveltia CMS entry point, with a few lines of CSS for single fields)
 -- assets/
 --- css/
----- base.css (Colors of both themes, type and tier colors, header)
+---- base.css (Colors of both themes, type and tier colors, the font of the longer texts, header)
 ---- collection.css
 ---- home.css
 ---- specimen.css
 --- fonts/
----- lmroman10-italic.woff2 (For the chemical formulas)
+---- lmroman10-italic.woff2 (For what is known about a mineral, with its formula, and for the reasons of the tiers)
 --- js/
 ---- jsm/ (Three.js addons)
 ----- controls/ (OrbitControls)
@@ -173,7 +173,7 @@ The card "By hardness" is drawn twice from the same numbers (`home.hardness`). T
 Opened, each column splits into a row of towers, one per mineral with the most common one at the back. A click on a chip offers links to the specimen and to all specimens of that mineral. The rows of the panel "Scratched by" mark what a fingernail, a coin, glass, a knife or only harder stones can scratch, and a click flies to that part. The chart stands on a base that is its ruler. The base and what lies on it are see-through, so their order is fixed with `renderOrder`: sorted by distance, the base was drawn over a marked zone from some angles, and the zone stayed gray.
 
 THE TIERS
-The card "By tier" shows one column per tier, as high as its number of specimens (`home.tiers`). Opened, every column turns into a glass box with one cube for each of its specimens, all boxes equally large, so a tier with many specimens is a fuller one. Every layer is filled from the back right, so in a top layer that is not full the free places are at the front left, where they can be seen. (OUTDATED: the layers began at the front left, and the boxes stood on a base like the one of the hardness chart.) The panel next to them consists of one part for each tier, with its number of specimens, the reason from `tiers.yml` and a link to its specimens in the catalog. (OUTDATED: the panel had the title "Why these tiers".) The row of a tier, its reason and its link are one group (`.tier-group`): pointing anywhere in it marks the tier, and a click flies to it. (OUTDATED: only the row did this.) On a phone the panel only shows the text of the chosen tier.
+The card "By tier" shows one column per tier, as high as its number of specimens (`home.tiers`). Opened, every column turns into a glass box with one cube for each of its specimens, all boxes equally large, so a tier with many specimens is a fuller one. Every layer is filled from the back right, so in a top layer that is not full the free places are at the front left, where they can be seen. (OUTDATED: the layers began at the front left, and the boxes stood on a base like the one of the hardness chart.) The panel next to them consists of one part for each tier, with its number of specimens, the reason from `tiers.yml` and a link to its specimens in the catalog. (OUTDATED: the panel had the title "Why these tiers".) The reasons are written in the font of the specimen pages (`--serif` in `base.css`). All of them begin with "I pezzi", and up to about 155 characters they take three lines in a window with two columns, so the five parts are equally high. A longer text only makes its own part higher. The row of a tier, its reason and its link are one group (`.tier-group`): pointing anywhere in it marks the tier, and a click flies to it. (OUTDATED: only the row did this.) On a phone the panel only shows the text of the chosen tier.
 
 COLLECTION.LIQUID (CATALOG)
 This page iterates over `specimens.json` to build a data table and a gallery view. The columns come from `columns.json`, and the colors field becomes a CSS gradient for the row backgrounds through the `swatch` filter. It includes a robust client-side filtering and sorting engine written in vanilla JavaScript, capable of filtering by type, tier, colors, flags, and text search, and by hardness, weight, quantity, year and price. It also uses `modelgallery.json` to render the 3D Models view, whose cards show the mineral and are sorted by it from A to Z, or by habit and then by mineral. (OUTDATED: the cards showed only the habit, but were sorted by the name of the model file, which looked like no order at all.) On a phone, where the table has no room, the gallery is shown instead.
