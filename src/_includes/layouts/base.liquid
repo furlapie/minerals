@@ -10,7 +10,7 @@
     } catch {}
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }} · My Collection</title>
+  <title>{{ title | escape }} · My Collection</title>
 
   <script>
   (function(){
@@ -24,14 +24,8 @@
   </script>
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
-  <link rel="modulepreload" href="/assets/js/three.module.min.js" fetchpriority="high">
-  <link rel="modulepreload" href="/assets/js/jsm/controls/OrbitControls.js">
-  <link rel="modulepreload" href="/assets/js/jsm/loaders/STLLoader.js">
-  
+  <!-- Must come before anything that loads a module -->
   <script type="importmap">
     {
       "imports": {
@@ -41,24 +35,37 @@
     }
   </script>
 
-  <link rel="stylesheet" href="/assets/css/base.css">
   {% if page.url == '/' %}
-    <link rel="stylesheet" href="/assets/css/home.css">
+    {% assign page_assets = 'home' %}
   {% elsif page.url == '/collection/' %}
-    <link rel="stylesheet" href="/assets/css/collection.css">
+    {% assign page_assets = 'collection' %}
   {% elsif specimen %}
-    <link rel="stylesheet" href="/assets/css/specimen.css">
+    {% assign page_assets = 'specimen' %}
+    {% if specimen.models.size > 0 %}
+    <link rel="modulepreload" href="/assets/js/three.module.min.js">
+    <link rel="modulepreload" href="/assets/js/jsm/controls/OrbitControls.js">
+    <link rel="modulepreload" href="/assets/js/jsm/loaders/STLLoader.js">
+    <link rel="modulepreload" href="/assets/js/habit-model.js">
+    {% endif %}
   {% endif %}
 
+  <link rel="stylesheet" href="/assets/css/base.css">
+  {% if page_assets %}<link rel="stylesheet" href="/assets/css/{{ page_assets }}.css">{% endif %}
+
+  <!-- Deferred scripts run in this order, before the 3D module at the end of the page -->
+  <script src="/assets/js/base.js" defer></script>
+  {% if page_assets %}<script src="/assets/js/{{ page_assets }}.js" defer></script>{% endif %}
+
   <style>
-    /* LOADER */
-    html.is-loading body { overflow: hidden; }
-    
+    /* LOADER — covers the page while <html> has the class is-loading */
+    .is-loading body { overflow: hidden; }
+
     #global-loader { position: fixed; inset: 0; z-index: 99999; background-color: var(--bg); display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 20px; transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.6s;
+      opacity: 0; visibility: hidden; pointer-events: none;
     }
 
-    #global-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .is-loading #global-loader { opacity: 1; visibility: visible; pointer-events: auto; }
 
     .loader-crystal {
       width: 70px;
@@ -103,13 +110,6 @@
         </span>
         <span class="breadcrumb-current">The Collection</span>
       {% elsif specimen %}
-        {% assign specimenIndex = 0 %}
-        {% for s in specimens %}
-          {% if s.slug == specimen.slug %}
-            {% assign specimenIndex = forloop.index %}
-            {% break %}
-          {% endif %}
-        {% endfor %}
         <a class="breadcrumb-link" href="/">Home</a>
         <span class="breadcrumb-separator" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -118,7 +118,7 @@
         <span class="breadcrumb-separator" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </span>
-        <span class="breadcrumb-current">Specimen {{ specimenIndex }}</span>
+        <span class="breadcrumb-current"><span class="full">Specimen </span>{{ pagination.pageNumber | plus: 1 }}</span>
       {% else %}
         <a class="breadcrumb-link" href="/">Home</a>
       {% endif %}
@@ -136,15 +136,5 @@
   </header>
 
   <main>{{ content }}</main>
-
-  <script src="/assets/js/base.js" defer></script>
-  {% if page.url == '/' %}
-    <script src="/assets/js/home.js" defer></script>
-  {% elsif page.url == '/collection/' %}
-    <script src="/assets/js/collection.js" defer></script>
-  {% elsif specimen %}
-    <script src="/assets/js/specimen.js" defer></script>
-  {% endif %}
-
 </body>
 </html>

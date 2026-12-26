@@ -1,0 +1,17 @@
+{%- comment -%} Icon of one specimen type, drawn on a 24 × 24 grid. Usage: {% raw %}{% include "type-icon.liquid", type: "Gem" %}{% endraw %} {%- endcomment -%}
+{%- case type -%}
+  {%- when "Crystal" -%}
+    <path class="ti-fill" d="M12 2 L19 7 V17 L12 22 L5 17 V7 Z"/><path class="ti-line" d="M5 7 L12 11 L19 7 M12 11 V22"/>
+  {%- when "Gem" -%}
+    <path class="ti-fill" d="M7 4 L17 4 L21 10 L12 22 L3 10 Z"/><path class="ti-line" d="M3 10 H21 M7 4 L10 10 L12 22 M17 4 L14 10 L12 22"/>
+  {%- when "Rock" -%}
+    <path class="ti-fill" d="M3 16 L4 8 L10 4 L17 5 L21 11 L19 18 L11 20 Z"/><path class="ti-line" d="M4 8 L11 12 L21 11 M11 12 V20 M11 12 L17 5"/>
+  {%- when "Mineral" -%}
+    <path class="ti-fill" d="M6 4 L12 8 V21 L3 17 V7 Z"/><path class="ti-fill ti-back" d="M13 6 L20 9 L21 18 L14 20 Z"/><path class="ti-line" d="M6 4 L12 8 M3 17 L12 21 M13 6 L20 9 M14 20 L21 18"/>
+  {%- when "Geode" -%}
+    <circle class="ti-fill" cx="12" cy="12" r="10"/><path class="ti-line" d="M6 12 L8 10 L9.5 12 L11 9.5 L12.5 11.5 L14 9 L15.5 11 L17 10 L18 12 L17 14 L15 13.5 L14 16 L12.5 14 L11 16 L9.5 14 L8 15 L6.5 13.5 Z"/>
+  {%- when "Fossil" -%}
+    <path class="ti-line ti-bold" d="M12 12 C12 10 13.5 9 15 9 C17.5 9 19 11 19 13 C19 16 16 19 13 19 C9 19 5 16 5 12 C5 6 11 4 17 6"/>
+  {%- else -%}
+    <circle class="ti-fill" cx="12" cy="12" r="9"/>
+{%- endcase -%}

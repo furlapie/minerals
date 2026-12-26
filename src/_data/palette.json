@@ -1,0 +1,22 @@
+[
+  { "id": 1, "hex": "#F5F0E6", "name": "Cream" },
+  { "id": 2, "hex": "#8A8A8A", "name": "Gray" },
+  { "id": 3, "hex": "#525252", "name": "Charcoal" },
+  { "id": 4, "hex": "#1A1A1A", "name": "Black" },
+  { "id": 5, "hex": "#D9C7A3", "name": "Sand" },
+  { "id": 6, "hex": "#7B5233", "name": "Brown" },
+  { "id": 7, "hex": "#4A3728", "name": "Umber" },
+  { "id": 8, "hex": "#531A13", "name": "Maroon" },
+  { "id": 9, "hex": "#C0392B", "name": "Red" },
+  { "id": 10, "hex": "#E08B2F", "name": "Orange" },
+  { "id": 20, "hex": "#C9A227", "name": "Gold" },
+  { "id": 11, "hex": "#E8C547", "name": "Yellow" },
+  { "id": 12, "hex": "#4C9A5B", "name": "Green" },
+  { "id": 13, "hex": "#1F5C33", "name": "Forest" },
+  { "id": 14, "hex": "#2FA8A0", "name": "Teal" },
+  { "id": 15, "hex": "#3468C0", "name": "Blue" },
+  { "id": 16, "hex": "#1B3A8C", "name": "Navy" },
+  { "id": 17, "hex": "#402B52", "name": "Plum" },
+  { "id": 18, "hex": "#7B4FA0", "name": "Purple" },
+  { "id": 19, "hex": "#E8A0BF", "name": "Pink" }
+]

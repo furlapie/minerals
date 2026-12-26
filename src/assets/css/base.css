@@ -22,6 +22,8 @@
     --scroll-thumb-hover: #777;
     --shimmer-a: #e8e8e8;
     --shimmer-b: #6a6a6a;
+    --shiny: #ffe08a;
+    --swatch-line: rgb(255 255 255 / .24);   /* outline of a color swatch */
 }
 
 :root[data-theme="light"] {
@@ -48,7 +50,30 @@
     --scroll-thumb-hover: #9a9588;
     --shimmer-a: #1c1b18;
     --shimmer-b: #8a867b;
+    --shiny: #8f6a00;
+    --swatch-line: rgb(0 0 0 / .24);
 }
+
+/* Specimen types (--c) and tiers (--t), the same on every page */
+[data-type]           { --c: #525252; }
+[data-type="Crystal"] { --c: #7cafe3; }
+[data-type="Gem"]     { --c: #ff7c80; }
+[data-type="Rock"]    { --c: #9da2ca; }
+[data-type="Mineral"] { --c: #2FA8A0; }
+[data-type="Geode"]   { --c: #E8C547; }
+[data-type="Fossil"]  { --c: #E08B2F; }
+[data-tier]     { --t: #FF42E9; }
+[data-tier="1"] { --t: #ff7c80; }
+[data-tier="2"] { --t: #df8898; }
+[data-tier="3"] { --t: #be95b1; }
+[data-tier="4"] { --t: #9da2ca; }
+[data-tier="5"] { --t: #7cafe3; }
+
+/* Type icons (_includes/type-icon.liquid) take the color of the text around them */
+.ti-fill { fill: currentColor; fill-opacity: .28; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.ti-line { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; opacity: .8; }
+.ti-back { opacity: .5; }
+.ti-bold { stroke-width: 1.9; opacity: 1; }
 
 * { box-sizing: border-box; }
 
@@ -132,30 +157,21 @@ main {
 :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
 :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
+/* Some texts have a short version for the phone: <span class="full">…</span><span class="abbr">…</span> */
+.abbr { display: none; }
+
 @media (max-width: 770px) {
+    .full { display: none; }
+    .abbr { display: inline; }
     main { padding-inline: 1.25rem; }
     .site-header { padding: 1rem 1rem 0.5rem 1rem; }
-    .breadcrumb { gap: .35rem; font-size: clamp(14px, 4vw, 18px); line-height: 1.2; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .breadcrumb { gap: .35rem; font-size: clamp(14px, 4vw, 18px); line-height: 1.2; min-width: 0; white-space: nowrap; }
     .breadcrumb-separator svg { width: 14px; height: 14px; }
     .theme-toggle { flex-shrink: 0; flex-basis: 32px; width: 32px; height: 32px; }
     .theme-toggle svg { width: 20px; height: 20px; }
 }
 
+/* Prices, hidden with the switch on the homepage */
 html.values-hidden .value-item,
 html.values-hidden .value-col,
 html.values-hidden .price-cell { display: none !important; }
-.sys-values-toggle {
-  font-family: Consolas, monospace;
-  font-size: 9px;
-  letter-spacing: .22em;
-  color: color-mix(in srgb, var(--muted) 30%, transparent);
-  text-decoration: none;
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  pointer-events: all;
-  user-select: none;
-  text-transform: uppercase;
-}

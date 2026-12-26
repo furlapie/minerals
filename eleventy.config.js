@@ -1,17 +1,26 @@
 const yaml = require("js-yaml");
+const { splitList, colorName, swatch, regionOf, modelFile } = require("./lib/collection");
 
 module.exports = function (eleventyConfig) {
 
-  eleventyConfig.addDataExtension("yaml", (contents) => yaml.load(contents));
-  eleventyConfig.addDataExtension("yml",  (contents) => yaml.load(contents));
+  eleventyConfig.addDataExtension("yaml, yml", contents => yaml.load(contents));
 
   eleventyConfig.addPassthroughCopy("src/images");
-  eleventyConfig.addPassthroughCopy("src/habits");
+  eleventyConfig.addPassthroughCopy("src/habits/*.stl");   // the .glb and .svg sources stay in the repository
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/_headers");
 
-  // Shuffle filter
+  // The figures in _data/home.js are counted from these files
+  eleventyConfig.addWatchTarget("lib/");
+
+  eleventyConfig.addFilter("list", splitList);        // "Pirite, Quarzo" -> ["Pirite", "Quarzo"]
+  eleventyConfig.addFilter("colorName", colorName);   // "#2FA8A0" -> "Teal"
+  eleventyConfig.addFilter("swatch", swatch);         // ["#2FA8A0", "#1A1A1A"] -> CSS gradient
+  eleventyConfig.addFilter("region", regionOf);       // "Lago Blu, VdA, Italia" -> { id: "IT", name: "Italy" }
+  eleventyConfig.addFilter("modelFile", modelFile);   // specimen | modelFile: "Pirite", "cubico" -> "cubico"
+
+  // A random selection, for "More … specimens"
   eleventyConfig.addFilter("pickRandom", function (arr, n) {
     if (!Array.isArray(arr) || arr.length === 0) return [];
     const copy = arr.slice();

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "IT",
+    "name": "Italy",
+    "keywords": ["Italy", "Italia"]
+  },
+  {
+    "id": "SOUTH_AMERICA",
+    "name": "South America",
+    "keywords": ["Brazil", "Brasile", "Argentina", "Chile", "Cile", "Peru", "Perù", "Perú", "Colombia", "Venezuela", "Ecuador", "Bolivia", "Uruguay", "Paraguay", "Guyana", "Suriname"]
+  },
+  {
+    "id": "NORTH_AMERICA",
+    "name": "North America",
+    "keywords": ["United States", "USA", "U.S.", "U.S.A.", "Stati Uniti", "Canada", "Mexico", "Messico", "Guatemala", "Cuba", "Jamaica", "Giamaica", "Dominican Republic", "Repubblica Dominicana", "Repubblica Domenicana", "Haiti", "Honduras", "Panama", "Costa Rica", "Nicaragua", "El Salvador", "Belize"]
+  },
+  {
+    "id": "EUROPE",
+    "name": "Europe",
+    "keywords": ["France", "Francia", "Germany", "Germania", "Spain", "Spagna", "Portugal", "Portogallo", "United Kingdom", "Regno Unito", "England", "Inghilterra", "Scotland", "Scozia", "Wales", "Galles", "Ireland", "Irlanda", "Netherlands", "Paesi Bassi", "Olanda", "Belgium", "Belgio", "Switzerland", "Svizzera", "Austria", "Poland", "Polonia", "Czech", "Ceca", "Slovakia", "Slovacchia", "Slovenia", "Croatia", "Croazia", "Serbia", "Albania", "Hungary", "Ungheria", "Romania", "Bulgaria", "Greece", "Grecia", "Norway", "Norvegia", "Sweden", "Svezia", "Finland", "Finlandia", "Denmark", "Danimarca", "Iceland", "Islanda", "Russia", "Ukraine", "Ucraina"]
+  },
+  {
+    "id": "AFRICA",
+    "name": "Africa",
+    "keywords": ["Africa", "Morocco", "Marocco", "Algeria", "Tunisia", "Libya", "Libia", "Egypt", "Egitto", "Sudan", "Ethiopia", "Etiopia", "Kenya", "Tanzania", "South Africa", "Sudafrica", "Namibia", "Botswana", "Zimbabwe", "Zambia", "Mozambique", "Mozambico", "Madagascar", "Nigeria", "Ghana", "Senegal", "Mali", "Niger", "Chad", "Ciad", "Cameroon", "Camerun", "Congo", "Angola", "Malawi", "Uganda", "Rwanda", "Burundi"]
+  },
+  {
+    "id": "ASIA",
+    "name": "Asia",
+    "keywords": ["China", "Cina", "Japan", "Giappone", "Korea", "Corea", "India", "Pakistan", "Afghanistan", "Iran", "Iraq", "Turkey", "Turchia", "Mongolia", "Thailand", "Tailandia", "Vietnam", "Laos", "Cambodia", "Myanmar", "Birmania", "Malaysia", "Malesia", "Indonesia", "Philippines", "Filippine", "Saudi Arabia", "Arabia Saudita", "UAE", "Emirati", "Qatar", "Kuwait", "Israel", "Israele", "Jordan", "Giordania", "Lebanon", "Libano", "Syria", "Siria", "Kazakhstan", "Kazakistan", "Uzbekistan", "Nepal", "Bhutan", "Bangladesh", "Sri Lanka"]
+  },
+  {
+    "id": "OCEANIA",
+    "name": "Oceania",
+    "keywords": ["Australia", "New Zealand", "Nuova Zelanda", "Papua New Guinea", "Papua Nuova Guinea", "Fiji", "Samoa", "Tonga", "Vanuatu", "Solomon"]
+  },
+  {
+    "id": "ANTARTICA",
+    "name": "Antarctica",
+    "keywords": ["Antarctica", "Antartica", "Antarctic", "Antartide"]
+  }
+]

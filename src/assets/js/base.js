@@ -5,7 +5,6 @@
   const hide = () => {
     if (done) return;
     done = true;
-    loader.classList.add('hidden');
     document.documentElement.classList.remove('is-loading');
     setTimeout(() => loader.remove(), 600);
   };
