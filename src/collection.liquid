@@ -164,6 +164,7 @@ permalink: /collection/
       </thead>
 
       <tbody>
+        {% capture dash %}<span class="dash">—</span>{% endcapture -%}
         {% for s in specimens -%}
         {% assign colors = s.colors | uniq -%}
         {% assign hardness = s | hardness: minerali, materiali -%}
@@ -177,10 +178,10 @@ permalink: /collection/
           <td class="date-cell" data-value="{{ s.date_acquired }}">{{ s.date_acquired }}</td>
           <td class="type-cell" title="{{ s.type }}"><svg class="ti" aria-hidden="true"><use href="#ti-{{ s.type }}"/></svg></td>
           <td class="num-cell mohs-cell" data-value="{% for h in hardness %}{{ h.low }}-{{ h.high }}{% unless forloop.last %}|{% endunless %}{% endfor %}" title="{% for h in hardness %}{{ h.mineral | escape }} {{ h.text }}{% unless forloop.last %}, {% endunless %}{% endfor %}">{{ hardness | map: "text" | join: " · " }}</td>
-          <td class="num-cell weight-cell" data-value="{{ s.weight_g }}">{{ s.weight_g }}<small>g</small></td>
-          <td class="num-cell qty-cell" data-value="{{ s.quantity }}">{{ s.quantity }}</td>
-          <td class="num-cell price-cell" data-value="{{ s.price }}">{% if s.price > 0 %}€{{ s.price }}{% else %}<span class="dash">—</span>{% endif %}</td>
-          <td class="tier-cell" data-value="{{ s.tier }}"><span class="tier-value">{{ s.tier }}</span></td>
+          <td class="num-cell weight-cell" data-value="{{ s.weight_g }}">{% if s.weight_g > 0 %}{{ s.weight_g }}<small>g</small>{% else %}{{ dash }}{% endif %}</td>
+          <td class="num-cell qty-cell" data-value="{{ s.quantity }}">{{ s.quantity | default: dash }}</td>
+          <td class="num-cell price-cell" data-value="{{ s.price }}">{% if s.price > 0 %}€{{ s.price }}{% else %}{{ dash }}{% endif %}</td>
+          <td class="tier-cell" data-value="{{ s.tier }}"><span class="tier-value">{{ s.tier | default: "?" }}</span></td>
         </tr>
         {% endfor %}
       </tbody>
@@ -205,8 +206,8 @@ permalink: /collection/
         <span class="g-name">{{ s.name | escape }}</span>
         <span class="g-meta">
           <svg class="ti" aria-hidden="true"><use href="#ti-{{ s.type }}"/></svg>
-          <span class="g-meta-txt">{{ s.weight_g }}g{% if s.from_where != "" %}<span class="g-origin"> · {{ s.from_where | escape }}</span>{% endif %}</span>
-          <span class="g-tier" title="Tier {{ s.tier }}"><svg aria-hidden="true"><use href="#tier-blob"/></svg><em>{{ s.tier }}</em></span>
+          <span class="g-meta-txt">{% if s.weight_g > 0 %}{{ s.weight_g }}g{% else %}—{% endif %}{% if s.from_where != blank %}<span class="g-origin"> · {{ s.from_where | escape }}</span>{% endif %}</span>
+          <span class="g-tier" title="Tier {{ s.tier | default: "?" }}"><svg aria-hidden="true"><use href="#tier-blob"/></svg><em>{{ s.tier | default: "?" }}</em></span>
         </span>
       </div>
     </a>

@@ -22,6 +22,8 @@ eleventyComputed:
 {%- capture photo -%}{{ specimen.box }}.{{ specimen.number }}.jpg{%- endcapture -%}
 {%- assign years_ago = 0 -%}
 {%- if specimen.date_acquired > 0 -%}{%- assign years_ago = "now" | date: "%Y" | minus: specimen.date_acquired -%}{%- endif -%}
+{%- assign tier     = specimen.tier | default: "?" -%}
+{%- capture dash -%}<span class="dash">—</span>{%- endcapture -%}
 
 <svg style="display:none" aria-hidden="true">
   <symbol id="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></symbol>
@@ -71,10 +73,10 @@ eleventyComputed:
 
         {% if specimen.wip %}<a class="badge badge-wip" href="/collection/?wip=1" title="View all work in progress specimens"><span class="full">Work in progress</span><span class="abbr">WIP</span></a>{% endif %}
 
-        <a class="badge badge-type" href="/collection/?type={{ specimen.type | url_encode }}" title="View all {{ specimen.type | downcase }} specimens">
-          <svg viewBox="0 0 24 24" aria-hidden="true">{% include "type-icon.liquid", type: specimen.type %}</svg>{{ specimen.type }}</a>
+        {% if specimen.type != blank %}<a class="badge badge-type" href="/collection/?type={{ specimen.type | url_encode }}" title="View all {{ specimen.type | downcase }} specimens">
+          <svg viewBox="0 0 24 24" aria-hidden="true">{% include "type-icon.liquid", type: specimen.type %}</svg>{{ specimen.type }}</a>{% endif %}
 
-        <a class="badge badge-tier" href="/collection/?tier={{ specimen.tier }}" title="View all tier {{ specimen.tier }} specimens"><i></i><span class="full">Tier {{ specimen.tier }}</span><span class="abbr">T{{ specimen.tier }}</span></a>
+        <a class="badge badge-tier" href="/collection/?tier={{ specimen.tier }}" title="View all tier {{ tier }} specimens"><i></i><span class="full">Tier {{ tier }}</span><span class="abbr">T{{ tier }}</span></a>
 
         {% if specimen.shiny %}<a class="badge badge-shiny" href="/collection/?shiny=1" title="View all shiny specimens">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L13.6 8.4 L20 10 L13.6 11.6 L12 18 L10.4 11.6 L4 10 L10.4 8.4 Z" fill="currentColor"/></svg>Shiny</a>{% endif %}
@@ -142,22 +144,22 @@ eleventyComputed:
       <!-- The bars are full at 500 g, 5 pieces, 100 € and 10 years -->
       <div class="stat-strip">
         <div class="stat-cell">
-          <span class="sc-value">{{ specimen.weight_g }}<small>g</small></span>
+          <span class="sc-value">{% if specimen.weight_g > 0 %}{{ specimen.weight_g }}<small>g</small>{% else %}{{ dash }}{% endif %}</span>
           <span class="sc-label">Weight</span>
           <span class="sc-bar" aria-hidden="true"><i style="--w:{{ specimen.weight_g | divided_by: 500.0 | at_most: 1 }}"></i></span>
         </div>
         <div class="stat-cell">
-          <span class="sc-value">{{ specimen.quantity }}</span>
+          <span class="sc-value">{{ specimen.quantity | default: dash }}</span>
           <span class="sc-label">{% if specimen.quantity == 1 %}Piece{% else %}Pieces{% endif %}</span>
           <span class="sc-bar" aria-hidden="true"><i style="--w:{{ specimen.quantity | divided_by: 5.0 | at_most: 1 }}"></i></span>
         </div>
         <div class="stat-cell value-item">
-          <span class="sc-value">{% if specimen.price > 0 %}€{{ specimen.price }}{% else %}<span class="dash">—</span>{% endif %}</span>
+          <span class="sc-value">{% if specimen.price > 0 %}€{{ specimen.price }}{% else %}{{ dash }}{% endif %}</span>
           <span class="sc-label">Paid</span>
           <span class="sc-bar" aria-hidden="true"><i style="--w:{{ specimen.price | divided_by: 100.0 | at_most: 1 }}"></i></span>
         </div>
         <div class="stat-cell">
-          <span class="sc-value">{{ specimen.date_acquired }}</span>
+          <span class="sc-value">{{ specimen.date_acquired | default: dash }}</span>
           <span class="sc-label">Acquired</span>
           <span class="sc-bar" aria-hidden="true"><i style="--w:{{ years_ago | divided_by: 10.0 | at_most: 1 }}"></i></span>
         </div>
