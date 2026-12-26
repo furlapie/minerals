@@ -168,7 +168,7 @@ permalink: /collection/
         {% for s in specimens -%}
         {% assign colors = s.colors | uniq -%}
         {% assign hardness = s | hardness: minerali, materiali -%}
-        <tr data-type="{{ s.type }}" data-tier="{{ s.tier }}" data-colors="{{ colors | join: "|" }}" data-main="{{ s.main }}" data-habit="{{ s.habit }}" data-img="/images/the_collection/thumb/{{ s.box }}.{{ s.number }}.jpg"{% if s.shiny %} data-shiny{% endif %}{% if s.wip %} data-wip{% endif %} style="--i:{{ forloop.index0 }};--row-tint:{{ s.colors | swatch: "26" | default: "none" }}">
+        <tr data-type="{{ s.type }}" data-tier="{{ s.tier }}" data-colors="{{ colors | join: "|" }}" data-main="{{ s.main | escape }}" data-habit="{{ s.habit | escape }}" data-img="/images/the_collection/thumb/{{ s.box }}.{{ s.number }}.jpg"{% if s.shiny %} data-shiny{% endif %}{% if s.wip %} data-wip{% endif %} style="--i:{{ forloop.index0 }};--row-tint:{{ s.colors | swatch: "26" | default: "none" }}">
           <td class="locate-cell"><span class="locate-dot"></span><span class="locate-txt">S{{ s.shelf }} · B{{ s.box }} <span class="locate-hash">#</span>{{ s.number }}</span></td>
           <td class="color-cell" style="background:{{ s.colors | swatch | default: "var(--surface-2)" }}" title="{% for hex in colors %}{{ hex | colorName }}{% unless forloop.last %}, {% endunless %}{% endfor %}">{% if s.shiny %}<span class="shiny-fx"></span>{% endif %}</td>
           <td class="title-cell"><a href="/collection/{{ s.slug }}/">{{ s.name | escape }}</a></td>
@@ -229,10 +229,10 @@ permalink: /collection/
         {% assign m_kind = "crystal" -%}
         {% if macroHabits contains m.file %}{% assign m_kind = "macro" %}{% endif -%}
         {% if m_kind == kind -%}
-        <div class="model-card" data-habit="{{ m.habit }}" data-search="{{ m.file }} {{ m.habit }} {{ m.species | join: " " | downcase }}" title="{{ m.species | join: ", " }}">
+        <div class="model-card" data-habit="{{ m.habit | escape }}" data-search="{{ m.file }} {{ m.habit | escape }} {{ m.species | join: " " | downcase | escape }}" title="{{ m.species | join: ", " | escape }}">
           <div class="model-thumb" data-model="/habits/{{ m.file }}.stl"></div>
           {% assign shapes = modelgallery | where: "habit", m.habit | size -%}
-          <a class="model-name" href="/collection/?habit={{ m.habit | url_encode }}{% if shapes > 1 %}&amp;species={{ m.species | join: "," | url_encode }}{% endif %}&amp;view=table">{{ m.habit }}</a>
+          <a class="model-name" href="/collection/?habit={{ m.habit | url_encode }}{% if shapes > 1 %}&amp;species={{ m.species | join: "," | url_encode }}{% endif %}&amp;view=table">{{ m.habit | escape }}</a>
           <span class="model-count">{{ m.specimen_count }} specimen{% if m.specimen_count != 1 %}s{% endif %}</span>
         </div>
         {% endif -%}
