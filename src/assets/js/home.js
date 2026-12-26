@@ -677,13 +677,16 @@
     const view = root.querySelector('.mh-view');
     let chart = null, loading = null;
 
+    const fetchCode = () => import('./mohs-3d.js');
     const load = () => {
-      loading = loading || import('./mohs-3d.js')
+      loading = loading || fetchCode()
         .then(module => { chart = module.createChart(view, data, { flatPlot, overlays, reduced }); })
         .catch(error => { console.error('No 3D chart:', error); });
       return loading;
     };
-    if (!touch) for (const hint of ['pointerenter', 'focus']) stage.addEventListener(hint, load, { once: true });
+    // A mouse over the card, or the focus on it: it is likely to be opened. A finger also touches it to scroll past.
+    stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') load(); });
+    stage.addEventListener('focus', () => { if (!touch) load(); });
 
     const unfold = () => {
       const isOpen = () => chart && root.classList.contains('open');
@@ -707,7 +710,7 @@
       onOpen: () => {
         read();
         view.style.setProperty('--k', item.sheet ? 1 : item.frame().s);
-        if (!item.sheet) unfold();
+        if (item.sheet) fetchCode().catch(() => {}); else unfold();
       },
       onLanded: () => { if (item.sheet) unfold(); },   // first the sheet, then the chart: both at once would not be smooth
       onClose: instant => {
