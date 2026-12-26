@@ -409,25 +409,19 @@
     const byId    = new Map(regions.map(r => [r.id, r]));
     const most    = Math.max(1, ...regions.map(r => r.count));
 
-    /* Gold ramp: bronze → gold → bright gold */
-    const rgb   = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
-    const STOPS = ['#4a3b1c', '#c79a2e', '#ffe08a'].map(rgb);
-    const level = count => 0.2 + 0.8 * Math.sqrt(count / most);
-    const ramp  = t => {
-      const k = t < 0.5 ? 0 : 1, u = (t - k * 0.5) / 0.5;
-      return 'rgb(' + STOPS[k].map((v, j) => Math.round(lerp(v, STOPS[k + 1][j], u))).join(',') + ')';
-    };
+    /* How many specimens a region has, from 0 to 1. The colors are in home.css. */
+    const level = count => (0.2 + 0.8 * Math.sqrt(count / most)).toFixed(3);
 
     regions.forEach((r, i) => {
       r.el = svg.getElementById(r.id);
       if (!r.el) return;
       r.el.style.setProperty('--k', i);
       if (!r.count) return;
-      r.el.style.setProperty('--wm-fill', ramp(level(r.count)));
-      r.el.style.setProperty('--wm-rim', 'rgba(255,236,170,' + (0.35 + 0.35 * level(r.count)) + ')');
+      r.el.classList.add('has');
+      r.el.style.setProperty('--level', level(r.count));
     });
     const rows = Array.from(hud.querySelectorAll('.lens-row'));
-    rows.forEach(row => row.style.setProperty('--f', ramp(level(byId.get(row.dataset.id).count))));
+    rows.forEach(row => row.style.setProperty('--level', level(byId.get(row.dataset.id).count)));
 
     /* ---- Highlight: drawn last, so a neighbour painted later can't cut the outline in half ---- */
     const NS = 'http://www.w3.org/2000/svg';

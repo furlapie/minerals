@@ -1,6 +1,6 @@
 /* Homepage. 1 layout · 2 header · 3 stats · 4 tiers · 5 types · 6 spectrum · 7 years · 8 lens (cards that open)
              9 world map · 10 charts that open in 3D · 11 hardness · 12 tiers, opened · 13 explore · 14 entrance
-             15 small screens */
+             15 small screens · 16 light theme */
 
 /* ---------- 1. Layout: two columns that fill the window ----------
    A height that is written as "20px + 10 * var(--u)" is 20px in a low window and 30px in a high one: --u goes from
@@ -89,11 +89,11 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .door-arrow { position: absolute; right: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--gold); transition: transform .3s ease; }
 
 /* ---------- 4. Tier columns ---------- */
-.tier-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; height: 100%; }
+.tier-cols { --fade: .35; --glass: var(--ink); display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; height: 100%; }
 .tier-col { display: flex; flex-direction: column; align-items: center; gap: calc(5px + 3 * var(--u)); }
 .tier-n { font-size: 20px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .tier-track { flex: 1 1 calc(56px + 74 * var(--u)); display: flex; align-items: flex-end; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color .25s ease; }
-.tier-fill { width: 100%; height: var(--h); transform-origin: bottom; border-radius: 6px 6px 0 0; background: linear-gradient(to top, var(--t), color-mix(in srgb, var(--t) 65%, #fff)); box-shadow: inset 0 2px 0 rgba(255,255,255,.35); transition: filter .2s ease; }
+.tier-fill { width: 100%; height: var(--h); transform-origin: bottom; border-radius: 6px 6px 0 0; background: linear-gradient(to top, var(--t), color-mix(in srgb, #fff calc(var(--fade) * 100%), var(--t))); box-shadow: inset 0 2px 0 rgba(255,255,255,.35); transition: filter .2s ease; }
 .tier-tag { position: relative; display: grid; place-items: center; width: calc(28px + 6 * var(--u)); height: calc(28px + 6 * var(--u)); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
 .tier-tag svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--t); }
 .tier-tag em { position: relative; font-size: 13px; font-weight: 700; font-style: normal; color: #fff; }
@@ -192,7 +192,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 }
 .yr-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 28%; border-radius: inherit; background: linear-gradient(90deg, rgba(255,255,255,.28), transparent); }
 .yr-col.peak .yr-bar {
-  background: linear-gradient(to top, color-mix(in srgb, var(--chart-line) 35%, transparent) 0%, color-mix(in srgb, var(--chart-line) 60%, #fff) 100%);
+  background: linear-gradient(to top, color-mix(in srgb, var(--chart-line) 35%, transparent) 0%, var(--chart-peak) 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 26px var(--chart-glow);
 }
 .yr-col.on .yr-bar { filter: brightness(1.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 30px var(--chart-glow); }
@@ -245,8 +245,8 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .lens.open .lens-stage.dragging { cursor: grabbing; }
 .lens.open :is(.lens-corners, .lens-hint) { opacity: 0; }
 .lens.open:has(.lens-close:hover) .lens-corners { --out: 0px; opacity: 1; }   /* the corners turn red before you leave */
-.lens.open:has(.lens-close:hover) .lens-corners i { border-color: #ff5c5c; }
-.home.settled .lens.open .lens-stage { box-shadow: 0 30px 100px rgba(0,0,0,.6); }   /* too heavy to draw during the flight */
+.lens.open:has(.lens-close:hover) .lens-corners i { border-color: var(--red); }
+.home.settled .lens.open .lens-stage { box-shadow: 0 30px 100px rgb(0 0 0 / calc(.6 * var(--shade))); }   /* too heavy to draw during the flight */
 
 .lens-hud, .lens-tools, .lens-close {
   position: absolute; z-index: 5; opacity: 0; visibility: hidden; transform: scale(var(--inv, 1));
@@ -272,12 +272,12 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 }
 :is(.lens-tools button, .lens-close, .ex-close) svg { width: 14px; height: 14px; }
 .lens-tools button:hover { border-color: var(--gold); color: var(--gold); }
-:is(.lens-close, .ex-close):hover { background: color-mix(in srgb, #ff5c5c 18%, var(--surface)); border-color: #ff5c5c; color: #ff5c5c; }
+:is(.lens-close, .ex-close):hover { background: color-mix(in srgb, var(--red) 18%, var(--surface)); border-color: var(--red); color: var(--red); }
 
 .lens-tip {
   position: absolute; top: 0; left: 0; z-index: 7; transform-origin: 0 0; pointer-events: none;
   display: inline-flex; align-items: center; gap: 10px; padding: 6px 10px; white-space: nowrap; font-size: 11px; letter-spacing: .04em;
-  background: color-mix(in srgb, var(--surface) 92%, #000); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 6px 20px var(--pop-shadow);
+  background: var(--tip); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 6px 20px var(--pop-shadow);
 }
 .lens-tip[hidden] { display: none; }
 .lens-tip b { font-variant-numeric: tabular-nums; }
@@ -290,8 +290,12 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .home:is(.anim, .focus) :is(.spectrum::after, .sys-status i) { animation-play-state: paused; }
 
 /* ══════════════════════ 9. WORLD MAP ══════════════════════ */
+#worldmap { --few: #4a3b1c; --some: #c79a2e; --many: #ffe08a; }
+/* A region with specimens: home.js sets --level, from 0 (few) to 1 (many) */
+#worldmap :is(.area.has, .lens-row) {
+  --f: color-mix(in srgb, var(--many) calc(max(0, 2 * var(--level) - 1) * 100%), color-mix(in srgb, var(--some) calc(min(1, 2 * var(--level)) * 100%), var(--few)));
+}
 .wm-stage {
-  --land: color-mix(in srgb, var(--surface-3) 80%, #000);
   width: 100%; aspect-ratio: 66989 / 31063; max-height: calc(240px + 80 * var(--u));
   background:
     radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.4px) 0 0 / 16px 16px,
@@ -304,7 +308,8 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
     radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(0,0,0,.45) 100%);
 }
 .wm-stage > svg { display: block; width: 100%; height: 100%; -webkit-user-select: none; user-select: none; }
-.wm-stage .area { fill: var(--wm-fill, var(--land)); stroke: var(--wm-rim, rgba(255,255,255,.16)); stroke-width: .8px; transition: opacity .8s ease calc(var(--k, 0) * 90ms); }
+.wm-stage .area { fill: color-mix(in srgb, var(--surface-3) 80%, #000); stroke: rgb(255 255 255 / .16); stroke-width: .8px; transition: opacity .8s ease calc(var(--k, 0) * 90ms); }
+.wm-stage .area.has { fill: var(--f); stroke: rgb(255 236 170 / calc(.35 + .35 * var(--level))); }
 .wm-hl { fill: none; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
 .wm-hl.on { opacity: 1; }
 .wm-hl-glow { stroke: rgba(255,214,120,.3); stroke-width: 7px; }
@@ -314,7 +319,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .wm-hud { min-width: 180px; }
 .wm-key { display: flex; align-items: center; gap: 6px; margin: -1px 0 7px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 8px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .wm-key em { font-style: normal; }
-.wm-key i { flex: 1; height: 4px; border: 1px solid var(--border); border-radius: 2px; background: linear-gradient(to right, #4a3b1c, #c79a2e, #ffe08a); }
+.wm-key i { flex: 1; height: 4px; border: 1px solid var(--border); border-radius: 2px; background: linear-gradient(to right, var(--few), var(--some), var(--many)); }
 
 /* ══════════════════════ 10. CHARTS THAT OPEN IN 3D ══════════════════════
    Opened, the 3D chart covers the flat one. The view has the size that it has on screen (--k is how much the page
@@ -415,7 +420,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .chart-tag[data-tier] { padding: 0; background: none; font-size: 15px; font-weight: 700; }
 .chart-tag .tier-tag { width: 30px; height: 30px; }
 
-.tier-hud { top: 14px; bottom: auto; transform-origin: top left; width: 320px; max-height: calc(100% / var(--inv, 1) - 28px); overflow-y: auto; font-size: 12px; }
+.tier-hud { top: 14px; bottom: auto; transform-origin: top left; width: 320px; max-height: calc((100% - 28px) / var(--inv, 1)); overflow-y: auto; font-size: 12px; }
 .tier-hud .lens-row { --f: var(--t); padding: 6px 0 3px; }
 .tier-why { margin: 0 0 6px; line-height: 1.5; color: var(--muted); }
 .tier-why a { color: var(--ink); white-space: nowrap; }
@@ -437,7 +442,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .home.focus-explore.focus::before { opacity: .1; }
 
 .ex-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.ex-head-text, .ex-close { box-shadow: 0 14px 30px -16px rgba(0,0,0,.75); }
+.ex-head-text, .ex-close { box-shadow: 0 14px 30px -16px rgb(0 0 0 / calc(.75 * var(--shade))); }
 .ex-head-text { display: flex; align-items: baseline; gap: 12px; padding: 8px 14px; background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1px solid var(--border); border-radius: 10px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .ex-title { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .ex-sub { font-size: 12px; letter-spacing: .02em; color: var(--muted); }
@@ -451,6 +456,12 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .ex-body::-webkit-scrollbar { display: none; }
 .ex-level[hidden] { display: none; }
 
+/* One color for each shelf */
+[data-shelf-color="0"] { --c: #5bbd86; }
+[data-shelf-color="1"] { --c: #5aa6e0; }
+[data-shelf-color="2"] { --c: #a98bcf; }
+[data-shelf-color="3"] { --c: #e08585; }
+
 .ex-shelf, .ex-box {
   position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none;
   border: 1px solid color-mix(in srgb, var(--c) 28%, var(--border));
@@ -458,7 +469,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--c) 22%, transparent),
     0 22px 34px -22px color-mix(in srgb, var(--c) 55%, transparent),
-    0 18px 30px -18px rgba(0,0,0,.7);
+    0 18px 30px -18px rgb(0 0 0 / calc(.7 * var(--shade)));
   animation:
     ex-rise .65s cubic-bezier(.2,.8,.2,1) both calc(min(var(--i, 0), 12) * 55ms),
     ex-float var(--fd, 6s) ease-in-out calc(var(--i, 0) * -1.3s) infinite;
@@ -475,7 +486,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
     box-shadow:
       inset 0 1px 0 color-mix(in srgb, var(--c) 35%, transparent),
       0 34px 44px -22px color-mix(in srgb, var(--c) 75%, transparent),
-      0 22px 34px -16px rgba(0,0,0,.75);
+      0 22px 34px -16px rgb(0 0 0 / calc(.75 * var(--shade)));
   }
 }
 @keyframes ex-float { 50% { translate: 0 -7px; } }
@@ -503,7 +514,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .ex-back, .ex-all {
   padding: 9px 16px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; text-decoration: none;
   font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink);
-  background: color-mix(in srgb, var(--surface) 80%, transparent); box-shadow: 0 14px 26px -16px rgba(0,0,0,.75);
+  background: color-mix(in srgb, var(--surface) 80%, transparent); box-shadow: 0 14px 26px -16px rgb(0 0 0 / calc(.75 * var(--shade)));
   transition: border-color .15s ease, background .15s ease, transform .2s ease;
 }
 .ex-back:hover, .ex-all:hover { transform: translateY(-2px); }
@@ -674,4 +685,28 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   .ex-shelf-badge { width: 38px; height: 38px; border-radius: 11px; font-size: 18px; }
   .ex-stats dt { font-size: 11px; letter-spacing: 0; text-transform: none; }
   .ex-boxes { gap: 12px; }
+}
+
+/* ══════════════════════ 16. LIGHT THEME ══════════════════════
+   What the colors in base.css do not cover. On the map, the more specimens the darker. */
+:root[data-theme="light"] {
+  & .stat-label::before { background: color-mix(in srgb, var(--c) 80%, #000); }
+  & :is(.stat, .type-card, .ex-shelf, .ex-box)::before { background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--c) 14%, transparent), transparent 65%); }
+  & .tier-cols { --fade: .2; --glass: #8a867b; }
+  & .mh-degree.missing { opacity: .7; }
+  & .ex-all em { opacity: 1; }
+  & :is(.type-ico, .ex-shelf-badge, .ex-box-badge) { background: color-mix(in srgb, var(--c) 12%, var(--surface)); }
+
+  & #worldmap { --few: #f9de85; --some: #dd9c14; --many: #844700; }
+  & .wm-stage { background: radial-gradient(rgb(0 0 0 / .1) 1px, transparent 1.4px) 0 0 / 16px 16px, #dfe8ea; }
+  & .wm-stage::after { content: none; }
+  & .wm-stage .area { fill: #c3c1b7; stroke: #fff; }
+  & .wm-stage .area.has { fill: var(--f); }
+  & .wm-hl-glow { stroke: rgb(22 21 15 / .2); }
+  & .wm-hl-edge { stroke: var(--ink); }
+
+  & [data-shelf-color="0"] { --c: #1f7a48; }
+  & [data-shelf-color="1"] { --c: #1f6ea8; }
+  & [data-shelf-color="2"] { --c: #7450a8; }
+  & [data-shelf-color="3"] { --c: #b83f3f; }
 }

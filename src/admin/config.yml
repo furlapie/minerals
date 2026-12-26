@@ -13,9 +13,9 @@ logo_url: /assets/favicon.svg
 # shades from these, and shows its light or dark theme like the system or as set in Settings.
 theme:
   colors:
-    accent: { light: "#a67c00", dark: "#ffd700" }
+    accent: { light: "#905d00", dark: "#ffd700" }
     neutral: "#8c8a82"
-    background: { light: "#e6e2d8", dark: "#111111" }
+    background: { light: "#ebeae5", dark: "#111111" }
   fonts:
     body: 'Consolas, "Courier New", monospace'
   border_radius: 6

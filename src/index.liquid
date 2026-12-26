@@ -224,7 +224,6 @@ title: Home
   </section>
 
   <!-- ══════════════════════ EXPLORE ══════════════════════ -->
-  {% assign shelf_colors = "#5bbd86|#5aa6e0|#a98bcf|#e08585" | split: "|" %}
   <div class="ex-panel" id="exPanel" hidden>
     <header class="ex-head">
       <div class="ex-head-text">
@@ -238,8 +237,8 @@ title: Home
     <div class="ex-body">
       <div class="ex-level ex-shelves" data-shelf="" data-title="{{ home.shelves.size }} shelves · {{ totals.boxes }} boxes">
         {% for shelf in home.shelves %}
-          {% assign ci = forloop.index0 | modulo: shelf_colors.size %}
-          <a class="ex-shelf" href="/collection/?locate=S{{ shelf.shelf }}" data-shelf="{{ shelf.shelf }}" style="--i:{{ forloop.index0 }}; --c:{{ shelf_colors[ci] }}">
+          {% assign shelf_color = forloop.index0 | modulo: 4 %}
+          <a class="ex-shelf" href="/collection/?locate=S{{ shelf.shelf }}" data-shelf="{{ shelf.shelf }}" data-shelf-color="{{ shelf_color }}" style="--i:{{ forloop.index0 }}">
             <span class="ex-shelf-badge">{{ shelf.shelf }}</span>
             <span class="ex-shelf-name">Shelf {{ shelf.shelf }}</span>
             <span class="ex-share"><i style="--w:{{ shelf.share }}"></i></span>
@@ -248,8 +247,8 @@ title: Home
         {% endfor %}
       </div>
       {% for shelf in home.shelves %}
-        {% assign ci = forloop.index0 | modulo: shelf_colors.size %}
-        <div class="ex-level ex-boxes" data-shelf="{{ shelf.shelf }}" data-title="Shelf {{ shelf.shelf }} · {{ shelf.boxes.size }} box{% if shelf.boxes.size != 1 %}es{% endif %}" style="--c:{{ shelf_colors[ci] }}" hidden>
+        {% assign shelf_color = forloop.index0 | modulo: 4 %}
+        <div class="ex-level ex-boxes" data-shelf="{{ shelf.shelf }}" data-title="Shelf {{ shelf.shelf }} · {{ shelf.boxes.size }} box{% if shelf.boxes.size != 1 %}es{% endif %}" data-shelf-color="{{ shelf_color }}" hidden>
           <div class="ex-box-toolbar">
             <button class="ex-back" type="button">← Shelves</button>
             <a class="ex-all" href="/collection/?locate=S{{ shelf.shelf }}">All <em>Shelf {{ shelf.shelf }}</em></a>

@@ -44,19 +44,24 @@ export function createChart(view, data, { flatPlot, overlays, reduced }) {
   const color = new THREE.Color();
   function paint(marked, pointed) {
     base.material.color.copy(theme['surface-2']);
-    for (const box of boxes) box.color = new THREE.Color(getComputedStyle(box.column).getPropertyValue('--t').trim());
+    for (const box of boxes) {
+      const style = getComputedStyle(box.column);
+      box.color = new THREE.Color(style.getPropertyValue('--t').trim());
+      box.glass = new THREE.Color(style.getPropertyValue('--glass').trim());
+      box.fade  = Number(style.getPropertyValue('--fade'));
+    }
     const isLit = box => !marked || box.tier === marked.tier;
 
     cubes.forEach(({ box, piece, layer }, i) => {
       const isGroup = !!pointed && pointed.group === box, isPiece = isGroup && pointed.piece === piece;
       // Lighter towards the top, mixed like the gradient of the flat column
-      color.copy(box.color).convertLinearToSRGB().lerp(WHITE, 0.35 * layer / Math.max(1, box.layers - 1)).convertSRGBToLinear();
+      color.copy(box.color).convertLinearToSRGB().lerp(WHITE, box.fade * layer / Math.max(1, box.layers - 1)).convertSRGBToLinear();
       if (isPiece) color.copy(theme.gold);
       paintCopy(solid, i, color, isLit(box), isGroup && !pointed.piece);
     });
     boxes.forEach((box, i) => {
       const on = (marked && isLit(box)) || (pointed && pointed.group === box);
-      paintCopy(glass, i, color.copy(theme.ink), true, false);
+      paintCopy(glass, i, box.glass, true, false);
       const line = on ? theme.gold : theme.muted;
       glass.ink.setXYZW(i, line.r, line.g, line.b, on ? 1 : isLit(box) ? 0.8 : 0.25);
     });

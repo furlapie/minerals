@@ -1,3 +1,5 @@
+/* Every color that is not the same in both themes is here. In the dark theme a card is lighter than the page and what
+   lies on it lighter still. In the light one a card is white, and what lies on it slightly darker. */
 :root {
     color-scheme: dark;
     --ink: #f2efe6;
@@ -7,6 +9,8 @@
     --surface: #2a2a29;
     --surface-2: #3a3a39;
     --surface-3: #4a4a49;
+    --field: #3a3a39;                        /* a text field on the page */
+    --tip: #272726;                          /* the label next to the pointer */
     --border: #555;
     --line: rgb(255 255 255 / 10%);
     --line-hi: rgb(255 255 255 / 16%);
@@ -14,47 +18,63 @@
     --gold: #ffd700;
     --gold-glow: rgb(255 215 0 / 20%);
     --gold-ring: rgb(255 215 0 / 40%);
-    --active-bg: #3a3a29;
+    --on: #5a5330;                           /* a button that is switched on: its background and its text */
+    --on-ink: #ffd700;
+    --active-bg: #3a3a29;                    /* the same in the column popups */
     --chart-line: #2fa8a0;
+    --chart-peak: #82cbc6;
     --chart-glow: rgb(47 168 160 / 25%);
+    --shade: 1;                              /* how strong the shadows are */
     --pop-shadow: rgb(0 0 0 / 60%);
     --scroll-thumb: #333;
     --scroll-thumb-hover: #777;
     --shimmer-a: #e8e8e8;
     --shimmer-b: #6a6a6a;
     --shiny: #ffe08a;
+    --wip: #ff9500;
+    --red: #ff5c5c;                          /* closes or clears something */
+    --only: #00aeff;                         /* a color that a specimen must have alone */
     --swatch-line: rgb(255 255 255 / .24);   /* outline of a color swatch */
 }
 
 :root[data-theme="light"] {
     color-scheme: light;
-    --ink: #1c1b18;
-    --muted: #6f6c63;
-    --bg: #f3f0e9;
-    --accent: #a8a498;
-    --surface: #e6e2d8;
-    --surface-2: #d9d4c8;
-    --surface-3: #cdc7b9;
-    --border: #b3ad9f;
-    --line: rgb(0 0 0 / 10%);
-    --line-hi: rgb(0 0 0 / 16%);
-    --placeholder: #8a867b;
-    --gold: #a67c00;
-    --gold-glow: rgb(166 124 0 / 25%);
-    --gold-ring: rgb(166 124 0 / 40%);
-    --active-bg: #efe4b8;
-    --chart-line: #1f857e;
-    --chart-glow: rgb(31 133 126 / 25%);
-    --pop-shadow: rgb(0 0 0 / 18%);
-    --scroll-thumb: #c4bfb2;
-    --scroll-thumb-hover: #9a9588;
-    --shimmer-a: #1c1b18;
+    --ink: #16150f;
+    --muted: #5a574d;
+    --bg: #ebeae5;
+    --accent: #8a867b;
+    --surface: #fff;
+    --surface-2: #f3f2ed;
+    --surface-3: #e4e2da;
+    --field: #fff;
+    --tip: #fff;
+    --border: #c2beb3;
+    --line: rgb(0 0 0 / 9%);
+    --line-hi: rgb(0 0 0 / 22%);
+    --placeholder: #55524a;
+    --gold: #905d00;
+    --gold-glow: rgb(224 168 0 / 30%);
+    --gold-ring: rgb(224 168 0 / 60%);
+    --on: #ffdf7a;
+    --on-ink: #3d2b00;
+    --active-bg: #ffdf7a;
+    --chart-line: #0b746d;
+    --chart-peak: #064d48;
+    --chart-glow: rgb(11 116 109 / 18%);
+    --shade: .3;
+    --pop-shadow: rgb(40 32 10 / 22%);
+    --scroll-thumb: #b9b5a9;
+    --scroll-thumb-hover: #8a867b;
+    --shimmer-a: #16150f;
     --shimmer-b: #8a867b;
-    --shiny: #8f6a00;
-    --swatch-line: rgb(0 0 0 / .24);
+    --shiny: #8a5c00;
+    --wip: #a65002;
+    --red: #c62f2f;
+    --only: #026ea3;
+    --swatch-line: rgb(0 0 0 / .28);
 }
 
-/* Specimen types (--c) and tiers (--t), the same on every page */
+/* Specimen types (--c) and tiers (--t), the same on every page. The light theme has the same hues, dark enough for text. */
 [data-type]           { --c: #525252; }
 [data-type="Crystal"] { --c: #7cafe3; }
 [data-type="Gem"]     { --c: #ff7c80; }
@@ -68,6 +88,22 @@
 [data-tier="3"] { --t: #be95b1; }
 [data-tier="4"] { --t: #9da2ca; }
 [data-tier="5"] { --t: #7cafe3; }
+
+:root[data-theme="light"] {
+    & [data-type]           { --c: #686868; }
+    & [data-type="Crystal"] { --c: #246ab2; }
+    & [data-type="Gem"]     { --c: #c82534; }
+    & [data-type="Rock"]    { --c: #5b62a6; }
+    & [data-type="Mineral"] { --c: #0b746d; }
+    & [data-type="Geode"]   { --c: #8c6000; }
+    & [data-type="Fossil"]  { --c: #a94d02; }
+    & [data-tier]     { --t: #bc10a9; }
+    & [data-tier="1"] { --t: #c62938; }
+    & [data-tier="2"] { --t: #b33f59; }
+    & [data-tier="3"] { --t: #935285; }
+    & [data-tier="4"] { --t: #685fa3; }
+    & [data-tier="5"] { --t: #2d69af; }
+}
 
 /* Type icons (_includes/type-icon.liquid) take the color of the text around them */
 .ti-fill { fill: currentColor; fill-opacity: .28; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }

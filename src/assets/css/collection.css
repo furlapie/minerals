@@ -1,7 +1,7 @@
 /* Catalog page.
    1 layout · 2 command bar · 3 filter rail · 4 table · 5 column popups · 6 rows and cells
    7 compact rows · 8 gallery · 9 3D models · 10 photo on hover · 11 empty state
-   12 footer · 13 phone
+   12 footer · 13 phone · 14 light theme
    A button that is switched on has aria-pressed="true". The colors of the types
    (--c) and tiers (--t) are in base.css. */
 
@@ -36,7 +36,7 @@ html.coll-boot :is(.coll-toolbar, .rail, .table-responsive, .coll-footer) { opac
 
 .ct-search {
   display: flex; align-items: center; gap: 8px; padding: 8px 11px;
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+  background: var(--field); border: 1px solid var(--border); border-radius: 10px;
   flex: 0 1 300px; min-width: 190px;
   transition: border-color .2s ease, box-shadow .2s ease, flex-basis .35s cubic-bezier(.2,.8,.2,1);
 }
@@ -56,7 +56,7 @@ html.coll-boot :is(.coll-toolbar, .rail, .table-responsive, .coll-footer) { opac
   font-family: inherit; font-size: 11px; line-height: 1; color: var(--ink); white-space: nowrap; cursor: pointer;
   transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
-.chip:hover { background: color-mix(in srgb, #ff5c5c 16%, var(--surface-2)); border-color: #ff5c5c; color: #ff5c5c; }
+.chip:hover { background: color-mix(in srgb, var(--red) 16%, var(--surface-2)); border-color: var(--red); color: var(--red); }
 .chip-label { overflow: hidden; text-overflow: ellipsis; line-height: 1.3; text-transform: capitalize; }
 .chip svg { width: 10px; height: 10px; flex-shrink: 0; opacity: .55; }
 .chip:hover svg { opacity: 1; }
@@ -77,7 +77,7 @@ html.coll-boot :is(.coll-toolbar, .rail, .table-responsive, .coll-footer) { opac
 .ct-icon-btn svg { width: 15px; height: 15px; }
 .ct-icon-btn:hover, .ct-peek-toggle:hover { color: var(--ink); border-color: var(--muted); }
 .ct-icon-btn:hover { background: var(--surface-2); }
-.ct-clear:hover { border-color: #ff5c5c; color: #ff5c5c; }
+.ct-clear:hover { border-color: var(--red); color: var(--red); }
 :is(.ct-icon-btn, .ct-peek-toggle):is([aria-pressed="true"], [aria-expanded="true"]) {
   border-color: color-mix(in srgb, var(--gold) 65%, var(--border)); color: var(--gold); background: color-mix(in srgb, var(--gold) 9%, transparent);
 }
@@ -97,7 +97,7 @@ html.coll-boot :is(.coll-toolbar, .rail, .table-responsive, .coll-footer) { opac
 }
 .ct-seg-btn svg { width: 14px; height: 14px; }
 .ct-seg-btn:hover { color: var(--ink); }
-.ct-seg-btn[aria-pressed="true"] { background: color-mix(in srgb, var(--gold) 16%, var(--surface-2)); color: var(--gold); }
+.ct-seg-btn[aria-pressed="true"] { background: var(--on); color: var(--on-ink); }
 
 :is(.coll-toolbar, .rail, .model-tools) button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
@@ -124,7 +124,7 @@ html.coll-boot :is(.coll-toolbar, .rail, .table-responsive, .coll-footer) { opac
 .tp[aria-pressed="true"] em { opacity: 1; color: var(--c); }
 
 .fl-shiny { --f: var(--shiny); }
-.fl-wip   { --f: #ff9500; }
+.fl-wip   { --f: var(--wip); }
 .fl svg { width: 12px; height: 12px; color: var(--f); }
 .fl i   { width: 7px; height: 7px; border-radius: 50%; background: var(--f); box-shadow: 0 0 8px var(--f); }
 .fl[aria-pressed="true"] { color: var(--f); border-color: color-mix(in srgb, var(--f) 60%, transparent); background: color-mix(in srgb, var(--f) 12%, var(--surface)); }
@@ -147,7 +147,7 @@ html.coll-boot :is(.coll-toolbar, .rail, .table-responsive, .coll-footer) { opac
 .cd:hover { transform: scale(1.22); }
 .cd.empty { opacity: .28; }
 .cd[aria-pressed="true"] { transform: scale(1.18); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold); }
-.cd.only { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #00aeff; }
+.cd.only { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--only); }
 
 /* ══ 4. TABLE ════════════════════════════════════════════════
    Every line is a grid with the same columns, and has a fixed height. That lets the browser
@@ -210,13 +210,13 @@ th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: cente
 .sort-buttons { display: flex; gap: 6px; margin-top: 6px; }
 .sort-btn { flex: 1; }
 :is(.flag-btn, .sort-btn):hover { background: var(--surface-3); color: var(--ink); }
-:is(.flag-btn, .sort-btn)[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: var(--active-bg); box-shadow: 0 0 8px var(--gold-glow); }
+:is(.flag-btn, .sort-btn)[aria-pressed="true"] { border-color: var(--gold); color: var(--on-ink); background: var(--active-bg); box-shadow: 0 0 8px var(--gold-glow); }
 
 .color-swatch-grid { display: grid; grid-template-columns: repeat(7, 24px); gap: 6px; margin-bottom: 8px; }
 .color-filter-btn { width: 24px; height: 24px; border-radius: 50%; padding: 0; cursor: pointer; border: 1px solid var(--swatch-line); transition: transform .15s ease, border-color .15s ease; }
 .color-filter-btn:hover { transform: scale(.9); }
 .color-filter-btn[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-ring); }
-.color-filter-btn.only { border-color: #00aeff; box-shadow: 0 0 0 3px rgb(0 174 255 / .4); }
+.color-filter-btn.only { border-color: var(--only); box-shadow: 0 0 0 3px color-mix(in srgb, var(--only) 40%, transparent); }
 
 .type-popup { width: max-content; min-width: 0; }
 .type-filter-list { position: relative; display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 8px 28px; }
@@ -241,7 +241,7 @@ th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: cente
 .locate-txt { vertical-align: middle; }
 .locate-hash { opacity: .5; margin: 0 1px; }
 .specimen-table tr[data-wip] .locate-cell { color: var(--ink); }
-.specimen-table tr[data-wip] .locate-dot { background: #ff9500; box-shadow: 0 0 8px #ff9500; }
+.specimen-table tr[data-wip] .locate-dot { background: var(--wip); box-shadow: 0 0 8px var(--wip); }
 
 .specimen-table td.color-cell { position: relative; padding: 0; overflow: hidden; background: var(--swatch); }
 /* Shiny: a glass reflection over the colors, and a light that passes when the mouse rests on the row */
@@ -367,7 +367,7 @@ th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: cente
 .mt-chip[aria-pressed="true"] { color: var(--ink); border-color: var(--gold); background: color-mix(in srgb, var(--gold) 10%, var(--surface)); }
 .mt-sort { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .mt-sort button { padding: 3px 10px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-family: inherit; font-size: 11px; cursor: pointer; transition: background .2s ease, color .2s ease; }
-.mt-sort button[aria-pressed="true"] { background: color-mix(in srgb, var(--gold) 16%, var(--surface-2)); color: var(--gold); }
+.mt-sort button[aria-pressed="true"] { background: var(--on); color: var(--on-ink); }
 
 .model-cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); overflow: hidden; }
 .model-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 18px 14px 22px; box-shadow: -1px -1px 0 0 var(--border); text-align: center; }
@@ -391,7 +391,7 @@ th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: cente
 /* ══ 10. PHOTO ON HOVER ══════════════════════════════════════ */
 .peek { position: fixed; top: 0; left: 0; z-index: 200; width: 216px; pointer-events: none; opacity: 0; transition: opacity .16s ease; }
 .peek.on { opacity: 1; will-change: transform; }
-.peek-card { padding: 7px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--c) 50%, var(--border)); border-radius: 14px; box-shadow: 0 24px 60px -20px rgb(0 0 0 / .65), 0 0 40px -14px color-mix(in srgb, var(--c) 70%, transparent); transform: scale(.94); transform-origin: left; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.peek-card { padding: 7px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--c) 50%, var(--border)); border-radius: 14px; box-shadow: 0 24px 60px -20px rgb(0 0 0 / calc(.65 * var(--shade))), 0 0 40px -14px color-mix(in srgb, var(--c) 70%, transparent); transform: scale(.94); transform-origin: left; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
 .peek.on .peek-card { transform: none; }
 .peek-img { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 8px; overflow: hidden; background: radial-gradient(120% 120% at 30% 20%, color-mix(in srgb, var(--c) 22%, var(--surface-2)), var(--surface-3)); }
 .peek-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -486,4 +486,20 @@ th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: cente
   .mix-row { gap: 8px; }
   .cf-back { flex-direction: row; justify-content: space-between; align-items: center; }
   .cf-back svg { width: 16px; height: 16px; }
+}
+
+/* ══ 14. LIGHT THEME — what the colors in base.css do not cover ═════════ */
+:root[data-theme="light"] {
+  /* The table is a white sheet, tinted by the colors of the specimens */
+  & .specimen-table :is(tbody, .locate-cell) { background: var(--surface); }
+  & .specimen-table thead { background: var(--surface-3); }
+  & :is(.ct-icon-btn, .ct-peek-toggle) { background: var(--surface); }
+  & :is(.ct-icon-btn, .ct-peek-toggle):is([aria-pressed="true"], [aria-expanded="true"]) { background: var(--on); color: var(--on-ink); }
+  & :is(.tp em, .mt-chip em, .ct-total, .ct-sep, .locate-hash, .num-cell small) { opacity: 1; }
+
+  /* So are the 3D shapes */
+  & .model-cells { background: var(--surface); border-radius: 12px; outline: 1px solid var(--border); outline-offset: -1px; }
+  & .model-group-count { background: color-mix(in srgb, var(--gold) 8%, var(--surface)); }
+  & .model-card::before { background: radial-gradient(70% 55% at 50% 40%, color-mix(in srgb, var(--on) 45%, transparent), transparent 75%); }
+  & .mt-chip[aria-pressed="true"], & .chip:not(:hover) { background: color-mix(in srgb, var(--on) 35%, var(--surface)); }
 }
