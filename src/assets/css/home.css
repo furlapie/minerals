@@ -87,6 +87,11 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 }
 .stat-door .stat-num { font-size: min(20px, 8.4cqw); letter-spacing: -.01em; white-space: nowrap; }
 .door-arrow { position: absolute; right: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--gold); transition: transform .3s ease; }
+/* The colors of the collection, on Browse. They rise one after the other when the mouse is over it. */
+.door-colors { position: absolute; right: 50px; bottom: calc(10px + 3 * var(--u)); display: none; align-items: flex-end; gap: 1px; height: 22px; }
+.door-colors i { width: 2px; height: 100%; border-radius: 1px; transform-origin: bottom; transform: scaleY(.3); transition: transform .45s cubic-bezier(.2,.8,.2,1) calc(var(--k) * 22ms); }
+@container (min-width: 290px) { .door-colors { display: flex; } }
+@media (prefers-reduced-motion: reduce) { .door-colors i { transition: none; } }
 
 /* ---------- 4. Tier columns ---------- */
 .tier-cols { --fade: .35; --glass: var(--ink); display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; height: 100%; }
@@ -130,6 +135,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   :is(.stat, .type-card):hover { transform: translateY(-3px); border-color: var(--c); box-shadow: 0 10px 26px -14px color-mix(in srgb, var(--c) 65%, transparent); }
   .stat-door:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--gold); }
   .stat-door:hover .door-arrow { transform: translate(4px, -50%); }
+  .stat-door:hover .door-colors i { transform: none; }
   .tier-col:hover .tier-track { border-color: var(--t); }
   .tier-col:hover .tier-fill { filter: brightness(1.12); }
   .tier-col:hover .tier-tag { transform: translateY(-3px) scale(1.08); }
