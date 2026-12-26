@@ -25,6 +25,7 @@ def split_list(value):
     return [p.strip() for p in (value or "").split(",")]
 
 def resolve_model(main, habit):
+    """specific (species-habit.stl) -> generic (habit.stl) -> None"""
     stems = []
     if main:
         stems.append(f"{slugify(main)}-{habit}")
@@ -47,35 +48,25 @@ def compute_models(s):
     return models
 
 def build_gallery(specimens):
+    """One entry per unique shape: files with identical bytes merge into one card."""
     groups = {}
     for s in specimens:
         for m in s["models"]:
             with open(os.path.join(HABITS_DIR, m["file"] + ".stl"), "rb") as fh:
                 digest = hashlib.md5(fh.read()).hexdigest()
-            g = groups.setdefault((m["habit"], digest),
-                                  {"habit": m["habit"], "files": set(), "species": set(), "specimens": set()})
+            g = groups.setdefault((m["habit"], digest), {"files": set(), "species": set(), "specimens": set()})
             g["files"].add(m["file"])
             if m["main"]:
                 g["species"].add(m["main"])
             g["specimens"].add(s["slug"])
 
-    out = []
-    for g in groups.values():
-        species = sorted(g["species"])
-        n = len(species)
-        generic = g["habit"] in g["files"]
-        if generic and n > 3:
-            label = f"{n} species"
-        else:
-            label = " · ".join(species[:3]) + (f" +{n - 3}" if n > 3 else "")
-        out.append({
-            "habit": g["habit"],
-            "file": g["habit"] if generic else min(g["files"]),
-            "species": species,
-            "specimen_count": len(g["specimens"]),
-            "label": label,
-        })
-    out.sort(key=lambda e: (e["habit"], e["label"].lower()))
+    out = [{
+        "habit": habit,
+        "file": habit if habit in g["files"] else min(g["files"]),
+        "species": sorted(g["species"]),
+        "specimen_count": len(g["specimens"]),
+    } for (habit, _), g in groups.items()]
+    out.sort(key=lambda e: e["file"])
     return out
 
 def main():
@@ -97,9 +88,10 @@ def main():
         expected = f"{s.get('box')}-{s.get('number')}"
         if slug != expected:
             print(f"WARNING: slug '{slug}' != box-number '{expected}'")
-        
+
         s["models"] = compute_models(s)
-        
+        s.pop("has_specific", None)  # older files carry this unused copy of "has any model"
+
         # Image processing logic
         photo = s.get("photo")
         if photo and has_uploads:
@@ -114,12 +106,10 @@ def main():
                 # 1. Copy to originals with correct name
                 shutil.copyfile(src, dst)
                 print(f"  -> Copied {filename} to originals/{s['box']}.{s['number']}{ext}")
-                
+
                 # 2. Scrap the temporary upload
                 os.remove(src)
                 print(f"  -> Deleted {filename} from _uploads")
-                
-        s["has_specific"] = bool(s["models"])
 
     if dupes:
         print(f"ERROR: duplicate slugs: {sorted(dupes)}")

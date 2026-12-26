@@ -4,8 +4,8 @@ backend:
   branch: main
   base_url: https://mineral-cms-auth.furlapie.workers.dev
 
-# Allows you to edit the CMS locally without logging in
-local_backend: true
+# To edit locally without logging in, open /admin/ on the dev server in Chrome or
+# Edge and choose "Work with Local Repository". No setting is needed for it.
 
 logo_url: /assets/favicon.svg
 
@@ -81,6 +81,7 @@ collections:
         name: photo
         widget: image
         required: false
-        media_folder: "/src/_data/_uploads"
-        public_folder: "/src/_data/_uploads"
+        # derive.py picks new photos up from this folder: keep the two in step.
+        media_folder: "/src/_uploads"
+        public_folder: "/src/_uploads"
         hint: "Drop the original photo here. It will be renamed and optimized automatically."

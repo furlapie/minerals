@@ -1,8 +1,11 @@
+# Scripts and styles keep the same file name when they change, so the browser
+# has to ask whether its copy is still current (a tiny "not modified" answer).
 /assets/css/*
   Cache-Control: public, max-age=0, must-revalidate
 
-/assets/js/*.js
+/assets/js/*
   Cache-Control: public, max-age=0, must-revalidate
 
-/assets/js/jsm/*
+# The font never changes.
+/assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable

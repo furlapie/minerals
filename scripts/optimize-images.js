@@ -1,8 +1,10 @@
 // scripts/optimize-images.js
-// originals/  ->  the_collection/large/{name}.jpg    (hero, 5000)
-//                 the_collection/display/{name}.jpg  (lightbox, 5000)
-//                 the_collection/thumb/{name}.jpg    (peek, nav, gallery, 480)
-
+// originals/{box}.{number}.*  ->  src/images/the_collection/
+//     thumb/{name}.jpg     600px   catalog cards, hover preview, related, prev / next
+//     display/{name}.jpg   1800px  main photo on the specimen page
+//     large/{name}.jpg     5000px  full-screen viewer
+// (longest edge; smaller originals are never enlarged)
+//
 // node scripts/optimize-images.js            normal run (skips up-to-date files)
 // node scripts/optimize-images.js --dry      list what would be done
 // node scripts/optimize-images.js --force    regenerate everything
@@ -11,33 +13,39 @@ const fs    = require('fs');
 const path  = require('path');
 const sharp = require('sharp');
 
-const ROOT   = path.join(__dirname, '..');
-const SRC    = path.join(ROOT, 'originals');
-const OUT    = path.join(ROOT, 'src', 'images', 'the_collection');
+const ROOT = path.join(__dirname, '..');
+const SRC  = path.join(ROOT, 'originals');
+const OUT  = path.join(ROOT, 'src', 'images', 'the_collection');
 
-const DRY      = process.argv.includes('--dry');
-const FORCE    = process.argv.includes('--force');
+const DRY   = process.argv.includes('--dry');
+const FORCE = process.argv.includes('--force');
 
 const TIERS = [
-  { name: 'large',   dir: path.join(OUT, 'large'),   prefix: '', edge: 5000, quality: 85 },
-  { name: 'display', dir: path.join(OUT, 'display'), prefix: '', edge: 1800, quality: 82 },
-  { name: 'thumb',   dir: path.join(OUT, 'thumb'),   prefix: '', edge: 600,  quality: 80 },
+  { name: 'large',   dir: path.join(OUT, 'large'),   edge: 5000, quality: 85 },
+  { name: 'display', dir: path.join(OUT, 'display'), edge: 1800, quality: 82 },
+  { name: 'thumb',   dir: path.join(OUT, 'thumb'),   edge: 600,  quality: 80 },
 ];
 
+const READABLE = /\.(jpe?g|png|webp|avif|gif|tiff?)$/i;
+
 const kb = n => (n / 1024).toFixed(0).padStart(6) + ' KB';
+const outPath = (tier, base) => path.join(tier.dir, base + '.jpg');
 
 async function main() {
   if (!fs.existsSync(SRC)) {
     console.log('Originals folder not found. Skipping image optimization.');
-    process.exit(0);
+    return;
   }
-  
-  const files = fs.readdirSync(SRC).filter(f => /\.(jpe?g|png)$/i.test(f)).sort();
-  
-  // If there are no images to process, exit immediately
+
+  const all   = fs.readdirSync(SRC).filter(f => !f.startsWith('.')).sort();
+  const files = all.filter(f => READABLE.test(f));
+  for (const f of all) {
+    if (!READABLE.test(f)) console.warn(`WARNING: ${f} is not a format this script can read, so it gets no photo. Export it as JPG.`);
+  }
+
   if (files.length === 0) {
     console.log('No images found in originals/. Skipping image optimization.');
-    process.exit(0);
+    return;
   }
 
   console.log(`${DRY ? '[dry run] ' : ''}Found ${files.length} original(s) in ${SRC}\n`);
@@ -52,9 +60,9 @@ async function main() {
     const base   = path.basename(file, path.extname(file));
     const inTime = fs.statSync(inPath).mtimeMs;
 
-    // Which tiers are missing or older than the original?
+    // Which sizes are missing or older than the original?
     const todo = TIERS.filter(t => {
-      const out = path.join(t.dir, t.prefix + base + '.jpg');
+      const out = outPath(t, base);
       return FORCE || !fs.existsSync(out) || fs.statSync(out).mtimeMs < inTime;
     });
     if (!todo.length) { skipped++; continue; }
@@ -62,15 +70,16 @@ async function main() {
     if (DRY) { console.log(`${file.padEnd(20)} -> ${todo.map(t => t.name).join(', ')}`); continue; }
 
     try {
-      // Decode once (auto-orient from EXIF), derive every tier from it
-      const base_img = sharp(inPath, { failOn: 'none', sequentialRead: true }).rotate();
+      // rotate() applies the orientation the camera stored in the file
+      const original = sharp(inPath, { failOn: 'none', sequentialRead: true }).rotate();
       const line = [];
 
       for (const t of todo) {
-        const out = path.join(t.dir, t.prefix + base + '.jpg');
+        const out = outPath(t, base);
         const tmp = out + '.tmp';
-        await base_img.clone()
+        await original.clone()
           .resize({ width: t.edge, height: t.edge, fit: 'inside', withoutEnlargement: true })
+          .flatten({ background: '#ffffff' })   // JPG has no transparency
           .jpeg({ quality: t.quality, mozjpeg: true, progressive: true })
           .toFile(tmp);
         fs.renameSync(tmp, out);
