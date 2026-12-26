@@ -2,9 +2,9 @@
              9 world map · 10 charts that open in 3D · 11 hardness · 12 tiers, opened · 13 explore · 14 entrance
              15 small screens · 16 light theme */
 
-/* ---------- 1. Layout: two columns that fill the window ----------
+/* ---------- 1. Layout: two columns, and free space below them ----------
    A height that is written as "20px + 10 * var(--u)" is 20px in a low window and 30px in a high one: --u goes from
-   0 to 1px. The year chart takes the space that is left, and on the right the hardness chart and the map share it. */
+   0 to 1px. The year chart and the hardness chart take what is left, so both columns end at the same line. */
 body { display: flex; flex-direction: column; min-height: 100vh; }
 main { max-width: 1400px; flex: 1; display: flex; flex-direction: column; }
 html { scrollbar-width: none; }
@@ -16,11 +16,13 @@ html::-webkit-scrollbar { display: none; }
   padding: calc(6px + 12 * var(--u)) 2rem calc(14px + 10 * var(--u)); transform-origin: 0 0;
 }
 @media (min-width: 1001px) {
-  .home { --u: clamp(0px, (100vh - 900px) / 380, 1px); max-height: 1300px; }
+  .home {
+    --u: clamp(0px, (100vh - 900px) / 380, 1px); max-height: 1230px;
+    padding-bottom: clamp(14px, 100vh - 840px, 36px + 84 * var(--u));   /* gives way first when the window is low */
+  }
   .home-right > :first-child { margin-top: 0; }
-  .home-right :is(.lens, .lens-box:not(.sheet), .lens-stage) { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; aspect-ratio: auto; }
-  .home-right #hardness { flex: 1 0 200px; }
-  .home-right #worldmap { flex: 1.15 0 225px; }
+  #hardness, #hardness .lens-box:not(.sheet) { flex: 1 0 200px; display: flex; flex-direction: column; }
+  #hardness .mh-stage { flex: 1; min-height: 0; }
 }
 .home-left, .home-right { display: flex; flex-direction: column; min-width: 0; }
 
@@ -100,7 +102,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .tier-cols { --fade: .35; --glass: var(--ink); display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; height: 100%; }
 .tier-col { display: flex; flex-direction: column; align-items: center; gap: calc(5px + 3 * var(--u)); }
 .tier-n { font-size: 20px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-.tier-track { flex: 1 1 calc(56px + 94 * var(--u)); display: flex; align-items: flex-end; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color .25s ease; }
+.tier-track { flex: 1 1 calc(56px + 74 * var(--u)); display: flex; align-items: flex-end; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color .25s ease; }
 .tier-fill { width: 100%; height: var(--h); transform-origin: bottom; border-radius: 6px 6px 0 0; background: linear-gradient(to top, var(--t), color-mix(in srgb, #fff calc(var(--fade) * 100%), var(--t))); box-shadow: inset 0 2px 0 rgba(255,255,255,.35); transition: filter .2s ease; }
 .tier-tag { position: relative; display: grid; place-items: center; width: calc(28px + 6 * var(--u)); height: calc(28px + 6 * var(--u)); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
 .tier-tag svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--t); }
@@ -305,7 +307,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   --f: color-mix(in srgb, var(--many) calc(max(0, 2 * var(--level) - 1) * 100%), color-mix(in srgb, var(--some) calc(min(1, 2 * var(--level)) * 100%), var(--few)));
 }
 .wm-stage {
-  width: 100%; aspect-ratio: 56700 / 31063;
+  width: 100%; aspect-ratio: 66989 / 31063; max-height: calc(240px + 80 * var(--u));
   background:
     radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.4px) 0 0 / 16px 16px,
     radial-gradient(120% 100% at 50% 35%, color-mix(in srgb, #2FA8A0 7%, var(--surface)) 0%, color-mix(in srgb, var(--surface) 90%, #000) 100%);

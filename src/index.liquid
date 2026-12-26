@@ -199,14 +199,13 @@ title: Home
       </div>
     {% endif %}
 
-    <!-- ══════════════════════ WORLD MAP ══════════════════════
-         Without the empty sea at the sides of the drawing, so that the continents are larger. -->
+    <!-- ══════════════════════ WORLD MAP ══════════════════════ -->
     <h2 class="home-h">By origin</h2>
     <div class="lens" id="worldmap" data-regions="{{ home.regions | json | escape }}">
       <div class="lens-box">
         <div class="lens-title" aria-hidden="true">By origin</div>
         <div class="lens-stage wm-stage" role="button" tabindex="0" aria-label="Expand world map" aria-expanded="false">
-          {% capture world %}{% include "worldmap.svg" %}{% endcapture %}{{ world | replace_first: 'viewBox="0 0 66989 31063"', 'viewBox="5800 0 56700 31063"' }}
+          {% include "worldmap.svg" %}
           <span class="lens-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="lens-hint" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
