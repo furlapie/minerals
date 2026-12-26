@@ -96,7 +96,6 @@ title: Home
         </div>
         <span class="lens-tip chart-tip" hidden></span>
         <div class="lens-hud tier-hud">
-          <div class="lens-hud-h">Why these tiers</div>
           {% for t in home.tiers %}
             <div class="tier-group" data-tier="{{ t.tier }}">
               <button class="lens-row" type="button"><span>Tier {{ t.tier }}</span><i style="--w: {{ t.height | divided_by: 100.0 }}"></i><b>{{ t.count }}</b></button>
