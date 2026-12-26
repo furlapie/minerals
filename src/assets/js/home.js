@@ -179,6 +179,7 @@
      onOpen, onLanded, onStep, onClose and onClosed.
      .home has .focus while a card is open, .settled once it has landed,
      .closing on the way back, and .focus-<name> all the time.
+     --flown of the card goes from 0 (in its place) to 1 (landed).
      ══════════════════════════════════════════════════════════════ */
   const lens = (() => {
     const DUR    = reduced ? 0 : 1100;
@@ -200,10 +201,11 @@
     }
 
     function flyTo(to, ms, done) {
-      const from = { ...cam }, t0 = performance.now();
+      const from = { ...cam }, t0 = performance.now(), { root } = current;
       home.classList.add('anim');
       (function step(now) {
         const p = ms ? clamp((now - t0) / ms, 0, 1) : 1, k = ease(p);
+        root.style.setProperty('--flown', to === REST ? 1 - k : k);
         if (p < 1) {
           setCam({ tx: lerp(from.tx, to.tx, k), ty: lerp(from.ty, to.ty, k), s: lerp(from.s, to.s, k) });
           requestAnimationFrame(step);
@@ -244,15 +246,20 @@
       header.inert = on && item.sheet;
     }
 
-    /* The camera position that shows `el` at w × h of the view, centred at x, y of the space below the header */
-    function frameCard(el, { w, h, x, y }) {
+    /* What an opened card can use: the window below the header */
+    function space() {
+      const top = Math.max(0, header.getBoundingClientRect().bottom);
+      return { top, width: document.documentElement.clientWidth, height: innerHeight - top };
+    }
+
+    /* The camera position that shows `el` at w × h of this space, centred at x, y of it, and `max` times enlarged at most */
+    function frameCard(el, { w, h, x, y, max = 2.2 }) {
+      const { top, width, height } = space();
       const r = el.getBoundingClientRect(), page = home.getBoundingClientRect();
-      const vw = document.documentElement.clientWidth;
-      const top = Math.max(0, header.getBoundingClientRect().bottom), vh = innerHeight - top;
-      const s  = Math.max(1.15, Math.min(vw * w / r.width, vh * h / r.height, 2.2));
+      const s  = Math.max(1.15, Math.min(width * w / r.width, height * h / r.height, max));
       const bw = r.width * s, bh = r.height * s;
-      const cx = clamp(vw * x, MARGIN + bw / 2, vw - MARGIN - bw / 2);
-      const cy = clamp(top + vh * y, top + MARGIN + bh / 2, innerHeight - MARGIN - bh / 2);
+      const cx = clamp(width * x, MARGIN + bw / 2, width - MARGIN - bw / 2);
+      const cy = clamp(top + height * y, top + MARGIN + bh / 2, innerHeight - MARGIN - bh / 2);
       return {
         s,
         tx: cx - page.left - s * (r.left + r.width  / 2 - page.left),
@@ -262,12 +269,9 @@
 
     /* The same for a panel that starts at the top left and may fill the whole view */
     function framePanel(el) {
+      const { top, width, height } = space();
       const r = el.getBoundingClientRect(), page = home.getBoundingClientRect();
-      const top = Math.max(0, header.getBoundingClientRect().bottom);
-      const s = Math.min(
-        (document.documentElement.clientWidth - 2 * MARGIN) / r.width,
-        (innerHeight - top - 2 * MARGIN) / r.height,
-        2.4);
+      const s = Math.min((width - 2 * MARGIN) / r.width, (height - 2 * MARGIN) / r.height, 2.4);
       return {
         s,
         tx: MARGIN       - page.left - s * (r.left - page.left),
@@ -364,7 +368,7 @@
     });
 
     return {
-      frameCard, framePanel, resume,
+      space, frameCard, framePanel, resume,
       isOpen: item => current === item && !busy,
       step: data => { if (current && current.sheet) history.pushState({ ...history.state, ...data, depth: history.state.depth + 1 }, ''); },
       add(item) {
@@ -457,7 +461,8 @@
     }
 
     /* ---- The visible part of the map ---- */
-    const FULL  = { x: 0, y: 0, w: 66989, h: 31063 };
+    const { x: left, y: top, width, height } = svg.viewBox.baseVal;
+    const FULL  = { x: left, y: top, w: width, h: height };
     const MIN_W = 3000;
     const view  = { ...FULL };
     let queued = false, flight = 0;
@@ -516,7 +521,7 @@
         const r = stage.getBoundingClientRect(), w = FULL.h * 1.05 * r.width / r.height;
         if (!item.sheet || w > FULL.w * 0.8) return;
         const b = regions[0].el.getBBox(), h = w * FULL.h / FULL.w;
-        flyView({ x: b.x + b.width / 2 - w / 2, y: (FULL.h - h) / 2, w, h }, 900);
+        flyView({ x: b.x + b.width / 2 - w / 2, y: FULL.y + (FULL.h - h) / 2, w, h }, 900);
       },
       onClose: instant => { point(null); flyView(FULL, instant ? 0 : 450); }
     };
@@ -603,7 +608,7 @@
      8. CHARTS THAT OPEN IN 3D
      The 3D chart begins as the same picture as the flat one on the page, and unfolds from there (chart-3d.js).
      `load` imports the module that draws `data`, and `plot` says where the flat chart is, in pixels of the stage.
-     Every row of the panel stands for one of the `parts`. `about` gives the lines of the label: [link, text].
+     Every row of the panel stands for one of the `parts`. `about` gives the first line of the label, for a group: [link, text].
      ══════════════════════════════════════════════════════════════ */
   function opensIn3D(name, root, { load, data, parts, plot, about, onOpen }) {
     const stage = root.querySelector('.lens-stage');
@@ -637,20 +642,31 @@
       });
     };
 
+    /* Opened, a card gets the shape of the window: --room is what it grows downwards (home.css, 10) */
+    let room = 0;
+    const setRoom = height => { room = height; root.style.setProperty('--room', height + 'px'); };
+    const frame = () => {
+      const share = 0.86, max = 2.6, { width, height } = lens.space(), closed = stage.offsetHeight - room;
+      const s = Math.min(width * share / stage.offsetWidth, height * share / closed, max);
+      setRoom(Math.max(0, Math.round(height * share / s - closed)));
+      return lens.frameCard(stage, { w: share, h: share, x: 0.5, y: 0.5, max });
+    };
+
     const item = {
-      name, root, box: root.querySelector('.lens-box'), opener: stage,
-      frame: () => lens.frameCard(stage, { w: 0.86, h: 0.86, x: 0.5, y: 0.5 }),
+      name, root, box: root.querySelector('.lens-box'), opener: stage, frame,
       onOpen: () => {
         if (onOpen) onOpen();
-        view.style.setProperty('--k', item.sheet ? 1 : item.frame().s);
+        root.classList.toggle('grown', !item.sheet);
+        view.style.setProperty('--k', item.sheet ? 1 : frame().s);
         if (item.sheet) load().catch(() => {}); else unfold();
       },
       onLanded: () => { if (item.sheet) unfold(); },   // first the sheet, then the chart: both at once would not be smooth
       onClose: instant => {
         point();
         choose(-1);
-        if (chart) chart.close(instant ? 0 : item.sheet ? 300 : 500).then(flat => { if (flat) stage.classList.remove('in-3d'); });
-      }
+        if (chart) chart.close(instant ? 0 : item.sheet ? 300 : 600).then(flat => { if (flat) stage.classList.remove('in-3d'); });
+      },
+      onClosed: () => { root.classList.remove('grown'); stage.classList.remove('in-3d'); setRoom(0); }
     };
     lens.add(item);
     const isLive = () => chart && lens.isOpen(item);   // not while the card is still opening or closing
@@ -671,7 +687,9 @@
       tip.classList.toggle('pinned', pinned);
       tip.hidden = !found;
       if (!found) return;
-      tip.replaceChildren(...about(found).map(([href, text]) => {
+      const { group, piece } = found, lines = [about(group)];
+      if (piece) lines.push(['/collection/' + piece.slug + '/', piece.name]);
+      tip.replaceChildren(...lines.map(([href, text]) => {
         const line = document.createElement(pinned ? 'a' : 'p');
         if (pinned) line.href = href;
         line.textContent = text + (pinned ? ' ›' : '');
@@ -689,13 +707,17 @@
     });
     window.addEventListener('pointerup', e => {
       stage.classList.remove('dragging');
-      if (pressed && e.button === 0 && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) < 6) point(e, true);
+      if (pressed && e.button === 0 && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) < 6) {
+        point(e, true);
+        if (chosen >= 0 && isLive() && !chart.isOn(parts[chosen], e.clientX, e.clientY)) choose(-1);
+      }
       pressed = null;
     });
     window.addEventListener('pointercancel', () => { stage.classList.remove('dragging'); pressed = null; });
     view.addEventListener('dblclick', e => { if (isLive()) { point(); chart.toggle(e.clientX, e.clientY); } });
 
-    /* A row marks its part of the chart, a click goes there and back */
+    /* A row marks its part of the chart, and so does the text that belongs to it. A click goes there, and one more on
+       the row goes back. A click next to the part gives the others their colors back. */
     let chosen = -1;
     const mark = i => {
       rows.forEach((row, j) => row.classList.toggle('on', i === j));
@@ -703,10 +725,11 @@
     };
     const choose = i => { chosen = i; mark(i); };
     rows.forEach((row, i) => {
-      row.addEventListener('pointerenter', () => { if (!touch) mark(i); });
-      row.addEventListener('pointerleave', () => { if (!touch) mark(chosen); });
-      row.addEventListener('click', () => {
-        if (!lens.isOpen(item)) return;
+      const group = row.closest('.tier-group') || row;
+      group.addEventListener('pointerenter', () => { if (!touch) mark(i); });
+      group.addEventListener('pointerleave', () => { if (!touch) mark(chosen); });
+      group.addEventListener('click', e => {
+        if (!lens.isOpen(item) || e.target.closest('a') || (chosen === i && !row.contains(e.target))) return;
         point();
         choose(chosen === i ? -1 : i);
         if (!chart) return;
@@ -723,7 +746,6 @@
       chart.reset();
     });
   }
-  const specimenLine = piece => ['/collection/' + piece.slug + '/', piece.name];
 
 
   /* ══════════════════════════════════════════════════════════════
@@ -797,10 +819,7 @@
       load: () => import('./mohs-3d.js'),
       data, parts: data.zones,
       plot: () => ({ left: plot.offsetLeft, width: plot.clientWidth, bottom: plot.offsetTop + plot.clientHeight, height: plot.clientHeight }),
-      about: ({ group: { mineral }, piece }) => [
-        ...(piece ? [specimenLine(piece)] : []),
-        ['/collection/?species=' + encodeURIComponent(mineral.name), mineral.name + ' · hardness ' + mineral.text]
-      ],
+      about: ({ mineral }) => ['/collection/?species=' + encodeURIComponent(mineral.name), mineral.name + ' · Hardness ' + mineral.text],
       onOpen: () => read()
     });
   })();
@@ -827,10 +846,7 @@
           bottom: first.offsetTop + first.clientTop + first.clientHeight, height: first.clientHeight
         };
       },
-      about: ({ group: { tier }, piece }) => [
-        ...(piece ? [specimenLine(piece)] : []),
-        ['/collection/?tier=' + tier, 'Tier ' + tier]
-      ]
+      about: ({ tier }) => ['/collection/?tier=' + tier, 'Tier ' + tier]
     });
   })();
 

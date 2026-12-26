@@ -11,6 +11,9 @@ const FOV = 26;
 const { lerp, clamp, smoothstep, degToRad } = THREE.MathUtils;
 const BLACK = new THREE.Color(0x000000), WHITE = new THREE.Color(0xffffff);
 
+/* How far a part of a chart is unfolded, at a shape from 0 to 1. The camera goes with the first ones, others come `later`. */
+export const unfolded = (shape, later = 0) => smoothstep(shape * 1.5 - later, 0, 1);
+
 export function createStage(view, { overlays, reduced }) {
   let chart = null;   // what start() was given
 
@@ -74,19 +77,6 @@ export function createStage(view, { overlays, reduced }) {
     mesh.instanceColor.needsUpdate = ink.needsUpdate = true;
   }
 
-  /* The plate that the chart stands on, from x1 to x2 and from the back to the front. It and what lies on it are
-     see-through, so their order is given: sorted by distance, the plate would sometimes be drawn over the rest. */
-  function makeBase(x1, x2, back, front) {
-    const base = new THREE.Mesh(
-      new THREE.BoxGeometry(x2 - x1, 0.5, front - back).translate((x1 + x2) / 2, -0.25, (front + back) / 2),
-      new THREE.MeshStandardMaterial({ roughness: 0.9, transparent: true })
-    );
-    base.receiveShadow = true;
-    base.renderOrder = -3;
-    scene.add(base);
-    return base;
-  }
-
 
   /* ---------- Colors, from the theme of the page ---------- */
   const theme = {};
@@ -97,7 +87,7 @@ export function createStage(view, { overlays, reduced }) {
   }
   function readTheme() {
     const style = getComputedStyle(view);
-    for (const name of ['ink', 'surface', 'surface-2', 'border', 'muted', 'gold']) theme[name] = new THREE.Color(style.getPropertyValue('--' + name).trim());
+    for (const name of ['surface', 'surface-2', 'muted', 'gold']) theme[name] = new THREE.Color(style.getPropertyValue('--' + name).trim());
     paint();
   }
 
@@ -235,7 +225,8 @@ export function createStage(view, { overlays, reduced }) {
     if (flight) {
       flight.t0 = flight.t0 || now + flight.delay;   // counts from the first frame, which can take long
       const { from, goal, start, to, ms, t0, done } = flight;
-      const p = ms ? clamp((now - t0) / ms, 0, 1) : 1, k = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
+      const p = ms ? clamp((now - t0) / ms, 0, 1) : 1;
+      const k = to > start ? unfolded(p) : to < start ? 1 - unfolded(1 - p) : p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
       look({
         target: controls.target.lerpVectors(from.target, goal.target, k), distance: lerp(from.distance, goal.distance, k),
         azimuth: lerp(from.azimuth, goal.azimuth, k), polar: lerp(from.polar, goal.polar, k)
@@ -283,6 +274,7 @@ export function createStage(view, { overlays, reduced }) {
        space              a Box3 that the camera keeps looking at
        meshes, found()    what can be pointed at, and which { group, piece } the copy i of a mesh is
        isIn(group, part)  whether a group belongs to a part of the panel
+       area(part)         a Box3 around the place of a part
        setShape(0…1), paint(marked, pointed)
        flat()             the camera position from which the chart looks like the picture on the page
        whole(), near(group), around(part)   other camera positions */
@@ -329,6 +321,11 @@ export function createStage(view, { overlays, reduced }) {
         return found;
       },
       mark(part) { marked = part; paint(); },
+      /* Whether a point of the screen is on a part: on one of its groups, or on the free place between them */
+      isOn(part, x, y) {
+        const found = pick(x, y);
+        return found ? chart.isIn(found.group, part) : ray.ray.intersectsBox(chart.area(part));
+      },
       zoom(factor) {
         const from = flight ? flight.goal : current();   // quick clicks add up
         fly({ ...from, distance: clamp(from.distance / factor, controls.minDistance, controls.maxDistance) }, 300);
@@ -344,5 +341,5 @@ export function createStage(view, { overlays, reduced }) {
     };
   }
 
-  return { scene, theme, lightFrom, makeCopies, putCopy, paintCopy, makeBase, facing, fit, isUpright, isFlat: () => shape < 0.99, start };
+  return { scene, theme, lightFrom, makeCopies, putCopy, paintCopy, facing, fit, isUpright, isFlat: () => shape < 0.99, start };
 }

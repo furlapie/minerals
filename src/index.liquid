@@ -75,7 +75,7 @@ title: Home
     <div class="lens" id="tiers">
       <div class="lens-box">
         <div class="lens-title" aria-hidden="true">By tier</div>
-        <div class="lens-stage tier-stage" role="button" tabindex="0" aria-label="Expand the tiers:{% for t in home.tiers %} {{ t.count }} specimens in tier {{ t.tier }}{% unless forloop.last %},{% endunless %}{% endfor %}" aria-expanded="false">
+        <div class="lens-stage chart-stage tier-stage" role="button" tabindex="0" aria-label="Expand the tiers:{% for t in home.tiers %} {{ t.count }} specimens in tier {{ t.tier }}{% unless forloop.last %},{% endunless %}{% endfor %}" aria-expanded="false">
           <div class="tier-cols chart-flat" aria-hidden="true">
             {% for t in home.tiers %}
               {% assign dur = tier_durs[forloop.index0] %}
@@ -98,8 +98,10 @@ title: Home
         <div class="lens-hud tier-hud">
           <div class="lens-hud-h">Why these tiers</div>
           {% for t in home.tiers %}
-            <button class="lens-row" type="button" data-tier="{{ t.tier }}"><span>Tier {{ t.tier }}</span><i style="--w: {{ t.height | divided_by: 100.0 }}"></i><b>{{ t.count }}</b></button>
-            <p class="tier-why">{{ tiers[t.tier] | escape }} <a href="/collection/?tier={{ t.tier }}">See all {{ t.count }}&nbsp;›</a></p>
+            <div class="tier-group" data-tier="{{ t.tier }}">
+              <button class="lens-row" type="button"><span>Tier {{ t.tier }}</span><i style="--w: {{ t.height | divided_by: 100.0 }}"></i><b>{{ t.count }}</b></button>
+              <p class="tier-why">{{ tiers[t.tier] | escape }} <a href="/collection/?tier={{ t.tier }}">See all {{ t.count }}&nbsp;›</a></p>
+            </div>
           {% endfor %}
           <p class="tier-why tier-ask">Choose a tier to read why.</p>
         </div>
@@ -174,7 +176,7 @@ title: Home
       <div class="lens" id="hardness">
         <div class="lens-box">
           <div class="lens-title" aria-hidden="true">By hardness</div>
-          <div class="lens-stage mh-stage" role="button" tabindex="0" aria-label="Expand the chart of the Mohs scale. {{ mohs.count }} values, from {{ mohs.softest.mineral | escape }} {{ mohs.softest.text }} to {{ mohs.hardest.mineral | escape }} {{ mohs.hardest.text }}" aria-expanded="false">
+          <div class="lens-stage chart-stage mh-stage" role="button" tabindex="0" aria-label="Expand the chart of the Mohs scale. {{ mohs.count }} values, from {{ mohs.softest.mineral | escape }} {{ mohs.softest.text }} to {{ mohs.hardest.mineral | escape }} {{ mohs.hardest.text }}" aria-expanded="false">
             <div class="mh-plot chart-flat" aria-hidden="true">
               <span class="mh-caption">Scratched by</span>
               {% for z in mohs.chart.zones %}<span class="mh-zone" style="--from: {{ z.from | at_least: 0.875 }}; --to: {{ z.upTo }}">{{ z.name }}</span>{% endfor %}
@@ -197,13 +199,14 @@ title: Home
       </div>
     {% endif %}
 
-    <!-- ══════════════════════ WORLD MAP ══════════════════════ -->
+    <!-- ══════════════════════ WORLD MAP ══════════════════════
+         Without the empty sea at the sides of the drawing, so that the continents are larger. -->
     <h2 class="home-h">By origin</h2>
     <div class="lens" id="worldmap" data-regions="{{ home.regions | json | escape }}">
       <div class="lens-box">
         <div class="lens-title" aria-hidden="true">By origin</div>
         <div class="lens-stage wm-stage" role="button" tabindex="0" aria-label="Expand world map" aria-expanded="false">
-          {% include "worldmap.svg" %}
+          {% capture world %}{% include "worldmap.svg" %}{% endcapture %}{{ world | replace_first: 'viewBox="0 0 66989 31063"', 'viewBox="5800 0 56700 31063"' }}
           <span class="lens-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="lens-hint" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>

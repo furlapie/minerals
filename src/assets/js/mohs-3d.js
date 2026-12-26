@@ -5,7 +5,7 @@
    3D one each mineral has a tower of its own, the most common one at the back.
    One unit is a quarter of a degree, the distance between two columns. */
 import * as THREE from 'three';
-import { createStage } from './chart-3d.js';
+import { createStage, unfolded } from './chart-3d.js';
 
 const RADIUS = 0.44;   // of a chip
 const HEIGHT = 0.24;   // of a chip in the 3D chart
@@ -40,8 +40,14 @@ export function createChart(view, data, { flatPlot, overlays, reduced }) {
   const stack = makeCopies(new THREE.CylinderGeometry(RADIUS, RADIUS, 1, 6).translate(0, 0.5, 0), chips.length);
   const tips  = makeCopies(new THREE.ConeGeometry(RADIUS, 1, 6).translate(0, 0.5, 0), towers.length);
 
-  /* The base is a ruler, with a line for every degree */
-  const base  = stage.makeBase(LEFT, RIGHT, BACK, FRONT);
+  /* The base is a ruler, with a line for every degree. It and what lies on it are see-through, so their order is
+     given: sorted by distance, the base would sometimes be drawn over the rest. */
+  const base = new THREE.Mesh(
+    new THREE.BoxGeometry(RIGHT - LEFT, 0.5, FRONT - BACK).translate((LEFT + RIGHT) / 2, -0.25, (FRONT + BACK) / 2),
+    new THREE.MeshStandardMaterial({ roughness: 0.9, transparent: true })
+  );
+  base.receiveShadow = true;
+  base.renderOrder = -3;
   const marks = [];
   for (let x = 0; x <= 36; x++) {
     const back = x % 4 ? FRONT - 0.35 : BACK + 0.4;
@@ -57,7 +63,7 @@ export function createChart(view, data, { flatPlot, overlays, reduced }) {
   const band = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
   band.renderOrder = -2;
   band.visible = false;
-  scene.add(ruler, band);
+  scene.add(base, ruler, band);
 
   /* A zone goes from just after the hardness of one tool to the hardness of the next */
   const isIn  = (tower, { from, upTo }) => tower.at > from && tower.at <= upTo;
@@ -92,8 +98,8 @@ export function createChart(view, data, { flatPlot, overlays, reduced }) {
   /* From flat (0) to 3D (1): the softest minerals go first */
   let flatHeight = 0.2;
   function setShape(value) {
-    const height = lerp(flatHeight, HEIGHT, smoothstep(value, 0, 1)), gap = lerp(0, 0.16, value);
-    for (const tower of towers) tower.k = smoothstep(value * 1.5 - tower.x / 36 * 0.5, 0, 1);
+    const height = lerp(flatHeight, HEIGHT, unfolded(value)), gap = lerp(0, 0.16, value);
+    for (const tower of towers) tower.k = unfolded(value, tower.x / 72);
     chips.forEach(({ tower, level, stacked }, i) => {
       putCopy(stack, i, [1, height * (1 - gap), 1], [tower.x, lerp(stacked, level, tower.k) * height, tower.z * tower.k]);
     });
@@ -135,6 +141,7 @@ export function createChart(view, data, { flatPlot, overlays, reduced }) {
   return stage.start({
     labels, isIn, setShape, paint,
     space: new THREE.Box3(new THREE.Vector3(LEFT, 0, BACK), new THREE.Vector3(RIGHT, Math.max(...towers.map(t => t.height)) + TIP, FRONT)),
+    area: zone => new THREE.Box3(new THREE.Vector3(edges(zone)[0], -0.5, BACK), new THREE.Vector3(edges(zone)[1], 0, FRONT)),
     meshes: [stack.mesh, tips.mesh],
     found: (mesh, i) => {
       const chip = mesh === stack.mesh ? chips[i] : topOf(towers[i]);
