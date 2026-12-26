@@ -73,18 +73,21 @@ def main():
     with open(SPECIMENS, encoding="utf-8") as f:
         specimens = json.load(f)
 
+    # Stop here, before a photo can replace the original of the other specimen
+    slugs = [s.get("slug", "") for s in specimens]
+    dupes = sorted({slug for slug in slugs if slugs.count(slug) > 1})
+    if dupes:
+        print(f"ERROR: duplicate slugs: {dupes}")
+        sys.exit(1)
+
     # Check if we have new images to process
     has_uploads = os.path.exists(UPLOADS_DIR) and len(os.listdir(UPLOADS_DIR)) > 0
     if has_uploads:
         print(f"Found new images in {UPLOADS_DIR}, processing...")
         os.makedirs(ORIGINALS, exist_ok=True)
 
-    seen, dupes = set(), set()
     for s in specimens:
         slug = s.get("slug", "")
-        if slug in seen:
-            dupes.add(slug)
-        seen.add(slug)
         expected = f"{s.get('box')}-{s.get('number')}"
         if slug != expected:
             print(f"WARNING: slug '{slug}' != box-number '{expected}'")
@@ -111,9 +114,8 @@ def main():
                 os.remove(src)
                 print(f"  -> Deleted {filename} from _uploads")
 
-    if dupes:
-        print(f"ERROR: duplicate slugs: {sorted(dupes)}")
-        sys.exit(1)
+                # 3. Forget its name: a later photo of another specimen may have the same one
+                s["photo"] = ""
 
     for i, s in enumerate(specimens):
         s["cms_index"] = i
