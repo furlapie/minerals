@@ -108,10 +108,15 @@ main { max-width: 2600px; padding-inline: 2rem; }
 .hero-info h1 { margin: 0; font-size: clamp(32px, 3.6vw, 50px); line-height: 1.02; letter-spacing: -.025em; }
 .lede { margin: 0; max-width: 66ch; font-size: 15.5px; line-height: 1.65; opacity: .9; }
 
-/* ══ 4. COMPOSITION — one slide for each mineral ═════════════ */
-.composition { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; padding-top: 4px; font-family: "LM Roman 10", "Latin Modern Roman", Georgia, serif; }
-.comp-slide { flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.comp-slide[hidden] { display: none; }
+/* ══ 4. COMPOSITION — one slide for each mineral ═════════════
+   The slides lie on top of each other and share these rows, so each row is as tall as the longest
+   text of all the minerals: nothing moves when another one is shown. */
+.composition {
+  position: relative; flex: 1 1 auto; min-width: 0; padding-top: 4px; font-family: "LM Roman 10", "Latin Modern Roman", Georgia, serif;
+  display: grid; grid-template: [head] auto [facts] auto [habit] auto [props] auto auto [tabs] auto [panel] 1fr [end] / minmax(0, 1fr);
+}
+.comp-slide { grid-area: 1 / 1 / -1 / -1; display: grid; grid-template: subgrid / subgrid; }
+.comp-slide[hidden] { visibility: hidden; }
 
 .comp-name { display: block; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .has-nav .comp-name { padding-right: 120px; }
@@ -120,7 +125,7 @@ main { max-width: 2600px; padding-inline: 2rem; }
 .comp-formula.xlong { font-size: 19px; }
 .comp-text { font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
 
-.comp-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; line-height: 1.2; white-space: nowrap; }
+.comp-facts { grid-row: facts; margin-top: 6px; display: flex; flex-wrap: wrap; align-content: start; gap: 6px 18px; font-size: 15px; line-height: 1.2; white-space: nowrap; }
 .fact { overflow: hidden; text-overflow: ellipsis; }
 .fact em { display: block; margin-bottom: 2px; font-style: normal; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); opacity: .7; }
 
@@ -130,7 +135,7 @@ main { max-width: 2600px; padding-inline: 2rem; }
 .fact-mohs i { position: relative; height: 3px; border-radius: 2px; background: var(--border); }
 .fact-mohs i::before { content: ""; position: absolute; top: -2px; left: calc((var(--low) + var(--high) - 2) / 18 * 100%); width: max(7px, calc((var(--high) - var(--low)) / 9 * 100%)); height: 7px; border-radius: 4px; background: var(--c); transform: translateX(-50%); }
 
-.comp-habit { font-size: 15px; line-height: 1.35; }
+.comp-habit { grid-row: habit; margin-top: 6px; font-size: 15px; line-height: 1.35; }
 .comp-habit em { font-style: normal; font-size: 14px; color: var(--muted); }
 
 .comp-nav { position: absolute; top: 4px; right: 0; z-index: 2; height: 32px; display: flex; align-items: center; gap: 4px; }
@@ -149,22 +154,21 @@ main { max-width: 2600px; padding-inline: 2rem; }
 }
 
 /* Physical properties */
-.props { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; margin: 8px 0 0; padding-top: 12px; border-top: 1px solid var(--border); }
-.props .wide { grid-column: 1 / -1; }
+.props { grid-row: props / tabs; display: grid; grid-template: subgrid / repeat(3, minmax(0, 1fr)); gap: 10px 18px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); }
 .props :is(dt, dd) { margin: 0; }
 .props dt { margin-bottom: 1px; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
 .props dt small { font-size: 10px; letter-spacing: 0; text-transform: none; }
 .props dd { font-size: 14.5px; line-height: 1.3; }
 
 /* What is known about the mineral. The panel takes the height that is left, and scrolls. */
-.tabs { display: flex; gap: 4px; margin-top: 8px; border-bottom: 1px solid var(--border); font-family: Consolas, monospace; }
+.tabs { grid-row: tabs; display: flex; gap: 4px; margin-top: 14px; border-bottom: 1px solid var(--border); font-family: Consolas, monospace; }
 .tab { flex: 1 1 auto; padding: 9px 8px; margin-bottom: -1px; background: none; border: 0; border-bottom: 2px solid transparent; font: inherit; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); cursor: pointer; transition: color .2s ease, border-color .2s ease; }
 .tab:hover { color: var(--ink); }
 .tab[aria-selected="true"] { color: var(--c-text); border-color: var(--c); }
-.panel { flex: 1 1 0; min-height: 190px; overflow-y: auto; padding: 8px 10px 22px 0; -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
+.panel { grid-row: panel; contain: size; min-height: 190px; overflow-y: auto; margin-top: 6px; padding: 8px 10px 22px 0; -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
 .panel[hidden] { display: none; }
 .panel p, .comp-note { margin: 0; font-size: 15.5px; line-height: 1.5; }
-.comp-note { margin-top: 10px; }
+.comp-note { grid-row: props / end; margin-top: 16px; }
 .panel h3 { display: flex; align-items: center; gap: 10px; margin: 12px 0 2px; font-size: 10px; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
 .panel h3:first-child { margin-top: 0; }
 .toxicity { display: inline-flex; align-items: center; gap: 6px; letter-spacing: .12em; color: var(--ink); }
@@ -349,7 +353,9 @@ main { max-width: 2600px; padding-inline: 2rem; }
   .hero { grid-template: "photo" "text" "visual" / minmax(0, 1fr); row-gap: 2rem; }
   .hero-visual { min-height: 300px; }
   .spec-nav { min-height: 210px; }
-  .panel { flex: none; min-height: 0; overflow: visible; padding-bottom: 0; -webkit-mask-image: none; mask-image: none; }
+  /* as tall as its own text */
+  .panel { contain: none; min-height: 0; overflow: visible; padding-bottom: 0; -webkit-mask-image: none; mask-image: none; }
+  .comp-slide[hidden] :is(.panel, .comp-note) { display: none; }
 }
 
 @media (max-width: 770px) {
@@ -379,6 +385,7 @@ main { max-width: 2600px; padding-inline: 2rem; }
   .comp-facts { font-size: 13px; column-gap: 14px; }
   .fact em { font-size: 8.5px; }
 
+  .composition { grid-template-rows: [head] auto [facts] auto [habit] auto [props] auto auto auto [tabs] auto [panel] 1fr [end]; }
   .props { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
   .props dd { font-size: 13.5px; }
   .panel p, .comp-note { font-size: 14.5px; }

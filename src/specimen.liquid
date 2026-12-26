@@ -129,7 +129,6 @@ eleventyComputed:
 
           {% if m.proprieta %}
           <dl class="props">
-            {% if m.proprieta.durezza contains " " %}<div class="wide"><dt>Hardness</dt><dd>{{ m.proprieta.durezza | escape }}</dd></div>{% endif %}
             {% for property in properties %}{% assign p = property | split: ":" %}{% if m.proprieta[p[0]] %}
             <div><dt>{{ p[1] }}{% if p[2] %} <small>{{ p[2] }}</small>{% endif %}</dt><dd>{{ m.proprieta[p[0]] | escape }}</dd></div>
             {% endif %}{% endfor %}
@@ -145,6 +144,7 @@ eleventyComputed:
           </div>
           <div class="panel" role="tabpanel" id="panel-{{ n }}-2" aria-labelledby="tab-{{ n }}-2" tabindex="0" hidden>
             {% if m.riconoscimento %}<p>{{ m.riconoscimento | escape }}</p>{% endif %}
+            {% if m.proprieta.durezza contains " " %}<h3>Hardness</h3><p>{{ m.proprieta.durezza | escape }}</p>{% endif %}
             {% if m.paragenesi %}<h3>Found with</h3><p>{{ m.paragenesi | join: ", " | escape }}</p>{% endif %}
           </div>
           <div class="panel" role="tabpanel" id="panel-{{ n }}-3" aria-labelledby="tab-{{ n }}-3" tabindex="0" hidden>
