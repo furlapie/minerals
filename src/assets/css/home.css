@@ -1,7 +1,7 @@
 /* Homepage. 1 layout · 2 header · 3 stats · 4 tiers · 5 types · 6 catalog link · 7 spectrum · 8 years
-             9 lens (cards that open) · 10 world map · 11 explore · 12 entrance · 13 small screens */
+             9 lens (cards that open) · 10 world map · 11 hardness · 12 explore · 13 entrance · 14 small screens */
 
-/* ---------- 1. Layout: the CTA is pinned to the bottom, the year chart takes the space that is left ---------- */
+/* ---------- 1. Layout: two columns of the same height. The year chart and the hardness chart take the space that is left. ---------- */
 main { max-width: 1400px; }
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
@@ -89,7 +89,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .tier-pct { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--muted); }
 
 /* ---------- 5. Type cards ---------- */
-.type-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 2.5rem; }
+.type-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .type-card {
   display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 13px;
   background: radial-gradient(140% 120% at 0% 0%, color-mix(in srgb, var(--c) 5%, transparent) 0%, transparent 55%), var(--surface);
@@ -114,7 +114,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .type-meta { font-size: 10px; letter-spacing: .08em; font-variant-numeric: tabular-nums; color: var(--muted); }
 
 /* ---------- 6. Link to the catalog ---------- */
-.home-cta { display: flex; align-items: center; gap: 20px; margin-top: auto; padding: 18px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 4px 0 var(--border); transition: transform .15s ease, box-shadow .15s ease, border-color .25s ease; }
+.home-cta { display: flex; align-items: center; gap: 20px; margin-top: 2rem; padding: 18px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 4px 0 var(--border); transition: transform .15s ease, box-shadow .15s ease, border-color .25s ease; }
 .cta-text { position: relative; flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .cta-text small { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .cta-text strong { font-size: 18px; }
@@ -146,7 +146,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .sp-color a { flex: 1; height: 100%; background: var(--c); }
 .spectrum.reading a:not(.on) { opacity: .7; }
 .touch-only { display: none; }
-@media (hover: none) { .touch-only { display: inline; } }
+@media (hover: none) { .touch-only { display: inline; } .mouse-only { display: none; } }
 .spectrum::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; will-change: transform; transform: translateX(-100%);
   background: linear-gradient(90deg, transparent 44%, rgba(255,255,255,.3) 50%, transparent 56%);
@@ -211,6 +211,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
    they keep their size while the page around them is enlarged. */
 .lens { position: relative; margin-top: 4px; }
 .lens-box { position: relative; }
+.lens-title { display: none; }   /* only the full-screen sheet needs one */
 .lens-stage { position: relative; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: zoom-in; transition: border-color .25s ease, box-shadow .6s ease; }
 .lens-stage:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
@@ -247,8 +248,8 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 
 .lens-hud, .lens-tools, .lens-close {
   position: absolute; z-index: 5; opacity: 0; visibility: hidden; transform: scale(var(--inv, 1));
-  transition: opacity .4s ease, visibility .4s;
 }
+.home:is(.focus, .closing) :is(.lens-hud, .lens-tools, .lens-close) { transition: opacity .4s ease, visibility .4s, background .2s ease, border-color .15s ease, color .15s ease; }
 .home.settled .lens.open :is(.lens-hud, .lens-tools, .lens-close) { opacity: 1; visibility: visible; }
 .lens-hud, .lens-tools button, .lens-close, .ex-close {
   background: color-mix(in srgb, var(--surface) 86%, transparent); border: 1px solid var(--border); border-radius: 8px;
@@ -256,11 +257,16 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 }
 .lens-hud { left: 12px; bottom: 12px; transform-origin: bottom left; padding: 9px 11px; font-size: 11px; }
 .lens-hud-h { margin-bottom: 5px; font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.lens-row { display: grid; grid-template-columns: 1fr 52px 24px; gap: 8px; align-items: center; width: 100%; padding: 2px 0; border: 0; background: none; font: inherit; text-align: left; color: inherit; cursor: pointer; }
+.lens-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color .2s; }
+.lens-row i { height: 3px; border-radius: 2px; background: linear-gradient(var(--f, var(--gold)), var(--f, var(--gold))) left / calc(var(--w) * 100%) 100% no-repeat, var(--border); }
+.lens-row b { text-align: right; font-variant-numeric: tabular-nums; color: var(--gold); }
+.lens-row:is(.on, :focus-visible) span { color: var(--gold); }
 .lens-tools { right: 14px; bottom: 14px; transform-origin: bottom right; display: grid; gap: 6px; }
 .lens-close { top: 14px; right: 14px; transform-origin: top right; }
 .lens-tools button, .lens-close, .ex-close {
   display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--muted); cursor: pointer;
-  transition: opacity .4s ease, visibility .4s, background .2s ease, border-color .15s ease, color .15s ease;
+  transition: background .2s ease, border-color .15s ease, color .15s ease;
 }
 :is(.lens-tools button, .lens-close, .ex-close) svg { width: 14px; height: 14px; }
 .lens-tools button:hover { border-color: var(--gold); color: var(--gold); }
@@ -274,6 +280,12 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .lens-tip[hidden] { display: none; }
 .lens-tip b { font-variant-numeric: tabular-nums; }
 .lens-tip span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.mh-tip { flex-direction: column; align-items: stretch; gap: 4px; }
+.mh-tip > * { display: flex; justify-content: space-between; gap: 18px; margin: 0; color: inherit; text-decoration: none; }
+.mh-tip > :first-child:not(:only-child) { padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+.mh-tip.pinned { pointer-events: auto; gap: 0; padding: 0; border-color: var(--gold); }
+.mh-tip.pinned a { align-items: center; min-height: 32px; padding: 0 12px; }
+.mh-tip.pinned a:hover { color: var(--gold); }
 
 /* The page around an opened card: dimmed, and nothing keeps moving during the flight */
 .collection-head, .home-left, .home-right, .home-right > * { transition: opacity .5s ease; }
@@ -308,13 +320,90 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .wm-key { display: flex; align-items: center; gap: 6px; margin: -1px 0 7px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 8px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .wm-key em { font-style: normal; }
 .wm-key i { flex: 1; height: 4px; border: 1px solid var(--border); border-radius: 2px; background: linear-gradient(to right, #4a3b1c, #c79a2e, #ffe08a); }
-.wm-row { display: grid; grid-template-columns: 1fr 52px 22px; gap: 8px; align-items: center; width: 100%; padding: 2px 0; border: 0; background: none; font: inherit; text-align: left; color: inherit; cursor: pointer; }
-.wm-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color .2s; }
-.wm-row i { height: 3px; border-radius: 2px; background: linear-gradient(var(--f, var(--gold)), var(--f, var(--gold))) left / calc(var(--w) * 100%) 100% no-repeat, var(--border); }
-.wm-row b { text-align: right; font-variant-numeric: tabular-nums; color: var(--gold); }
-.wm-row:is(.on, :focus-visible) span { color: var(--gold); }
 
-/* ══════════════════════ 11. EXPLORE: floating islands ══════════════════════ */
+/* ══════════════════════ 11. HARDNESS ══════════════════════
+   .mh-plot goes from degree 1 (left edge) to degree 10 (right edge) and is as high as the tallest column.
+   mohs-3d.js starts from exactly this picture. */
+#hardness, #hardness .lens-box:not(.sheet) { flex: 1 1 auto; display: flex; flex-direction: column; }
+.mh-stage {
+  container-type: inline-size; flex: 1 1 auto; display: flex; flex-direction: column; min-height: 310px; padding: 20px 24px 0;
+  background: radial-gradient(90% 120% at 15% 0%, color-mix(in srgb, var(--chart-line) 8%, transparent), transparent 60%), var(--surface);
+}
+.mh-facts { display: flex; justify-content: space-between; gap: 10px 14px; margin: 0; white-space: nowrap; }
+.mh-facts dt { margin-bottom: 3px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.mh-facts dd { margin: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.mh-plot { position: relative; flex: 1; min-height: 120px; margin: 64px 8px 48px; border-bottom: 1px solid var(--border); }
+.mh-plot > * { position: absolute; }
+.mh-col {
+  bottom: 0; left: calc((var(--at) - 1) / 9 * 100%); width: calc(100% / 36 * .78); height: calc(var(--h) * 100%); min-height: 2px;
+  transform: translateX(-50%); transform-origin: bottom; border-radius: 2px 2px 0 0; box-shadow: 0 0 0 1px var(--swatch-line); transition: opacity .2s ease;
+}
+.mh-stage.reading .mh-col:not(.on) { opacity: .35; }
+.mh-name { bottom: calc(var(--h) * 100% + 5px); left: calc((var(--at) - 1) / 9 * 100%); font-size: 11px; line-height: 1; white-space: nowrap; color: var(--ink); }
+
+/* What scratches it: the limit of each zone is between two columns */
+.mh-zone {
+  top: -32px; bottom: 0; left: calc((var(--from) + .125 - 1) / 9 * 100%); width: calc((var(--to) - var(--from)) / 9 * 100%);
+  padding: 0 0 0 5px; border-left: 1px dashed color-mix(in srgb, var(--border) 80%, transparent);
+  font-size: 10px; line-height: 1; white-space: nowrap; color: var(--ink);
+}
+.mh-caption { top: -47px; left: 0; font-size: 10px; line-height: 1; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* The ruler, with the ten minerals that define the scale */
+.mh-degree { top: 100%; left: calc((var(--at) - 1) / 9 * 100%); width: 0; padding-top: 11px; display: flex; flex-direction: column; align-items: center; gap: 4px; line-height: 1; white-space: nowrap; }
+.mh-degree::before { content: ""; position: absolute; top: 0; width: 1px; height: 6px; background: var(--muted); }
+.mh-degree b { font-size: 12px; font-variant-numeric: tabular-nums; }
+.mh-degree em { margin-top: calc(var(--row, 0) * 14px); font-size: 10px; font-style: normal; color: var(--ink); }
+.mh-degree.missing { opacity: .5; }
+
+/* The card can be narrow on any screen, so these follow its own width. Two or three rows of names, or they would touch. */
+@container (max-width: 510px) {
+  .mh-plot { margin-bottom: 62px; }
+  .mh-degree:nth-child(even of .mh-degree) { --row: 1; }
+}
+@container (max-width: 460px) {
+  .mh-facts { display: grid; grid-template-columns: repeat(3, auto); }
+  .mh-plot { margin: 34px 16px 62px; }
+  .mh-zone, .mh-caption { display: none; }
+  .mh-degree em { font-size: 11px; }
+}
+@container (max-width: 316px) {
+  .mh-facts { grid-template-columns: repeat(2, auto); justify-content: start; column-gap: 32px; }
+  .mh-plot { margin-bottom: 76px; }
+  .mh-degree:nth-child(3n+1 of .mh-degree) { --row: 0; }
+  .mh-degree:nth-child(3n+2 of .mh-degree) { --row: 1; }
+  .mh-degree:nth-child(3n of .mh-degree) { --row: 2; }
+}
+
+/* The hint is where the chart is empty: above the softer minerals */
+.mh-stage .lens-hint { left: 34%; top: 46%; bottom: auto; }
+
+/* Opened: the 3D chart covers the flat one. The view has the size that it has on screen (--k is how much the page
+   is enlarged), so that the drawing is sharp and its labels keep their size. */
+.mh-view {
+  position: absolute; top: 0; left: 0; z-index: 3; width: calc(100% * var(--k, 1)); height: calc(100% * var(--k, 1));
+  transform: scale(calc(1 / var(--k, 1))); transform-origin: 0 0; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s;
+}
+.mh-stage.in-3d .mh-view { opacity: 1; visibility: visible; }
+.mh-facts, .mh-plot { transition: opacity .25s ease; }
+.mh-stage.in-3d :is(.mh-facts, .mh-plot) { opacity: 0; transition-delay: .15s; }
+.lens:not(.open) .sheet :is(.mh-view, .mh-facts, .mh-plot) { transition: none; }   /* the sheet is gone before a fade could end */
+.mh-view canvas { display: block; width: 100%; height: 100%; }
+.mh-tags { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mh-tag {
+  position: absolute; top: 0; left: 0; padding: 2px 5px; border-radius: 4px; font-size: 11px; line-height: 1.2; white-space: nowrap;
+  color: var(--ink); background: color-mix(in srgb, var(--surface) 72%, transparent); transition: opacity .15s ease;
+}
+.mh-tag.off { opacity: 0; }
+.mh-tag.degree { background: none; }
+.mh-tag.missing { color: var(--muted); }
+
+.mh-hud { top: 14px; bottom: auto; transform-origin: top left; width: 226px; }
+.mh-help { margin: 8px 0 0; padding-top: 7px; border-top: 1px solid var(--border); font-size: 10px; line-height: 1.5; color: var(--muted); }
+.lens.open .mh-stage.pointing { cursor: pointer; }
+
+/* ══════════════════════ 12. EXPLORE: floating islands ══════════════════════ */
 .ex-panel {
   position: absolute; top: 1.2rem; left: 2rem; z-index: 100; width: min(1200px, 92vw); height: min(720px, 88vh);
   display: flex; flex-direction: column; gap: 16px; animation: appear .35s ease; transition: opacity .6s ease;
@@ -412,7 +501,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .ex-box-badge { align-self: flex-start; padding: 4px 10px; border-radius: 8px; font-size: 13px; }
 .ex-box dd { font-size: 13px; }
 
-/* ══════════════════════ 12. ENTRANCE ══════════════════════
+/* ══════════════════════ 13. ENTRANCE ══════════════════════
    home.js adds .animate to the page, then .in to each block when it scrolls into view. */
 .home.animate :is(.stat, .type-card) { opacity: 0; transform: translateY(14px); }
 .home.animate .in :is(.stat, .type-card) {
@@ -436,32 +525,56 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .home.animate .yr-chart:not(.in) .yr-val { opacity: 0; }
 .home.animate .yr-chart.in:not(.hov) .yr-val { transition: opacity .5s ease calc(.9s + var(--i) * 55ms); }
 .home.animate .lens:not(.in) .area { opacity: 0; }
+.home.animate .mh-col { transform: translateX(-50%) scaleY(0); }
+.home.animate .in .mh-col { transform: translateX(-50%); transition: transform .9s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--i) * 30ms), opacity .2s ease; }
+.home.animate .mh-name { opacity: 0; }
+.home.animate .in .mh-name { opacity: 1; transition: opacity .5s ease 1.2s; }
 
-/* ══════════════════════ 13. SMALL SCREENS ══════════════════════ */
+/* ══════════════════════ 14. SMALL SCREENS ══════════════════════ */
 
 /* ---------- One column: the catalog comes first, and cards open as a full-screen sheet ---------- */
 @media (max-width: 1000px) {
   .home { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .collection-head { margin-bottom: 1.25rem; }
   .home-cta { order: -1; margin: 0 0 14px; }
-  .type-cards { margin-bottom: 0; }
   .yr-wrap { min-height: 260px; }
 }
 
 .site-header[inert] { visibility: hidden; }   /* covered by the sheet */
-.home .sheet { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; width: auto; height: auto; background: var(--bg); }
-.lens-box.sheet .lens-stage { flex: 1; min-height: 0; aspect-ratio: auto; border: 0; border-radius: 0; }
-.lens-box.sheet::before { content: attr(data-title); position: absolute; top: 24px; left: 1.25rem; z-index: 5; pointer-events: none; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.home .sheet { position: fixed; inset: 0; z-index: 100; width: auto; height: auto; background: var(--bg); }
+
+/* The drawing with its buttons on top, and the panel below it */
+.lens-box.sheet { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+.lens-box.sheet > * { grid-area: 1 / 1; }
+.lens-box.sheet > .lens-hud { grid-area: 2 / 1; }
+.lens-box.sheet .lens-stage { min-height: 0; aspect-ratio: auto; border-width: 0; border-radius: 0; }
+.lens-box.sheet .mh-stage { padding: 72px 20px 56px; }   /* the flat chart stays clear of the title and the buttons */
+.lens-box.sheet .mh-plot { min-height: 0; }
+.lens:not(.open) .sheet > :not(.lens-stage) { opacity: 0; transition: opacity .2s ease; }   /* closing: only the drawing goes back into the card */
+.lens-box.sheet .lens-title { display: block; position: absolute; top: 24px; left: 1.25rem; z-index: 5; pointer-events: none; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .lens-box.sheet :is(.lens-hud, .lens-tools, .lens-close) { opacity: 1; visibility: visible; transform: none; }
 .lens-box.sheet :is(.lens-tools button, .lens-close) { width: 44px; height: 44px; }
 .lens-box.sheet .lens-close { top: 12px; right: 12px; }
-.lens-box.sheet .lens-tools { top: 72px; right: 12px; bottom: auto; }
-.lens-box.sheet .lens-hud { position: static; border-width: 1px 0 0; border-radius: 0; padding: 14px 1.25rem 18px; background: var(--surface); font-size: 13px; }
-.lens-box.sheet .lens-hud-h { font-size: 11px; }
-.lens-box.sheet .wm-hud { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); column-gap: 22px; }
-.lens-box.sheet .wm-hud > div { grid-column: 1 / -1; font-size: 11px; }
-.lens-box.sheet .wm-row { grid-template-columns: 1fr auto; gap: 5px 8px; align-content: center; min-height: 46px; }
-.lens-box.sheet .wm-row i { grid-area: 2 / 1 / auto / -1; }
+.lens-box.sheet .lens-tools { position: static; place-self: end; grid-auto-flow: column; margin: 12px; }
+.lens-box.sheet .lens-hud {
+  position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); column-gap: 22px;
+  width: auto; padding: 14px 1.25rem 18px; border-width: 1px 0 0; border-radius: 0; background: var(--surface); font-size: 13px;
+}
+.lens-box.sheet .lens-hud > :is(div, p) { grid-column: 1 / -1; font-size: 11px; }
+.lens-box.sheet .lens-row { grid-template-columns: 1fr auto; gap: 5px 8px; align-content: center; min-height: 46px; }
+.lens-box.sheet .lens-row i { grid-area: 2 / 1 / auto / -1; }
+.lens-box.sheet .mh-tip.pinned a { min-height: 44px; font-size: 13px; }
+
+/* A phone on its side: the panel goes to the left of the drawing, below the title */
+@media (max-height: 480px) {
+  .lens-box.sheet { grid-template: minmax(0, 1fr) / 236px minmax(0, 1fr); }
+  .lens-box.sheet > * { grid-area: 1 / 2; }
+  .lens-box.sheet > .lens-title { grid-area: 1 / 1; }
+  .lens-box.sheet > .lens-hud { grid-area: 1 / 1; grid-template-columns: 1fr; align-content: start; margin-top: 48px; padding: 0 1.25rem 10px; border: 0; background: none; overflow-y: auto; }
+  .lens-box.sheet .lens-stage { border-width: 0 0 0 1px; border-color: var(--border); }
+  .lens-box.sheet .mh-stage { padding: 14px 68px 56px 20px; }
+  .lens-box.sheet .lens-row { min-height: 38px; }
+}
 
 .ex-panel.sheet { padding: 12px 1.25rem 0; gap: 0; animation: none; }
 .ex-panel.sheet .ex-close { width: 44px; height: 44px; }
@@ -532,6 +645,10 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   .yr-line span, .yr-labels span, .yr-val { font-size: 11px; }
 
   .lens-hint { bottom: 9px; font-size: 11px; letter-spacing: .06em; }
+
+  .mh-stage { min-height: 350px; padding: 14px 14px 0; }
+  .mh-facts dt { font-size: 11px; letter-spacing: 0; }
+  .mh-facts dd { font-size: 12px; }
 
   /* Explore: everything in two compact columns */
   .ex-shelves, .ex-box-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 0; }

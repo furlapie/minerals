@@ -94,32 +94,6 @@ title: Home
       {% endfor %}
     </div>
 
-    <a class="home-cta" href="/collection/">
-      <span class="cta-text">
-        <small>Open the catalog</small>
-        <strong>Browse all {{ totals.specimens }} specimens</strong>
-      </span>
-      <span class="cta-strip" aria-hidden="true">
-        {% for color in palette %}<i style="background: {{ color.hex }}; --k: {{ forloop.index0 }};"></i>{% endfor %}
-      </span>
-      <span class="cta-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
-  </section>
-
-  <!-- ============================ RIGHT COLUMN ============================ -->
-  <section class="home-right">
-
-    <h2 class="home-h">Color spectrum</h2>
-    <div class="spectrum">
-      {%- assign bar = 0 -%}
-      {%- for color in home.spectrum -%}
-        <span class="sp-color" data-name="{{ color.name }}" data-hex="{{ color.hex }}" style="--c: {{ color.hex }}; flex-grow: {{ color.specimens.size }}">
-          {%- for s in color.specimens %}<a href="/collection/{{ s.slug }}/" title="{{ s.name | escape }}" style="--dl: {{ bar | times: 900 | divided_by: totals.specimens | round }}ms"></a>{% assign bar = bar | plus: 1 %}{% endfor -%}
-        </span>
-      {%- endfor -%}
-    </div>
-    <p class="home-note" id="spectrumNote">Every bar is one specimen, ordered by its main color.<span class="touch-only"> Slide over them to read.</span></p>
-
     {% if home.years %}
       {% assign years = home.years %}
       <div class="yr-wrap">
@@ -148,10 +122,80 @@ title: Home
       </div>
     {% endif %}
 
+    <a class="home-cta" href="/collection/">
+      <span class="cta-text">
+        <small>Open the catalog</small>
+        <strong>Browse all {{ totals.specimens }} specimens</strong>
+      </span>
+      <span class="cta-strip" aria-hidden="true">
+        {% for color in palette %}<i style="background: {{ color.hex }}; --k: {{ forloop.index0 }};"></i>{% endfor %}
+      </span>
+      <span class="cta-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </section>
+
+  <!-- ============================ RIGHT COLUMN ============================ -->
+  <section class="home-right">
+
+    <h2 class="home-h">Color spectrum</h2>
+    <div class="spectrum">
+      {%- assign bar = 0 -%}
+      {%- for color in home.spectrum -%}
+        <span class="sp-color" data-name="{{ color.name }}" data-hex="{{ color.hex }}" style="--c: {{ color.hex }}; flex-grow: {{ color.specimens.size }}">
+          {%- for s in color.specimens %}<a href="/collection/{{ s.slug }}/" title="{{ s.name | escape }}" style="--dl: {{ bar | times: 900 | divided_by: totals.specimens | round }}ms"></a>{% assign bar = bar | plus: 1 %}{% endfor -%}
+        </span>
+      {%- endfor -%}
+    </div>
+    <p class="home-note" id="spectrumNote">Every bar is one specimen, ordered by its main color.<span class="touch-only"> Slide over them to read.</span></p>
+
+    <!-- ══════════════════════ HARDNESS ══════════════════════
+         The flat chart is drawn here. Opened, it turns into the 3D one of mohs-3d.js. -->
+    {% if home.hardness %}
+      {% assign mohs = home.hardness %}
+      <h2 class="home-h">By hardness</h2>
+      <div class="lens" id="hardness">
+        <div class="lens-box">
+          <div class="lens-title" aria-hidden="true">By hardness</div>
+          <div class="lens-stage mh-stage" role="button" tabindex="0" aria-label="Expand the chart of the Mohs scale. {{ mohs.count }} values, from {{ mohs.softest.mineral | escape }} {{ mohs.softest.text }} to {{ mohs.hardest.mineral | escape }} {{ mohs.hardest.text }}" aria-expanded="false">
+            <dl class="mh-facts">
+              <div><dt>Softest</dt><dd>{{ mohs.softest.mineral | escape }} <b>{{ mohs.softest.text }}</b></dd></div>
+              <div><dt>Median</dt><dd><b>{{ mohs.median }}</b></dd></div>
+              <div><dt>Hardest</dt><dd>{{ mohs.hardest.mineral | escape }} <b>{{ mohs.hardest.text }}</b></dd></div>
+              <div><dt>Scratch glass</dt><dd><b>{{ mohs.overGlass }}%</b></dd></div>
+              <div><dt>Reference set</dt><dd><b>{{ mohs.chart.scale | where: "owned", true | size }}</b> of {{ mohs.chart.scale.size }}</dd></div>
+            </dl>
+            <div class="mh-plot" aria-hidden="true">
+              <span class="mh-caption">Scratched by</span>
+              {% for z in mohs.chart.zones %}<span class="mh-zone" style="--from: {{ z.from | at_least: 0.875 }}; --to: {{ z.upTo }}">{{ z.name }}</span>{% endfor %}
+              {% for c in mohs.chart.columns %}<i class="mh-col" style="--at: {{ c.at }}; --h: {{ c.chips.size | divided_by: mohs.chart.tallest }}; --i: {{ forloop.index0 }}; background: {{ c.chips | map: "color" | stack }}"></i>{% endfor %}
+              {% for m in mohs.chart.scale %}<span class="mh-degree{% unless m.owned %} missing{% endunless %}" style="--at: {{ m.degree }}"><b>{{ m.degree }}</b><em>{{ m.name }}</em></span>{% endfor %}
+            </div>
+            <div class="mh-view" aria-hidden="true"></div>
+            <span class="lens-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="lens-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+              Explore in 3D
+            </span>
+          </div>
+          <span class="lens-tip mh-tip" hidden></span>
+          <div class="lens-hud mh-hud">
+            <div class="lens-hud-h">Scratched by</div>
+            {% for z in mohs.chart.zones %}
+              <button class="lens-row" type="button"><span>{{ z.name }}</span><i style="--w: {{ z.share }}"></i><b>{{ z.count }}</b></button>
+            {% endfor %}
+            <p class="mh-help">Each chip is one mineral of a specimen, in its main color.<span class="mouse-only"> Drag to move, scroll to zoom, right-drag to turn.</span><span class="touch-only"> One finger moves, two zoom and turn.</span></p>
+          </div>
+          {% include "lens-buttons.liquid", what: "chart" %}
+        </div>
+        <script type="application/json">{{ mohs.chart | json | replace: "<", "\\u003c" }}</script>
+      </div>
+    {% endif %}
+
     <!-- ══════════════════════ WORLD MAP ══════════════════════ -->
     <h2 class="home-h">By origin</h2>
     <div class="lens" id="worldmap" data-regions="{{ home.regions | json | escape }}">
-      <div class="lens-box" data-title="By origin">
+      <div class="lens-box">
+        <div class="lens-title" aria-hidden="true">By origin</div>
         <div class="lens-stage wm-stage" role="button" tabindex="0" aria-label="Expand world map" aria-expanded="false">
           {% include "worldmap.svg" %}
           <span class="lens-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -165,7 +209,7 @@ title: Home
           <div class="wm-key" aria-hidden="true"><em>Fewer</em><i></i><em>More</em></div>
           <div class="lens-hud-h">Origins</div>
           {% for r in home.regions %}{% if r.count > 0 %}
-            <button class="wm-row" type="button" data-id="{{ r.id }}"><span>{{ r.name }}</span><i style="--w: {{ r.share }}"></i><b>{{ r.count }}</b></button>
+            <button class="lens-row" type="button" data-id="{{ r.id }}"><span>{{ r.name }}</span><i style="--w: {{ r.share }}"></i><b>{{ r.count }}</b></button>
           {% endif %}{% endfor %}
         </div>
         {% include "lens-buttons.liquid", what: "map" %}

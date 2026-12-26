@@ -1,0 +1,11 @@
+{
+  "minerals": ["Talco", "Gesso", "Calcite", "Fluorite", "Apatite", "Ortoclasio", "Quarzo", "Topazio", "Corindone", "Diamante"],
+  "glass": 5.5,
+  "scratchedBy": [
+    { "name": "Fingernail", "upTo": 2.5 },
+    { "name": "Coin", "upTo": 3.5 },
+    { "name": "Knife, glass", "upTo": 5.5 },
+    { "name": "File", "upTo": 6.5 },
+    { "name": "Harder stones", "upTo": 10 }
+  ]
+}

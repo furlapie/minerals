@@ -1,4 +1,4 @@
-/* Homepage. 1 entrance · 2 title · 3 spotlight · 4 spectrum · 5 years · 6 lens · 7 world map · 8 explore · 9 prices */
+/* Homepage. 1 entrance · 2 title · 3 spotlight · 4 spectrum · 5 years · 6 lens · 7 world map · 8 hardness · 9 explore · 10 prices */
 (function () {
   const home = document.getElementById('home');
   if (!home) return;
@@ -170,7 +170,7 @@
 
   /* ══════════════════════════════════════════════════════════════
      6. LENS
-     The map and Explore open in the same way. On a large screen the
+     The map, the hardness chart and Explore open in the same way. On a large screen the
      whole page is moved and enlarged until the card fills the view.
      In the one-column layout the card itself becomes a full-screen
      sheet, and the Back button closes it.
@@ -181,7 +181,7 @@
     const DUR    = reduced ? 0 : 1100;
     const MARGIN = 28;
     const REST   = { tx: 0, ty: 0, s: 1 };
-    const small  = matchMedia('(max-width: 1000px), (max-height: 480px)');   // see home.css, 13
+    const small  = matchMedia('(max-width: 1000px), (max-height: 480px)');   // see home.css, 14
     const header = document.querySelector('.site-header');
     const items  = {};
     const cam    = { ...REST };
@@ -423,7 +423,7 @@
       r.el.style.setProperty('--wm-fill', ramp(level(r.count)));
       r.el.style.setProperty('--wm-rim', 'rgba(255,236,170,' + (0.35 + 0.35 * level(r.count)) + ')');
     });
-    const rows = Array.from(hud.querySelectorAll('.wm-row'));
+    const rows = Array.from(hud.querySelectorAll('.lens-row'));
     rows.forEach(row => row.style.setProperty('--f', ramp(level(byId.get(row.dataset.id).count))));
 
     /* ---- Highlight: drawn last, so a neighbour painted later can't cut the outline in half ---- */
@@ -589,7 +589,7 @@
     });
 
     /* ---- Origins panel ---- */
-    const rowRegion = e => { const row = e.target.closest('.wm-row'); return row ? byId.get(row.dataset.id) : null; };
+    const rowRegion = e => { const row = e.target.closest('.lens-row'); return row ? byId.get(row.dataset.id) : null; };
     hud.addEventListener('pointerover', e => { if (!touch) highlight(rowRegion(e)); });
     hud.addEventListener('pointerleave', () => { if (!touch) highlight(null); });
     hud.addEventListener('click', e => {
@@ -603,7 +603,199 @@
 
 
   /* ══════════════════════════════════════════════════════════════
-     8. EXPLORE — shelves → boxes → catalog
+     8. HARDNESS
+     ══════════════════════════════════════════════════════════════ */
+  (function () {
+    const root = document.getElementById('hardness');
+    if (!root) return;
+    const stage = root.querySelector('.lens-stage');
+    const plot  = root.querySelector('.mh-plot');
+    const tip   = root.querySelector('.lens-tip');
+    const data  = JSON.parse(root.querySelector('script').textContent);
+    const { columns, tallest } = data;
+    const bars  = Array.from(plot.querySelectorAll('.mh-col'));
+
+    /* ---- The flat chart: names on the tallest columns that are mostly one mineral, where there is room ---- */
+    const names = columns
+      .filter(c => c.minerals[0].count > c.chips.length / 2)
+      .sort((a, b) => b.chips.length - a.chips.length)
+      .slice(0, 8)
+      .map(c => {
+        const el = document.createElement('span');
+        el.className = 'mh-name';
+        el.textContent = c.minerals[0].name + ' ' + c.minerals[0].count;
+        el.style.setProperty('--at', c.at);
+        el.style.setProperty('--h', c.chips.length / tallest);
+        plot.append(el);
+        return { el, at: c.at, count: c.chips.length };
+      });
+
+    function placeNames() {
+      const step = plot.clientWidth / 36, height = plot.clientHeight, placed = [];
+      names.forEach(({ el, at, count }) => {
+        const w = el.offsetWidth, x = (at - 1) * 4 * step, y = count / tallest * height + 5;
+        const free = left => left > -16 && left + w < plot.clientWidth + 16
+          && !placed.some(p => left < p.right + 8 && left + w > p.left - 8 && Math.abs(p.y - y) < 14)
+          && !columns.some(c => c.at !== at && Math.abs((c.at - 1) * 4 * step - left - w / 2) < w / 2 + step / 2 && c.chips.length / tallest * height > y - 3);
+        const left = [x - w / 2, x - step * 0.35, x + step * 0.35 - w].find(free);
+        el.style.visibility = left === undefined ? 'hidden' : '';
+        if (left === undefined) return;
+        el.style.transform = 'translateX(' + (left - x) + 'px)';
+        placed.push({ left, right: left + w, y });
+      });
+    }
+    new ResizeObserver(placeNames).observe(plot);
+
+    /* Rows of the tooltip: a text, and a number on the right */
+    const line = (text, value) => {
+      const p = document.createElement('p'), b = document.createElement('b');
+      b.textContent = value;
+      p.append(text, b);
+      return p;
+    };
+
+    /* What is in the column nearest to the pointer */
+    function read(x, y) {
+      const r = plot.getBoundingClientRect(), at = 1 + (x - r.left) / r.width * 9;
+      const i = x === undefined ? -1 : columns.findIndex(c => Math.abs(c.at - at) <= 0.125);
+      const column = columns[i];
+      stage.classList.toggle('reading', !!column);
+      bars.forEach((bar, j) => bar.classList.toggle('on', i === j));
+      tip.hidden = !column;
+      if (!column) return;
+      const more = column.minerals.slice(5);
+      tip.replaceChildren(
+        line('Hardness ' + column.at, column.chips.length),
+        ...column.minerals.slice(0, 5).map(m => line(m.name, m.count)));
+      if (more.length) tip.append(line(more.length + ' more', more.reduce((n, m) => n + m.count, 0)));
+      placeTip(tip, stage, x, y);
+    }
+    stage.addEventListener('pointermove', e => { if (!touch && !root.classList.contains('open')) read(e.clientX, e.clientY); });
+    stage.addEventListener('pointerleave', () => { if (!root.classList.contains('open')) read(); });
+
+    /* ---- Opened: mohs-3d.js draws the same chips on top of the flat chart, and turns them into the 3D one ---- */
+    const view = root.querySelector('.mh-view');
+    let chart = null, loading = null;
+
+    const load = () => {
+      loading = loading || import('./mohs-3d.js')
+        .then(module => { chart = module.createChart(view, data, { flatPlot, overlays, reduced }); })
+        .catch(error => { console.error('No 3D chart:', error); });
+      return loading;
+    };
+    if (!touch) for (const hint of ['pointerenter', 'focus']) stage.addEventListener(hint, load, { once: true });
+
+    const unfold = () => {
+      const isOpen = () => chart && root.classList.contains('open');
+      load().then(() => isOpen() && chart.flat()).then(() => {
+        if (!isOpen()) return;
+        stage.classList.add('in-3d');
+        chart.open(item.sheet ? 1100 : 1500);
+      });
+    };
+
+    /* Where the flat chart is, in pixels of the view */
+    const flatPlot = () => {
+      const k = view.clientWidth / stage.clientWidth;
+      return { left: plot.offsetLeft * k, width: plot.clientWidth * k, bottom: (plot.offsetTop + plot.clientHeight) * k, height: plot.clientHeight * k };
+    };
+    const overlays = Array.from(root.querySelectorAll('.lens-title, .lens-hud, .lens-tools, .lens-close'));
+
+    const item = {
+      name: 'hardness', root, box: root.querySelector('.lens-box'), opener: stage,
+      frame: () => lens.frameCard(stage, { w: 0.86, h: 0.86, x: 0.5, y: 0.5 }),
+      onOpen: () => {
+        read();
+        view.style.setProperty('--k', item.sheet ? 1 : item.frame().s);
+        if (!item.sheet) unfold();
+      },
+      onLanded: () => { if (item.sheet) unfold(); },   // first the sheet, then the chart: both at once would not be smooth
+      onClose: instant => {
+        point();
+        choose(-1);
+        if (chart) chart.close(instant ? 0 : item.sheet ? 300 : 500).then(flat => { if (flat) stage.classList.remove('in-3d'); });
+      }
+    };
+    lens.add(item);
+    const isLive = () => chart && lens.isOpen(item);   // not while the card is still opening or closing
+
+    window.addEventListener('resize', () => {
+      if (!isLive()) return;
+      point();
+      view.style.setProperty('--k', item.sheet ? 1 : 1 / home.style.getPropertyValue('--inv'));
+      chart.resize();
+    });
+
+    /* The specimen under the pointer. A click or a tap keeps its label open, with links to it and to all of that mineral. */
+    let pinned = false, pressed = null;
+    function point(e, pin = false) {
+      const found = chart && (e && isLive() ? chart.point(e.clientX, e.clientY) : chart.point());
+      pinned = pin && !!found;
+      stage.classList.toggle('pointing', !!found);
+      tip.classList.toggle('pinned', pinned);
+      tip.hidden = !found;
+      if (!found) return;
+      const { chip, tower: { mineral } } = found;
+      const row = (href, text, value) => {
+        const p = line(text, value);
+        if (!pinned) return p;
+        const a = document.createElement('a');
+        a.href = href;
+        a.append(...p.childNodes);
+        return a;
+      };
+      tip.replaceChildren(row('/collection/?species=' + encodeURIComponent(mineral.name), mineral.name + ' · ' + mineral.text, mineral.count + (pinned ? ' ›' : '')));
+      if (chip) tip.prepend(row('/collection/' + chip.slug + '/', chip.name, pinned ? '›' : ''));
+      placeTip(tip, stage, e.clientX, e.clientY);
+    }
+    view.addEventListener('pointermove', e => { if (!touch && !e.buttons && !pinned) point(e); });
+    view.addEventListener('pointerleave', () => { if (!touch && !pinned) point(); });
+    view.addEventListener('wheel', () => { if (pinned) point(); }, { passive: true });
+    view.addEventListener('pointerdown', e => {
+      stage.classList.add('dragging');
+      pressed = e.isPrimary ? { x: e.clientX, y: e.clientY } : null;   // a second finger: not a tap
+      point();
+    });
+    window.addEventListener('pointerup', e => {
+      stage.classList.remove('dragging');
+      if (pressed && e.button === 0 && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) < 6) point(e, true);
+      pressed = null;
+    });
+    window.addEventListener('pointercancel', () => { stage.classList.remove('dragging'); pressed = null; });
+    view.addEventListener('dblclick', e => { if (isLive()) { point(); chart.toggle(e.clientX, e.clientY); } });
+
+    /* What scratches it: a row marks its part of the scale, a click goes there and back */
+    const rows = Array.from(root.querySelectorAll('.lens-row'));
+    let chosen = -1;
+    const mark = i => {
+      rows.forEach((row, j) => row.classList.toggle('on', i === j));
+      if (chart) chart.mark(data.zones[i] || null);
+    };
+    const choose = i => { chosen = i; mark(i); };
+    rows.forEach((row, i) => {
+      row.addEventListener('pointerenter', () => { if (!touch) mark(i); });
+      row.addEventListener('pointerleave', () => { if (!touch) mark(chosen); });
+      row.addEventListener('click', () => {
+        if (!isLive()) return;
+        point();
+        choose(chosen === i ? -1 : i);
+        if (chosen < 0) chart.reset(); else chart.showZone(data.zones[i]);
+      });
+    });
+
+    root.querySelector('.lens-tools').addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn || !isLive()) return;
+      point();
+      if (btn.dataset.zoom !== 'reset') { chart.zoom(btn.dataset.zoom === 'in' ? 1.5 : 1 / 1.5); return; }
+      choose(-1);
+      chart.reset();
+    });
+  })();
+
+
+  /* ══════════════════════════════════════════════════════════════
+     9. EXPLORE — shelves → boxes → catalog
      ══════════════════════════════════════════════════════════════ */
   (function () {
     const btn   = document.getElementById('exploreBtn');
@@ -650,7 +842,7 @@
   lens.resume();
 
 
-  /* ---------- 9. Prices on / off (the page starts from what base.liquid read) ---------- */
+  /* ---------- 10. Prices on / off (the page starts from what base.liquid read) ---------- */
   const valuesToggle = document.getElementById('valuesToggle');
   if (valuesToggle) {
     const page = document.documentElement;
