@@ -1,4 +1,5 @@
-/* Homepage. 1 entrance · 2 title · 3 spotlight · 4 spectrum · 5 years · 6 lens · 7 world map · 8 hardness · 9 explore · 10 prices */
+/* Homepage. 1 entrance · 2 title · 3 spotlight · 4 spectrum · 5 years · 6 lens · 7 world map · 8 charts that open in 3D
+             9 hardness · 10 tiers · 11 explore · 12 prices */
 (function () {
   const home = document.getElementById('home');
   if (!home) return;
@@ -42,7 +43,7 @@
       });
     }, { threshold: 0.15 });
     requestAnimationFrame(() => {
-      home.querySelectorAll('.stat-grid, .tier-cols, .type-cards, .spectrum, .yr-chart, .lens').forEach(el => seen.observe(el));
+      home.querySelectorAll('.stat-grid, .type-cards, .spectrum, .yr-chart, .lens').forEach(el => seen.observe(el));
     });
   }
 
@@ -63,7 +64,7 @@
 
 
   /* ---------- 3. Cursor spotlight ---------- */
-  home.querySelectorAll('.stat, .type-card, .home-cta').forEach(card => {
+  home.querySelectorAll('.stat, .type-card').forEach(card => {
     card.addEventListener('pointermove', e => {
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
@@ -170,12 +171,14 @@
 
   /* ══════════════════════════════════════════════════════════════
      6. LENS
-     The map, the hardness chart and Explore open in the same way. On a large screen the
+     The map, the charts and Explore open in the same way. On a large screen the
      whole page is moved and enlarged until the card fills the view.
      In the one-column layout the card itself becomes a full-screen
      sheet, and the Back button closes it.
      An item is { name, root, box, opener, frame() } with optional
      onOpen, onLanded, onStep, onClose and onClosed.
+     .home has .focus while a card is open, .settled once it has landed,
+     .closing on the way back, and .focus-<name> all the time.
      ══════════════════════════════════════════════════════════════ */
   const lens = (() => {
     const DUR    = reduced ? 0 : 1100;
@@ -235,7 +238,7 @@
 
     /* Nothing behind an opened card can be clicked or reached with the keyboard */
     function setInert(item, on) {
-      home.querySelectorAll('.collection-head, .home-left, .home-right > *').forEach(el => {
+      home.querySelectorAll('.collection-head, .home-left > *, .home-right > *').forEach(el => {
         el.inert = on && !el.contains(item.root);
       });
       header.inert = on && item.sheet;
@@ -279,6 +282,7 @@
       item.sheet = small.matches;
       lastFocus = document.activeElement;
       savedScroll = instant ? history.state.y : window.scrollY;
+      if (!item.sheet) home.classList.add('focus', 'focus-' + item.name);
       if (item.onOpen) item.onOpen(instant ? history.state : {});
       item.root.classList.add('open');
       item.opener.setAttribute('aria-expanded', 'true');
@@ -297,7 +301,6 @@
         if (!instant) history.pushState({ lens: item.name, depth: 1, y: savedScroll }, '');
         reveal(item, true, instant || reduced ? 0 : 420, landed);
       } else {
-        home.classList.add('focus', 'focus-' + item.name);
         flyTo(item.frame(), instant ? 0 : DUR, landed);
       }
     }
@@ -313,7 +316,7 @@
       const done = () => {
         item.box.classList.remove('sheet');
         item.root.style.height = '';
-        home.classList.remove('closing');
+        home.classList.remove('closing', 'focus-' + item.name);
         setInert(item, false);
         lockScroll(false);
         busy = false;
@@ -324,7 +327,7 @@
       if (item.sheet) {
         reveal(item, false, instant || reduced ? 0 : 320, done);
       } else {
-        home.classList.remove('settled', 'focus', 'focus-' + item.name);
+        home.classList.remove('settled', 'focus');
         home.classList.add('closing');
         flyTo(REST, instant ? 0 : DUR, done);
       }
@@ -603,7 +606,134 @@
 
 
   /* ══════════════════════════════════════════════════════════════
-     8. HARDNESS
+     8. CHARTS THAT OPEN IN 3D
+     The 3D chart begins as the same picture as the flat one on the page, and unfolds from there (chart-3d.js).
+     `load` imports the module that draws `data`, and `plot` says where the flat chart is, in pixels of the stage.
+     Every row of the panel stands for one of the `parts`. `about` gives the lines of the label: [link, text].
+     ══════════════════════════════════════════════════════════════ */
+  function opensIn3D(name, root, { load, data, parts, plot, about, onOpen }) {
+    const stage = root.querySelector('.lens-stage');
+    const view  = root.querySelector('.chart-view');
+    const tip   = root.querySelector('.lens-tip');
+    const rows  = Array.from(root.querySelectorAll('.lens-row'));
+    const overlays = Array.from(root.querySelectorAll('.lens-title, .lens-hud, .lens-tools, .lens-close'));
+    let chart = null, loading = null;
+
+    /* The same in pixels of the view, which is as large as it is on screen */
+    const flatPlot = () => {
+      const k = view.clientWidth / stage.clientWidth;
+      return Object.fromEntries(Object.entries(plot()).map(([key, value]) => [key, value * k]));
+    };
+    const create = () => {
+      loading = loading || load()
+        .then(module => { chart = module.createChart(view, data, { flatPlot, overlays, reduced }); })
+        .catch(error => { console.error('No 3D chart:', error); });
+      return loading;
+    };
+    // A mouse over the card, or the focus on it: it is likely to be opened. A finger also touches it to scroll past.
+    stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') create(); });
+    stage.addEventListener('focus', () => { if (!touch) create(); });
+
+    const unfold = () => {
+      const isOpen = () => chart && root.classList.contains('open');
+      create().then(() => isOpen() && chart.flat()).then(() => {
+        if (!isOpen()) return;
+        stage.classList.add('in-3d');
+        chart.open(item.sheet ? 1100 : 1500);
+      });
+    };
+
+    const item = {
+      name, root, box: root.querySelector('.lens-box'), opener: stage,
+      frame: () => lens.frameCard(stage, { w: 0.86, h: 0.86, x: 0.5, y: 0.5 }),
+      onOpen: () => {
+        if (onOpen) onOpen();
+        view.style.setProperty('--k', item.sheet ? 1 : item.frame().s);
+        if (item.sheet) load().catch(() => {}); else unfold();
+      },
+      onLanded: () => { if (item.sheet) unfold(); },   // first the sheet, then the chart: both at once would not be smooth
+      onClose: instant => {
+        point();
+        choose(-1);
+        if (chart) chart.close(instant ? 0 : item.sheet ? 300 : 500).then(flat => { if (flat) stage.classList.remove('in-3d'); });
+      }
+    };
+    lens.add(item);
+    const isLive = () => chart && lens.isOpen(item);   // not while the card is still opening or closing
+
+    window.addEventListener('resize', () => {
+      if (!isLive()) return;
+      point();
+      view.style.setProperty('--k', item.sheet ? 1 : 1 / home.style.getPropertyValue('--inv'));
+      chart.resize();
+    });
+
+    /* What is under the pointer. A click or a tap keeps its label open, and turns the lines into links. */
+    let pinned = false, pressed = null;
+    function point(e, pin = false) {
+      const found = chart && (e && isLive() ? chart.point(e.clientX, e.clientY) : chart.point());
+      pinned = pin && !!found;
+      stage.classList.toggle('pointing', !!found);
+      tip.classList.toggle('pinned', pinned);
+      tip.hidden = !found;
+      if (!found) return;
+      tip.replaceChildren(...about(found).map(([href, text]) => {
+        const line = document.createElement(pinned ? 'a' : 'p');
+        if (pinned) line.href = href;
+        line.textContent = text + (pinned ? ' ›' : '');
+        return line;
+      }));
+      placeTip(tip, stage, e.clientX, e.clientY);
+    }
+    view.addEventListener('pointermove', e => { if (!touch && !e.buttons && !pinned) point(e); });
+    view.addEventListener('pointerleave', () => { if (!touch && !pinned) point(); });
+    view.addEventListener('wheel', () => { if (pinned) point(); }, { passive: true });
+    view.addEventListener('pointerdown', e => {
+      stage.classList.add('dragging');
+      pressed = e.isPrimary ? { x: e.clientX, y: e.clientY } : null;   // a second finger: not a tap
+      point();
+    });
+    window.addEventListener('pointerup', e => {
+      stage.classList.remove('dragging');
+      if (pressed && e.button === 0 && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) < 6) point(e, true);
+      pressed = null;
+    });
+    window.addEventListener('pointercancel', () => { stage.classList.remove('dragging'); pressed = null; });
+    view.addEventListener('dblclick', e => { if (isLive()) { point(); chart.toggle(e.clientX, e.clientY); } });
+
+    /* A row marks its part of the chart, a click goes there and back */
+    let chosen = -1;
+    const mark = i => {
+      rows.forEach((row, j) => row.classList.toggle('on', i === j));
+      if (chart) chart.mark(parts[i] || null);
+    };
+    const choose = i => { chosen = i; mark(i); };
+    rows.forEach((row, i) => {
+      row.addEventListener('pointerenter', () => { if (!touch) mark(i); });
+      row.addEventListener('pointerleave', () => { if (!touch) mark(chosen); });
+      row.addEventListener('click', () => {
+        if (!lens.isOpen(item)) return;
+        point();
+        choose(chosen === i ? -1 : i);
+        if (!chart) return;
+        if (chosen < 0) chart.reset(); else chart.show(parts[i]);
+      });
+    });
+
+    root.querySelector('.lens-tools').addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn || !isLive()) return;
+      point();
+      if (btn.dataset.zoom !== 'reset') { chart.zoom(btn.dataset.zoom === 'in' ? 1.5 : 1 / 1.5); return; }
+      choose(-1);
+      chart.reset();
+    });
+  }
+  const specimenLine = piece => ['/collection/' + piece.slug + '/', piece.name];
+
+
+  /* ══════════════════════════════════════════════════════════════
+     9. HARDNESS
      ══════════════════════════════════════════════════════════════ */
   (function () {
     const root = document.getElementById('hardness');
@@ -646,15 +776,7 @@
     }
     new ResizeObserver(placeNames).observe(plot);
 
-    /* Rows of the tooltip: a text, and a number on the right */
-    const line = (text, value) => {
-      const p = document.createElement('p'), b = document.createElement('b');
-      b.textContent = value;
-      p.append(text, b);
-      return p;
-    };
-
-    /* What is in the column nearest to the pointer */
+    /* What is in the column nearest to the pointer: its hardness, then its minerals with their numbers */
     function read(x, y) {
       const r = plot.getBoundingClientRect(), at = 1 + (x - r.left) / r.width * 9;
       const i = x === undefined ? -1 : columns.findIndex(c => Math.abs(c.at - at) <= 0.125);
@@ -663,142 +785,64 @@
       bars.forEach((bar, j) => bar.classList.toggle('on', i === j));
       tip.hidden = !column;
       if (!column) return;
+      const line = (text, number = '') => {
+        const p = document.createElement('p'), b = document.createElement('b');
+        b.textContent = number;
+        p.append(text, b);
+        return p;
+      };
       const more = column.minerals.slice(5);
-      tip.replaceChildren(
-        line('Hardness ' + column.at, column.chips.length),
-        ...column.minerals.slice(0, 5).map(m => line(m.name, m.count)));
+      tip.replaceChildren(line('Hardness ' + column.at), ...column.minerals.slice(0, 5).map(m => line(m.name, m.count)));
       if (more.length) tip.append(line(more.length + ' more', more.reduce((n, m) => n + m.count, 0)));
       placeTip(tip, stage, x, y);
     }
     stage.addEventListener('pointermove', e => { if (!touch && !root.classList.contains('open')) read(e.clientX, e.clientY); });
     stage.addEventListener('pointerleave', () => { if (!root.classList.contains('open')) read(); });
 
-    /* ---- Opened: mohs-3d.js draws the same chips on top of the flat chart, and turns them into the 3D one ---- */
-    const view = root.querySelector('.mh-view');
-    let chart = null, loading = null;
-
-    const fetchCode = () => import('./mohs-3d.js');
-    const load = () => {
-      loading = loading || fetchCode()
-        .then(module => { chart = module.createChart(view, data, { flatPlot, overlays, reduced }); })
-        .catch(error => { console.error('No 3D chart:', error); });
-      return loading;
-    };
-    // A mouse over the card, or the focus on it: it is likely to be opened. A finger also touches it to scroll past.
-    stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') load(); });
-    stage.addEventListener('focus', () => { if (!touch) load(); });
-
-    const unfold = () => {
-      const isOpen = () => chart && root.classList.contains('open');
-      load().then(() => isOpen() && chart.flat()).then(() => {
-        if (!isOpen()) return;
-        stage.classList.add('in-3d');
-        chart.open(item.sheet ? 1100 : 1500);
-      });
-    };
-
-    /* Where the flat chart is, in pixels of the view */
-    const flatPlot = () => {
-      const k = view.clientWidth / stage.clientWidth;
-      return { left: plot.offsetLeft * k, width: plot.clientWidth * k, bottom: (plot.offsetTop + plot.clientHeight) * k, height: plot.clientHeight * k };
-    };
-    const overlays = Array.from(root.querySelectorAll('.lens-title, .lens-hud, .lens-tools, .lens-close'));
-
-    const item = {
-      name: 'hardness', root, box: root.querySelector('.lens-box'), opener: stage,
-      frame: () => lens.frameCard(stage, { w: 0.86, h: 0.86, x: 0.5, y: 0.5 }),
-      onOpen: () => {
-        read();
-        view.style.setProperty('--k', item.sheet ? 1 : item.frame().s);
-        if (item.sheet) fetchCode().catch(() => {}); else unfold();
-      },
-      onLanded: () => { if (item.sheet) unfold(); },   // first the sheet, then the chart: both at once would not be smooth
-      onClose: instant => {
-        point();
-        choose(-1);
-        if (chart) chart.close(instant ? 0 : item.sheet ? 300 : 500).then(flat => { if (flat) stage.classList.remove('in-3d'); });
-      }
-    };
-    lens.add(item);
-    const isLive = () => chart && lens.isOpen(item);   // not while the card is still opening or closing
-
-    window.addEventListener('resize', () => {
-      if (!isLive()) return;
-      point();
-      view.style.setProperty('--k', item.sheet ? 1 : 1 / home.style.getPropertyValue('--inv'));
-      chart.resize();
-    });
-
-    /* The specimen under the pointer. A click or a tap keeps its label open, with links to it and to all of that mineral. */
-    let pinned = false, pressed = null;
-    function point(e, pin = false) {
-      const found = chart && (e && isLive() ? chart.point(e.clientX, e.clientY) : chart.point());
-      pinned = pin && !!found;
-      stage.classList.toggle('pointing', !!found);
-      tip.classList.toggle('pinned', pinned);
-      tip.hidden = !found;
-      if (!found) return;
-      const { chip, tower: { mineral } } = found;
-      const row = (href, text, value) => {
-        const p = line(text, value);
-        if (!pinned) return p;
-        const a = document.createElement('a');
-        a.href = href;
-        a.append(...p.childNodes);
-        return a;
-      };
-      tip.replaceChildren(row('/collection/?species=' + encodeURIComponent(mineral.name), mineral.name + ' · ' + mineral.text, mineral.count + (pinned ? ' ›' : '')));
-      if (chip) tip.prepend(row('/collection/' + chip.slug + '/', chip.name, pinned ? '›' : ''));
-      placeTip(tip, stage, e.clientX, e.clientY);
-    }
-    view.addEventListener('pointermove', e => { if (!touch && !e.buttons && !pinned) point(e); });
-    view.addEventListener('pointerleave', () => { if (!touch && !pinned) point(); });
-    view.addEventListener('wheel', () => { if (pinned) point(); }, { passive: true });
-    view.addEventListener('pointerdown', e => {
-      stage.classList.add('dragging');
-      pressed = e.isPrimary ? { x: e.clientX, y: e.clientY } : null;   // a second finger: not a tap
-      point();
-    });
-    window.addEventListener('pointerup', e => {
-      stage.classList.remove('dragging');
-      if (pressed && e.button === 0 && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) < 6) point(e, true);
-      pressed = null;
-    });
-    window.addEventListener('pointercancel', () => { stage.classList.remove('dragging'); pressed = null; });
-    view.addEventListener('dblclick', e => { if (isLive()) { point(); chart.toggle(e.clientX, e.clientY); } });
-
-    /* What scratches it: a row marks its part of the scale, a click goes there and back */
-    const rows = Array.from(root.querySelectorAll('.lens-row'));
-    let chosen = -1;
-    const mark = i => {
-      rows.forEach((row, j) => row.classList.toggle('on', i === j));
-      if (chart) chart.mark(data.zones[i] || null);
-    };
-    const choose = i => { chosen = i; mark(i); };
-    rows.forEach((row, i) => {
-      row.addEventListener('pointerenter', () => { if (!touch) mark(i); });
-      row.addEventListener('pointerleave', () => { if (!touch) mark(chosen); });
-      row.addEventListener('click', () => {
-        if (!isLive()) return;
-        point();
-        choose(chosen === i ? -1 : i);
-        if (chosen < 0) chart.reset(); else chart.showZone(data.zones[i]);
-      });
-    });
-
-    root.querySelector('.lens-tools').addEventListener('click', e => {
-      const btn = e.target.closest('button');
-      if (!btn || !isLive()) return;
-      point();
-      if (btn.dataset.zoom !== 'reset') { chart.zoom(btn.dataset.zoom === 'in' ? 1.5 : 1 / 1.5); return; }
-      choose(-1);
-      chart.reset();
+    opensIn3D('hardness', root, {
+      load: () => import('./mohs-3d.js'),
+      data, parts: data.zones,
+      plot: () => ({ left: plot.offsetLeft, width: plot.clientWidth, bottom: plot.offsetTop + plot.clientHeight, height: plot.clientHeight }),
+      about: ({ group: { mineral }, piece }) => [
+        ...(piece ? [specimenLine(piece)] : []),
+        ['/collection/?species=' + encodeURIComponent(mineral.name), mineral.name + ' · hardness ' + mineral.text]
+      ],
+      onOpen: () => read()
     });
   })();
 
 
   /* ══════════════════════════════════════════════════════════════
-     9. EXPLORE — shelves → boxes → catalog
+     10. TIERS
+     ══════════════════════════════════════════════════════════════ */
+  (function () {
+    const root = document.getElementById('tiers');
+    if (!root) return;
+    const columns = Array.from(root.querySelectorAll('.tier-col'));
+    const tracks  = columns.map(column => column.querySelector('.tier-track'));
+    const data    = JSON.parse(root.querySelector('script').textContent)
+      .map((specimens, i) => ({ tier: i + 1, column: columns[i], specimens }));
+
+    opensIn3D('tiers', root, {
+      load: () => import('./tiers-3d.js'),
+      data, parts: data,
+      plot: () => {
+        const [first, second] = tracks;
+        return {
+          left: first.offsetLeft + first.clientLeft, width: first.clientWidth, step: second.offsetLeft - first.offsetLeft,
+          bottom: first.offsetTop + first.clientTop + first.clientHeight, height: first.clientHeight
+        };
+      },
+      about: ({ group: { tier }, piece }) => [
+        ...(piece ? [specimenLine(piece)] : []),
+        ['/collection/?tier=' + tier, 'Tier ' + tier]
+      ]
+    });
+  })();
+
+
+  /* ══════════════════════════════════════════════════════════════
+     11. EXPLORE — shelves → boxes → catalog
      ══════════════════════════════════════════════════════════════ */
   (function () {
     const btn   = document.getElementById('exploreBtn');
@@ -845,7 +889,7 @@
   lens.resume();
 
 
-  /* ---------- 10. Prices on / off (the page starts from what base.liquid read) ---------- */
+  /* ---------- 12. Prices on / off (the page starts from what base.liquid read) ---------- */
   const valuesToggle = document.getElementById('valuesToggle');
   if (valuesToggle) {
     const page = document.documentElement;

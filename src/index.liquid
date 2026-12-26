@@ -22,11 +22,17 @@ title: Home
   <section class="home-left">
 
     <div class="stat-grid">
-      <button class="stat explore-stat" id="exploreBtn" type="button" style="--i:0; --c:var(--gold)">
+      <!-- The two ways into the collection -->
+      <button class="stat stat-door" id="exploreBtn" type="button" style="--i:0; --c:var(--gold)">
         <span class="stat-num">Shelves &amp; boxes</span>
         <span class="stat-label">Explore</span>
-        <svg class="explore-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <svg class="door-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
+      <a class="stat stat-door" href="/collection/" style="--i:1; --c:var(--gold)">
+        <span class="stat-num">All {{ totals.specimens }} specimens</span>
+        <span class="stat-label">Browse</span>
+        <svg class="door-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
 
       <a class="stat stat-lead" style="--i:0; --c:#7cafe3" href="/collection/">
         <span class="stat-num"><span data-count="{{ totals.specimens }}">{{ totals.specimens }}</span></span>
@@ -62,21 +68,43 @@ title: Home
       </a>
     </div>
 
+    <!-- ══════════════════════ TIERS ══════════════════════
+         Opened, the columns turn into the glass boxes of tiers-3d.js. The reasons are in _data/tiers.yml. -->
     <h2 class="home-h">By tier</h2>
-    <div class="tier-cols">
-      {% for t in home.tiers %}
-        {% assign dur = tier_durs[forloop.index0] %}
-        {% assign delay = forloop.index0 | times: 120 | plus: 350 %}
-        <a class="tier-col" href="/collection/?tier={{ t.tier }}" data-tier="{{ t.tier }}" title="Tier {{ t.tier }}: {{ t.count }} specimens">
-          <span class="tier-n"><b data-count="{{ t.count }}" data-dur="{{ dur }}" data-delay="{{ delay }}">{{ t.count }}</b></span>
-          <span class="tier-track"><span class="tier-fill" style="--h: {{ t.height }}%; --d: {{ dur }}ms; --dl: {{ delay }}ms;"></span></span>
-          <span class="tier-tag">
-            <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M49.9981 0H50C69 0 100 0.00416183 100 50.0002C100 99.9963 69 100.002 50 100.002C31 100.002 0 100.002 0 50.0002C0 0 30.9979 0 49.9981 0Z"/></svg>
-            <em>{{ t.tier }}</em>
-          </span>
-          <span class="tier-pct">{{ t.percent }}%</span>
-        </a>
-      {% endfor %}
+    <div class="lens" id="tiers">
+      <div class="lens-box">
+        <div class="lens-title" aria-hidden="true">By tier</div>
+        <div class="lens-stage tier-stage" role="button" tabindex="0" aria-label="Expand the tiers:{% for t in home.tiers %} {{ t.count }} specimens in tier {{ t.tier }}{% unless forloop.last %},{% endunless %}{% endfor %}" aria-expanded="false">
+          <div class="tier-cols chart-flat" aria-hidden="true">
+            {% for t in home.tiers %}
+              {% assign dur = tier_durs[forloop.index0] %}
+              {% assign delay = forloop.index0 | times: 120 | plus: 350 %}
+              <div class="tier-col" data-tier="{{ t.tier }}">
+                <span class="tier-n"><b data-count="{{ t.count }}" data-dur="{{ dur }}" data-delay="{{ delay }}">{{ t.count }}</b></span>
+                <span class="tier-track"><span class="tier-fill" style="--h: {{ t.height }}%; --d: {{ dur }}ms; --dl: {{ delay }}ms;"></span></span>
+                <span class="tier-tag">
+                  <svg viewBox="0 0 100 100"><path d="M49.9981 0H50C69 0 100 0.00416183 100 50.0002C100 99.9963 69 100.002 50 100.002C31 100.002 0 100.002 0 50.0002C0 0 30.9979 0 49.9981 0Z"/></svg>
+                  <em>{{ t.tier }}</em>
+                </span>
+                <span class="tier-pct">{{ t.percent }}%</span>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="chart-view" aria-hidden="true"></div>
+          <span class="lens-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <span class="lens-tip chart-tip" hidden></span>
+        <div class="lens-hud tier-hud">
+          <div class="lens-hud-h">Why these tiers</div>
+          {% for t in home.tiers %}
+            <button class="lens-row" type="button" data-tier="{{ t.tier }}"><span>Tier {{ t.tier }}</span><i style="--w: {{ t.height | divided_by: 100.0 }}"></i><b>{{ t.count }}</b></button>
+            <p class="tier-why">{{ tiers[t.tier] | escape }} <a href="/collection/?tier={{ t.tier }}">See all {{ t.count }}&nbsp;›</a></p>
+          {% endfor %}
+          <p class="tier-why tier-ask">Choose a tier to read why.</p>
+        </div>
+        {% include "lens-buttons.liquid", what: "tiers" %}
+      </div>
+      <script type="application/json">{{ home.tiers | map: "specimens" | json | replace: "<", "\\u003c" }}</script>
     </div>
 
     <h2 class="home-h">By type</h2>
@@ -121,17 +149,6 @@ title: Home
         </div>
       </div>
     {% endif %}
-
-    <a class="home-cta" href="/collection/">
-      <span class="cta-text">
-        <small>Open the catalog</small>
-        <strong>Browse all {{ totals.specimens }} specimens</strong>
-      </span>
-      <span class="cta-strip" aria-hidden="true">
-        {% for color in palette %}<i style="background: {{ color.hex }}; --k: {{ forloop.index0 }};"></i>{% endfor %}
-      </span>
-      <span class="cta-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
   </section>
 
   <!-- ============================ RIGHT COLUMN ============================ -->
@@ -157,33 +174,21 @@ title: Home
         <div class="lens-box">
           <div class="lens-title" aria-hidden="true">By hardness</div>
           <div class="lens-stage mh-stage" role="button" tabindex="0" aria-label="Expand the chart of the Mohs scale. {{ mohs.count }} values, from {{ mohs.softest.mineral | escape }} {{ mohs.softest.text }} to {{ mohs.hardest.mineral | escape }} {{ mohs.hardest.text }}" aria-expanded="false">
-            <dl class="mh-facts">
-              <div><dt>Softest</dt><dd>{{ mohs.softest.mineral | escape }} <b>{{ mohs.softest.text }}</b></dd></div>
-              <div><dt>Median</dt><dd><b>{{ mohs.median }}</b></dd></div>
-              <div><dt>Hardest</dt><dd>{{ mohs.hardest.mineral | escape }} <b>{{ mohs.hardest.text }}</b></dd></div>
-              <div><dt>Scratch glass</dt><dd><b>{{ mohs.overGlass }}%</b></dd></div>
-              <div><dt>Reference set</dt><dd><b>{{ mohs.chart.scale | where: "owned", true | size }}</b> of {{ mohs.chart.scale.size }}</dd></div>
-            </dl>
-            <div class="mh-plot" aria-hidden="true">
+            <div class="mh-plot chart-flat" aria-hidden="true">
               <span class="mh-caption">Scratched by</span>
               {% for z in mohs.chart.zones %}<span class="mh-zone" style="--from: {{ z.from | at_least: 0.875 }}; --to: {{ z.upTo }}">{{ z.name }}</span>{% endfor %}
               {% for c in mohs.chart.columns %}<i class="mh-col" style="--at: {{ c.at }}; --h: {{ c.chips.size | divided_by: mohs.chart.tallest }}; --i: {{ forloop.index0 }}; background: {{ c.chips | map: "color" | stack }}"></i>{% endfor %}
               {% for m in mohs.chart.scale %}<span class="mh-degree{% unless m.owned %} missing{% endunless %}" style="--at: {{ m.degree }}"><b>{{ m.degree }}</b><em>{{ m.name }}</em></span>{% endfor %}
             </div>
-            <div class="mh-view" aria-hidden="true"></div>
+            <div class="chart-view" aria-hidden="true"></div>
             <span class="lens-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <span class="lens-hint" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
-              Explore in 3D
-            </span>
           </div>
-          <span class="lens-tip mh-tip" hidden></span>
+          <span class="lens-tip chart-tip" hidden></span>
           <div class="lens-hud mh-hud">
             <div class="lens-hud-h">Scratched by</div>
             {% for z in mohs.chart.zones %}
               <button class="lens-row" type="button"><span>{{ z.name }}</span><i style="--w: {{ z.share }}"></i><b>{{ z.count }}</b></button>
             {% endfor %}
-            <p class="mh-help">Each chip is one mineral of a specimen, in its main color.<span class="mouse-only"> Drag to move, scroll to zoom, right-drag to turn.</span><span class="touch-only"> One finger moves, two zoom and turn.</span></p>
           </div>
           {% include "lens-buttons.liquid", what: "chart" %}
         </div>
