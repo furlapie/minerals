@@ -8,480 +8,217 @@ permalink: "/collection/{{ specimen.slug }}/"
 eleventyComputed:
   title: "{{ specimen.name }}"
 ---
+{%- comment -%}
+  One page for each specimen. `minerali` and `materiali` hold what is known about each species.
+  The filters list, colorName, region, modelFile and pickRandom are defined in eleventy.config.js.
+{%- endcomment -%}
+{%- assign name     = specimen.name | escape -%}
+{%- assign colors   = specimen.colors | uniq -%}
+{%- assign minerals = specimen.main | list -%}
+{%- assign habits   = specimen.habit | list -%}
+{%- assign region   = specimen.from_where | region -%}
+{%- assign related  = specimens | where: "type", specimen.type | where_exp: "m", "m.slug != specimen.slug" | pickRandom: 5 -%}
+{%- capture photo -%}{{ specimen.box }}.{{ specimen.number }}.jpg{%- endcapture -%}
+{%- assign years_ago = 0 -%}
+{%- if specimen.date_acquired > 0 -%}{%- assign years_ago = "now" | date: "%Y" | minus: specimen.date_acquired -%}{%- endif -%}
 
-{% comment %} ═══ Hex → readable color name ═══ {% endcomment %}
-{% assign color_pairs = "F5F0E6:Cream|8A8A8A:Gray|525252:Charcoal|1A1A1A:Black|D9C7A3:Sand|7B5233:Brown|4A3728:Umber|531A13:Maroon|C0392B:Red|E08B2F:Orange|E8C547:Yellow|4C9A5B:Green|1F5C33:Forest|2FA8A0:Teal|3468C0:Blue|1B3A8C:Navy|402B52:Plum|7B4FA0:Purple|E8A0BF:Pink|C9A227:Gold" | split: "|" %}
+<svg style="display:none" aria-hidden="true">
+  <symbol id="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></symbol>
+</svg>
 
-{% comment %} ═══ Origin region detection (mirrors index.liquid) ═══ {% endcomment %}
-{%- assign wm_regions = "IT:Italy,Italia|SOUTH_AMERICA:Brazil,Brasile,Argentina,Chile,Cile,Peru,Perù,Perú,Colombia,Venezuela,Ecuador,Bolivia,Uruguay,Paraguay,Guyana,Suriname|NORTH_AMERICA:United States,USA,U.S.,Stati Uniti,Canada,Mexico,Messico,Guatemala,Cuba,Jamaica,Giamaica,Dominican Republic,Repubblica Dominicana,Repubblica Domenicana,Haiti,Honduras,Panama,Costa Rica,Nicaragua,El Salvador,Belize|EUROPE:France,Francia,Germany,Germania,Spain,Spagna,Portugal,Portogallo,United Kingdom,Regno Unito,England,Inghilterra,Scotland,Scozia,Wales,Galles,Ireland,Irlanda,Netherlands,Paesi Bassi,Olanda,Belgium,Belgio,Switzerland,Svizzera,Austria,Poland,Polonia,Czech,Ceca,Slovakia,Slovacchia,Slovenia,Croatia,Croazia,Serbia,Albania,Hungary,Ungheria,Romania,Bulgaria,Greece,Grecia,Norway,Norvegia,Sweden,Svezia,Finland,Finlandia,Denmark,Danimarca,Iceland,Islanda,Russia,Ukraine,Ucraina|AFRICA:Africa,Morocco,Marocco,Algeria,Tunisia,Libya,Libia,Egypt,Egitto,Sudan,Ethiopia,Etiopia,Kenya,Tanzania,South Africa,Sudafrica,Namibia,Botswana,Zimbabwe,Zambia,Mozambique,Mozambico,Madagascar,Nigeria,Ghana,Senegal,Mali,Niger,Chad,Ciad,Cameroon,Camerun,Congo,Angola,Malawi,Uganda,Rwanda,Burundi|ASIA:China,Cina,Japan,Giappone,Korea,Corea,India,Pakistan,Afghanistan,Iran,Iraq,Turkey,Turchia,Mongolia,Thailand,Tailandia,Vietnam,Laos,Cambodia,Myanmar,Birmania,Malaysia,Malesia,Indonesia,Philippines,Filippine,Saudi Arabia,Arabia Saudita,UAE,Emirati,Qatar,Kuwait,Israel,Israele,Jordan,Giordania,Lebanon,Libano,Syria,Siria,Kazakhstan,Kazakistan,Uzbekistan,Nepal,Bhutan,Bangladesh,Sri Lanka|OCEANIA:Australia,New Zealand,Nuova Zelanda,Papua New Guinea,Papua Nuova Guinea,Fiji,Samoa,Tonga,Vanuatu,Solomon|ANTARTICA:Antarctica,Antartica,Antarctic,Antartide" | split: "|" -%}
-{%- assign region_labels = "IT:Italy|SOUTH_AMERICA:South America|NORTH_AMERICA:North America|EUROPE:Europe|AFRICA:Africa|ASIA:Asia|OCEANIA:Oceania|ANTARTICA:Antarctica" | split: "|" -%}
+<div class="detail" id="detail" data-type="{{ specimen.type }}" data-tier="{{ specimen.tier }}">
 
-{%- assign origin_region_id    = "" -%}
-{%- assign origin_region_label = "" -%}
-{%- if specimen.from_where and specimen.from_where != "" -%}
-  {%- assign fw_lc = specimen.from_where | downcase -%}
-  {%- for entry in wm_regions -%}
-    {%- assign parts = entry | split: ":" -%}
-    {%- assign rid = parts[0] -%}
-    {%- assign keywords = parts[1] | split: "," -%}
-    {%- for kw in keywords -%}
-      {%- assign kwl = kw | downcase | strip -%}
-      {%- if kwl != "" and fw_lc contains kwl -%}
-        {%- assign origin_region_id = rid -%}
-        {%- break -%}
-      {%- endif -%}
-    {%- endfor -%}
-    {%- if origin_region_id != "" -%}{%- break -%}{%- endif -%}
-  {%- endfor -%}
-  {%- for pair in region_labels -%}
-    {%- assign p = pair | split: ":" -%}
-    {%- if p[0] == origin_region_id -%}
-      {%- assign origin_region_label = p[1] -%}
-      {%- break -%}
-    {%- endif -%}
-  {%- endfor -%}
-{%- endif -%}
+  <a class="edit-link" href="/admin/#/collections/specimens/entries/{{ specimen.cms_index | default: pagination.pageNumber }}" aria-hidden="true" tabindex="-1">EDIT</a>
 
-{% comment %} ═══ Tier + type accent colors ═══ {% endcomment %}
-{% case specimen.tier %}
-  {% when 1 %}{% assign tier_color = "#ff7c80" %}
-  {% when 2 %}{% assign tier_color = "#df8898" %}
-  {% when 3 %}{% assign tier_color = "#be95b1" %}
-  {% when 4 %}{% assign tier_color = "#9da2ca" %}
-  {% when 5 %}{% assign tier_color = "#7cafe3" %}
-  {% else %}{% assign tier_color = "#FF42E9" %}
-{% endcase %}
-
-{% case specimen.type %}
-  {% when "Mineral" %}{% assign type_color = "#2FA8A0" %}
-  {% when "Crystal" %}{% assign type_color = "#7cafe3" %}
-  {% when "Fossil"  %}{% assign type_color = "#E08B2F" %}
-  {% when "Geode"   %}{% assign type_color = "#E8C547" %}
-  {% when "Gem"     %}{% assign type_color = "#ff7c80" %}
-  {% when "Rock"    %}{% assign type_color = "#9da2ca" %}
-  {% else %}{% assign type_color = "#525252" %}
-{% endcase %}
-
-{% comment %} ═══ Image path + unique dominant colors ═══ {% endcomment %}
-{% capture image_path %}/images/the_collection/display/{{ specimen.box }}.{{ specimen.number }}.jpg{% endcapture %}
-
-{% if specimen.colors %}{% assign colors = specimen.colors | uniq %}{% else %}{% assign colors = "" | split: "" %}{% endif %}
-{% assign color_count = colors | size %}
-
-{% comment %} ═══ Prev / next specimen (index-walk over the full collection) ═══ {% endcomment %}
-{% assign current_index = 0 %}
-{% for m in specimens %}
-  {% if m.slug == specimen.slug %}
-    {% assign current_index = forloop.index0 %}
-    {% break %}
-  {% endif %}
-{% endfor %}
-{% assign prev_index = current_index | minus: 1 %}
-{% assign next_index = current_index | plus: 1 %}
-{% assign prev_specimen = nil %}
-{% assign next_specimen = nil %}
-{% if prev_index >= 0 %}{% assign prev_specimen = specimens[prev_index] %}{% endif %}
-{% if next_index < specimens.size %}{% assign next_specimen = specimens[next_index] %}{% endif %}
-
-{% comment %} ═══ Related — shuffle on the server, ship only 4 (same type) ═══ {% endcomment %}
-{% assign related = specimens | where: "type", specimen.type | where_exp: "m", "m.slug != specimen.slug" | pickRandom: 5 %}
-{% assign related_count = related | size %}
-
-{% comment %} ═══ Years since acquisition (drives the 4th stat bar) ═══ {% endcomment %}
-{% assign current_year = "now" | date: "%Y" | plus: 0 %}
-{% assign years_ago = 0 %}
-{% if specimen.date_acquired > 0 %}{% assign years_ago = current_year | minus: specimen.date_acquired %}{% endif %}
-
-
-<!-- ═════════ PAGE WRAPPER — HERO · BOTTOM ═══════════════ -->
-<div class="detail" id="detail" style="--accent: {{ type_color }}; --tier: {{ tier_color }};">
-
-  <a class="edit-link" href="/admin/#/collections/specimens/entries/{{ specimen.cms_index | default: current_index }}" aria-hidden="true" tabindex="-1">EDIT</a>
-
-  <!-- ═══════ HERO ═══════════════════════════════════════ -->
   <section class="hero">
 
-    <!-- ── COL 1 — IMAGE FRAME + COLOR CHIPS ── -->
+    <!-- ── PHOTO AND COLORS ── -->
     <div class="hero-image">
-
-      <!-- Frame (click / Enter → lightbox) -->
-      <div class="frame" id="heroFrame" role="button" tabindex="0" aria-label="Expand photo of {{ specimen.name }}" data-large="/images/the_collection/large/{{ specimen.box }}.{{ specimen.number }}.jpg">
+      <div class="frame" id="heroFrame" role="button" tabindex="0" aria-label="Expand photo of {{ name }}" data-large="/images/the_collection/large/{{ photo }}">
         <div class="frame-placeholder" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2 L19 7 V17 L12 22 L5 17 V7 Z"/><path d="M5 7 L12 11 L19 7 M12 11 V22"/>
-          </svg>
-          <span>{{ specimen.name }}</span>
+          <svg viewBox="0 0 24 24">{% include "type-icon.liquid", type: specimen.type %}</svg>
+          <span>{{ name }}</span>
           <em>no photo yet</em>
         </div>
-        <img src="{{ image_path }}" alt="{{ specimen.name }}" loading="eager" fetchpriority="high" decoding="async"
-             onerror="this.style.opacity='0'; this.parentElement.classList.add('no-img');"/>
+        <img src="/images/the_collection/display/{{ photo }}" alt="{{ name }}" fetchpriority="high" decoding="async" onerror="this.parentElement.classList.add('no-img')">
         <div class="frame-brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
 
-      <!-- Dominant color chips (deduped) -->
-      {% if color_count > 0 %}
-      <div class="hero-colors" aria-label="Dominant colors">
-        <span class="hc-label">
-          {% if color_count == 1 %}Color{% else %}Colors · {{ color_count }}{% endif %}
-        </span>
+      {% if colors.size > 0 %}
+      <div class="hero-colors">
+        <span class="hc-label">{% if colors.size == 1 %}Color{% else %}Colors · {{ colors.size }}{% endif %}</span>
         <div class="hc-chips">
-          {% for hex in colors %}
-            {% assign hex_key = hex | remove: '#' | upcase %}
-            {% assign color_name = hex %}
-            {% for pair in color_pairs %}
-              {% assign parts = pair | split: ':' %}
-              {% if parts[0] == hex_key %}{% assign color_name = parts[1] %}{% break %}{% endif %}
-            {% endfor %}
-            <a class="color-chip" href="/collection/?color={{ hex | url_encode }}" title="View {{ color_name }} specimens">
-              <span class="cc-dot" style="background: {{ hex }};"></span>
-              <span class="cc-name">{{ color_name }}</span>
-            </a>
+          {% for hex in colors %}{% assign color = hex | colorName %}
+          <a class="color-chip" href="/collection/?color={{ hex | url_encode }}" title="View {{ color }} specimens"><i style="background:{{ hex }}"></i>{{ color }}</a>
           {% endfor %}
         </div>
       </div>
       {% endif %}
-
     </div>
 
-    <!-- ── COL 2 — INFO: location · name · badges · description · stats ── -->
+    <!-- ── NAME, DESCRIPTION, COMPOSITION, FIGURES ── -->
     <div class="hero-info">
 
-      <!-- Location eyebrow + tags (all clickable → filtered collection) -->
       <div class="eyebrow">
         <span class="eb-locate">S{{ specimen.shelf }} · B{{ specimen.box }} <em>#</em>{{ specimen.number }}</span>
 
-        {% if color_count > 0 %}
-        <span class="eb-colors" aria-label="Dominant colors">
-          {% for hex in colors %}
-            {% assign hex_key = hex | remove: '#' | upcase %}
-            {% assign color_name = hex %}
-            {% for pair in color_pairs %}
-              {% assign parts = pair | split: ':' %}
-              {% if parts[0] == hex_key %}{% assign color_name = parts[1] %}{% break %}{% endif %}
-            {% endfor %}
-            <a class="eb-dot" href="/collection/?color={{ hex | url_encode }}" title="{{ color_name }}" aria-label="{{ color_name }}" style="background: {{ hex }};"></a>
-          {% endfor %}
+        {% if colors.size > 0 %}
+        <span class="eb-colors">
+          {% for hex in colors %}{% assign color = hex | colorName %}<a href="/collection/?color={{ hex | url_encode }}" title="{{ color }}" aria-label="{{ color }}" style="background:{{ hex }}"></a>{% endfor %}
         </span>
         {% endif %}
 
-        {% if specimen.wip %}
-          <a class="eb-wip" href="/collection/?wip=1" title="View all work in progress specimens"><span class="full">Work in progress</span><span class="abbr">WIP</span></a>
-        {% endif %}
+        {% if specimen.wip %}<a class="badge badge-wip" href="/collection/?wip=1" title="View all work in progress specimens"><span class="full">Work in progress</span><span class="abbr">WIP</span></a>{% endif %}
 
         <a class="badge badge-type" href="/collection/?type={{ specimen.type | url_encode }}" title="View all {{ specimen.type | downcase }} specimens">
-          <svg viewBox="0 0 24 24" class="badge-ico" aria-hidden="true">
-            {% case specimen.type %}
-              {% when "Crystal" %}<path class="t-shape" d="M12 2 L19 7 V17 L12 22 L5 17 V7 Z"/><path class="t-detail" d="M5 7 L12 11 L19 7 M12 11 V22"/>
-              {% when "Gem" %}<path class="t-shape" d="M7 4 L17 4 L21 10 L12 22 L3 10 Z"/><path class="t-detail" d="M3 10 H21 M7 4 L10 10 L12 22 M17 4 L14 10 L12 22"/>
-              {% when "Rock" %}<path class="t-shape" d="M3 16 L4 8 L10 4 L17 5 L21 11 L19 18 L11 20 Z"/><path class="t-detail" d="M4 8 L11 12 L21 11 M11 12 V20 M11 12 L17 5"/>
-              {% when "Mineral" %}<path class="t-shape" d="M6 4 L12 8 V21 L3 17 V7 Z"/><path class="t-shape" style="opacity:.5" d="M13 6 L20 9 L21 18 L14 20 Z"/><path class="t-detail" d="M6 4 L12 8 M3 17 L12 21 M13 6 L20 9 M14 20 L21 18"/>
-              {% when "Geode" %}<circle class="t-shape" cx="12" cy="12" r="10"/><path class="t-detail" d="M6 12 L8 10 L9.5 12 L11 9.5 L12.5 11.5 L14 9 L15.5 11 L17 10 L18 12 L17 14 L15 13.5 L14 16 L12.5 14 L11 16 L9.5 14 L8 15 L6.5 13.5 Z"/>
-              {% when "Fossil" %}<path class="t-detail" style="stroke-width:2" d="M12 12 C12 10 13.5 9 15 9 C17.5 9 19 11 19 13 C19 16 16 19 13 19 C9 19 5 16 5 12 C5 6 11 4 17 6"/>
-              {% else %}<circle class="t-shape" cx="12" cy="12" r="9"/>
-            {% endcase %}
-          </svg>
-          {{ specimen.type }}
-        </a>
+          <svg viewBox="0 0 24 24" aria-hidden="true">{% include "type-icon.liquid", type: specimen.type %}</svg>{{ specimen.type }}</a>
 
-        <a class="badge badge-tier" href="/collection/?tier={{ specimen.tier }}" title="View all tier {{ specimen.tier }} specimens">
-          <span class="badge-dot" style="background: {{ tier_color }};"></span>
-          <span class="full">Tier {{ specimen.tier }}</span><span class="abbr">T{{ specimen.tier }}</span>
-        </a>
+        <a class="badge badge-tier" href="/collection/?tier={{ specimen.tier }}" title="View all tier {{ specimen.tier }} specimens"><i></i><span class="full">Tier {{ specimen.tier }}</span><span class="abbr">T{{ specimen.tier }}</span></a>
 
-        {% if specimen.shiny %}
-        <a class="badge badge-shiny" href="/collection/?shiny=1" title="View all shiny specimens">
-          <svg viewBox="0 0 24 24" class="badge-ico" aria-hidden="true">
-            <path d="M12 2 L13.6 8.4 L20 10 L13.6 11.6 L12 18 L10.4 11.6 L4 10 L10.4 8.4 Z" fill="currentColor"/>
-          </svg>
-          Shiny
-        </a>
-        {% endif %}
+        {% if specimen.shiny %}<a class="badge badge-shiny" href="/collection/?shiny=1" title="View all shiny specimens">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L13.6 8.4 L20 10 L13.6 11.6 L12 18 L10.4 11.6 L4 10 L10.4 8.4 Z" fill="currentColor"/></svg>Shiny</a>{% endif %}
       </div>
 
-      <!-- Name -->
-      <h1>{{ specimen.name }}</h1>
+      <h1>{{ name }}</h1>
 
-      <!-- Description -->
-      {% if specimen.description %}
-        <p class="lede">{{ specimen.description }}</p>
-      {% endif %}
+      {% if specimen.description %}<p class="lede">{{ specimen.description | escape }}</p>{% endif %}
 
-      {% if specimen.main and specimen.main != "" %}
-        {% assign main_parts = specimen.main | split: ", " %}
-        {% assign habit_parts = specimen.habit | split: ", " %}
-        <div class="composition{% if main_parts.size > 1 %} has-nav{% endif %}" data-count="{{ main_parts.size }}">
+      {% if minerals.size > 0 %}
+      <div class="composition{% if minerals.size > 1 %} has-nav{% endif %}">
 
-          {% if main_parts.size > 1 %}
-          <div class="comp-nav">
-            <button class="comp-btn" type="button" data-comp-dir="prev" aria-label="Previous component">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <span class="comp-dots" aria-hidden="true">{% for part in main_parts %}<i{% if forloop.first %} class="on"{% endif %}></i>{% endfor %}</span>
-            <button class="comp-btn" type="button" data-comp-dir="next" aria-label="Next component">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
+        {% if minerals.size > 1 %}
+        <div class="comp-nav">
+          <button class="comp-btn" type="button" data-step="-1" aria-label="Previous component"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          <span class="comp-dots" aria-hidden="true">{% for mineral in minerals %}<i{% if forloop.first %} class="on"{% endif %}></i>{% endfor %}</span>
+          <button class="comp-btn" type="button" data-step="1" aria-label="Next component"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        </div>
+        {% endif %}
+
+        {% for mineral in minerals %}
+        {% assign m       = minerali[mineral] | default: materiali[mineral] %}
+        {% assign habit   = habits[forloop.index0] %}
+        {% assign shape   = specimen | modelFile: mineral, habit %}
+        {% assign formula = m.formula | default: "" | size %}
+        {% assign facts   = m.sistema | append: m.classe | size %}
+        <div class="comp-slide"{% unless forloop.first %} hidden{% endunless %}>
+          <div>
+            <span class="comp-name">{{ mineral | escape }}</span>
+            {% if m.formula %}
+            <span class="comp-formula{% if formula > 36 %} xlong{% elsif formula > 20 %} long{% endif %}">{{ m.formula }}</span>
+            {% elsif m.composizione and m.composizione != "—" %}
+            <span class="comp-text">{{ m.composizione | escape }}</span>
+            {% endif %}
+          </div>
+
+          {% if m.sistema or m.classe or m.categoria %}
+          <div class="comp-facts{% if facts > 58 %} xlong{% elsif facts > 42 %} long{% endif %}">
+            {% if m.sistema %}<span class="fact"><em>System</em>{{ m.sistema | escape }}</span>{% endif %}
+            {% if m.classe %}<span class="fact"><em>Class</em>{{ m.classe | escape }}</span>{% endif %}
+            {% unless m.sistema or m.classe %}<span class="fact"><em>Category</em>{{ m.categoria | escape }}</span>{% endunless %}
           </div>
           {% endif %}
 
-          <div class="comp-slides">
-            {% for part in main_parts %}
-              {% assign m = minerali[part] | default: materiali[part] %}
-              {% assign habit_key = habit_parts[forloop.index0] | strip %}
-              {% assign h = nil %}
-              {% if m.abiti and habit_key != "" %}{% assign h = m.abiti[habit_key] %}{% endif %}
+          {% if habit and m.abiti[habit] %}{% assign h = m.abiti[habit] %}
+          <span class="comp-habit">{{ h.nome | escape }}{% if h.nota %} — <em>{{ h.nota | escape }}</em>{% endif %}</span>
+          {% endif %}
 
-              <div class="comp-slide" data-idx="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
-                <div class="comp-main">
-                  <span class="comp-name">{{ part }}</span>
-                              
-                  {% if m.formula %}
-                    {% assign flen = m.formula | size %}
-                    <span class="comp-formula{% if flen > 36 %} xlong{% elsif flen > 20 %} long{% endif %}">{{ m.formula }}</span>
-                  {% elsif m.composizione and m.composizione != "—" %}
-                    <span class="comp-comp">{{ m.composizione }}</span>
-                  {% endif %}
-                </div>
+          {% if shape != "" %}
+          <div class="comp-3d" data-model="/habits/{{ shape }}.stl" data-colors="{{ colors | join: '|' }}"{% if macroHabits contains shape %} data-solid{% endif %}></div>
+          {% endif %}
 
-                {% if m.sistema or m.classe %}
-                  {% assign s_len = m.sistema | default: "" | size %}
-                  {% assign c_len = m.classe | default: "" | size %}
-                  {% assign sc_len = s_len | plus: c_len %}
-                  <span class="comp-sistema{% if sc_len > 58 %} xlong{% elsif sc_len > 42 %} long{% endif %}">
-                    {%- if m.sistema -%}<span class="cs-item"><em>System</em><span>{{ m.sistema }}</span></span>{%- endif -%}
-                    {%- if m.classe -%}<span class="cs-item"><em>Class</em><span>{{ m.classe }}</span></span>{%- endif -%}
-                  </span>
-                {% elsif m.categoria %}
-                  <span class="comp-sistema"><span class="cs-item"><em>Category</em><span>{{ m.categoria }}</span></span></span>
-                {% endif %}
-
-                {% if h %}
-                  <span class="comp-habit">{{ h.nome }}{% if h.nota %} — <em>{{ h.nota }}</em>{% endif %}</span>
-                {% endif %}
-
-                {% if habit_key != "" %}
-                  <div class="comp-visual">
-                    <div class="comp-3d-container" style="display: none;">
-                      <div class="comp-3d"
-                           data-model-specific="/habits/{{ part | slugify }}-{{ habit_key }}.stl"
-                           data-model-generic="/habits/{{ habit_key }}.stl"
-                           data-color="{{ type_color }}"
-                           data-colors="{{ colors | join: '|' }}">
-                      </div>
-                    </div>
-                  </div>
-                {% endif %}
-
-                {% capture note_text %}{% if m.categoria == "serie" %}Serie: {{ m.famiglia }}. {{ m.nota }}{% elsif m.nota %}{{ m.nota }}{% endif %}{% endcapture %}
-                {% assign note_text = note_text | strip %}
-                {% if note_text != "" %}
-                  <div class="comp-note-box">
-                    <p class="comp-note">{{ note_text }}</p>
-                    <button class="comp-btn comp-more" type="button" aria-expanded="false" aria-label="Expand note">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-                    </button>
-                  </div>
-                {% endif %}
-              </div>
-            {% endfor %}
+          {% if m.nota or m.categoria == "serie" %}
+          <div class="comp-note-box">
+            <p class="comp-note">{% if m.categoria == "serie" %}Serie: {{ m.famiglia | escape }}. {% endif %}{{ m.nota | escape }}</p>
+            <button class="comp-btn comp-more" type="button" aria-expanded="false" aria-label="Whole note"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
           </div>
+          {% endif %}
         </div>
+        {% endfor %}
+      </div>
       {% endif %}
 
-      <!-- Stat strip — weight · quantity · price · acquired -->
+      <!-- The bars are full at 500 g, 5 pieces, 100 € and 10 years -->
       <div class="stat-strip">
         <div class="stat-cell">
           <span class="sc-value">{{ specimen.weight_g }}<small>g</small></span>
           <span class="sc-label">Weight</span>
-          <span class="sc-bar" aria-hidden="true"><i style="--w: {{ specimen.weight_g | times: 1.0 | divided_by: 500.0 | at_most: 1.0 }};"></i></span>
+          <span class="sc-bar" aria-hidden="true"><i style="--w:{{ specimen.weight_g | divided_by: 500.0 | at_most: 1 }}"></i></span>
         </div>
         <div class="stat-cell">
           <span class="sc-value">{{ specimen.quantity }}</span>
           <span class="sc-label">{% if specimen.quantity == 1 %}Piece{% else %}Pieces{% endif %}</span>
-          <span class="sc-bar" aria-hidden="true"><i style="--w: {{ specimen.quantity | times: 1.0 | divided_by: 5.0 | at_most: 1.0 }};"></i></span>
+          <span class="sc-bar" aria-hidden="true"><i style="--w:{{ specimen.quantity | divided_by: 5.0 | at_most: 1 }}"></i></span>
         </div>
         <div class="stat-cell value-item">
           <span class="sc-value">{% if specimen.price > 0 %}€{{ specimen.price }}{% else %}<span class="dash">—</span>{% endif %}</span>
           <span class="sc-label">Paid</span>
-          <span class="sc-bar" aria-hidden="true"><i style="--w: {{ specimen.price | times: 1.0 | divided_by: 100.0 | at_most: 1.0 }};"></i></span>
+          <span class="sc-bar" aria-hidden="true"><i style="--w:{{ specimen.price | divided_by: 100.0 | at_most: 1 }}"></i></span>
         </div>
         <div class="stat-cell">
           <span class="sc-value">{{ specimen.date_acquired }}</span>
           <span class="sc-label">Acquired</span>
-          <span class="sc-bar" aria-hidden="true"><i style="--w: {{ years_ago | times: 1.0 | divided_by: 10.0 | at_most: 1.0 }};"></i></span>
+          <span class="sc-bar" aria-hidden="true"><i style="--w:{{ years_ago | divided_by: 10.0 | at_most: 1 }}"></i></span>
         </div>
       </div>
-
     </div>
 
-    <!-- ── COL 3 — WORLD MAP with overlaid provenance ── -->
-    <div class="hero-map">
-      <div class="oc-map" data-region="{{ origin_region_id }}">
-        {% include "worldmap.svg" %}
-
-        <div class="oc-overlay" data-side="auto">
-          <div class="oc-line">
-            <span class="oc-label">From</span>
-            <span class="oc-value {% if specimen.from_who == blank %}empty{% endif %}">
-              {{ specimen.from_who | default: '— unknown —' }}
-            </span>
-          </div>
-          <div class="oc-line">
-            <span class="oc-label">Origin</span>
-            <span class="oc-value {% if specimen.from_where == blank %}empty{% endif %}">
-              {{ specimen.from_where | default: '— unspecified —' }}
-            </span>
-          </div>
-          {% if origin_region_label != "" %}
-          <div class="oc-region">
-            <span class="oc-region-dot"></span>
-            {{ origin_region_label }}
-          </div>
-          {% endif %}
-        </div>
-
-        {% unless origin_region_id != "" %}
-          <span class="oc-nomap">Origin not mapped</span>
-        {% endunless %}
+    <!-- ── WHERE IT COMES FROM ── -->
+    <div class="oc-map" data-region="{{ region.id }}">
+      {% include "worldmap.svg" %}
+      <div class="oc-overlay">
+        <span class="oc-label">From</span>
+        <span class="oc-value{% if specimen.from_who == blank %} empty{% endif %}">{{ specimen.from_who | default: "— unknown —" | escape }}</span>
+        <span class="oc-label">Origin</span>
+        <span class="oc-value{% if specimen.from_where == blank %} empty{% endif %}">{{ specimen.from_where | default: "— unspecified —" | escape }}</span>
+        {% if region %}<span class="oc-region">{{ region.name }}</span>{% endif %}
       </div>
-      <div class="oc-info">
-        <div class="oc-line">
-          <span class="oc-label">From</span>
-          <span class="oc-value {% if specimen.from_who == blank %}empty{% endif %}">{{ specimen.from_who | default: '— unknown —' }}</span>
-        </div>
-        <div class="oc-line">
-          <span class="oc-label">Origin</span>
-          <span class="oc-value {% if specimen.from_where == blank %}empty{% endif %}">{{ specimen.from_where | default: '— unspecified —' }}</span>
-        </div>
-        {% if origin_region_label != "" %}
-        <div class="oc-region"><span class="oc-region-dot"></span>{{ origin_region_label }}</div>
-        {% endif %}
-      </div>
+      {% unless region %}<span class="oc-nomap">Origin not mapped</span>{% endunless %}
     </div>
 
   </section>
 
-  <!-- ═══════ BOTTOM ═════════════════════════════════════ -->
-  <section class="bottom{% if related_count == 0 %} no-related{% endif %}">
+  <section class="bottom">
 
-    <!-- Related header (spans both columns) -->
-    {% if related_count > 0 %}
-    <h2 class="rel-h">
-      More {{ specimen.type | downcase }} specimens
-            <span class="rel-count"><span class="rc-full">{{ related_count }}</span><span class="rc-m">{% if related_count > 3 %}3{% else %}{{ related_count }}{% endif %}</span></span>
-    </h2>
+    {% if related.size > 0 %}
+    <h2 class="rel-h">More {{ specimen.type | downcase }} specimens <span class="rel-count"><span class="full">{{ related.size }}</span><span class="abbr">{{ related.size | at_most: 3 }}</span></span></h2>
 
-    <!-- Related grid -->
     <div class="related">
-      <div class="rel-grid">
-        {% for m in related %}
-          {% case m.tier %}
-            {% when 1 %}{% assign m_tier_color = "#ff7c80" %}
-            {% when 2 %}{% assign m_tier_color = "#df8898" %}
-            {% when 3 %}{% assign m_tier_color = "#be95b1" %}
-            {% when 4 %}{% assign m_tier_color = "#9da2ca" %}
-            {% when 5 %}{% assign m_tier_color = "#7cafe3" %}
-            {% else %}{% assign m_tier_color = "#FF42E9" %}
-          {% endcase %}
-          {% capture m_image %}/images/the_collection/thumb/{{ m.box }}.{{ m.number }}.jpg{% endcapture %}
-
-          <a class="rel-card" href="/collection/{{ m.slug }}/" style="--rt: {{ m_tier_color }};">
-            <div class="rel-thumb">
-              <span class="rel-fallback" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2 L19 7 V17 L12 22 L5 17 V7 Z"/><path d="M5 7 L12 11 L19 7 M12 11 V22"/>
-                </svg>
-              </span>
-              <img data-src="{{ m_image }}" alt="{{ m.name }}" decoding="async" onerror="this.style.display='none';"/>
-            </div>
-            <div class="rel-body">
-              <span class="rel-name">{{ m.name }}</span>
-              <span class="rel-locate">S{{ m.shelf }} · B{{ m.box }} #{{ m.number }}</span>
-            </div>
-          </a>
-        {% endfor %}
-      </div>
+      {% for m in related %}
+      <a class="rel-card" href="/collection/{{ m.slug }}/" data-tier="{{ m.tier }}">
+        <span class="rel-thumb">
+          <svg viewBox="0 0 24 24" aria-hidden="true">{% include "type-icon.liquid", type: m.type %}</svg>
+          <img src="/images/the_collection/thumb/{{ m.box }}.{{ m.number }}.jpg" alt="" loading="lazy" fetchpriority="low" decoding="async" onerror="this.remove()">
+        </span>
+        <span class="rel-name">{{ m.name | escape }}</span>
+        <span class="rel-locate">S{{ m.shelf }} · B{{ m.box }} #{{ m.number }}</span>
+      </a>
+      {% endfor %}
     </div>
     {% endif %}
 
-    <!-- Specimen nav — prev · all · next -->
     <nav class="spec-nav" aria-label="Specimen navigation">
-
-      {% if prev_specimen %}
-        {% capture prev_image %}/images/the_collection/thumb/{{ prev_specimen.box }}.{{ prev_specimen.number }}.jpg{% endcapture %}
-        <a class="nav-item nav-prev" href="/collection/{{ prev_specimen.slug }}/">
-          <span class="nav-thumb">
-            <span class="nav-fallback" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2 L19 7 V17 L12 22 L5 17 V7 Z"/><path d="M5 7 L12 11 L19 7 M12 11 V22"/>
-              </svg>
-            </span>
-            <img data-src="{{ prev_image }}" alt="" decoding="async" onerror="this.style.display='none';"/>
-          </span>
-          <span class="nav-meta">
-            <span class="nav-dir">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-              Previous
-            </span>
-            <b>{{ prev_specimen.name }}</b>
-            <em>S{{ prev_specimen.shelf }} · B{{ prev_specimen.box }} · #{{ prev_specimen.number }}</em>
-          </span>
-        </a>
-      {% else %}
-        <span class="nav-item nav-empty" aria-hidden="true"></span>
-      {% endif %}
+      {% include "specimen-link.liquid", item: pagination.page.previous, side: "prev", label: "Previous" %}
 
       <a class="nav-item nav-all" href="/collection/" title="All specimens">
-        <span class="nav-meta">
-          <span class="nav-all-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1.4"/>
-              <rect x="14" y="3" width="7" height="7" rx="1.4"/>
-              <rect x="3" y="14" width="7" height="7" rx="1.4"/>
-              <rect x="14" y="14" width="7" height="7" rx="1.4"/>
-            </svg>
-          </span>
-          <span class="nav-all-text">
-            <b>All<span class="nav-all-more"> specimens</span></b>
-            <em>#{{ current_index | plus: 1 }} / {{ specimens.size }}</em>
-          </span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>
+        <span class="nav-all-text">
+          <b>All<span class="full"> specimens</span></b>
+          <em>#{{ pagination.pageNumber | plus: 1 }} / {{ specimens.size }}</em>
         </span>
       </a>
 
-      {% if next_specimen %}
-        {% capture next_image %}/images/the_collection/thumb/{{ next_specimen.box }}.{{ next_specimen.number }}.jpg{% endcapture %}
-        <a class="nav-item nav-next" href="/collection/{{ next_specimen.slug }}/">
-          <span class="nav-thumb">
-            <span class="nav-fallback" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2 L19 7 V17 L12 22 L5 17 V7 Z"/><path d="M5 7 L12 11 L19 7 M12 11 V22"/>
-              </svg>
-            </span>
-            <img data-src="{{ next_image }}" alt="" decoding="async" onerror="this.style.display='none';"/>
-          </span>
-          <span class="nav-meta">
-            <span class="nav-dir">
-              Next
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-            </span>
-            <b>{{ next_specimen.name }}</b>
-            <em>S{{ next_specimen.shelf }} · B{{ next_specimen.box }} · #{{ next_specimen.number }}</em>
-          </span>
-        </a>
-      {% else %}
-        <span class="nav-item nav-empty" aria-hidden="true"></span>
-      {% endif %}
-
+      {% include "specimen-link.liquid", item: pagination.page.next, side: "next", label: "Next" %}
     </nav>
 
   </section>
 </div>
 
-<!-- ═════════ LIGHTBOX ═══════════════════════════════════ -->
-<div class="lightbox" id="lightbox" hidden aria-hidden="true">
+<dialog class="lightbox" id="lightbox" aria-label="Photo of {{ name }}">
   <button class="lb-close" type="button" aria-label="Close image">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
-  <img id="lbImage" src="" alt="{{ specimen.name }}" draggable="false"/>
-  <span class="lb-caption">{{ specimen.name }} · S{{ specimen.shelf }} · B{{ specimen.box }} #{{ specimen.number }} · scroll to zoom · drag to pan · dbl-click to reset</span>
-</div>
-<script type="module" src="/assets/js/specimen-3d.js"></script>
+  <img alt="{{ name }}" draggable="false">
+  <span class="lb-caption">{{ name }} · S{{ specimen.shelf }} · B{{ specimen.box }} #{{ specimen.number }} · scroll to zoom · drag to pan · dbl-click to reset</span>
+</dialog>
+
+{% if specimen.models.size > 0 %}<script type="module" src="/assets/js/specimen-3d.js"></script>{% endif %}

@@ -1,265 +1,111 @@
+/* Specimen page: the crystal shape of the mineral that is shown, in the colors of the specimen.
+   Only one shape is on screen at a time, so they all share one canvas. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { loadShape, addLights, makeMaterial, makeEdges } from './habit-model.js';
 
-THREE.Cache.enabled = true;
+const RADIUS  = 1.5;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const holders = Array.from(document.querySelectorAll('.comp-3d'), el => ({ el, visible: false, view: null }));
+const files   = new Map();
+let renderer = null, current = null, changed = false, running = false;
 
-const LIGHT_HABITS = new Set(['aciculare', 'botroidale', 'geodico', 'lamellare', 'fibroso', 'dendritico', 'massiccio']);
-const habitName = url => (url || '').split('/').pop().split('?')[0].replace(/\.(stl|glb)$/i, '').toLowerCase();
-const isHabit = url => LIGHT_HABITS.has(habitName(url));
-const INK_TARGET = 26;
-const LIGHTNESS = 0.75;
-
-function makeEdges(geometry, url) {
-  const light = isHabit(url);
-  const lines = new THREE.EdgesGeometry(geometry, light ? 20 : 1);
-  let opacity = 1;
-
-  if (light) {
-    const positions = lines.attributes.position;
-    let length = 0;
-    for (let i = 0; i < positions.count; i += 2) {
-      length += Math.hypot(
-        positions.getX(i) - positions.getX(i + 1),
-        positions.getY(i) - positions.getY(i + 1),
-        positions.getZ(i) - positions.getZ(i + 1)
-      );
-    }
-    geometry.computeBoundingSphere();
-    const ink = length / (geometry.boundingSphere.radius || 1);
-    opacity = Math.min(1, Math.max(0.08, Math.pow(INK_TARGET / Math.max(ink, 1e-6), LIGHTNESS)));
-  }
-
-  return new THREE.LineSegments(lines, new THREE.LineBasicMaterial({
-    color: 0x000000,
-    transparent: true,
-    opacity,
-    depthWrite: false,
-    depthTest: true
-  }));
+function fetchShape(url) {
+  if (!files.has(url)) files.set(url, loadShape(url));
+  return files.get(url);
 }
 
-function init3D(container, geometry, url) {
-  const hexColor = container.dataset.color || '#ffffff';
-  const width = Math.max(1, container.clientWidth);
-  const height = Math.max(1, container.clientHeight);
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-  camera.position.set(2.8, 2, 2.8);
+/* Horizontal bands in the colors of the specimen, from the bottom up, each running into the next.
+   Dark colors are lightened, or the edges would not be seen. */
+function paint(geometry, colors) {
+  const { min, max } = geometry.boundingBox;
+  const position = geometry.attributes.position;
+  const values   = new Float32Array(position.count * 3);
+  const color    = new THREE.Color();
+  for (let i = 0; i < position.count; i++) {
+    const at    = (position.getY(i) - min.y) / (max.y - min.y || 1) * colors.length;
+    const band  = Math.min(Math.floor(at), colors.length - 1);
+    const next  = colors[band + 1];
+    color.copy(colors[band]);
+    if (next && at - band > 0.75) color.lerp(next, (at - band - 0.75) * 4);
+    color.toArray(values, i * 3);
+  }
+  geometry.setAttribute('color', new THREE.BufferAttribute(values, 3));
+}
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(width, height);
-  container.appendChild(renderer.domElement);
-
-  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
-  const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
-  dirLight.position.set(5, 5, 5);
-  scene.add(dirLight);
-
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.05;
-  controls.autoRotate = true;
-  controls.autoRotateSpeed = 2;
-  controls.enableZoom = false;
+async function build(holder) {
+  const geometry = (await fetchShape(holder.el.dataset.model)).clone();
+  const solid = holder.el.dataset.solid !== undefined;
+  const hsl = {};
+  const colors = holder.el.dataset.colors.split('|').filter(Boolean).map(hex => {
+    const color = new THREE.Color(hex);
+    color.getHSL(hsl);
+    return color.setHSL(hsl.h, hsl.s, Math.max(hsl.l, 0.55));
+  });
+  if (!colors.length) colors.push(new THREE.Color(0xfff8ec));
 
   geometry.computeVertexNormals();
   geometry.center();
-  const box = new THREE.Box3().setFromObject(new THREE.Mesh(geometry));
-  const size = box.getSize(new THREE.Vector3());
-  const maxDim = Math.max(size.x, size.y, size.z) || 1;
-
-  const lowerUrl = (url || '').split('?')[0].toLowerCase();
-  
-  const isCubic = lowerUrl.includes('cubico') && !lowerUrl.includes('fluorite');
-
-  const scaleTarget = isCubic ? 1.95 : 2.6;
-
-  geometry.scale(scaleTarget / maxDim, scaleTarget / maxDim, scaleTarget / maxDim);
-
-  const minLightness = 0.55;
-  const colors = (container.dataset.colors || hexColor).split('|').filter(Boolean).map(value => {
-    const color = new THREE.Color(value);
-    const hsl = {};
-    color.getHSL(hsl);
-    if (hsl.l < minLightness) color.setHSL(hsl.h, hsl.s, minLightness);
-    return color;
-  });
-  if (!colors.length) colors.push(new THREE.Color(hexColor));
-
+  geometry.computeBoundingSphere();
+  const scale = RADIUS / (geometry.boundingSphere.radius || 1);
+  geometry.scale(scale, scale, scale);
   geometry.computeBoundingBox();
-  const { min, max } = geometry.boundingBox;
-  const positions = geometry.attributes.position;
-  const colorBuffer = new Float32Array(positions.count * 3);
-  const tempColor = new THREE.Color();
+  paint(geometry, colors);
 
-  function bandColor(t) {
-    const count = colors.length;
-    if (count === 1) return tempColor.copy(colors[0]);
-    const segment = t * count;
-    const index = Math.min(count - 1, Math.floor(segment));
-    const fraction = segment - index;
-    if (index < count - 1 && fraction > 0.75) {
-      return tempColor.copy(colors[index]).lerp(colors[index + 1], (fraction - 0.75) / 0.25);
-    }
-    return tempColor.copy(colors[index]);
-  }
+  const average = colors.reduce((sum, color) => sum.add(color), new THREE.Color(0, 0, 0)).multiplyScalar(1 / colors.length);
+  const scene = new THREE.Scene();
+  addLights(scene);
+  scene.add(
+    new THREE.Mesh(geometry, makeMaterial(solid, { vertexColors: true, opacity: solid ? 1 : 0.65, emissive: average, emissiveIntensity: solid ? 0.12 : 0.2 })),
+    makeEdges(geometry, solid)
+  );
 
-  for (let i = 0; i < positions.count; i++) {
-    bandColor((positions.getY(i) - min.y) / ((max.y - min.y) || 1));
-    colorBuffer.set([tempColor.r, tempColor.g, tempColor.b], i * 3);
-  }
-  geometry.setAttribute('color', new THREE.BufferAttribute(colorBuffer, 3));
-
-  const averageColor = colors.reduce((sum, color) => sum.add(color), new THREE.Color(0, 0, 0))
-    .multiplyScalar(1 / colors.length);
-  const solid = isHabit(url);
-  const material = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    transparent: !solid,
-    opacity: solid ? 1 : 0.65,
-    roughness: 0.22,
-    metalness: 0.05,
-    emissive: averageColor,
-    emissiveIntensity: solid ? 0.12 : 0.2,
-    side: THREE.DoubleSide,
-    depthWrite: true,
-    flatShading: true,
-    polygonOffset: true,
-    polygonOffsetFactor: 1,
-    polygonOffsetUnits: 1
-  });
-
-  scene.add(new THREE.Mesh(geometry, material));
-  const edges = makeEdges(geometry, url);
-  edges.renderOrder = 1;
-  scene.add(edges);
-
-  let visible = !('IntersectionObserver' in window);
-  let animationFrame = 0;
-
-  function render() {
-    if (!visible) return;
-    controls.update();
-    renderer.render(scene, camera);
-    animationFrame = requestAnimationFrame(render);
-  }
-
-  function setVisible(nextVisible) {
-    if (visible === nextVisible) return;
-    visible = nextVisible;
-    if (visible) {
-      if (!animationFrame) render();
-    } else if (animationFrame) {
-      cancelAnimationFrame(animationFrame);
-      animationFrame = 0;
-    }
-  }
-
-  if ('IntersectionObserver' in window) {
-    const visibilityObserver = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        setVisible(entry.isIntersecting && entry.intersectionRatio > 0);
-      }
-    }, { threshold: 0.01 });
-    visibilityObserver.observe(container);
-  } else {
-    render();
-  }
-
-  const resizeObserver = new ResizeObserver(() => {
-    const w = container.clientWidth;
-    const h = container.clientHeight;
-    if (!w || !h) return;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-    if (visible && !animationFrame) render();
-  });
-  resizeObserver.observe(container);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.set(2.8, 2, 2.8);
+  const controls = new OrbitControls(camera, holder.el);
+  Object.assign(controls, { enableDamping: true, enableZoom: false, enablePan: false, autoRotate: !reduced, autoRotateSpeed: 2 });
+  holder.el.style.touchAction = 'pan-y';   // a finger can still scroll the page
+  controls.addEventListener('change', () => { changed = true; });
+  return { scene, camera, controls };
 }
 
-const stlLoader = new STLLoader();
-
-function loadSlide(slide) {
-  if (slide.dataset.modelLoadStarted === 'true') return;
-  slide.dataset.modelLoadStarted = 'true';
-
-  const container = slide.querySelector('.comp-3d');
-  if (!container) return;
-
-  const urlSpecific = container.dataset.modelSpecific;
-  const urlGeneric = container.dataset.modelGeneric;
-  const visualBlock = container.closest('.comp-visual');
-  const container3d = visualBlock?.querySelector('.comp-3d-container');
-  if (!visualBlock || !container3d) return;
-
-  const show = (geometry, url) => {
-    container3d.style.display = 'block';
-    init3D(container, geometry, url);
-  };
-
-  stlLoader.load(urlSpecific, g => show(g, urlSpecific), undefined, () => {
-    stlLoader.load(urlGeneric, g => show(g, urlGeneric), undefined, () => {
-      // no model at all: collapse the block so it doesn't leave an empty 200px gap
-      visualBlock.style.display = 'none';
-    });
-  });
+function frame() {
+  running = !!current;
+  if (!running) return;
+  requestAnimationFrame(frame);
+  current.view.controls.update();
+  if (reduced && !changed) return;
+  changed = false;
+  renderer.render(current.view.scene, current.view.camera);
 }
 
-function bootModels() {
-  const slides = document.querySelectorAll('#detail .comp-slide');
-  if (!slides.length) return;
-
-  if ('IntersectionObserver' in window) {
-    const slideObserver = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting && !entry.target.hidden) {
-          loadSlide(entry.target);
-          slideObserver.unobserve(entry.target);
-        }
-      }
-    }, { threshold: 0.01 });
-
-    slides.forEach(slide => {
-      if (!slide.hidden) slideObserver.observe(slide);
-    });
-
-    const carousel = document.querySelector('#detail .composition');
-    if (carousel) {
-      const visibilityObserver = new MutationObserver(() => {
-        slides.forEach(slide => {
-          if (!slide.hidden && slide.dataset.modelLoadStarted !== 'true') {
-            slideObserver.observe(slide);
-          }
-        });
-      });
-      visibilityObserver.observe(carousel, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+async function showCurrent() {
+  const holder = holders.find(h => h.visible);
+  if (!holder) { current = null; return; }
+  try {
+    if (!renderer) {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(holder.el.clientWidth, holder.el.clientHeight, false);
     }
-  } else {
-    slides.forEach(loadSlide);
+    if (!holder.view) holder.view = await build(holder);
+  } catch (error) {
+    console.error('No 3D shape:', error);
+    holder.el.remove();
+    return;
   }
-  /* Once the page and its pictures are done, quietly load the models of the
-     components that are still hidden, so the pager finds them ready. */
-  const preloadHidden = () => {
-    const queue = Array.from(slides).filter(s => s.hidden);
-    const next = () => {
-      const s = queue.shift();
-      if (!s) return;
-      loadSlide(s);
-      setTimeout(next, 150); // one at a time, so it never competes with anything
-    };
-    next();
-  };
-  const startPreload = () => setTimeout(() => {
-    if ('requestIdleCallback' in window) requestIdleCallback(preloadHidden, { timeout: 2000 });
-    else preloadHidden();
-  }, 800); // the gallery images in specimen.js start at load + 300ms
-  if (document.readyState === 'complete') startPreload();
-  else window.addEventListener('load', startPreload, { once: true });
+  if (!holder.visible) return;   // the page was turned while the shape was loading
+  holder.el.append(renderer.domElement);
+  current = holder;
+  changed = true;
+  if (!running) frame();
 }
 
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => { holders.find(h => h.el === entry.target).visible = entry.isIntersecting; });
+  showCurrent();
+});
+holders.forEach(holder => observer.observe(holder.el));
 
-if ('requestIdleCallback' in window) requestIdleCallback(bootModels, { timeout: 300 });
-else setTimeout(bootModels, 0);
+/* The shapes of the other minerals are fetched when the page has nothing else to do */
+window.addEventListener('load', () => setTimeout(() => holders.forEach(({ el }) => fetchShape(el.dataset.model).catch(() => {})), 800), { once: true });
