@@ -435,12 +435,13 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .chart-tag[data-tier] { padding: 0; background: none; font-size: 15px; font-weight: 700; }
 .chart-tag .tier-tag { width: 30px; height: 30px; }
 
-.tier-hud { top: 14px; bottom: auto; transform-origin: top left; width: 320px; max-height: calc((100% - 28px) / var(--inv, 1)); padding: 0; overflow-y: auto; font-size: 12px; }
+.tier-hud { top: 14px; bottom: auto; transform-origin: top left; width: calc(342px + 34 * var(--u)); max-height: calc((100% - 28px) / var(--inv, 1)); padding: 0; overflow-y: auto; font-size: 12px; }
 .tier-hud .lens-row { --f: var(--t); padding: 0; }
-.tier-group { padding: 8px 11px; cursor: pointer; transition: background .2s ease; }
+.tier-group { padding: calc(5px + 4 * var(--u)) 11px; cursor: pointer; transition: background .2s ease; }
 .tier-group + .tier-group { border-top: 1px solid var(--border); }
 .tier-group:has(.on) { background: color-mix(in srgb, var(--t) 9%, transparent); }
-.tier-why { margin: 3px 0 0; line-height: 1.5; color: var(--muted); }
+.tier-why { margin: 3px 0 0; color: var(--muted); }
+.tier-why span { display: block; margin-bottom: 2px; font: calc(14px + 1.5 * var(--u))/1.45 var(--serif); color: var(--ink); }   /* like the texts of a mineral on its page */
 .tier-why a { color: var(--ink); white-space: nowrap; }
 .tier-why a:hover { color: var(--gold); }
 .tier-ask { display: none; }   /* on the sheet, where one reason is shown at a time */
@@ -603,7 +604,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .lens-box.sheet .lens-close { top: 12px; right: 12px; }
 .lens-box.sheet .lens-tools { position: static; place-self: end; grid-auto-flow: column; margin: 12px; }
 .lens-box.sheet .lens-hud {
-  position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); column-gap: 22px;
+  position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); column-gap: 22px;
   width: auto; padding: 14px 1.25rem 18px; border-width: 1px 0 0; border-radius: 0; background: var(--surface); font-size: 13px;
 }
 .lens-box.sheet :is(.lens-hud-h, .wm-key) { grid-column: 1 / -1; font-size: 11px; }

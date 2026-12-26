@@ -4,14 +4,6 @@
    10 entrance · 11 laptop and phone · 12 light theme
    The colors of the type (--c) and of the tier (--t) are in base.css. */
 
-@font-face {
-  font-family: "LM Roman 10";
-  src: url("/assets/fonts/lmroman10-italic.woff2") format("woff2");
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-}
-
 /* ══ 1. LAYOUT ═══════════════════════════════════════════════ */
 main { max-width: 2600px; padding-inline: 2rem; }
 .detail { position: relative; isolation: isolate; padding: .5rem 0 2.25rem; }
@@ -106,7 +98,7 @@ main { max-width: 2600px; padding-inline: 2rem; }
    The slides lie on top of each other and share these rows, so each row is as tall as the longest
    text of all the minerals: nothing moves when another one is shown. */
 .composition {
-  position: relative; flex: 1 1 auto; min-width: 0; padding-top: 4px; font-family: "LM Roman 10", "Latin Modern Roman", Georgia, serif;
+  position: relative; flex: 1 1 auto; min-width: 0; padding-top: 4px; font-family: var(--serif);
   display: grid; grid-template: [head] auto [facts] auto [habit] auto [props] auto auto [tabs] auto [panel] 1fr [end] / minmax(0, 1fr);
 }
 .comp-slide { grid-area: 1 / 1 / -1 / -1; display: grid; grid-template: subgrid / subgrid; }

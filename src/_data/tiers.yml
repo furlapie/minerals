@@ -1,19 +1,22 @@
 # Why a specimen is in a tier. The homepage shows these texts when "By tier" is opened.
-# PLACEHOLDERS: write your own reasons after the numbers. One to three sentences fit best.
+# One or two short sentences each, all built in the same way.
 
 1: >-
-  Placeholder text. What do the specimens of tier 1 have in common? For example how rare
-  they are, their size or condition, or where they come from.
+  I pezzi che mi piacciono meno: rotti, danneggiati, caduti da altri più grandi, oppure falsi,
+  levigati o colorati in laboratorio. Molti sono di pietra lavica.
 
 2: >-
-  Placeholder text. What does a specimen need to be in tier 2 instead of tier 1?
+  I pezzi ancora poco particolari: non hanno i difetti del tier 1, ma si notano poco.
+  Dello stesso tipo, nella collezione c'è di meglio.
 
 3: >-
-  Placeholder text. What does a specimen need to be in tier 3 instead of tier 2?
+  I pezzi che iniziano a farsi notare: per l'abito cristallino, per il colore e per come li ho
+  trovati o ricevuti. La storia di un pezzo conta in ogni tier.
 
 4: >-
-  Placeholder text. What does a specimen need to be in tier 4 instead of tier 3?
+  I pezzi molto belli: cristalli ben evidenti, colori che spiccano e una qualità vicina
+  all'eccellenza. Manca solo quel perché in più per il tier 5.
 
 5: >-
-  Placeholder text. What does a specimen need to be in tier 5, and is there one that
-  shows it best?
+  I pezzi all'apice della collezione: colori, trasparenza e abito cristallino eccellenti, con un
+  valore affettivo enorme. Hanno tutte le qualità.

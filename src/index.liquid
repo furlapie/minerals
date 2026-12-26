@@ -99,7 +99,7 @@ title: Home
           {% for t in home.tiers %}
             <div class="tier-group" data-tier="{{ t.tier }}">
               <button class="lens-row" type="button"><span>Tier {{ t.tier }}</span><i style="--w: {{ t.height | divided_by: 100.0 }}"></i><b>{{ t.count }}</b></button>
-              <p class="tier-why">{{ tiers[t.tier] | escape }} <a href="/collection/?tier={{ t.tier }}">See all {{ t.count }}&nbsp;›</a></p>
+              <p class="tier-why"><span lang="it">{{ tiers[t.tier] | escape }}</span> <a href="/collection/?tier={{ t.tier }}">See all {{ t.count }}&nbsp;›</a></p>
             </div>
           {% endfor %}
           <p class="tier-why tier-ask">Choose a tier to read why.</p>

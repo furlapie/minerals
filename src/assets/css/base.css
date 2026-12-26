@@ -1,3 +1,13 @@
+/* The font of the longer texts (--serif): what is known about a mineral, and why a specimen is in a tier */
+@font-face {
+    font-family: "LM Roman 10";
+    src: url("/assets/fonts/lmroman10-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 500;
+    font-display: swap;
+}
+:root { --serif: "LM Roman 10", "Latin Modern Roman", Georgia, serif; }
+
 /* Every color that is not the same in both themes is here. In the dark theme a card is lighter than the page and what
    lies on it lighter still. In the light one a card is white, and what lies on it slightly darker. */
 :root {
