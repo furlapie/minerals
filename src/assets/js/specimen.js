@@ -159,36 +159,49 @@
 
 
   /* ══════════════════════════════════════════════════════════════
-     2. COMPOSITION — the minerals one by one, and their notes
+     2. COMPOSITION — the minerals one by one, with their crystal
+     shape, and the tabs with what is known about them
      ══════════════════════════════════════════════════════════════ */
   const slides = $$('.comp-slide', root);
+  const shapes = $$('.crystal > *', root);
   const dots   = $$('.comp-dots i', root);
   let current  = 0;
 
-  /* A note that does not fit on one line gets a button */
-  function fitNote() {
-    const box = slides.length && $('.comp-note-box', slides[current]);
-    if (!box || box.classList.contains('open')) return;
-    const note = $('.comp-note', box);
-    box.classList.remove('long');
-    box.classList.toggle('long', note.scrollWidth > note.clientWidth + 1);
-  }
-
-  $$('.comp-btn[data-step]', root).forEach(button => button.addEventListener('click', () => {
-    slides[current].hidden = true;
-    dots[current].classList.remove('on');
+  $$('.comp-btn', root).forEach(button => button.addEventListener('click', () => {
+    const show = on => {
+      slides[current].hidden = !on;
+      if (shapes.length) shapes[current].hidden = !on;
+      dots[current].classList.toggle('on', on);
+    };
+    show(false);
     current = (current + Number(button.dataset.step) + slides.length) % slides.length;
-    slides[current].hidden = false;
-    dots[current].classList.add('on');
-    fitNote();
-  }));
-  $$('.comp-more', root).forEach(button => button.addEventListener('click', () => {
-    button.setAttribute('aria-expanded', button.parentElement.classList.toggle('open'));
+    show(true);
   }));
 
-  fitNote();
-  document.fonts.ready.then(fitNote);
-  window.addEventListener('resize', fitNote);
+  /* The same tab opens for every mineral, so that they can be compared */
+  function openTab(index) {
+    slides.forEach(slide => {
+      $$('.panel', slide).forEach((panel, i) => { panel.hidden = i !== index; });
+      $$('.tab', slide).forEach((tab, i) => {
+        tab.setAttribute('aria-selected', i === index);
+        tab.tabIndex = i === index ? 0 : -1;
+      });
+    });
+  }
+  slides.forEach(slide => {
+    const tabs = $$('.tab', slide);
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => openTab(i));
+      tab.addEventListener('keydown', e => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        const next = (to + tabs.length) % tabs.length;
+        openTab(next);
+        tabs[next].focus();
+      });
+    });
+  });
 
 
   /* ══════════════════════════════════════════════════════════════

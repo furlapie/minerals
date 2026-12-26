@@ -5,6 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadShape, addLights, makeMaterial, makeEdges } from './habit-model.js';
 
 const RADIUS  = 1.5;
+const FOV     = 45;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const holders = Array.from(document.querySelectorAll('.comp-3d'), el => ({ el, visible: false, view: null }));
 const files   = new Map();
@@ -60,13 +61,25 @@ async function build(holder) {
     makeEdges(geometry, solid)
   );
 
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
   camera.position.set(2.8, 2, 2.8);
   const controls = new OrbitControls(camera, holder.el);
   Object.assign(controls, { enableDamping: true, enableZoom: false, enablePan: false, autoRotate: !reduced, autoRotateSpeed: 2 });
   holder.el.style.touchAction = 'pan-y';   // a finger can still scroll the page
   controls.addEventListener('change', () => { changed = true; });
   return { scene, camera, controls };
+}
+
+/* The canvas fills its box. In a narrow one the camera sees more, so the shape is never cut off. */
+function fit() {
+  const { clientWidth: width, clientHeight: height } = current.el;
+  if (!width || !height) return;
+  const { camera } = current.view, half = THREE.MathUtils.degToRad(FOV / 2);
+  camera.aspect = width / height;
+  camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(half) / Math.min(1, camera.aspect)));
+  camera.updateProjectionMatrix();
+  renderer.setSize(width, height, false);
+  renderer.render(current.view.scene, camera);   // a new size empties the canvas
 }
 
 function frame() {
@@ -86,7 +99,6 @@ async function showCurrent() {
     if (!renderer) {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-      renderer.setSize(holder.el.clientWidth, holder.el.clientHeight, false);
     }
     if (!holder.view) holder.view = await build(holder);
   } catch (error) {
@@ -97,7 +109,7 @@ async function showCurrent() {
   if (!holder.visible) return;   // the page was turned while the shape was loading
   holder.el.append(renderer.domElement);
   current = holder;
-  changed = true;
+  fit();
   if (!running) frame();
 }
 
@@ -105,7 +117,8 @@ const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => { holders.find(h => h.el === entry.target).visible = entry.isIntersecting; });
   showCurrent();
 });
-holders.forEach(holder => observer.observe(holder.el));
+const sizes = new ResizeObserver(() => { if (current) fit(); });
+holders.forEach(({ el }) => { observer.observe(el); sizes.observe(el); });
 
 /* The shapes of the other minerals are fetched when the page has nothing else to do */
 window.addEventListener('load', () => setTimeout(() => holders.forEach(({ el }) => fetchShape(el.dataset.model).catch(() => {})), 800), { once: true });

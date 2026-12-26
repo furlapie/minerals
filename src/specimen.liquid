@@ -22,6 +22,8 @@ eleventyComputed:
 {%- capture photo -%}{{ specimen.box }}.{{ specimen.number }}.jpg{%- endcapture -%}
 {%- assign years_ago = 0 -%}
 {%- if specimen.date_acquired > 0 -%}{%- assign years_ago = "now" | date: "%Y" | minus: specimen.date_acquired -%}{%- endif -%}
+{%- assign properties = "densita:Density:g/cm³|lucentezza:Luster|colore:Color|striscio:Streak|sfaldatura:Cleavage|frattura:Fracture" | split: "|" -%}
+{%- assign tabs     = "About|Identify|Care|Safety" | split: "|" -%}
 {%- assign tier     = specimen.tier | default: "?" -%}
 {%- capture dash -%}<span class="dash">—</span>{%- endcapture -%}
 
@@ -100,7 +102,6 @@ eleventyComputed:
         {% for mineral in minerals %}
         {% assign m       = minerali[mineral] | default: materiali[mineral] %}
         {% assign habit   = habits[forloop.index0] %}
-        {% assign shape   = specimen | modelFile: mineral, habit %}
         {% assign formula = m.formula | default: "" | size %}
         {% assign mohs    = hardness | where: "mineral", mineral | first %}
         <div class="comp-slide"{% unless forloop.first %} hidden{% endunless %}>
@@ -126,15 +127,36 @@ eleventyComputed:
           <span class="comp-habit">{{ h.nome | escape }}{% if h.nota %} — <em>{{ h.nota | escape }}</em>{% endif %}</span>
           {% endif %}
 
-          {% if shape != "" %}
-          <div class="comp-3d" data-model="/habits/{{ shape }}.stl" data-colors="{{ colors | join: '|' }}"{% if macroHabits contains shape %} data-solid{% endif %}></div>
-          {% endif %}
+          {% if m.proprieta %}
+          <dl class="props">
+            {% if m.proprieta.durezza contains " " %}<div class="wide"><dt>Hardness</dt><dd>{{ m.proprieta.durezza | escape }}</dd></div>{% endif %}
+            {% for property in properties %}{% assign p = property | split: ":" %}{% if m.proprieta[p[0]] %}
+            <div><dt>{{ p[1] }}{% if p[2] %} <small>{{ p[2] }}</small>{% endif %}</dt><dd>{{ m.proprieta[p[0]] | escape }}</dd></div>
+            {% endif %}{% endfor %}
+          </dl>
 
-          {% if m.nota or m.categoria == "serie" %}
-          <div class="comp-note-box">
-            <p class="comp-note">{% if m.categoria == "serie" %}Serie: {{ m.famiglia | escape }}. {% endif %}{{ m.nota | escape }}</p>
-            <button class="comp-btn comp-more" type="button" aria-expanded="false" aria-label="Whole note"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          {% assign n = forloop.index %}
+          <div class="tabs" role="tablist" aria-label="About {{ mineral | escape }}">
+            {% for tab in tabs %}<button class="tab" type="button" role="tab" id="tab-{{ n }}-{{ forloop.index }}" aria-controls="panel-{{ n }}-{{ forloop.index }}" aria-selected="{{ forloop.first }}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ tab }}</button>{% endfor %}
           </div>
+          <div class="panel" role="tabpanel" id="panel-{{ n }}-1" aria-labelledby="tab-{{ n }}-1" tabindex="0">
+            <p>{{ m.nota | escape }}</p>
+            {% if m.etimologia %}<h3>Name</h3><p>{{ m.etimologia | escape }}</p>{% endif %}
+          </div>
+          <div class="panel" role="tabpanel" id="panel-{{ n }}-2" aria-labelledby="tab-{{ n }}-2" tabindex="0" hidden>
+            {% if m.riconoscimento %}<p>{{ m.riconoscimento | escape }}</p>{% endif %}
+            {% if m.paragenesi %}<h3>Found with</h3><p>{{ m.paragenesi | join: ", " | escape }}</p>{% endif %}
+          </div>
+          <div class="panel" role="tabpanel" id="panel-{{ n }}-3" aria-labelledby="tab-{{ n }}-3" tabindex="0" hidden>
+            {% if m.cura %}<h3>Care</h3><p>{{ m.cura | escape }}</p>{% endif %}
+            {% if m.usi %}<h3>Uses</h3><p>{{ m.usi | escape }}</p>{% endif %}
+          </div>
+          <div class="panel" role="tabpanel" id="panel-{{ n }}-4" aria-labelledby="tab-{{ n }}-4" tabindex="0" hidden>
+            {% if m.tossicita %}<h3>Toxicity <span class="toxicity" data-level="{{ m.tossicita.livello }}">{{ m.tossicita.livello }}</span></h3><p>{{ m.tossicita.nota | escape }}</p>{% endif %}
+            {% if m.fluorescenza_uv %}<h3>Under UV light</h3><p>{{ m.fluorescenza_uv | escape }}</p>{% endif %}
+          </div>
+          {% elsif m.nota or m.categoria == "serie" %}
+          <p class="comp-note">{% if m.categoria == "serie" %}Serie: {{ m.famiglia | escape }}. {% endif %}{{ m.nota | escape }}</p>
           {% endif %}
         </div>
         {% endfor %}
@@ -166,17 +188,31 @@ eleventyComputed:
       </div>
     </div>
 
-    <!-- ── WHERE IT COMES FROM ── -->
-    <div class="oc-map" data-region="{{ region.id }}">
-      {% include "worldmap.svg" %}
-      <div class="oc-overlay">
-        <span class="oc-label">From</span>
-        <span class="oc-value{% if specimen.from_who == blank %} empty{% endif %}">{{ specimen.from_who | default: "— unknown —" | escape }}</span>
-        <span class="oc-label">Origin</span>
-        <span class="oc-value{% if specimen.from_where == blank %} empty{% endif %}">{{ specimen.from_where | default: "— unspecified —" | escape }}</span>
-        {% if region %}<span class="oc-region">{{ region.name }}</span>{% endif %}
+    <!-- ── WHERE IT COMES FROM, AND THE CRYSTAL SHAPE OF THE MINERAL THAT IS SHOWN ── -->
+    <div class="hero-visual">
+      <div class="oc-map" data-region="{{ region.id }}">
+        {% include "worldmap.svg" %}
+        <div class="oc-overlay">
+          <span class="oc-label">From</span>
+          <span class="oc-value{% if specimen.from_who == blank %} empty{% endif %}">{{ specimen.from_who | default: "— unknown —" | escape }}</span>
+          <span class="oc-label">Origin</span>
+          <span class="oc-value{% if specimen.from_where == blank %} empty{% endif %}">{{ specimen.from_where | default: "— unspecified —" | escape }}</span>
+          {% if region %}<span class="oc-region">{{ region.name }}</span>{% endif %}
+        </div>
+        {% unless region %}<span class="oc-nomap">Origin not mapped</span>{% endunless %}
       </div>
-      {% unless region %}<span class="oc-nomap">Origin not mapped</span>{% endunless %}
+
+      {% if specimen.models.size > 0 %}
+      <div class="crystal">
+        {% for mineral in minerals %}{% assign shape = specimen | modelFile: mineral, habits[forloop.index0] %}
+        {% if shape != "" %}
+        <div class="comp-3d" data-model="/habits/{{ shape }}.stl" data-colors="{{ colors | join: '|' }}"{% if macroHabits contains shape %} data-solid{% endif %}{% unless forloop.first %} hidden{% endunless %}></div>
+        {% else %}
+        <div class="no-shape"{% unless forloop.first %} hidden{% endunless %}><svg viewBox="0 0 24 24" aria-hidden="true">{% include "type-icon.liquid", type: "Crystal" %}</svg></div>
+        {% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
     </div>
 
   </section>
