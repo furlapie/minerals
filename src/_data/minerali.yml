@@ -118,7 +118,7 @@ Apatite:
     sfaldatura: "Indistinta"
     frattura: "Concoide o irregolare"
   paragenesi: [Quarzo, Feldspato, Tormalina, Fluorite, Calcite, Magnetite]
-  riconoscimento: "La durezza 5 (si raya con il coltello) la distingue da quarzo e berillo; con la tormalina condivide l'indice di rifrazione, quindi in gemmologia serve la birifrangenza. Pleocroismo forte."
+  riconoscimento: "La durezza 5 (si riga con il coltello) la distingue da quarzo e berillo; con la tormalina condivide l'indice di rifrazione, quindi in gemmologia serve la birifrangenza. Pleocroismo forte."
   etimologia: "Dal greco 'apatao' (ingannare), perché confusa con altri minerali."
   usi: "Fosfato per fertilizzanti e acido fosforico; gemma poco diffusa per la bassa durezza."
   cura: "Delicata (durezza 5): evitare urti, graffi e acidi."
@@ -344,7 +344,7 @@ Calcite:
     sfaldatura: "Perfetta secondo il romboedro {1011}, in tre direzioni a 74°55'"
     frattura: "Concoide, fragile"
   paragenesi: [Quarzo, Fluorite, Galena, Dolomite, Barite, Aragonite]
-  riconoscimento: "Si raya con una moneta di rame ma non con l'unghia; la sfaldatura romboedrica perfetta e l'effervescenza con acidi diluiti sono diagnostiche. Dall'aragonite si distingue per la durezza inferiore e la sfaldatura."
+  riconoscimento: "Si riga con una moneta di rame ma non con l'unghia; la sfaldatura romboedrica perfetta e l'effervescenza con acidi diluiti sono diagnostiche. Dall'aragonite si distingue per la durezza inferiore e la sfaldatura."
   etimologia: "Dal latino 'calx, calcis' (calce)."
   usi: "Calcari e cemento, ottica (spato d'Islanda), edilizia, agricoltura, industria chimica."
   cura: "Tenera e solubile negli acidi: evitare aceto, limone e prodotti acidi. Fragile alle sfaldature; non lavare in ultrasuoni."
@@ -370,7 +370,7 @@ Calcopirite:
     sfaldatura: "Molto povera"
     frattura: "Irregolare, fragile"
   paragenesi: [Pirite, Galena, Blenda, Dolomite, Quarzo, Bornite]
-  riconoscimento: "Si raya con un coltello o un'unghia, mentre la pirite no; è più dura dell'oro, che inoltre è malleabile (la calcopirite è fragile). Striscio nero-verdastro contro il nero della pirite e il giallo dell'oro. L'iridescenza non è mai così 'pavone' come nella bornite."
+  riconoscimento: "Si riga con un coltello o un'unghia, mentre la pirite no; è più dura dell'oro, che inoltre è malleabile (la calcopirite è fragile). Striscio nero-verdastro contro il nero della pirite e il giallo dell'oro. L'iridescenza non è mai così 'pavone' come nella bornite."
   etimologia: "Dal greco 'chalkos' (rame) più 'pirite'; chiamata anche 'pirite di rame'."
   usi: "Principale minerale di rame."
   cura: "Può ossidarsi in presenza di umidità; conservare asciutta. Evitare acidi e ultrasuoni."
@@ -475,7 +475,7 @@ Cianite:
     sfaldatura: "Perfetta in una direzione, buona nelle altre"
     frattura: "Scheggiosa, fragile"
   paragenesi: [Quarzo, Muscovite, Staurolite, Almandino, Biotite, Sillimanite]
-  riconoscimento: "Lame azzurre con due durezze diverse su assi perpendicolari: un coltello la raya in un senso ma non nell'altro. Pleocroismo e zonatura del colore completano il quadro."
+  riconoscimento: "Lame azzurre con due durezze diverse su assi perpendicolari: un coltello la riga in un senso ma non nell'altro. Pleocroismo e zonatura del colore completano il quadro."
   etimologia: "Dal greco 'kyanos' (blu scuro); il nome fu dato da Abraham Werner nel 1789. 'Disthene' (due forze) allude invece all'anisotropia della durezza."
   usi: "Materiali refrattari, porcellana, isolanti elettrici e abrasivi; gemma e minerale da collezione."
   cura: "Fragile lungo la sfaldatura: evitare urti e graffi lungo l'asse del cristallo."
@@ -915,7 +915,7 @@ Gesso:
     massiccio:  { nome: "Massiccio",  nota: "Aggregati granulari o terrosi (alabastro)." }
   nota: "Solfato di calcio idrato, il solfato più comune sulla Terra e il minerale di durezza 2 della scala di Mohs; si presenta in quattro aspetti principali: selenite trasparente, 'spato satinato' fibroso e setoso, rosa del deserto e alabastro massiccio. Si forma come evaporite, cioè per prosciugamento di mari, laghi salati e sorgenti, ma anche per idratazione dell'anidrite e in alcune grotte. Il record spetta alla Cueva de los Cristales di Naica (Messico): selenite di 12 m di lunghezza e 55 tonnellate, cresciuta in acque stabili attorno ai 58 °C. Il nome 'selenite' viene dalla credenza antica che il minerale crescesse e calasse con la Luna."
   proprieta:
-    durezza: "1,5–2 (si raya con l'unghia)"
+    durezza: "1,5–2 (si riga con l'unghia)"
     densita: "2,31–2,33"
     lucentezza: "Vitrea; perlacea sulle sfaldature, setosa nello spato satinato"
     colore: "Incolore, bianco, grigio; più raramente giallo, arancio, azzurro, verde"
@@ -1323,7 +1323,7 @@ Pirite:
     sfaldatura: "Indistinta su {001}; partizione su {011} e {111}"
     frattura: "Molto irregolare, a volte concoide; fragile"
   paragenesi: [Quarzo, Calcopirite, Galena, Blenda, Marcasite, Fluorite]
-  riconoscimento: "La durezza (non si raya con il coltello), la fragilità, lo striscio nero-verdastro e le striature sulle facce cubiche la distinguono dall'oro, tenero e malleabile con striscio giallo, e dalla calcopirite, che si raya con la lama. La marcasite, polimorfa, è più pallida e di struttura fibroso-raggiata. La polvere ha odore di zolfo. I gioielli detti 'marcasite' sono in realtà quasi sempre pirite."
+  riconoscimento: "La durezza (non si riga con un coltello comune), la fragilità, lo striscio nero-verdastro e le striature sulle facce cubiche la distinguono dall'oro, tenero e malleabile con striscio giallo, e dalla calcopirite, che si riga con la lama. La marcasite, polimorfa, è più pallida e di struttura fibroso-raggiata. La polvere ha odore di zolfo. I gioielli detti 'marcasite' sono in realtà quasi sempre pirite."
   etimologia: "Dal greco 'pyrites lithos', 'pietra che fa fuoco', da 'pyr' (fuoco)."
   usi: "Produzione di acido solforico e anidride solforosa, un tempo acciarino per accendere il fuoco e per le armi a ruota, gioielleria ('marcasite'), prime radio a rivelatore; collezionistico."
   cura: "Instabile con l'umidità: conservare in ambiente asciutto, separata dagli altri campioni e dalle etichette di carta, perché l'ossidazione produce acido solforico e solfati. Pulire con panno asciutto o pennello morbido, senza acqua né detergenti aggressivi."
