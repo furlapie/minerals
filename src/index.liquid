@@ -98,8 +98,8 @@ title: Home
         <div class="lens-hud tier-hud">
           {% for t in home.tiers %}
             <div class="tier-group" data-tier="{{ t.tier }}">
-              <button class="lens-row" type="button"><span>Tier {{ t.tier }}</span><i style="--w: {{ t.height | divided_by: 100.0 }}"></i><b>{{ t.count }}</b></button>
-              <p class="tier-why"><span lang="it">{{ tiers[t.tier] | escape }}</span> <a href="/collection/?tier={{ t.tier }}">See all {{ t.count }}&nbsp;›</a></p>
+              <div class="lens-row"><a href="/collection/?tier={{ t.tier }}">Tier {{ t.tier }}</a><i style="--w: {{ t.height | divided_by: 100.0 }}"></i><button type="button" aria-label="Show tier {{ t.tier }} in the chart, {{ t.count }} specimens"><b>{{ t.count }}</b></button></div>
+              <p class="tier-why" lang="it">{{ tiers[t.tier] | escape }}</p>
             </div>
           {% endfor %}
           <p class="tier-why tier-ask">Choose a tier to read why.</p>

@@ -1,22 +1,21 @@
 # Why a specimen is in a tier. The homepage shows these texts when "By tier" is opened.
-# One or two short sentences each, all built in the same way.
+# Up to about 115 characters a text takes two lines, so all parts of the panel are equally high.
 
 1: >-
-  I pezzi che mi piacciono meno: rotti, danneggiati, caduti da altri più grandi, oppure falsi,
-  levigati o colorati in laboratorio. Molti sono di pietra lavica.
+  Qualità bassa: rotti, danneggiati, caduti da altri, falsi, levigati o colorati in laboratorio,
+  o di scarso interesse.
 
 2: >-
-  I pezzi ancora poco particolari: non hanno i difetti del tier 1, ma si notano poco.
-  Dello stesso tipo, nella collezione c'è di meglio.
+  Poco particolari: non hanno gravi difetti, ma si notano poco nelle loro qualità, colore e abiti
+  non rilevanti.
 
 3: >-
-  I pezzi che iniziano a farsi notare: per l'abito cristallino, per il colore e per come li ho
-  trovati o ricevuti. La storia di un pezzo conta in ogni tier.
+  Qualità media: per l'abito cristallino, colore, come li ho trovati o ricevuti donano valore
+  aggiunto.
 
 4: >-
-  I pezzi molto belli: cristalli ben evidenti, colori che spiccano e una qualità vicina
-  all'eccellenza. Manca solo quel perché in più per il tier 5.
+  Qualità alta: cristalli ben evidenti, colori spiccanti, quasi eccellenti. Il fattore mancante
+  rimane personale.
 
 5: >-
-  I pezzi all'apice della collezione: colori, trasparenza e abito cristallino eccellenti, con un
-  valore affettivo enorme. Hanno tutte le qualità.
+  Apice della collezione: colori, trasparenza e abito cristallino superbi, gran valore affettivo.

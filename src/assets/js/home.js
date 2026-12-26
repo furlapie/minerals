@@ -716,8 +716,8 @@
     window.addEventListener('pointercancel', () => { stage.classList.remove('dragging'); pressed = null; });
     view.addEventListener('dblclick', e => { if (isLive()) { point(); chart.toggle(e.clientX, e.clientY); } });
 
-    /* A row marks its part of the chart, and so does the text that belongs to it. A click goes there, and one more on
-       the row goes back. A click next to the part gives the others their colors back. */
+    /* A row marks its part of the chart, and so does the text that belongs to it. A click goes there, unless it is on
+       the link, and one more on the row goes back. A click next to the part gives the others their colors back. */
     let chosen = -1;
     const mark = i => {
       rows.forEach((row, j) => row.classList.toggle('on', i === j));

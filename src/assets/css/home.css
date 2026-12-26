@@ -274,7 +274,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .lens-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color .2s; }
 .lens-row i { height: 3px; border-radius: 2px; background: linear-gradient(var(--f, var(--gold)), var(--f, var(--gold))) left / calc(var(--w) * 100%) 100% no-repeat, var(--border); }
 .lens-row b { text-align: right; font-variant-numeric: tabular-nums; color: var(--gold); }
-.lens-row:is(.on, :focus-visible) span { color: var(--gold); }
+.lens-row:is(.on, :focus-visible) :is(span, a) { color: var(--gold); }
 .lens-tools { right: 14px; bottom: 14px; transform-origin: bottom right; display: grid; gap: 6px; }
 .lens-close { top: 14px; right: 14px; transform-origin: top right; }
 .lens-tools button, .lens-close, .ex-close {
@@ -435,16 +435,16 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .chart-tag[data-tier] { padding: 0; background: none; font-size: 15px; font-weight: 700; }
 .chart-tag .tier-tag { width: 30px; height: 30px; }
 
-.tier-hud { top: 14px; bottom: auto; transform-origin: top left; width: calc(342px + 34 * var(--u)); max-height: calc((100% - 28px) / var(--inv, 1)); padding: 0; overflow-y: auto; font-size: 12px; }
+.tier-hud { top: 14px; bottom: auto; transform-origin: top left; width: 404px; max-height: calc((100% - 28px) / var(--inv, 1)); padding: 0; overflow-y: auto; font-size: 12px; }
 .tier-hud .lens-row { --f: var(--t); padding: 0; }
-.tier-group { padding: calc(5px + 4 * var(--u)) 11px; cursor: pointer; transition: background .2s ease; }
+.tier-hud a { justify-self: start; margin: -6px -8px; padding: 6px 8px; color: inherit; text-underline-offset: 3px; transition: color .2s; }
+.tier-hud a:hover { text-decoration-thickness: 2px; }
+.tier-hud button { padding: 0; border: 0; background: none; font: inherit; text-align: right; cursor: pointer; }   /* the row for the keyboard: a link cannot be inside a button */
+.tier-group { padding: 9px 11px; cursor: pointer; transition: background .2s ease; }
 .tier-group + .tier-group { border-top: 1px solid var(--border); }
 .tier-group:has(.on) { background: color-mix(in srgb, var(--t) 9%, transparent); }
-.tier-why { margin: 3px 0 0; color: var(--muted); }
-.tier-why span { display: block; margin-bottom: 2px; font: calc(14px + 1.5 * var(--u))/1.45 var(--serif); color: var(--ink); }   /* like the texts of a mineral on its page */
-.tier-why a { color: var(--ink); white-space: nowrap; }
-.tier-why a:hover { color: var(--gold); }
-.tier-ask { display: none; }   /* on the sheet, where one reason is shown at a time */
+.tier-why { margin: 3px 0 0; font: 15.5px/1.45 var(--serif); }   /* like the texts of a mineral on its page */
+.tier-ask { display: none; font: inherit; color: var(--muted); }   /* on the sheet, where one reason is shown at a time */
 
 /* ══════════════════════ 13. EXPLORE: floating islands ══════════════════════ */
 .ex-panel {
@@ -616,7 +616,8 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .lens-box.sheet .tier-hud { max-height: none; }
 .lens-box.sheet .tier-group { display: contents; }
 .lens-box.sheet .tier-hud .lens-row { padding: 2px 0; }
-.lens-box.sheet .tier-why a { display: inline-block; margin: -8px 0; padding: 8px 0; }   /* large enough for a finger */
+.lens-box.sheet .tier-hud a { margin: -10px -10px -16px; padding: 10px 10px 16px; }   /* large enough for a finger */
+.lens-box.sheet .lens-row:not(.on) a { pointer-events: none; text-decoration: none; }   /* the first tap shows the reason, then the name is a link */
 .lens-box.sheet .tier-why { grid-area: 9 / 1 / auto / -1; display: block; margin: 10px 0 0; visibility: hidden; }
 .lens-box.sheet :is(.lens-row.on + .tier-why, .tier-hud:not(:has(.on)) .tier-ask) { visibility: visible; }
 
