@@ -1,56 +1,51 @@
+/* Homepage. 1 entrance · 2 title · 3 spotlight · 4 spectrum · 5 years · 6 lens · 7 world map · 8 explore · 9 prices */
 (function () {
   const home = document.getElementById('home');
   if (!home) return;
+
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  home.classList.add('js');
+  const clamp   = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const lerp    = (a, b, t) => a + (b - a) * t;
 
-  /* ---------- 1. Counters ---------- */
-  const counters = Array.from(home.querySelectorAll('[data-count]'));
-  const easeOutExpo = t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  /* A finger has no hover: on a touch screen the first tap reads, the second one opens */
+  let touch = false;
+  document.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; }, true);
 
-  counters.forEach((el, i) => {
-    el._target = parseFloat(el.dataset.count);
-    el._dec    = (el.dataset.count.split('.')[1] || '').length;
-    el._dur    = +el.dataset.dur   || 1000 + ((i * 0.618) % 1) * 1800;
-    el._delay  = +el.dataset.delay || 250 + i * 70;
-    if (!reduced) el.textContent = (0).toFixed(el._dec);
-  });
 
-  function runCounter(el) {
-    const t0 = performance.now() + el._delay;
-    (function frame(now) {
-      const p = Math.max(0, Math.min((now - t0) / el._dur, 1));
-      el.textContent = (el._target * easeOutExpo(p)).toFixed(el._dec);
-      if (p < 1) return requestAnimationFrame(frame);
-      const host = el.closest('.stat');
-      if (host) host.classList.add('done');
-    })(performance.now());
-  }
+  /* ---------- 1. Entrance: each block animates, and its figures count up, when it scrolls into view ---------- */
+  if (!reduced) {
+    home.classList.add('animate');
 
-  const startAll = () => {
-    home.classList.add('in');
-    const tierCols = home.querySelector('.tier-cols');
-    const spectrum = home.querySelector('.spectrum');
-    if (tierCols) tierCols.classList.add('in');
-    if (spectrum) spectrum.classList.add('in');
-  };
+    const decimals = el => (el.dataset.count.split('.')[1] || '').length;
+    const easeOut  = t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+    home.querySelectorAll('[data-count]').forEach(el => { el.textContent = (0).toFixed(decimals(el)); });
 
-  if (reduced) {
-    startAll();
-  } else {
-    const io = new IntersectionObserver(entries => {
+    const countUp = (el, i) => {
+      const target = parseFloat(el.dataset.count), digits = decimals(el);
+      const dur = +el.dataset.dur || 1000 + ((i * 0.618) % 1) * 1800;
+      const t0  = performance.now() + (+el.dataset.delay || 250 + i * 70);
+      (function frame(now) {
+        const p = clamp((now - t0) / dur, 0, 1);
+        el.textContent = (target * easeOut(p)).toFixed(digits);
+        if (p < 1) { requestAnimationFrame(frame); return; }
+        const card = el.closest('.stat');
+        if (card) card.classList.add('done');
+      })(performance.now());
+    };
+
+    const seen = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        runCounter(e.target);
+        seen.unobserve(e.target);
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-count]').forEach(countUp);
       });
-    }, { threshold: 0.4 });
-
+    }, { threshold: 0.15 });
     requestAnimationFrame(() => {
-      startAll();
-      counters.forEach(c => io.observe(c));
+      home.querySelectorAll('.stat-grid, .tier-cols, .type-cards, .spectrum, .yr-chart, .lens').forEach(el => seen.observe(el));
     });
   }
+
 
   /* ---------- 2. Title decode ---------- */
   const h1 = home.querySelector('.collection-title');
@@ -66,6 +61,7 @@
     })(start);
   }
 
+
   /* ---------- 3. Cursor spotlight ---------- */
   home.querySelectorAll('.stat, .type-card, .home-cta').forEach(card => {
     card.addEventListener('pointermove', e => {
@@ -75,716 +71,599 @@
     });
   });
 
-  /* ---------- 4. Live readout under the spectrum ---------- */
+
+  /* ---------- 4. Spectrum: the note below names the bar under the pointer ---------- */
   const spectrum = home.querySelector('.spectrum');
   const note     = document.getElementById('spectrumNote');
   if (spectrum && note) {
-    spectrum.addEventListener('mouseover', e => {
-      const a = e.target.closest('a');
-      if (a) note.textContent = '▸ ' + a.title;
-    });
-    spectrum.addEventListener('mouseleave', () => { note.textContent = note.dataset.default; });
+    const idle = note.innerHTML;
+    let shown = null;
+
+    const link = (href, ...content) => {
+      const a = document.createElement('a');
+      a.href = href;
+      a.append(...content);
+      return a;
+    };
+
+    const show = bar => {
+      if (bar === shown) return;
+      if (shown) shown.classList.remove('on');
+      shown = bar;
+      spectrum.classList.toggle('reading', !!bar);
+      note.classList.toggle('links', !!bar && touch);
+      if (!bar) { note.innerHTML = idle; return; }
+      bar.classList.add('on');
+      const { name, hex } = bar.parentElement.dataset;
+      if (!touch) { note.textContent = '▸ ' + bar.title + ' · ' + name; return; }
+      const dot = document.createElement('i');
+      dot.style.background = hex;
+      note.replaceChildren(
+        link(bar.href, bar.title + ' ›'),
+        link('/collection/?color=' + encodeURIComponent(hex), dot, name + ' · ' + bar.parentElement.children.length + ' ›'));
+    };
+
+    spectrum.addEventListener('pointerover',  e => { const bar = e.target.closest('a'); if (!touch && bar) show(bar); });
+    spectrum.addEventListener('pointerleave', () => { if (!touch) show(null); });
+
+    /* A bar is thinner than a finger: slide over the spectrum to read it, then open the specimen or its color below */
+    const colors = Array.from(spectrum.children);
+    const slide = e => {
+      if (!touch) return;
+      const color = colors.find(c => e.clientX < c.getBoundingClientRect().right) || colors[colors.length - 1];
+      const r = color.getBoundingClientRect(), n = color.children.length;
+      show(color.children[clamp(Math.floor((e.clientX - r.left) / r.width * n), 0, n - 1)]);
+    };
+    spectrum.addEventListener('pointerdown', slide);
+    spectrum.addEventListener('pointermove', slide);
+    spectrum.addEventListener('click', e => { if (touch) e.preventDefault(); });
   }
 
-/* ---------- 5. By year: premium columns ---------- */
-(function () {
-  const root = document.getElementById('yrChart');
-  if (!root) return;
-  let data = {};
-  try { data = JSON.parse(root.dataset.tiers); } catch (e) { return; }
-  const years  = Object.keys(data), N = years.length;
-  if (!N) return;
-  const plot    = root.querySelector('.yr-plot');
-  const readout = root.querySelector('.yr-readout');
 
-  const counts = years.map(y => data[y].length);
-  const max    = Math.max(1, ...counts);
-  const total  = counts.reduce((a, b) => a + b, 0);
-  const active = counts.filter(c => c > 0).length || 1;
-  const avg    = total / active;
-  const peakI  = counts.indexOf(max);
+  /* ---------- 5. By year ---------- */
+  const yrChart = document.getElementById('yrChart');
+  if (yrChart) {
+    const readout = yrChart.querySelector('.yr-readout');
+    const idle    = readout.innerHTML;
+    const total   = +readout.dataset.total;
+    const cols    = Array.from(yrChart.querySelectorAll('.yr-col'));
+    const labels  = Array.from(yrChart.querySelectorAll('.yr-labels span'));
+    let shown = -1, tapped = -1;
 
-  const area = document.createElement('div');
-  area.className = 'yr-area';
-  const areaFrag = document.createDocumentFragment();
+    const show = i => {
+      if (i === shown) return;
+      if (shown >= 0) [cols[shown], labels[shown]].forEach(el => el.classList.remove('on'));
+      shown = i;
+      yrChart.classList.toggle('hov', i >= 0);
+      if (i < 0) { readout.innerHTML = idle; return; }
+      [cols[i], labels[i]].forEach(el => el.classList.add('on'));
+      const { year, n } = cols[i].dataset;
+      readout.innerHTML = '<b>' + year + '</b> · <em>' + n + '</em> ' + (n === '1' ? 'specimen' : 'specimens') +
+        ' · ' + Math.round(n / total * 100) + '% of the collection' +
+        (touch && n > 0 ? ' · <a href="' + cols[i].href + '">open ›</a>' : '');
+    };
 
-  // Build gridlines off-DOM, then append them together.
-  [max, Math.round(max / 2), 0].forEach((v, k) => {
-    const l = document.createElement('div');
-    l.className = 'yr-line';
-    l.style.top = (k * 50) + '%';
-    l.innerHTML = '<span>' + v + '</span>';
-    areaFrag.appendChild(l);
-  });
+    cols.forEach((col, i) => {
+      col.addEventListener('pointerenter', () => { if (!touch) show(i); });
+      col.addEventListener('focus', () => { if (!touch) show(i); });
+      col.addEventListener('blur',  () => { if (!touch) show(-1); });
+      col.addEventListener('click', e => {
+        if (!touch || tapped === i) return;
+        e.preventDefault();
+        tapped = i;
+        show(i);
+      });
+    });
+    yrChart.addEventListener('pointerleave', () => { if (!touch) show(-1); });
 
-  if (total && N > 1) {
-    const l = document.createElement('div');
-    l.className = 'yr-line avg';
-    l.style.top = (100 - (avg / max) * 100) + '%';
-    l.innerHTML = '<span>avg ' + (avg % 1 ? avg.toFixed(1) : avg) + '</span>';
-    areaFrag.appendChild(l);
+    // room for a value on every bar, and for the label of the average line
+    const area = yrChart.querySelector('.yr-cols');
+    const fit  = () => {
+      const width = area.clientWidth / cols.length;
+      yrChart.classList.toggle('values', width >= 20);
+      yrChart.classList.toggle('wide', width >= 44);
+    };
+    fit();
+    new ResizeObserver(fit).observe(area);
   }
 
-  const cols = document.createElement('div');
-  cols.className = 'yr-cols';
-  areaFrag.appendChild(cols);
-  area.appendChild(areaFrag);
-  plot.appendChild(area);
-
-  const labs = document.createElement('div');
-  labs.className = 'yr-labels';
-  plot.appendChild(labs);
-  const colFrag = document.createDocumentFragment();
-  const labFrag = document.createDocumentFragment();
-
-  const idle = () => {
-    readout.innerHTML = '<b>' + total + '</b> acquired · ' + years[0] + '–' + years[N - 1] +
-      ' · best year <em>' + years[peakI] + '</em> (' + max + ')';
-  };
-  idle();
-
-  const colEls = [], labEls = [];
-  let activeIndex = -1;
-  years.forEach((y, i) => {
-    const n = counts[i];
-    const col = document.createElement('a');
-    col.href = '/collection/?year=' + encodeURIComponent(y);
-    col.setAttribute('aria-label', y + ': ' + n + (n === 1 ? ' specimen' : ' specimens'));
-    col.className = 'yr-col' + (n ? '' : ' zero') + (i === peakI && n ? ' peak' : '');
-    col.style.setProperty('--r', n / max);
-    col.style.setProperty('--i', i);
-    col.innerHTML = n ? '<div class="yr-bar"></div><span class="yr-val">' + n + '</span>' : '';
-    colFrag.appendChild(col);
-    colEls.push(col);
-
-    const lab = document.createElement('span');
-    lab.textContent = (N <= 16 || i % 2 === 0) ? "'" + y.slice(2) : '';
-    labFrag.appendChild(lab);
-    labEls.push(lab);
-
-    col.addEventListener('pointerenter', () => {
-      root.classList.add('hov');
-      if (activeIndex >= 0) {
-        colEls[activeIndex].classList.remove('on');
-        labEls[activeIndex].classList.remove('on');
-      }
-      activeIndex = i;
-      col.classList.add('on');
-      labEls[i].classList.add('on');
-      readout.innerHTML = '<b>' + y + '</b> · <em>' + n + '</em> ' + (n === 1 ? 'specimen' : 'specimens') +
-        ' · ' + (total ? Math.round(n / total * 100) : 0) + '% of the collection';
-    });
-    col.addEventListener('pointerleave', () => {
-      root.classList.remove('hov');
-      col.classList.remove('on');
-      labEls[i].classList.remove('on');
-      activeIndex = -1;
-      idle();
-    });
-  });
-  cols.appendChild(colFrag);
-  labs.appendChild(labFrag);
-
-  // show every value above its bar only when there is room
-  const fit = () => root.classList.toggle('wide', cols.clientWidth / N >= 30);
-  fit();
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(cols);
-})();
 
   /* ══════════════════════════════════════════════════════════════
-     6. WORLD MAP — hover tooltip, in-place expand, viewBox pan + zoom
+     6. LENS
+     The map and Explore open in the same way. On a large screen the
+     whole page is moved and enlarged until the card fills the view.
+     In the one-column layout the card itself becomes a full-screen
+     sheet, and the Back button closes it.
+     An item is { name, root, box, opener, frame() } with optional
+     onOpen, onLanded, onStep, onClose and onClosed.
      ══════════════════════════════════════════════════════════════ */
-  const map = document.getElementById('worldmap');
-  if (!map) return;
+  const lens = (() => {
+    const DUR    = reduced ? 0 : 1100;
+    const MARGIN = 28;
+    const REST   = { tx: 0, ty: 0, s: 1 };
+    const small  = matchMedia('(max-width: 1000px), (max-height: 480px)');   // see home.css, 13
+    const header = document.querySelector('.site-header');
+    const items  = {};
+    const cam    = { ...REST };
+    let current = null, busy = false, closeNext = false, savedScroll = 0, lastFocus = null;
 
-  const stage     = map.querySelector('#wmStage');
-  const tip       = map.querySelector('.wm-tip');
-  const tipName   = tip.querySelector('.wm-tip-name');
-  const tipCount  = tip.querySelector('.wm-tip-count b');
-  const expandBtn = map.querySelector('.wm-expand');
-  const closeBtn  = map.querySelector('.wm-close');
+    const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-  const REGION_NAMES = {
-    SOUTH_AMERICA: 'South America',
-    NORTH_AMERICA: 'North America',
-    EUROPE:        'Europe',
-    AFRICA:        'Africa',
-    ASIA:          'Asia',
-    OCEANIA:       'Oceania',
-    ANTARTICA:     'Antarctica',
-    IT:            'Italy'
-  };
-  const prettify = id => id.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-
-  let regionCounts = {};
-  try { regionCounts = JSON.parse(map.dataset.regionCounts || '{}'); } catch (e) {}
-
-  const svg = stage.querySelector('svg');
-  if (!svg) {
-    if (expandBtn) expandBtn.hidden = true;
-    return;
-  }
-
-  const areas = Array.from(svg.querySelectorAll('.area'));
-  const areasById = new Map(areas.map(el => [el.id, el]));
-  const maxCount = Math.max(1, ...Object.values(regionCounts));
-  // gold ramp: land → bronze → bright gold
-  const hex2 = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
-  const STOPS = [[0, '#4a3b1c'], [0.5, '#c79a2e'], [1, '#ffe08a']].map(([t, h]) => [t, hex2(h)]);
-  const ramp = t => {
-    t = Math.max(0, Math.min(1, t));
-    const k = t < 0.5 ? 0 : 1;
-    const [t0, a] = STOPS[k], [t1, b] = STOPS[k + 1], u = (t - t0) / (t1 - t0);
-    return 'rgb(' + a.map((v, j) => Math.round(v + (b[j] - v) * u)).join(',') + ')';
-  };
-  const lvl = c => 0.2 + 0.8 * Math.sqrt(c / maxCount);
-
-  areas.forEach((el, idx) => {
-    const c = regionCounts[el.id] || 0;
-    el.dataset.count = c;
-    el.dataset.name  = REGION_NAMES[el.id] || prettify(el.id);
-    el.style.setProperty('--k', idx);
-    if (c > 0) {
-      el.style.setProperty('--wm-fill', ramp(lvl(c)));
-      el.style.setProperty('--wm-rim',  'rgba(255,236,170,' + (0.35 + 0.35 * lvl(c)) + ')');
+    function setCam(to) {
+      Object.assign(cam, to);
+      home.style.transform = cam.s === 1 && !cam.tx && !cam.ty ? ''
+        : 'translate3d(' + cam.tx.toFixed(2) + 'px,' + cam.ty.toFixed(2) + 'px,0) scale(' + cam.s.toFixed(4) + ')';
+      home.style.setProperty('--inv', (1 / cam.s).toFixed(4));
     }
-  });
 
-  /* ---- Origins panel (shown while zoomed) ---- */
-  const hud = map.querySelector('.wm-hud');
-  if (hud) {
-    const ids = Object.keys(regionCounts).filter(id => regionCounts[id] > 0).sort((a, b) => regionCounts[b] - regionCounts[a]).slice(0, 7);
-    hud.innerHTML =
-      '<div class="wm-key-mini" aria-hidden="true"><em>Fewer</em><i></i><em>More</em></div>' +
-      '<div class="wm-hud-h">Origins</div>' +
-      ids.map(id =>
-        '<div class="wm-row" data-id="' + id + '"><span>' + (REGION_NAMES[id] || prettify(id)) + '</span><i style="--w:' + (regionCounts[id] / maxCount) + ';--f:' + ramp(lvl(regionCounts[id])) + '"></i><b>' + regionCounts[id] + '</b></div>'
-      ).join('');
-    let hudHl = null;
-    const clearHl = () => {
-      if (hudHl) hudHl.classList.remove('hl');
-      hudHl = null;
+    function flyTo(to, ms, done) {
+      const from = { ...cam }, t0 = performance.now();
+      home.classList.add('anim');
+      (function step(now) {
+        const p = ms ? clamp((now - t0) / ms, 0, 1) : 1, k = ease(p);
+        if (p < 1) {
+          setCam({ tx: lerp(from.tx, to.tx, k), ty: lerp(from.ty, to.ty, k), s: lerp(from.s, to.s, k) });
+          requestAnimationFrame(step);
+          return;
+        }
+        setCam(to);
+        home.classList.remove('anim');
+        done();
+      })(t0);
+    }
+
+    /* The sheet grows out of its place in the page, and shrinks back into it */
+    function reveal(item, opening, ms, done) {
+      const r = (item.root === item.box ? item.opener : item.root).getBoundingClientRect();
+      const frames = [
+        { clipPath: 'inset(' + r.top + 'px ' + (innerWidth - r.right) + 'px ' + (innerHeight - r.bottom) + 'px ' + r.left + 'px round 10px)' },
+        { clipPath: 'inset(0px 0px 0px 0px round 0px)' }
+      ];
+      if (!opening) frames.reverse();
+      item.box.animate(frames, { duration: ms, easing: 'cubic-bezier(.3,.7,.2,1)' }).onfinish = done;
+    }
+
+    function lockScroll(on) {
+      const b = document.body.style;
+      if (on) {
+        Object.assign(b, { position: 'fixed', top: -savedScroll + 'px', left: '0', right: '0', width: '100%' });
+      } else {
+        b.position = b.top = b.left = b.right = b.width = '';
+        window.scrollTo(0, savedScroll);
+      }
+    }
+
+    /* Nothing behind an opened card can be clicked or reached with the keyboard */
+    function setInert(item, on) {
+      home.querySelectorAll('.collection-head, .home-left, .home-right > *').forEach(el => {
+        el.inert = on && !el.contains(item.root);
+      });
+      header.inert = on && item.sheet;
+    }
+
+    /* The camera position that shows `el` at w × h of the view, centred at x, y of the space below the header */
+    function frameCard(el, { w, h, x, y }) {
+      const r = el.getBoundingClientRect(), page = home.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth;
+      const top = Math.max(0, header.getBoundingClientRect().bottom), vh = innerHeight - top;
+      const s  = Math.max(1.15, Math.min(vw * w / r.width, vh * h / r.height, 2.2));
+      const bw = r.width * s, bh = r.height * s;
+      const cx = clamp(vw * x, MARGIN + bw / 2, vw - MARGIN - bw / 2);
+      const cy = clamp(top + vh * y, top + MARGIN + bh / 2, innerHeight - MARGIN - bh / 2);
+      return {
+        s,
+        tx: cx - page.left - s * (r.left + r.width  / 2 - page.left),
+        ty: cy - page.top  - s * (r.top  + r.height / 2 - page.top)
+      };
+    }
+
+    /* The same for a panel that starts at the top left and may fill the whole view */
+    function framePanel(el) {
+      const r = el.getBoundingClientRect(), page = home.getBoundingClientRect();
+      const top = Math.max(0, header.getBoundingClientRect().bottom);
+      const s = Math.min(
+        (document.documentElement.clientWidth - 2 * MARGIN) / r.width,
+        (innerHeight - top - 2 * MARGIN) / r.height,
+        2.4);
+      return {
+        s,
+        tx: MARGIN       - page.left - s * (r.left - page.left),
+        ty: top + MARGIN - page.top  - s * (r.top  - page.top)
+      };
+    }
+
+    function open(item, instant) {
+      if (current || busy) return;
+      busy = true;
+      current = item;
+      item.sheet = small.matches;
+      lastFocus = document.activeElement;
+      savedScroll = instant ? history.state.y : window.scrollY;
+      if (item.onOpen) item.onOpen(instant ? history.state : {});
+      item.root.classList.add('open');
+      item.opener.setAttribute('aria-expanded', 'true');
+      setInert(item, true);
+      lockScroll(true);
+
+      const landed = () => {
+        busy = false;
+        if (!item.sheet) home.classList.add('settled');
+        if (item.onLanded) item.onLanded();
+        if (closeNext) { closeNext = false; close(); }
+      };
+      if (item.sheet) {
+        if (item.root !== item.box) item.root.style.height = item.root.offsetHeight + 'px';   // keeps its place in the page
+        item.box.classList.add('sheet');
+        if (!instant) history.pushState({ lens: item.name, depth: 1, y: savedScroll }, '');
+        reveal(item, true, instant || reduced ? 0 : 420, landed);
+      } else {
+        home.classList.add('focus', 'focus-' + item.name);
+        flyTo(item.frame(), instant ? 0 : DUR, landed);
+      }
+    }
+
+    function close(instant) {
+      if (!current || busy) return;
+      const item = current;
+      busy = true;
+      item.root.classList.remove('open');
+      item.opener.setAttribute('aria-expanded', 'false');
+      if (item.onClose) item.onClose(instant);
+
+      const done = () => {
+        item.box.classList.remove('sheet');
+        item.root.style.height = '';
+        home.classList.remove('closing');
+        setInert(item, false);
+        lockScroll(false);
+        busy = false;
+        current = null;
+        if (item.onClosed) item.onClosed();
+        if (lastFocus) lastFocus.focus({ preventScroll: true });
+      };
+      if (item.sheet) {
+        reveal(item, false, instant || reduced ? 0 : 320, done);
+      } else {
+        home.classList.remove('settled', 'focus', 'focus-' + item.name);
+        home.classList.add('closing');
+        flyTo(REST, instant ? 0 : DUR, done);
+      }
+    }
+
+    /* A sheet has its own steps in the browser history. Back closes it, or first goes back one level inside it. */
+    function dismiss() {
+      if (!current || busy) return;
+      if (current.sheet) history.go(-history.state.depth); else close();
+    }
+
+    /* The page was left with a sheet open, or Forward was pressed: open it again */
+    function resume() {
+      const item = history.state && items[history.state.lens];
+      if (item && small.matches) open(item, true);
+    }
+
+    window.addEventListener('popstate', () => {
+      if (!current) { resume(); return; }
+      if (!current.sheet) return;
+      if (history.state && history.state.lens === current.name) { if (current.onStep) current.onStep(history.state); }
+      else if (busy) closeNext = true;
+      else close();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') dismiss(); });
+    document.addEventListener('pointerdown', e => {
+      if (current && !current.sheet && !current.box.contains(e.target) && !header.contains(e.target)) dismiss();
+    });
+    window.addEventListener('resize', () => {
+      if (!current || busy || current.sheet) return;
+      if (small.matches) { close(true); return; }
+      setCam(REST);
+      setCam(current.frame());
+    });
+
+    return {
+      frameCard, framePanel, resume,
+      isOpen: item => current === item && !busy,
+      step: data => { if (current && current.sheet) history.pushState({ ...history.state, ...data, depth: history.state.depth + 1 }, ''); },
+      add(item) {
+        items[item.name] = item;
+        item.opener.addEventListener('click', () => open(item));
+        item.opener.addEventListener('keydown', e => {
+          if (item.opener.tagName === 'BUTTON' || current || (e.key !== 'Enter' && e.key !== ' ')) return;
+          e.preventDefault();
+          open(item);
+        });
+        item.root.querySelector('.lens-close, .ex-close').addEventListener('click', dismiss);
+        // Chrome ignores every tap for half a second after a quick swipe, unless the swipe is cancelled
+        const stage = item.root.querySelector('.lens-stage');
+        if (stage) stage.addEventListener('touchmove', e => { if (current === item) e.preventDefault(); }, { passive: false });
+      }
     };
-    hud.addEventListener('pointerover', e => {
-      const row = e.target.closest('.wm-row');
-      const next = row ? areasById.get(row.dataset.id) : null;
-      if (next === hudHl) return;
-      clearHl();
-      if (next) { hudHl = next; hudHl.classList.add('hl'); }
+  })();
+
+  /* A label next to the pointer. The position is in card pixels, so it also fits while the page is enlarged. */
+  function placeTip(tip, stage, x, y) {
+    const r = stage.getBoundingClientRect(), k = stage.offsetWidth / r.width;
+    const left = x + 24 + tip.offsetWidth > innerWidth;
+    tip.style.transform = 'translate(' + (x - r.left) * k + 'px,' + (y - r.top) * k + 'px) scale(' + k + ') ' +
+      'translate(' + (left ? 'calc(-100% - 12px)' : '12px') + ',-50%)';
+  }
+
+
+  /* ══════════════════════════════════════════════════════════════
+     7. WORLD MAP
+     Zooming changes the viewBox of the drawing instead of scaling it
+     with CSS, so the coastlines stay sharp at every size.
+     ══════════════════════════════════════════════════════════════ */
+  (function () {
+    const root = document.getElementById('worldmap');
+    if (!root) return;
+    const stage = root.querySelector('.lens-stage');
+    const svg   = stage.querySelector('svg');
+    const tip   = root.querySelector('.lens-tip');
+    const hud   = root.querySelector('.lens-hud');
+
+    const regions = JSON.parse(root.dataset.regions);
+    const byId    = new Map(regions.map(r => [r.id, r]));
+    const most    = Math.max(1, ...regions.map(r => r.count));
+
+    /* Gold ramp: bronze → gold → bright gold */
+    const rgb   = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
+    const STOPS = ['#4a3b1c', '#c79a2e', '#ffe08a'].map(rgb);
+    const level = count => 0.2 + 0.8 * Math.sqrt(count / most);
+    const ramp  = t => {
+      const k = t < 0.5 ? 0 : 1, u = (t - k * 0.5) / 0.5;
+      return 'rgb(' + STOPS[k].map((v, j) => Math.round(lerp(v, STOPS[k + 1][j], u))).join(',') + ')';
+    };
+
+    regions.forEach((r, i) => {
+      r.el = svg.getElementById(r.id);
+      if (!r.el) return;
+      r.el.style.setProperty('--k', i);
+      if (!r.count) return;
+      r.el.style.setProperty('--wm-fill', ramp(level(r.count)));
+      r.el.style.setProperty('--wm-rim', 'rgba(255,236,170,' + (0.35 + 0.35 * level(r.count)) + ')');
     });
-    hud.addEventListener('pointerleave', clearHl);
-  }
+    const rows = Array.from(hud.querySelectorAll('.wm-row'));
+    rows.forEach(row => row.style.setProperty('--f', ramp(level(byId.get(row.dataset.id).count))));
 
-  /* ---- Tooltip (counter-scaled so it stays readable while zoomed) ---- */
-  const hideTip = () => { tip.hidden = true; };
-  stage.addEventListener('pointermove', e => {
-    if (typeof dragging !== 'undefined' && dragging) return hideTip();
-    const a = e.target.closest('.area');
-    if (!a) return hideTip();
-    const r   = stage.getBoundingClientRect();
-    const inv = stage.offsetWidth / r.width;          // 1 normally, 1/s when zoomed
-    tipName.textContent  = a.dataset.name;
-    tipCount.textContent = a.dataset.count;
-    tip.hidden = false;
-    tip.style.left = ((e.clientX - r.left) * inv) + 'px';
-    tip.style.top  = ((e.clientY - r.top)  * inv) + 'px';
-    tip.style.transform = 'translate(' + 12 * inv + 'px,-50%) scale(' + inv + ')';
-  });
-  stage.addEventListener('pointerleave', hideTip);
+    /* ---- Highlight: drawn last, so a neighbour painted later can't cut the outline in half ---- */
+    const NS = 'http://www.w3.org/2000/svg';
+    const outline = document.createElementNS(NS, 'g');
+    outline.setAttribute('class', 'wm-hl');
+    const glow = document.createElementNS(NS, 'path'), edge = document.createElementNS(NS, 'path');
+    glow.setAttribute('class', 'wm-hl-glow');
+    edge.setAttribute('class', 'wm-hl-edge');
+    outline.append(glow, edge);
+    svg.append(outline);
 
-  /* ---- Camera: frame-by-frame, no CSS transition, so nothing re-renders at the end ---- */
-  const homeEl = home;
-  const DUR = reduced ? 0 : 1100;
-  const ZOOM_W = 0.62, MARGIN = 28;
-  let expanded = false, busy = false;
-
-  const lerp   = (a, b, t) => a + (b - a) * t;
-  const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const cam = { tx: 0, ty: 0, s: 1 };
-
-  const setCam = () => {
-    homeEl.style.transform = (cam.s === 1 && !cam.tx && !cam.ty) ? ''
-      : 'translate3d(' + cam.tx.toFixed(2) + 'px,' + cam.ty.toFixed(2) + 'px,0) scale(' + cam.s.toFixed(4) + ')';
-    homeEl.style.setProperty('--inv', (1 / cam.s).toFixed(4));
-  };
-
-  function flyTo(to, ms, done) {
-    const from = { ...cam }, t0 = performance.now();
-    if (!ms) { Object.assign(cam, to); setCam(); if (done) done(); return; }
-    homeEl.classList.add('anim');
-    (function step(now) {
-      const p = Math.max(0, Math.min((now - t0) / ms, 1)), k = easeIO(p);
-      cam.tx = lerp(from.tx, to.tx, k);
-      cam.ty = lerp(from.ty, to.ty, k);
-      cam.s  = lerp(from.s,  to.s,  k);
-      setCam();
-      if (p < 1) requestAnimationFrame(step);
-      else {
-        Object.assign(cam, to); setCam();
-        homeEl.classList.remove('anim');
-        if (done) done();
-      }
-    })(t0);
-  }
-
-  let savedScroll = 0;
-  function lockScroll(on) {
-    const b = document.body.style;
-    if (on) {
-      savedScroll = window.scrollY;
-      b.position = 'fixed';
-      b.top      = `-${savedScroll}px`;
-      b.left     = '0';
-      b.right    = '0';
-      b.width    = '100%';
-    } else {
-      b.position = b.top = b.left = b.right = b.width = '';
-      window.scrollTo(0, savedScroll);
+    let lit = null;
+    function highlight(region) {
+      if (region === lit) return;
+      lit = region;
+      rows.forEach(row => row.classList.toggle('on', !!region && row.dataset.id === region.id));
+      outline.classList.toggle('on', !!region);
+      if (!region) return;
+      const d = region.el.getAttribute('d');
+      glow.setAttribute('d', d);
+      edge.setAttribute('d', d);
     }
-  }
 
-  const navBottom = () => {
-    const n = document.querySelector('body > header, header, nav');
-    return n ? Math.max(0, n.getBoundingClientRect().bottom) : 0;
-  };
+    /* What is under the pointer: outline it and name it */
+    function point(target, x, y) {
+      const area   = target && target.closest('.area');
+      const region = area ? byId.get(area.id) : null;
+      highlight(region);
+      tip.hidden = !region;
+      if (!region) return;
+      tip.innerHTML = '<span>' + region.name + '</span><b>' + region.count + '</b>';
+      placeTip(tip, stage, x, y);
+    }
 
-  function expand() {
-    if (expanded || busy) return;
-    if (homeEl.classList.contains('focus-explore')) return;
-    busy = true; hideTip();
-    lockScroll(true);
+    /* ---- The visible part of the map ---- */
+    const FULL  = { x: 0, y: 0, w: 66989, h: 31063 };
+    const MIN_W = 3000;
+    const view  = { ...FULL };
+    let queued = false, flight = 0;
 
-    const r = stage.getBoundingClientRect();
-    const h = homeEl.getBoundingClientRect();
-    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    const top = navBottom(), availH = vh - top;
+    const draw  = () => { queued = false; svg.setAttribute('viewBox', view.x + ' ' + view.y + ' ' + view.w + ' ' + view.h); };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
 
-    const s  = Math.max(1.15, Math.min(vw * ZOOM_W / r.width, availH * 0.7 / r.height, 2.2));
-    const bw = r.width * s, bh = r.height * s;
-    const cxT = Math.min(Math.max(vw * 0.58,           MARGIN + bw / 2), vw - MARGIN - bw / 2);
-    const cyT = Math.min(Math.max(top + availH * 0.56, top + MARGIN + bh / 2), vh - MARGIN - bh / 2);
+    /* Map units per screen pixel, and the map point under a screen point */
+    function locate(px, py) {
+      const r = stage.getBoundingClientRect();
+      const k = Math.max(view.w / r.width, view.h / r.height);
+      return {
+        k,
+        x: view.x + view.w / 2 + (px - r.left - r.width  / 2) * k,
+        y: view.y + view.h / 2 + (py - r.top  - r.height / 2) * k
+      };
+    }
+    function centerOn(x, y) {
+      view.x = clamp(x, FULL.x, FULL.x + FULL.w) - view.w / 2;   // the map can't be dragged out of sight
+      view.y = clamp(y, FULL.y, FULL.y + FULL.h) - view.h / 2;
+    }
+    function zoomAt(px, py, factor) {
+      flight++;
+      const before = locate(px, py);
+      const cx = view.x + view.w / 2, cy = view.y + view.h / 2;
+      view.w = clamp(view.w / factor, MIN_W, FULL.w);
+      view.h = view.w * FULL.h / FULL.w;
+      centerOn(cx, cy);
+      const after = locate(px, py);
+      centerOn(view.x + view.w / 2 + before.x - after.x, view.y + view.h / 2 + before.y - after.y);
+      queue();
+    }
+    function flyView(to, ms) {
+      const from = { ...view }, t0 = performance.now(), id = ++flight;
+      (function step(now) {
+        if (id !== flight) return;
+        const p = ms && !reduced ? clamp((now - t0) / ms, 0, 1) : 1, k = 1 - Math.pow(1 - p, 3);
+        for (const key in view) view[key] = lerp(from[key], to[key], k);
+        draw();
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+    function flyToRegion(region) {
+      const b = region.el.getBBox();
+      const w = Math.max(b.width, b.height * FULL.w / FULL.h) * 1.5, h = w * FULL.h / FULL.w;
+      flyView({ x: b.x + b.width / 2 - w / 2, y: b.y + b.height / 2 - h / 2, w, h }, 700);
+    }
 
-    const cx = r.left + r.width  / 2 - h.left;
-    const cy = r.top  + r.height / 2 - h.top;
+    /* ---- One finger or the mouse moves the map, two fingers also zoom ---- */
+    const item = {
+      name: 'map', root, box: root.querySelector('.lens-box'), opener: stage,
+      frame: () => lens.frameCard(stage, { w: 0.62, h: 0.7, x: 0.58, y: 0.56 }),
+      onOpen: () => point(null),
+      onLanded: () => {
+        // On an upright phone the whole world is a thin strip: start closer, on the region with most specimens
+        const r = stage.getBoundingClientRect(), w = FULL.h * 1.05 * r.width / r.height;
+        if (!item.sheet || w > FULL.w * 0.8) return;
+        const b = regions[0].el.getBBox(), h = w * FULL.h / FULL.w;
+        flyView({ x: b.x + b.width / 2 - w / 2, y: (FULL.h - h) / 2, w, h }, 900);
+      },
+      onClose: instant => { point(null); flyView(FULL, instant ? 0 : 450); }
+    };
+    lens.add(item);
 
-    homeEl.classList.remove('settled');
-    homeEl.classList.add('focus-map');
-    flyTo({ tx: cxT - h.left - s * cx, ty: cyT - h.top - s * cy, s }, DUR, () => {
-      expanded = true; busy = false;
-      homeEl.classList.add('settled');
+    const fingers = new Map();
+    let moved = false;
+    const middle = () => {
+      const p = Array.from(fingers.values());
+      return {
+        x: p.reduce((s, f) => s + f.x, 0) / p.length,
+        y: p.reduce((s, f) => s + f.y, 0) / p.length,
+        d: p.length > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1 : 1
+      };
+    };
+
+    stage.addEventListener('pointerdown', e => {
+      if (!lens.isOpen(item) || e.button !== 0) return;
+      if (!fingers.size) moved = false;
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
+      flight++;
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add('dragging');
     });
-  }
-
-  function tweenViewBox(ms) {
-    const from = { ...vb }, t0 = performance.now();
-    if (!ms) { resetViewBox(); return; }
-    (function step(now) {
-      const p = Math.max(0, Math.min((now - t0) / ms, 1)), k = 1 - Math.pow(1 - p, 3);
-      for (const key of ['x', 'y', 'w', 'h']) vb[key] = from[key] + (VB0[key] - from[key]) * k;
-      applyViewBox();
-      if (p < 1) requestAnimationFrame(step);
-    })(t0);
-  }
-
-  function collapse(instant) {
-    if (!expanded || busy) return;
-    expanded = false; busy = true; hideTip();
-    homeEl.classList.remove('settled');         // ← drop the heavy focused look NOW
-    homeEl.classList.add('closing');
-    tweenViewBox(instant ? 0 : 450);
-    homeEl.classList.remove('focus-map');
-    flyTo({ tx: 0, ty: 0, s: 1 }, instant ? 0 : DUR, () => {
-      lockScroll(false);
-      busy = false;
-      homeEl.classList.remove('closing');
+    stage.addEventListener('pointermove', e => {
+      const f = fingers.get(e.pointerId);
+      if (!f) { if (!touch) point(e.target, e.clientX, e.clientY); return; }
+      if (Math.hypot(e.clientX - f.x0, e.clientY - f.y0) > 6 || fingers.size > 1) moved = true;
+      if (!moved) return;
+      point(null);
+      const a = middle();
+      f.x = e.clientX; f.y = e.clientY;
+      const b = middle(), k = locate(b.x, b.y).k;
+      centerOn(view.x + view.w / 2 - (b.x - a.x) * k, view.y + view.h / 2 - (b.y - a.y) * k);
+      if (b.d !== a.d) zoomAt(b.x, b.y, b.d / a.d);
+      queue();
     });
-  }
+    const lift = e => {
+      if (!fingers.delete(e.pointerId) || fingers.size) return;
+      stage.classList.remove('dragging');
+      if (touch && !moved && e.type === 'pointerup') point(document.elementFromPoint(e.clientX, e.clientY), e.clientX, e.clientY);
+    };
+    stage.addEventListener('pointerup', lift);
+    stage.addEventListener('pointercancel', lift);
+    stage.addEventListener('pointerleave', () => { if (!touch) point(null); });
 
-  if (expandBtn) expandBtn.addEventListener('click', e => { e.stopPropagation(); expand(); });
-  if (closeBtn)  closeBtn.addEventListener('click',  e => { e.stopPropagation(); collapse(); });
-  if (closeBtn) closeBtn.addEventListener('pointerenter', () => map.classList.add('close-hover'));
-  if (closeBtn) closeBtn.addEventListener('pointerleave', () => map.classList.remove('close-hover'));
-  if (closeBtn) closeBtn.addEventListener('click',        () => map.classList.remove('close-hover'));
-  /* Clicking / pressing Enter on the map itself opens it. */
-  stage.addEventListener('click', e => {
-    if (expanded || busy) return;
-    if (e.target.closest('.wm-close')) return;
-    expand();
-  });
-  stage.addEventListener('keydown', e => {
-    if ((e.key === 'Enter' || e.key === ' ') && !expanded && !busy) {
+    stage.addEventListener('wheel', e => {
+      if (!lens.isOpen(item)) return;
       e.preventDefault();
-      expand();
+      zoomAt(e.clientX, e.clientY, Math.exp(-clamp(e.deltaY, -120, 120) * 0.0015));
+    }, { passive: false });
+
+    /* Double click or double tap: closer, and back again */
+    stage.addEventListener('dblclick', e => {
+      if (!lens.isOpen(item)) return;
+      if (view.w < FULL.w * 0.98) flyView(FULL, 450);
+      else zoomAt(e.clientX, e.clientY, 2.5);
+    });
+
+    root.querySelector('.lens-tools').addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      point(null);
+      if (btn.dataset.zoom === 'reset') { flyView(FULL, 450); return; }
+      const r = stage.getBoundingClientRect();
+      zoomAt(r.left + r.width / 2, r.top + r.height / 2, btn.dataset.zoom === 'in' ? 1.5 : 1 / 1.5);
+    });
+
+    /* ---- Origins panel ---- */
+    const rowRegion = e => { const row = e.target.closest('.wm-row'); return row ? byId.get(row.dataset.id) : null; };
+    hud.addEventListener('pointerover', e => { if (!touch) highlight(rowRegion(e)); });
+    hud.addEventListener('pointerleave', () => { if (!touch) highlight(null); });
+    hud.addEventListener('click', e => {
+      const region = rowRegion(e);
+      if (!region) return;
+      point(null);
+      highlight(region);
+      flyToRegion(region);
+    });
+  })();
+
+
+  /* ══════════════════════════════════════════════════════════════
+     8. EXPLORE — shelves → boxes → catalog
+     ══════════════════════════════════════════════════════════════ */
+  (function () {
+    const btn   = document.getElementById('exploreBtn');
+    const panel = document.getElementById('exPanel');
+    if (!btn || !panel) return;
+    const levels = Array.from(panel.querySelectorAll('.ex-level'));   // the shelves, then the boxes of each shelf
+    const sub    = panel.querySelector('.ex-sub');
+    const body   = panel.querySelector('.ex-body');
+
+    function show(shelf = '') {
+      levels.forEach(l => { l.hidden = l.dataset.shelf !== shelf; });
+      sub.textContent = levels.find(l => !l.hidden).dataset.title;
+      body.scrollTop = 0;
     }
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') collapse(); });
-  document.addEventListener('pointerdown', e => {
-    if (expanded && !busy && !map.contains(e.target) && !e.target.closest('header, nav')) collapse();
-  });
-  window.addEventListener('resize', () => { if (expanded && !busy) collapse(true); });
 
-  const NS = 'http://www.w3.org/2000/svg';
-  const mkPath = (cls, w, c) => {
-    const p = document.createElementNS(NS, 'path');
-    p.setAttribute('class', cls);
-    p.setAttribute('fill', 'none');
-    p.setAttribute('stroke', c);
-    p.setAttribute('stroke-width', w);
-    p.setAttribute('stroke-linejoin', 'round');
-    return p;
-  };
-  const hlLayer = document.createElementNS(NS, 'g');
-  hlLayer.setAttribute('class', 'wm-hl-layer');
-  const hlGlow = mkPath('wm-hl-glow', 900, 'rgba(255,214,120,.32)');
-  const hlEdge = mkPath('wm-hl-edge', 320, '#ffe9a8');
-  hlLayer.append(hlGlow, hlEdge);
-  svg.appendChild(hlLayer);              // ← last child ⇒ drawn above everything
+    lens.add({
+      name: 'explore', root: panel, box: panel, opener: btn,
+      frame: () => lens.framePanel(panel),
+      onOpen:   state => { show(state.shelf); panel.hidden = false; },
+      onStep:   state => show(state.shelf),
+      onClosed: () => { panel.hidden = true; }
+    });
 
-  let hlEl = null;
-  const setHl = el => {
-    if (el === hlEl) return;
-    hlEl = el;
-    if (el) {
-      const d = el.getAttribute('d');
-      hlGlow.setAttribute('d', d);
-      hlEdge.setAttribute('d', d);
-      hlLayer.classList.add('on');
-    } else {
-      hlLayer.classList.remove('on');
-    }
-  };
-  areas.forEach(el => {
-    el.addEventListener('pointerenter', () => setHl(el));
-    el.addEventListener('pointerleave', () => setHl(null));
-  });
-
-  /* ---- viewBox-based pan + zoom --------------------------------
-     We do NOT use CSS transform. That was the cause of the blurriness:
-     a CSS `transform: scale()` on a giant inline SVG makes the browser
-     rasterise the layer once and then stretch the bitmap. Manipulating
-     the SVG's own `viewBox` re-rasterises at every step → crisp at any
-     zoom, forever.
-     ------------------------------------------------------------- */
-  const VB0 = { x: 0, y: 0, w: 66989, h: 31063 };
-  const vb  = { ...VB0 };
-
-  function applyViewBox() {
-    svg.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h);
-  }
-  function resetViewBox() {
-    vb.x = VB0.x; vb.y = VB0.y; vb.w = VB0.w; vb.h = VB0.h;
-    applyViewBox();
-  }
-  
-  let vbDirty = false;
-  function scheduleVB() {
-    if (vbDirty) return;
-    vbDirty = true;
-    requestAnimationFrame(() => { vbDirty = false; applyViewBox(); });
-  }
-
-  let dragging = false;
-  let lastX = 0, lastY = 0;
-  let dragRect = null;
-
-  stage.addEventListener('pointerdown', e => {
-    if (!expanded || e.button !== 0) return;
-    if (e.target === expandBtn || e.target === closeBtn) return;
-    dragging = true;
-    lastX = e.clientX; lastY = e.clientY;
-    dragRect = stage.getBoundingClientRect();   // ← cache once
-    stage.classList.add('dragging');
-    try { stage.setPointerCapture(e.pointerId); } catch (_) {}
-  });
-
-  stage.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    lastX = e.clientX; lastY = e.clientY;
-
-    vb.x -= (dx / dragRect.width)  * vb.w;
-    vb.y -= (dy / dragRect.height) * vb.h;
-    scheduleVB();
-  });
-
-  function endDrag(e) {
-    if (!dragging) return;
-    dragging = false;
-    dragRect = null;
-    stage.classList.remove('dragging');
-    try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
-  }
-  stage.addEventListener('pointerup', endDrag);
-  stage.addEventListener('pointercancel', endDrag);
-
-  stage.addEventListener('wheel', e => {
-    if (!expanded) return;
-    e.preventDefault();
-
-    const r  = stage.getBoundingClientRect();
-    const cx = e.clientX - r.left;
-    const cy = e.clientY - r.top;
-
-    // point under the cursor in viewBox coords
-    const vx = vb.x + (cx / r.width)  * vb.w;
-    const vy = vb.y + (cy / r.height) * vb.h;
-
-    // zoom factor — scroll up = zoom in
-    const f = e.deltaY < 0 ? 0.86 : 1 / 0.86;
-
-    const newW = Math.max(3000, Math.min(VB0.w, vb.w * f));
-    const newH = newW * (VB0.h / VB0.w);
-
-    // keep the anchor point stationary under the cursor
-    vb.x = vx - (cx / r.width)  * newW;
-    vb.y = vy - (cy / r.height) * newH;
-    vb.w = newW;
-    vb.h = newH;
-    scheduleVB();
-  }, { passive: false });
-
-  // Double-click resets the view.
-  stage.addEventListener('dblclick', () => {
-    if (expanded) resetViewBox();
-  });
-
-})();
-/* ══════════════════════════════════════════════════════════════
-   7. EXPLORE — pan+lens drill-down (shelves → boxes → collection)
-   ══════════════════════════════════════════════════════════════ */
-(function () {
-  const btn   = document.getElementById('exploreBtn');
-  const panel = document.getElementById('exPanel');
-  if (!btn || !panel) return;
-
-  const home    = document.getElementById('home');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!home) return;
-
-  const homeEl    = home;
-  const shelvesEl = panel.querySelector('[data-level="shelves"]');
-  const boxesEl   = panel.querySelector('[data-level="boxes"]');
-  const subEl     = panel.querySelector('.ex-sub');
-  const closeBtn  = panel.querySelector('.ex-close');
-
-  let data = [];
-  try { data = JSON.parse(panel.dataset.explore); } catch (e) { return; }
-  if (!data || !data.length) return;
-
-  const totalBoxes = data.reduce((s, sh) => s + (sh.boxes ? sh.boxes.length : 0), 0);
-  subEl.textContent = data.length + ' shelves · ' + totalBoxes + ' boxes';
-
-  const fmtKg  = g => (g / 1000).toFixed(2);
-  const fmtEur = v => '€' + (v % 1 === 0 ? v : v.toFixed(2));
-
-  function statHtml(s, small) {
-    const cl = small ? 'ex-box-stats' : 'ex-shelf-stats';
-    return '<dl class="' + cl + '">' +
-      '<div><dt>Specimens</dt><dd>' + s.count + '</dd></div>' +
-      '<div><dt>Unique</dt><dd>'    + s.unique + '</dd></div>' +
-      '<div><dt>Pieces</dt><dd>'    + s.pieces + '</dd></div>' +
-      '<div><dt>Weight</dt><dd>' + fmtKg(s.weight_g) + '<small>kg</small></dd></div>' +
-      '<div><dt>Invested</dt><dd>' + fmtEur(s.price) + '</dd></div>' +
-      '</dl>';
-  }
-
-  const ISLAND_COLORS = ['#5bbd86', '#5aa6e0', '#a98bcf', '#e08585'];
-  const totalSpecs = data.reduce((s, sh) => s + sh.count, 0) || 1;
-
-  shelvesEl.innerHTML = data.map((sh, i) =>
-    '<button class="ex-shelf" type="button" data-shelf="' + sh.shelf + '" style="--i:' + i + ';--c:' + ISLAND_COLORS[i % ISLAND_COLORS.length] + '">' +
-      '<span class="ex-shelf-badge">' + sh.shelf + '</span>' +
-      '<span class="ex-shelf-name">Shelf ' + sh.shelf + '</span>' +
-      '<span class="ex-share"><i style="--w:' + (sh.count / totalSpecs) + '"></i></span>' +
-      statHtml(sh) +
-    '</button>'
-  ).join('');
-
-  /* ---- Camera ---- */
-  const DUR = reduced ? 0 : 1100;
-  const MARGIN = 28;
-  const lerp   = (a, b, t) => a + (b - a) * t;
-  const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const cam = { tx: 0, ty: 0, s: 1 };
-  let expanded = false, busy = false, savedScroll = 0, activeShelf = null;
-
-  const setCam = () => {
-    homeEl.style.transform = (cam.s === 1 && !cam.tx && !cam.ty) ? ''
-      : 'translate3d(' + cam.tx.toFixed(2) + 'px,' + cam.ty.toFixed(2) + 'px,0) scale(' + cam.s.toFixed(4) + ')';
-    homeEl.style.setProperty('--inv', (1 / cam.s).toFixed(4));
-  };
-
-  function flyTo(to, ms, done) {
-    const from = { ...cam }, t0 = performance.now();
-    if (!ms) { Object.assign(cam, to); setCam(); if (done) done(); return; }
-    homeEl.classList.add('anim');
-    (function step(now) {
-      const p = Math.max(0, Math.min((now - t0) / ms, 1)), k = easeIO(p);
-      cam.tx = lerp(from.tx, to.tx, k);
-      cam.ty = lerp(from.ty, to.ty, k);
-      cam.s  = lerp(from.s,  to.s,  k);
-      setCam();
-      if (p < 1) requestAnimationFrame(step);
-      else {
-        Object.assign(cam, to); setCam();
-        homeEl.classList.remove('anim');
-        if (done) done();
+    panel.addEventListener('click', e => {
+      const card = e.target.closest('.ex-shelf');
+      if (card) {
+        e.preventDefault();
+        show(card.dataset.shelf);
+        lens.step({ shelf: card.dataset.shelf });
+      } else if (e.target.closest('.ex-back')) {
+        if (panel.classList.contains('sheet')) history.back(); else show();
       }
-    })(t0);
-  }
+    });
 
-  function lockScroll(on) {
-    const b = document.body.style;
-    if (on) {
-      savedScroll = window.scrollY;
-      b.position = 'fixed';
-      b.top    = '-' + savedScroll + 'px';
-      b.left   = '0';
-      b.right  = '0';
-      b.width  = '100%';
-    } else {
-      b.position = b.top = b.left = b.right = b.width = '';
-      window.scrollTo(0, savedScroll);
-    }
-  }
+    panel.addEventListener('pointermove', e => {
+      const card = e.target.closest('.ex-shelf, .ex-box');
+      if (!card) return;
+      const r = card.getBoundingClientRect(), k = card.offsetWidth / r.width;
+      card.style.setProperty('--mx', (e.clientX - r.left) * k + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top)  * k + 'px');
+    });
+  })();
 
-  const navBottom = () => {
-    const n = document.querySelector('body > header, header, nav');
-    return n ? Math.max(0, n.getBoundingClientRect().bottom) : 0;
-  };
+  lens.resume();
 
-  /* ---- Open / close ---- */
-  function open() {
-    if (expanded || busy) return;
-    if (homeEl.classList.contains('focus-map')) return;
 
-    busy = true;
-    showShelves();
-    panel.hidden = false;
-    panel.setAttribute('aria-hidden', 'false');
-    lockScroll(true);
-
-    const r = panel.getBoundingClientRect();
-    const h = homeEl.getBoundingClientRect();
-    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    const top = navBottom(), availH = vh - top;
-
-    const PAD = 28;
-    const s = Math.min(
-      (vw      - 2 * PAD) / r.width,
-      (availH  - 2 * PAD) / r.height,
-      2.4
-    );
-
-    const rx = r.left - h.left;
-    const ry = r.top  - h.top;
-    const tx = PAD      - h.left - s * rx;
-    const ty = top + PAD - h.top  - s * ry;
-
-    homeEl.classList.remove('settled');
-    homeEl.classList.add('focus-explore');
-    flyTo({ tx, ty, s }, DUR, () => {
-      expanded = true; busy = false;
-      homeEl.classList.add('settled');
+  /* ---------- 9. Prices on / off (the page starts from what base.liquid read) ---------- */
+  const valuesToggle = document.getElementById('valuesToggle');
+  if (valuesToggle) {
+    const page = document.documentElement;
+    const sync = () => {
+      const on = !page.classList.contains('values-hidden');
+      valuesToggle.textContent = on ? 'V ON' : 'V OFF';
+      valuesToggle.setAttribute('aria-pressed', on);
+    };
+    sync();
+    valuesToggle.addEventListener('click', () => {
+      const hidden = page.classList.toggle('values-hidden');
+      try { localStorage.setItem('minerals-values', hidden ? 'hidden' : 'visible'); } catch (_) {}
+      sync();
     });
   }
-
-  function close(instant) {
-    if (!expanded || busy) return;
-    expanded = false; busy = true;
-    homeEl.classList.remove('settled');
-    homeEl.classList.add('closing');
-    homeEl.classList.remove('focus-explore');
-    flyTo({ tx: 0, ty: 0, s: 1 }, instant ? 0 : DUR, () => {
-      lockScroll(false);
-      busy = false;
-      panel.hidden = true;
-      panel.setAttribute('aria-hidden', 'true');
-      homeEl.classList.remove('closing');
-    });
-  }
-
-  /* ---- Level switching ---- */
-  function showShelves() {
-    shelvesEl.hidden = false;
-    boxesEl.hidden   = true;
-    activeShelf = null;
-    subEl.textContent = data.length + ' shelves · ' + totalBoxes + ' boxes';
-  }
-
-  function showBoxes(shelfNum) {
-    const sh = data.find(d => d.shelf === shelfNum);
-    if (!sh) return;
-    activeShelf = shelfNum;
-    shelvesEl.hidden = true;
-    boxesEl.hidden   = false;
-    subEl.textContent = 'Shelf ' + shelfNum + ' · ' + sh.boxes.length + (sh.boxes.length === 1 ? ' box' : ' boxes');
-
-    const col = ISLAND_COLORS[data.indexOf(sh) % ISLAND_COLORS.length];
-    boxesEl.style.setProperty('--c', col);
-
-    let html = '<div class="ex-box-toolbar">' +
-      '<button class="ex-back" type="button">← Shelves</button>' +
-      '<button class="ex-all" type="button">ALL <em>Shelf ' + shelfNum + '</em></button>' +
-    '</div>';
-
-    html += '<div class="ex-box-grid">' + sh.boxes.map((b, i) =>
-      '<button class="ex-box" type="button" data-box="' + b.box + '" style="--i:' + i + '">' +
-        '<span class="ex-box-badge">B' + b.box + '</span>' +
-        '<span class="ex-share"><i style="--w:' + (sh.count ? b.count / sh.count : 0) + '"></i></span>' +
-        statHtml(b, true) +
-      '</button>'
-    ).join('') + '</div>';
-
-    boxesEl.innerHTML = html;
-  }
-
-  panel.addEventListener('pointermove', e => {
-    const t = e.target.closest('.ex-shelf, .ex-box');
-    if (!t) return;
-    const r = t.getBoundingClientRect();
-    t.style.setProperty('--mx', (e.clientX - r.left) / cam.s + 'px');
-    t.style.setProperty('--my', (e.clientY - r.top) / cam.s + 'px');
-  });
-
-  /* ---- Events ---- */
-  btn.addEventListener('click', open);
-  closeBtn.addEventListener('click', () => close());
-
-  panel.addEventListener('click', e => {
-    const shelfBtn = e.target.closest('.ex-shelf');
-    if (shelfBtn) { showBoxes(parseInt(shelfBtn.dataset.shelf, 10)); return; }
-    if (e.target.closest('.ex-back')) { showShelves(); return; }
-    if (e.target.closest('.ex-all'))  { location.href = '/collection/?locate=S' + activeShelf; return; }
-    const boxBtn = e.target.closest('.ex-box');
-    if (boxBtn) { location.href = '/collection/?locate=B' + boxBtn.dataset.box; return; }
-  });
-
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  document.addEventListener('pointerdown', e => {
-    if (expanded && !busy && !panel.contains(e.target) && !e.target.closest('header, nav')) close();
-  });
-  window.addEventListener('resize', () => { if (expanded && !busy) close(true); });
-})();
-
-(function(){
-  var btn = document.getElementById('valuesToggle');
-  if (!btn) return;
-  var label = btn.querySelector('span');
-
-  function apply(hidden) {
-    document.documentElement.classList.toggle('values-hidden', hidden);
-    btn.setAttribute('data-state', hidden ? 'hidden' : 'visible');
-    label.textContent = hidden ? 'V OFF' : 'V ON';
-  }
-
-  // Sync the initial button state with whatever base.liquid applied
-  apply(document.documentElement.classList.contains('values-hidden'));
-
-  btn.addEventListener('click', function(){
-    var nextHidden = !document.documentElement.classList.contains('values-hidden');
-    try { localStorage.setItem('minerals-values', nextHidden ? 'hidden' : 'visible'); } catch(e){}
-    apply(nextHidden);
-  });
 })();
