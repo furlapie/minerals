@@ -3,7 +3,8 @@
 // The map does not have to be drawn again when specimens or places change. If it ever is, from this folder:
 //   npm install   and   pip install shapely
 //   node 1-countries.mjs && python 2-round.py && node 3-draw.mjs
-// The result is src/_data/worldmap.json. The steps pass their work on in work/, which is not in the repository.
+// The result is src/_data/worldmap.json. After it, 4-italy.py draws the regions of Italy again.
+// The steps pass their work on in work/, which is not in the repository.
 import fs from 'fs';
 import { createRequire } from 'module';
 import * as client from 'topojson-client';

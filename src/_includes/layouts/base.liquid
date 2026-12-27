@@ -54,6 +54,7 @@
 
   <!-- Deferred scripts run in this order, before the 3D module at the end of the page -->
   <script src="/assets/js/base.js" defer></script>
+  {% if page_assets == 'home' or page_assets == 'specimen' %}<script src="/assets/js/world-map.js" defer></script>{% endif %}
   {% if page_assets %}<script src="/assets/js/{{ page_assets }}.js" defer></script>{% endif %}
 
   <style>

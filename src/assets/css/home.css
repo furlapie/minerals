@@ -225,36 +225,25 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .lens-stage { position: relative; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: zoom-in; transition: border-color .25s ease, box-shadow .6s ease; }
 .lens-stage:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-/* Closed: gold corners say that it opens, on the map also a label */
+/* Closed: gold corners say that it opens */
 .lens-corners { --out: 8px; position: absolute; inset: 5px; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
 .lens-corners i { position: absolute; width: 12px; height: 12px; border: 2px solid var(--gold); transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .25s ease; }
 .lens-corners i:nth-child(1) { top: 0; left: 0;     border-right: 0; border-bottom: 0; border-radius: 4px 0 0 0; transform: translate(calc(-1 * var(--out)), calc(-1 * var(--out))); }
 .lens-corners i:nth-child(2) { top: 0; right: 0;    border-left: 0;  border-bottom: 0; border-radius: 0 4px 0 0; transform: translate(var(--out), calc(-1 * var(--out))); }
 .lens-corners i:nth-child(3) { bottom: 0; left: 0;  border-right: 0; border-top: 0;    border-radius: 0 0 0 4px; transform: translate(calc(-1 * var(--out)), var(--out)); }
 .lens-corners i:nth-child(4) { bottom: 0; right: 0; border-left: 0;  border-top: 0;    border-radius: 0 0 4px 0; transform: translate(var(--out), var(--out)); }
-.lens-hint {
-  position: absolute; left: 50%; bottom: 12px; z-index: 4; pointer-events: none;
-  display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 10px; border-radius: 999px;
-  font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; color: var(--ink);
-  background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--border);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  opacity: 0; transform: translate(-50%, 8px); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1);
-}
-.lens-hint svg { width: 12px; height: 12px; color: var(--gold); }
 @media (hover: hover) {
   .lens-stage:hover .lens-corners { --out: 0px; opacity: 1; }
-  .lens-stage:hover .lens-hint { opacity: 1; transform: translate(-50%, 0); }
 }
 @media (hover: none) {   /* nothing to hover with: always there */
   .lens-corners { --out: 0px; opacity: 1; }
-  .lens-hint { opacity: 1; transform: translate(-50%, 0); }
 }
 
 /* Opened */
 .lens.open .lens-stage { border-color: var(--gold); cursor: grab; touch-action: none; }
 .lens.open .lens-stage.pointing { cursor: pointer; }
 .lens.open .lens-stage.dragging { cursor: grabbing; }
-.lens.open :is(.lens-corners, .lens-hint) { opacity: 0; }
+.lens.open .lens-corners { opacity: 0; }
 .lens.open:has(.lens-close:hover) .lens-corners { --out: 0px; opacity: 1; }   /* the corners turn red before you leave */
 .lens.open:has(.lens-close:hover) .lens-corners i { border-color: var(--red); }
 .home.settled .lens.open .wm-stage, .home.settled .lens.open .chart-stage::before { box-shadow: 0 30px 100px rgb(0 0 0 / calc(.6 * var(--shade))); }   /* too heavy to draw during the flight */
@@ -264,7 +253,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 }
 .home:is(.focus, .closing) :is(.lens-hud, .lens-tools, .lens-close) { transition: opacity .4s ease, visibility .4s, background .2s ease, border-color .15s ease, color .15s ease; }
 .home.settled .lens.open :is(.lens-hud, .lens-tools, .lens-close) { opacity: 1; visibility: visible; }
-.lens-hud, .lens-tools button, .lens-close, .ex-close {
+.lens-hud {
   background: color-mix(in srgb, var(--surface) 86%, transparent); border: 1px solid var(--border); border-radius: 8px;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
@@ -281,14 +270,6 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .lens-row button { padding: 0; border: 0; background: none; font: inherit; text-align: right; cursor: pointer; }
 .lens-tools { right: 14px; bottom: 14px; transform-origin: bottom right; display: grid; gap: 6px; }
 .lens-close { top: 14px; right: 14px; transform-origin: top right; }
-.lens-tools button, .lens-close, .ex-close {
-  display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--muted); cursor: pointer;
-  transition: background .2s ease, border-color .15s ease, color .15s ease;
-}
-:is(.lens-tools button, .lens-close, .ex-close) svg { width: 14px; height: 14px; }
-.lens-tools button:hover { border-color: var(--gold); color: var(--gold); }
-:is(.lens-close, .ex-close):hover { background: color-mix(in srgb, var(--red) 18%, var(--surface)); border-color: var(--red); color: var(--red); }
-
 .lens-tip {
   position: absolute; top: 0; left: 0; z-index: 7; transform-origin: 0 0; pointer-events: none;
   display: inline-flex; align-items: center; gap: 10px; padding: 6px 10px; white-space: nowrap; font-size: 11px; letter-spacing: .04em;
@@ -314,8 +295,8 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 }
 .wm-stage {
   width: 100%; aspect-ratio: 66989 / 31063; max-height: calc(240px + 80 * var(--u));
-  background:
-    radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.4px) 0 0 / 16px 16px,
+  background:   /* the dots stay with the map when the card grows, and are small enough for the opened one */
+    radial-gradient(rgba(255,255,255,.07) .85px, transparent 1.2px) center / 13.5px 13.5px,
     radial-gradient(120% 100% at 50% 35%, color-mix(in srgb, #2FA8A0 7%, var(--surface)) 0%, color-mix(in srgb, var(--surface) 90%, #000) 100%);
 }
 .wm-stage::after {
@@ -338,7 +319,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .wm-stage .borders { stroke: rgb(28 20 0 / .42); stroke-width: .7px; pointer-events: none; }
 .wm-stage .country { fill: transparent; }
 .wm-stage path { stroke-linejoin: round; vector-effect: non-scaling-stroke; }   /* the same outline at every zoom */
-.wm-stage :is(.borders, .wm-pins) { transition: opacity .8s ease .7s; }   /* after the regions */
+.wm-stage :is(.borders, .map-pins) { transition: opacity .8s ease .7s; }   /* after the regions */
 .wm-stage .map-pin circle { transition: transform .2s ease; }
 .wm-stage .map-pin.on circle { transform: scale(1.25); }
 .wm-stage .map-pin.on .ring { fill: var(--gold); }
@@ -585,7 +566,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .home.animate .in .yr-bar { transform: none; transition: transform .9s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--i) * 55ms), filter .25s ease, box-shadow .25s ease; }
 .home.animate .yr-chart:not(.in) .yr-val { opacity: 0; }
 .home.animate .yr-chart.in:not(.hov) .yr-val { transition: opacity .5s ease calc(.9s + var(--i) * 55ms); }
-.home.animate .lens:not(.in) :is(.area, .borders, .wm-pins) { opacity: 0; }
+.home.animate .lens:not(.in) :is(.area, .borders, .map-pins) { opacity: 0; }
 .home.animate .mh-col { transform: translateX(-50%) scaleY(0); }
 .home.animate .in .mh-col { transform: translateX(-50%); transition: transform .9s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--i) * 30ms), opacity .2s ease; }
 .home.animate .mh-name { opacity: 0; }
@@ -709,8 +690,6 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   .yr-readout a { padding: 8px 0; font-weight: 700; }
   .yr-line span, .yr-labels span, .yr-val { font-size: 11px; }
 
-  .lens-hint { bottom: 9px; font-size: 11px; letter-spacing: .06em; }
-
   .mh-stage { min-height: 300px; padding: 0 14px; }
 
   /* Explore: everything in two compact columns */
@@ -733,7 +712,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   & :is(.type-ico, .ex-shelf-badge, .ex-box-badge) { background: color-mix(in srgb, var(--c) 12%, var(--surface)); }
 
   & #worldmap { --few: #f9de85; --some: #dd9c14; --many: #844700; }
-  & .wm-stage { background: radial-gradient(rgb(0 0 0 / .1) 1px, transparent 1.4px) 0 0 / 16px 16px, #dfe8ea; }
+  & .wm-stage { background: radial-gradient(rgb(0 0 0 / .1) .85px, transparent 1.2px) center / 13.5px 13.5px, #dfe8ea; }
   & .wm-stage::after { content: none; }
   & .wm-stage .area { fill: #c3c1b7; stroke: #fff; }
   & .wm-stage .area.has { fill: var(--f); }

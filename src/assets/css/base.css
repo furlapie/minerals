@@ -211,6 +211,17 @@ main {
 .map-pin .dot { fill: #fffdf2; }
 .map-pin.rough .halo { stroke: rgb(34 26 2 / .75); stroke-width: 1.1px; stroke-dasharray: 2.4 2.2; }
 
+/* The buttons on an opened map, chart or panel */
+.lens-tools button, .lens-close, .ex-close {
+  background: color-mix(in srgb, var(--surface) 86%, transparent); border: 1px solid var(--border); border-radius: 8px;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  display: grid; place-items: center; width: 34px; height: 34px; padding: 0; color: var(--muted); cursor: pointer;
+  transition: background .2s ease, border-color .15s ease, color .15s ease;
+}
+:is(.lens-tools button, .lens-close, .ex-close) svg { width: 14px; height: 14px; }
+.lens-tools button:hover { border-color: var(--gold); color: var(--gold); }
+:is(.lens-close, .ex-close):hover { background: color-mix(in srgb, var(--red) 18%, var(--surface)); border-color: var(--red); color: var(--red); }
+
 /* Some texts have a short version for the phone: <span class="full">…</span><span class="abbr">…</span> */
 .abbr { display: none; }
 

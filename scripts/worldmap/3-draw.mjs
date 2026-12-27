@@ -115,11 +115,8 @@ const names = country => { const code = CODE[country] || codes[plain(country)]; 
 const IDS = ['SOUTH_AMERICA', 'NORTH_AMERICA', 'OCEANIA', 'ANTARTICA', 'AFRICA', 'ASIA', 'EUROPE', 'IT'];   // like in regions.json
 const merged = Object.fromEntries(IDS.map(id => [id, client.merge(T, shapes.filter(g => g.properties.region === id)).coordinates]));
 const lines = client.mesh(T, T.objects.c, (a, b) => a !== b && a.properties.region === b.properties.region).coordinates;
-const large = Object.values(merged).flat().map(([ring]) => ring).filter(ring => area(ring) > 100000).flat();
-const [x0, y0, x1, y1] = [Math.min, Math.max].flatMap(f => [0, 1].map(k => Math.round(f(...large.map(p => p[k])))));
 const map = {
   width: WIDTH, height: HEIGHT,
-  land: { x: x0, y: y0, width: x1 - x0, height: y1 - y0 },   // without the small islands far out, such as Hawaii
   regions: IDS.map(id => ({ id, d: drawAll(merged[id].flat()) })),
   borders: lines.map(l => draw(l, key(l[0]) === key(l.at(-1)))).join(''),
   // also the countries that are too small for this map: they have no shape, but a region
@@ -133,7 +130,7 @@ const map = {
   }).filter(c => c.names.length).sort((a, b) => a.names[0].localeCompare(b.names[0], 'it')),   // two groups of rocks have no name
 };
 const list = a => '[\n' + a.map(x => '    ' + JSON.stringify(x)).join(',\n') + '\n  ]';
-fs.writeFileSync(new URL('../../src/_data/worldmap.json', import.meta.url), `{\n  "width": ${WIDTH},\n  "height": ${HEIGHT},\n  "land": ${JSON.stringify(map.land)},\n  "regions": ${list(map.regions)},\n  "borders": ${JSON.stringify(map.borders)},\n  "countries": ${list(map.countries)}\n}\n`);
+fs.writeFileSync(new URL('../../src/_data/worldmap.json', import.meta.url), `{\n  "width": ${WIDTH},\n  "height": ${HEIGHT},\n  "regions": ${list(map.regions)},\n  "borders": ${JSON.stringify(map.borders)},\n  "countries": ${list(map.countries)}\n}\n`);
 
 const size = text => Math.round(text.length / 1024) + ' KB', off = places.filter(p => !Object.values(merged).some(m => m.some(P => inside(p, P[0]))));
 console.log(`the map ${size(map.regions.map(r => r.d).join('') + map.borders)}, ${map.countries.filter(c => c.d).length} of ${map.countries.length} countries ${size(map.countries.map(c => c.d).join(''))}; places that are not on land: ${off.length}`, off);

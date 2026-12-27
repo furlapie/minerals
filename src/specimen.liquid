@@ -190,8 +190,8 @@ eleventyComputed:
 
     <!-- ── WHERE IT COMES FROM, AND THE CRYSTAL SHAPE OF THE MINERAL THAT IS SHOWN ── -->
     <div class="hero-visual">
-      <div class="oc-map" data-region="{{ origin.region.id }}">
-        {% include "worldmap.liquid", origin: origin %}
+      <div class="oc-map" data-region="{{ origin.region.id }}" data-origin="{{ specimen.from_where | escape }}" data-slug="{{ specimen.slug }}">
+        <div class="oc-stage" role="button" tabindex="0" aria-label="Explore the map" aria-expanded="false">{% include "worldmap.liquid", origin: origin %}</div>
         <div class="oc-overlay">
           <span class="oc-label">From</span>
           <span class="oc-value{% if specimen.from_who == blank %} empty{% endif %}">{{ specimen.from_who | default: "— unknown —" | escape }}</span>
@@ -200,6 +200,9 @@ eleventyComputed:
           {% if origin.region %}<span class="oc-region">{{ origin.region.name }}</span>{% endif %}
         </div>
         {% unless origin.region %}<span class="oc-nomap">Origin not mapped</span>{% endunless %}
+        <span class="oc-tip" hidden></span>
+        <div class="oc-list" hidden></div>
+        {% include "lens-buttons.liquid", what: "map" %}
       </div>
 
       {% if specimen.models.size > 0 %}

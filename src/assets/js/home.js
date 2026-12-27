@@ -413,8 +413,7 @@
 
   /* ══════════════════════════════════════════════════════════════
      7. WORLD MAP
-     Zooming changes the viewBox of the drawing instead of scaling it
-     with CSS, so the coastlines stay sharp at every size.
+     Moving, zooming and the pins are in world-map.js.
      Under the pointer there can be a pin, a country and a region. The
      mouse gets the smallest of them, and a click opens the catalog with
      its specimens. A finger gets a label with a link to each of them.
@@ -428,15 +427,20 @@
     const hud   = root.querySelector('.lens-hud');
     const rows  = Array.from(hud.querySelectorAll('.lens-row'));
 
-    const { land, regions, countries, pins } = JSON.parse(root.querySelector('script').textContent);
+    const { regions, countries, pins } = JSON.parse(root.querySelector('script').textContent);
     const byId    = new Map(regions.map(r => [r.id, r]));
     const most    = Math.max(1, ...regions.map(r => r.count));
     const catalog = (key, ...names) => '/collection/?' + names.map(name => key + '=' + encodeURIComponent(name)).join('&');
-    const make    = (tag, attributes) => {
-      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
-      for (const key in attributes) el.setAttribute(key, attributes[key]);
-      return el;
-    };
+
+    /* On the page the pins are smaller */
+    const map = worldMap({
+      stage, svg, pins,
+      pinSize:  () => item.box.classList.contains('sheet') ? 0.8 : clamp(stage.getBoundingClientRect().width / 1250, 0.5, 1),
+      canMove:  () => lens.isOpen(item),
+      onMove:   (px, py) => point(px, py),
+      onChoose: choose
+    });
+    const { FULL, make } = map;
 
     /* How many specimens a region has, from 0 to 1. The colors are in home.css. */
     const level = count => (0.2 + 0.8 * Math.sqrt(count / most)).toFixed(3);
@@ -463,8 +467,7 @@
     const outline = make('g', { class: 'wm-hl' });
     const glow = make('path', { class: 'wm-hl-glow' }), edge = make('path', { class: 'wm-hl-edge' });
     outline.append(glow, edge);
-    const layer = make('g', { class: 'wm-pins' });
-    svg.append(outline, layer);
+    map.layer.before(outline);
 
     let lit = null;
     function highlight(area, region) {
@@ -479,128 +482,28 @@
       edge.setAttribute('d', d);
     }
 
-    /* ---- The visible part of the map ---- */
-    const { x: left, y: top, width, height } = svg.viewBox.baseVal;
-    const FULL    = { x: left, y: top, w: width, h: height };
-    const CLOSEST = 0.2;   // map units per screen pixel: about 100 metres
-    const view    = { ...FULL };
-    let queued = false, flight = 0;
-
-    const draw  = () => { queued = false; placePins(); svg.setAttribute('viewBox', view.x + ' ' + view.y + ' ' + view.w + ' ' + view.h); };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-    const narrowest = () => CLOSEST * stage.getBoundingClientRect().width;
-
-    /* Map units per screen pixel, and the map point under a screen point */
-    function locate(px = 0, py = 0) {
-      const r = stage.getBoundingClientRect();
-      const k = Math.max(view.w / r.width, view.h / r.height);
-      return {
-        k,
-        x: view.x + view.w / 2 + (px - r.left - r.width  / 2) * k,
-        y: view.y + view.h / 2 + (py - r.top  - r.height / 2) * k
-      };
-    }
-    function centerOn(x, y) {
-      view.x = clamp(x, FULL.x, FULL.x + FULL.w) - view.w / 2;   // the map can't be dragged out of sight
-      view.y = clamp(y, FULL.y, FULL.y + FULL.h) - view.h / 2;
-    }
-    function zoomAt(px, py, factor) {
-      flight++;
-      const before = locate(px, py);
-      const cx = view.x + view.w / 2, cy = view.y + view.h / 2;
-      view.w = clamp(view.w / factor, narrowest(), FULL.w);
-      view.h = view.w * FULL.h / FULL.w;
-      centerOn(cx, cy);
-      const after = locate(px, py);
-      centerOn(view.x + view.w / 2 + before.x - after.x, view.y + view.h / 2 + before.y - after.y);
-      queue();
-    }
-    function flyView(to, ms) {
-      const from = { ...view }, t0 = performance.now(), id = ++flight;
-      (function step(now) {
-        if (id !== flight) return;
-        const p = ms && !reduced ? clamp((now - t0) / ms, 0, 1) : 1, k = 1 - Math.pow(1 - p, 3);
-        for (const key in view) view[key] = lerp(from[key], to[key], k);
-        draw();
-        if (p < 1) requestAnimationFrame(step);
-      })(t0);
-    }
-
-    /* The view that shows a part of the map with some space around it, as large as the card allows */
-    function around({ x, y, width, height }, space) {
-      const r = stage.getBoundingClientRect(), k = space * Math.max(width / r.width, height / r.height);
-      const w = Math.max(k * Math.min(r.width, r.height * FULL.w / FULL.h), narrowest()), h = w * FULL.h / FULL.w;
-      return { x: x + width / 2 - w / 2, y: y + height / 2 - h / 2, w, h };
-    }
-    const flyToBox = box => flyView(around(box, 1.5), 700);
-    const world    = () => around(land, 1.05);   // the opened map begins with it. On the page there is more sea around the land.
-
-    /* ---- Pins: a dot for a known place, a dashed circle if only the region or the country is known.
-       Dots that would touch are one dot, until the map is closer. ---- */
-    pins.forEach((pin, i) => Object.assign(pin, { i, exact: pin.kind === 'place', href: catalog('origin', pin.name) }));
-    let drawn = [], arrangement = '';
-
-    /* One pixel of a pin in map units. On the page the pins are smaller, and close to the ground they are larger. */
-    const pinUnit = () => locate().k * Math.min(1.6, (FULL.w / view.w) ** 0.12)
-      * (item.box.classList.contains('sheet') ? 0.8 : clamp(stage.getBoundingClientRect().width / 1250, 0.5, 1));
-
-    function placePins() {
-      const unit = pinUnit(), groups = [];
-      for (const pin of pins) {   // the largest first
-        const near = pin.exact && groups.find(g => g.exact && Math.hypot(g.x - pin.x, g.y - pin.y) < 9 * unit);
-        if (!near) { groups.push({ ...pin, places: [pin] }); continue; }
-        near.places.push(pin);
-        near.count += pin.count;
-        near.x += (pin.x - near.x) * pin.count / near.count;
-        near.y += (pin.y - near.y) * pin.count / near.count;
-      }
-      layer.style.setProperty('--px', unit);
-
-      const now = groups.map(g => g.places.map(p => p.i).join('+')).join();
-      if (now === arrangement) return;
-      arrangement = now;
-      drawn = groups.sort((a, b) => a.exact - b.exact);
-      layer.replaceChildren(...drawn.map(g => {
-        const size = Math.sqrt(g.count), dot = 2.1 + 0.55 * size;
-        g.radius = g.exact ? dot + 3.6 : 10 + 1.5 * size;
-        if (g.places.length > 1) Object.assign(g, { name: g.places.length + ' places', href: catalog('origin', ...g.places.map(p => p.name)) });
-        g.pin = make('g', { class: 'map-pin ' + (g.exact ? 'exact' : 'rough'), style: '--x: ' + g.x.toFixed(1) + 'px; --y: ' + g.y.toFixed(1) + 'px' });
-        g.pin.append(make('circle', { class: 'halo', r: g.radius }));
-        if (g.exact) g.pin.append(make('circle', { class: 'ring', r: dot + 1.3 }), make('circle', { class: 'dot', r: dot }));
-        return g.pin;
-      }));
-    }
-
-    /* The nearest pin. A finger is less exact than the mouse. */
-    function pinAt(px, py) {
-      const { x, y } = locate(px, py), unit = pinUnit(), reach = touch ? 20 : 9;
-      const away = g => Math.hypot(g.x - x, g.y - y) / unit;
-      return drawn
-        .filter(g => away(g) < (g.exact ? Math.max(g.radius, reach) : g.radius))
-        .sort((a, b) => b.exact - a.exact || away(a) - away(b))[0];
-    }
-
     /* ---- What is under the pointer, the smallest first: it is marked and named ---- */
-    const find = (px, py) => [pinAt(px, py), ...document.elementsFromPoint(px, py).map(el => areas.get(el))].filter(Boolean);
-    const isGroup = found => !!found && !!found.places && found.places.length > 1;
+    const find = (px, py) => [map.pinAt(px, py), ...document.elementsFromPoint(px, py).map(el => areas.get(el))].filter(Boolean);
+    const linkOf = found => found.kind ? catalog('origin', ...(found.places || [found]).map(p => p.name)) : found.href;
 
     function point(px, py, pinned = false) {
       const found = px === undefined ? [] : find(px, py), [first, ...around] = found;
       highlight(first && first.el ? first : null, found.find(f => f.id));
-      drawn.forEach(g => g.pin.classList.toggle('on', g === first));
-      stage.classList.toggle('pointing', !!first && !!first.href);
-      stage.classList.toggle('grouped', isGroup(first));
+      map.drawn().forEach(g => g.pin.classList.toggle('on', g === first));
+      stage.classList.toggle('pointing', !!first && !!linkOf(first));
+      stage.classList.toggle('grouped', map.isGroup(first));
       tip.classList.toggle('pinned', pinned && !!first);
       tip.hidden = !first;
       if (!first) return;
 
       const lines = [first], most = 8;
-      if (isGroup(first)) {
+      if (map.isGroup(first)) {
         lines.push(...first.places.slice(0, most));
         if (first.places.length > most) lines.push({ name: '+ ' + (first.places.length - most) + ' more', count: first.places.slice(most).reduce((sum, p) => sum + p.count, 0) });
       }
       if (pinned) lines.push(...around.filter((area, i) => area.count !== (around[i - 1] || first).count));   // not the same specimens twice
-      tip.replaceChildren(...lines.map(({ name, kind, count, href }) => {
+      tip.replaceChildren(...lines.map(found => {
+        const { name, kind, count } = found, href = linkOf(found);
         const link = pinned && !!href, line = document.createElement(link ? 'a' : 'p'), number = document.createElement('b');
         if (link) line.href = href;
         line.textContent = name + (kind === 'region' || kind === 'country' ? ', no exact place' : '');
@@ -612,117 +515,37 @@
     }
 
     /* A click, or a tap */
-    let wentCloser = 0;
     function choose(e) {
       const [first] = find(e.clientX, e.clientY);
-      if (performance.now() - wentCloser < 500) return;   // the second half of a double click
-      if (isGroup(first) && view.w > narrowest() * 1.01) {
-        const xs = first.places.map(p => p.x), ys = first.places.map(p => p.y), x = Math.min(...xs), y = Math.min(...ys);
-        wentCloser = performance.now();
-        point();
-        flyToBox({ x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y });
-      }
+      if (map.goCloser(first)) point();
       else if (touch) point(e.clientX, e.clientY, true);
-      else if (first && first.href) {
-        if (e.ctrlKey || e.metaKey) window.open(first.href); else location.href = first.href;
+      else if (first && linkOf(first)) {
+        if (e.ctrlKey || e.metaKey) window.open(linkOf(first)); else location.href = linkOf(first);
       }
     }
 
-    /* ---- One finger or the mouse moves the map, two fingers also zoom ---- */
-    let opened = FULL;   // the view that the flight goes to, or comes from
+    /* While the card opens, the world stays as it is: only the page comes closer, and there is more sea above and below */
     const item = {
       name: 'map', root, box: root.querySelector('.lens-box'), opener: stage,
-      frame: () => lens.fill(item),
-      onOpen: () => {
-        point();
-        if (!item.sheet) { item.frame(); opened = world(); }
-      },
-      onFly: flown => {
-        for (const key in view) view[key] = lerp(FULL[key], opened[key], flown);
-        draw();
-      },
+      frame:  () => lens.fill(item),
+      onOpen: () => point(),
+      onFly:  map.placePins,
       onLanded: () => {
-        if (!item.sheet) return;
+        map.placePins();
         // On an upright phone the whole world is a thin strip: start closer, on the region with most specimens
-        const r = stage.getBoundingClientRect(), w = FULL.h * 1.05 * r.width / r.height, h = w * FULL.h / FULL.w;
-        const b = regions[0].el.getBBox();
-        flyView(w > FULL.w * 0.8 ? world() : { x: b.x + b.width / 2 - w / 2, y: FULL.y + (FULL.h - h) / 2, w, h }, 900);
+        const r = stage.getBoundingClientRect(), w = FULL.h * 1.05 * r.width / r.height;
+        if (!item.sheet || w > FULL.w * 0.8) return;
+        const b = regions[0].el.getBBox(), h = w * FULL.h / FULL.w;
+        map.flyView({ x: b.x + b.width / 2 - w / 2, y: FULL.y + (FULL.h - h) / 2, w, h }, 900);
       },
-      onClose: instant => {
-        point();
-        flight++;
-        opened = { ...view };
-        if (item.sheet) flyView(FULL, instant ? 0 : 450);
-      }
+      onClose: instant => { point(); map.flyView(FULL, instant ? 0 : 450); },
+      onClosed: map.placePins
     };
     lens.add(item);
-    new ResizeObserver(placePins).observe(stage);
-    window.addEventListener('resize', placePins);   // opened, the page around the map is only enlarged
-
-    const fingers = new Map();
-    let moved = false;
-    const middle = () => {
-      const p = Array.from(fingers.values());
-      return {
-        x: p.reduce((s, f) => s + f.x, 0) / p.length,
-        y: p.reduce((s, f) => s + f.y, 0) / p.length,
-        d: p.length > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1 : 1
-      };
-    };
-
-    stage.addEventListener('pointerdown', e => {
-      if (!lens.isOpen(item) || e.button !== 0) return;
-      if (!fingers.size) moved = false;
-      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
-      flight++;
-      stage.setPointerCapture(e.pointerId);
-      stage.classList.add('dragging');
-    });
-    stage.addEventListener('pointermove', e => {
-      const f = fingers.get(e.pointerId);
-      if (!f) { if (!touch) point(e.clientX, e.clientY); return; }
-      if (Math.hypot(e.clientX - f.x0, e.clientY - f.y0) > 6 || fingers.size > 1) moved = true;
-      if (!moved) return;
-      point();
-      const a = middle();
-      f.x = e.clientX; f.y = e.clientY;
-      const b = middle(), k = locate(b.x, b.y).k;
-      centerOn(view.x + view.w / 2 - (b.x - a.x) * k, view.y + view.h / 2 - (b.y - a.y) * k);
-      if (b.d !== a.d) zoomAt(b.x, b.y, b.d / a.d);
-      queue();
-    });
-    const lift = e => {
-      if (!fingers.delete(e.pointerId) || fingers.size) return;
-      stage.classList.remove('dragging');
-      if (!moved && e.type === 'pointerup') choose(e);
-    };
-    stage.addEventListener('pointerup', lift);
-    stage.addEventListener('pointercancel', lift);
-    stage.addEventListener('pointerleave', () => { if (!touch) point(); });
-
-    stage.addEventListener('wheel', e => {
-      if (!lens.isOpen(item)) return;
-      e.preventDefault();
-      point();
-      zoomAt(e.clientX, e.clientY, Math.exp(-clamp(e.deltaY, -120, 120) * 0.0015));
-    }, { passive: false });
-
-    /* Double click or double tap: closer, and back again */
-    stage.addEventListener('dblclick', e => {
-      if (!lens.isOpen(item) || performance.now() - wentCloser < 500) return;
-      point();
-      if (view.w < world().w * 0.98) flyView(world(), 450);
-      else zoomAt(e.clientX, e.clientY, 2.5);
-    });
-
-    root.querySelector('.lens-tools').addEventListener('click', e => {
-      const btn = e.target.closest('button');
-      if (!btn) return;
-      point();
-      if (btn.dataset.zoom === 'reset') { flyView(world(), 450); return; }
-      const r = stage.getBoundingClientRect();
-      zoomAt(r.left + r.width / 2, r.top + r.height / 2, btn.dataset.zoom === 'in' ? 2 : 1 / 2);
-    });
+    map.placePins();
+    new ResizeObserver(map.placePins).observe(stage);
+    window.addEventListener('resize', map.placePins);   // opened, the page around the map is only enlarged
+    map.controls({ isOpen: () => lens.isOpen(item), tools: root.querySelector('.lens-tools'), start: () => FULL });
 
     /* ---- Origins panel: the name of a region is a link, the rest of its row shows it on the map ---- */
     const rowRegion = e => { const row = e.target.closest('.lens-row'); return row ? byId.get(row.dataset.id) : null; };
@@ -734,7 +557,7 @@
       if (!region || e.target.closest('a')) return;
       point();
       mark(region);
-      flyToBox(region.el.getBBox());
+      map.flyView(map.around(region.el.getBBox()), 700);
     });
   })();
 
