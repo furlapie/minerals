@@ -439,10 +439,10 @@
     ],
     "shiny": true,
     "type": "Crystal",
-    "name": "Piropo",
-    "main": "Piropo",
+    "name": "Grossularia",
+    "main": "Grossularia",
     "habit": "dodecaedrico",
-    "mohs": "7-7.5",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Messina, Italia",
@@ -455,7 +455,7 @@
     "wip": false,
     "models": [
       {
-        "main": "Piropo",
+        "main": "Grossularia",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       }
@@ -622,10 +622,10 @@
     ],
     "shiny": true,
     "type": "Crystal",
-    "name": "Vesuvianite, Piropo",
-    "main": "Vesuvianite, Piropo",
+    "name": "Vesuvianite, Grossularia",
+    "main": "Vesuvianite, Grossularia",
     "habit": "prismatico, dodecaedrico",
-    "mohs": "6.5-7, 7-7.5",
+    "mohs": "6.5-7, 6.5-7",
     "matrix": "",
     "from_who": "Guido",
     "from_where": "",
@@ -643,7 +643,7 @@
         "file": "vesuvianite-prismatico"
       },
       {
-        "main": "Piropo",
+        "main": "Grossularia",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       }
@@ -1657,10 +1657,10 @@
     ],
     "shiny": true,
     "type": "Gem",
-    "name": "Piropo",
-    "main": "Piropo",
+    "name": "Granato",
+    "main": "Granato",
     "habit": "dodecaedrico",
-    "mohs": "7-7.5",
+    "mohs": "6.5-7.5",
     "matrix": "",
     "from_who": "Mamma",
     "from_where": "",
@@ -1673,7 +1673,7 @@
     "wip": true,
     "models": [
       {
-        "main": "Piropo",
+        "main": "Granato",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       }
@@ -2304,10 +2304,10 @@
     ],
     "shiny": true,
     "type": "Crystal",
-    "name": "Spessartina",
-    "main": "Spessartina",
-    "habit": "dodecaedrico",
-    "mohs": "7-7.5",
+    "name": "Quarzo Citrino",
+    "main": "Quarzo",
+    "habit": "prismatico",
+    "mohs": "7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "Passo del Faiallo, Liguria, Italia",
@@ -2316,13 +2316,13 @@
     "quantity": 1,
     "price": 15,
     "tier": 4,
-    "description": "Concentrazione di cristalli arancioni di grossularia con punte rosse, liguria passo del faiollo.",
+    "description": "Cristalli di quarzo citrino, arancioni con punte rosso scuro, su base bianca. Probabile ametista scaldata.",
     "wip": false,
     "models": [
       {
-        "main": "Spessartina",
-        "habit": "dodecaedrico",
-        "file": "dodecaedrico"
+        "main": "Quarzo",
+        "habit": "prismatico",
+        "file": "quarzo-prismatico"
       }
     ]
   },
@@ -2459,10 +2459,10 @@
     ],
     "shiny": true,
     "type": "Crystal",
-    "name": "Piropo",
-    "main": "Piropo",
+    "name": "Grossularia",
+    "main": "Grossularia",
     "habit": "dodecaedrico",
-    "mohs": "7-7.5",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -2475,7 +2475,7 @@
     "wip": false,
     "models": [
       {
-        "main": "Piropo",
+        "main": "Grossularia",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       }
@@ -2493,10 +2493,10 @@
     ],
     "shiny": false,
     "type": "Crystal",
-    "name": "Spessartina",
-    "main": "Spessartina",
+    "name": "Grossularia",
+    "main": "Grossularia",
     "habit": "dodecaedrico",
-    "mohs": "7-7.5",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -2505,11 +2505,11 @@
     "quantity": 1,
     "price": 2,
     "tier": 2,
-    "description": "Granato almandino chiaro su quarzite e matrice grigia",
+    "description": "Granato grossularia chiaro su quarzite e matrice grigia",
     "wip": false,
     "models": [
       {
-        "main": "Spessartina",
+        "main": "Grossularia",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       }
@@ -2527,10 +2527,10 @@
     ],
     "shiny": false,
     "type": "Crystal",
-    "name": "Spessartina",
-    "main": "Spessartina",
+    "name": "Grossularia",
+    "main": "Grossularia",
     "habit": "dodecaedrico",
-    "mohs": "7-7.5",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -2539,11 +2539,11 @@
     "quantity": 1,
     "price": 2,
     "tier": 2,
-    "description": "Granato almandino chiaro su matrice rossa e grigia",
+    "description": "Granato grossularia chiaro su matrice rossa e grigia",
     "wip": false,
     "models": [
       {
-        "main": "Spessartina",
+        "main": "Grossularia",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       }
@@ -3635,10 +3635,10 @@
     ],
     "shiny": true,
     "type": "Crystal",
-    "name": "Piropo",
-    "main": "Piropo",
+    "name": "Grossularia",
+    "main": "Grossularia",
     "habit": "dodecaedrico",
-    "mohs": "7-7.5",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Nonna",
     "from_where": "",
@@ -3651,7 +3651,7 @@
     "wip": false,
     "models": [
       {
-        "main": "Piropo",
+        "main": "Grossularia",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       }
@@ -6575,10 +6575,10 @@
     ],
     "shiny": true,
     "type": "Crystal",
-    "name": "Piropo",
-    "main": "Piropo",
+    "name": "Grossularia",
+    "main": "Grossularia",
     "habit": "dodecaedrico",
-    "mohs": "7-7.5",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -6591,7 +6591,7 @@
     "wip": false,
     "models": [
       {
-        "main": "Piropo",
+        "main": "Grossularia",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       }
@@ -6608,10 +6608,10 @@
     ],
     "shiny": true,
     "type": "Crystal",
-    "name": "Piropo",
-    "main": "Piropo",
+    "name": "Grossularia",
+    "main": "Grossularia",
     "habit": "dodecaedrico",
-    "mohs": "7-7.5",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -6624,7 +6624,7 @@
     "wip": true,
     "models": [
       {
-        "main": "Piropo",
+        "main": "Grossularia",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       }
@@ -7630,10 +7630,10 @@
     ],
     "shiny": true,
     "type": "Crystal",
-    "name": "Piropo, Muscovite",
-    "main": "Piropo, Muscovite",
+    "name": "Grossularia, Muscovite",
+    "main": "Grossularia, Muscovite",
     "habit": "dodecaedrico, lamellare",
-    "mohs": "7-7.5, 2-4",
+    "mohs": "6.5-7, 2-4",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -7646,7 +7646,7 @@
     "wip": true,
     "models": [
       {
-        "main": "Piropo",
+        "main": "Grossularia",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       },
@@ -7668,10 +7668,10 @@
     ],
     "shiny": true,
     "type": "Crystal",
-    "name": "Spessartina, Muscovite",
-    "main": "Spessartina, Muscovite",
+    "name": "Grossularia, Muscovite",
+    "main": "Grossularia, Muscovite",
     "habit": "dodecaedrico, lamellare",
-    "mohs": "7-7.5, 2-4",
+    "mohs": "6.5-7, 2-4",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -7684,7 +7684,7 @@
     "wip": true,
     "models": [
       {
-        "main": "Spessartina",
+        "main": "Grossularia",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       },
@@ -7706,10 +7706,10 @@
     ],
     "shiny": false,
     "type": "Mineral",
-    "name": "Muscovite, Piropo",
-    "main": "Muscovite, Piropo",
+    "name": "Muscovite, Grossularia",
+    "main": "Muscovite, Grossularia",
     "habit": "lamellare, dodecaedrico",
-    "mohs": "2-4, 7-7.5",
+    "mohs": "2-4, 6.5-7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -7727,7 +7727,7 @@
         "file": "muscovite-lamellare"
       },
       {
-        "main": "Piropo",
+        "main": "Grossularia",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       }
@@ -7910,10 +7910,10 @@
     ],
     "shiny": false,
     "type": "Crystal",
-    "name": "Piropo",
-    "main": "Piropo",
+    "name": "Grossularia",
+    "main": "Grossularia",
     "habit": "dodecaedrico",
-    "mohs": "7-7.5",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -7922,11 +7922,11 @@
     "quantity": 1,
     "price": 10,
     "tier": 3,
-    "description": "Cristalli di piropo rossi intenso non ben formati.",
+    "description": "Cristalli di grossularia rossi intenso non ben formati.",
     "wip": true,
     "models": [
       {
-        "main": "Piropo",
+        "main": "Grossularia",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       }
@@ -8182,10 +8182,10 @@
     ],
     "shiny": true,
     "type": "Crystal",
-    "name": "Piropo",
-    "main": "Piropo",
+    "name": "Grossularia",
+    "main": "Grossularia",
     "habit": "dodecaedrico",
-    "mohs": "7-7.5",
+    "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Guido",
     "from_where": "",
@@ -8198,7 +8198,7 @@
     "wip": false,
     "models": [
       {
-        "main": "Piropo",
+        "main": "Grossularia",
         "habit": "dodecaedrico",
         "file": "dodecaedrico"
       }

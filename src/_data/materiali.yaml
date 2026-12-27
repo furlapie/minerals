@@ -35,6 +35,12 @@ Diaspro Rosso:
   mohs: 6.5-7
   nota: "Varietà opaca di calcedonio, rossa per ematite inclusa. Chimicamente è Quarzo."
 
+Granato:
+  categoria: generico
+  composizione: "Silicati di Ca, Mg, Fe o Mn con Al, Fe o Cr"
+  mohs: 6.5-7.5
+  nota: "Gruppo di minerali, non una sola specie: ne fanno parte piropo, almandino, spessartina, grossularia, andradite e uvarovite. Da identificare più precisamente."
+
 Lapislazzuli:
   categoria: roccia (metamorfica)
   composizione: "Lazurite (minerale principale), calcite, pirite, diopside, hauyna"

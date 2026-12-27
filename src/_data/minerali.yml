@@ -932,6 +932,34 @@ Gesso:
     livello: "nessuna"
     nota: "Innocuo nella manipolazione normale; la polvere può dare lieve irritazione o allergia da inalazione o contatto."
 
+Grossularia:
+  gruppo: Granato
+  formula: "Ca₃Al₂(SiO₄)₃"
+  sistema: Cubico
+  classe: Esottaedrico (4/m 3̄ 2/m)
+  abiti:
+    dodecaedrico:  { nome: "Dodecaedrico",  nota: "Forma più comune, 12 facce a rombo." }
+    trapezoedrico: { nome: "Trapezoedrico", nota: "24 facce, meno comune." }
+    massiccio:     { nome: "Massiccio",     nota: "Granulare, senza cristalli distinti." }
+  nota: "Granato di calcio e alluminio. Sfuma nell'andradite quando il ferro prende il posto dell'alluminio: per questo i colori vanno dal quasi incolore al giallo, all'arancio e al rosso scuro. La varietà arancio-bruna è l'essonite, detta 'pietra cannella'; quella verde intenso, colorata da vanadio o cromo, è la tsavorite, scoperta in Tanzania nel 1967. Si forma dove calore e fluidi trasformano rocce ricche di calcio: calcari a contatto con i magmi, e rodingiti, le rocce chiare racchiuse nelle serpentiniti. In Italia è il granato classico delle rodingiti: Val d'Ala (Piemonte), Bellecombe (Valle d'Aosta) e passo del Faiallo (Liguria), spesso con diopside e clorite. Altri campioni celebri vengono dalla miniera Jeffrey (Québec), dalla Sierra de la Cruz (Messico) e da Merelani (Tanzania)."
+  proprieta:
+    durezza: "6,5–7 (fino a 7,5 secondo alcune fonti)"
+    densita: "3,57–3,76"
+    lucentezza: "Vitrea, a volte resinosa"
+    colore: "Arancio, rosso, rosso-bruno, giallo, verde, bianco o incolore"
+    striscio: "Bianco"
+    sfaldatura: "Assente"
+    frattura: "Irregolare o concoide, fragile"
+  paragenesi: [Diopside, Vesuvianite, Epidoto, Clorite, Calcite, Wollastonite]
+  riconoscimento: "Cristalli a 12 o 24 facce, senza sfaldatura, come gli altri granati. Il colore non basta: può essere rosso scuro come il piropo e l'almandino. Aiuta la roccia, ricca di calcio, con diopside, vesuvianite, epidoto o clorite; l'almandino sta di solito nei micascisti, il piropo nelle rocce del mantello. È anche meno densa dell'almandino (3,9–4,3) e della spessartina (4,12–4,19). La vesuvianite si distingue per i prismi a sezione quadrata. La certezza richiede un'analisi chimica."
+  etimologia: "Da 'grossularia', nome botanico dell'uva spina, per il verde dei primi campioni, trovati in Siberia; il nome è di Abraham Gottlob Werner (1808). 'Essonite' viene invece dal greco 'hesson', 'inferiore', perché è meno dura e meno densa di altre pietre simili."
+  usi: "Gemma (essonite, tsavorite); collezionistico."
+  cura: "Abbastanza dura ma fragile: evitare urti e sbalzi di temperatura. Pulire con acqua tiepida e sapone neutro, mai a vapore."
+  fluorescenza_uv: "Variabile: di solito inerte o debole; alcuni campioni rosa a onde corte e arancio a onde lunghe."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile e insolubile, non pericoloso nella manipolazione normale."
+
 # ── H ───────────────────────────────────────────────────────────────
 
 Halite:
@@ -1398,6 +1426,7 @@ Quarzo:
     Ametista:            { nome: "Ametista",            nota: "Viola, da tracce di Fe³⁺.",                    abito_default: prismatico }
     Quarzo Fumé:         { nome: "Quarzo Fumé",         nota: "Grigio-marrone, da irradiazione naturale.",    abito_default: prismatico }
     Quarzo Rosa:         { nome: "Quarzo Rosa",         nota: "Rosa pallido, da tracce di Ti/Fe.",            abito_default: massiccio }
+    Quarzo Citrino:      { nome: "Quarzo Citrino",      nota: "Giallo-arancio; spesso è ametista scaldata.",  abito_default: prismatico }
     Occhio di Tigre:     { nome: "Occhio di Tigre",     nota: "Pseudomorfosi di quarzo su crocidolite.",      abito_default: fibroso }
     Agata:               { nome: "Agata",               nota: "Calcedonio a bande concentriche.",             abito_default: botroidale }
     Calcedonio Dendritico: { nome: "Calcedonio Dendritico", nota: "Calcedonio con inclusioni dendritiche di Mn/Fe.", abito_default: dendritico }

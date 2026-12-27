@@ -176,11 +176,11 @@
     "file": "dodecaedrico",
     "species": [
       "Almandino",
-      "Piropo",
-      "Spessartina",
+      "Granato",
+      "Grossularia",
       "Uvarovite"
     ],
-    "specimen_count": 17
+    "specimen_count": 16
   },
   {
     "habit": "romboedrico",
@@ -324,7 +324,7 @@
     "species": [
       "Quarzo"
     ],
-    "specimen_count": 30
+    "specimen_count": 31
   },
   {
     "habit": "romboedrico",
