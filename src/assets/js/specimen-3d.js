@@ -2,8 +2,9 @@
    Only one shape is on screen at a time, so they all share one canvas. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { loadShape, addLights, makeMaterial, makeEdges } from './habit-model.js';
+import { loadShape, addLights, makeMaterial, makeEdges, addStone } from './habit-model.js';
 
+const PEARL   = '#fff8ec';   // a specimen without colors
 const RADIUS  = 1.5;
 const FOV     = 45;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,34 +35,39 @@ function paint(geometry, colors) {
   geometry.setAttribute('color', new THREE.BufferAttribute(values, 3));
 }
 
-async function build(holder) {
-  const geometry = (await fetchShape(holder.el.dataset.model)).clone();
-  const solid = holder.el.dataset.solid !== undefined;
+function addCrystal(scene, geometry, solid, values) {
   const hsl = {};
-  const colors = holder.el.dataset.colors.split('|').filter(Boolean).map(hex => {
-    const color = new THREE.Color(hex);
+  const colors = values.map(value => {
+    const color = new THREE.Color(value);
     color.getHSL(hsl);
     return color.setHSL(hsl.h, hsl.s, Math.max(hsl.l, 0.55));
   });
-  if (!colors.length) colors.push(new THREE.Color(0xfff8ec));
+  paint(geometry, colors);
+  const average = colors.reduce((sum, color) => sum.add(color), new THREE.Color(0, 0, 0)).multiplyScalar(1 / colors.length);
+  addLights(scene);
+  scene.add(
+    new THREE.Mesh(geometry, makeMaterial(solid, { vertexColors: true, opacity: solid ? 1 : 0.65, emissive: average, emissiveIntensity: solid ? 0.12 : 0.2 })),
+    makeEdges(geometry, solid)
+  );
+}
 
+async function build(holder) {
+  const { model, solid, colors } = holder.el.dataset;
+  const geometry = (await fetchShape(model)).clone();
   geometry.computeVertexNormals();
   geometry.center();
   geometry.computeBoundingSphere();
   const scale = RADIUS / (geometry.boundingSphere.radius || 1);
   geometry.scale(scale, scale, scale);
   geometry.computeBoundingBox();
-  paint(geometry, colors);
 
-  const average = colors.reduce((sum, color) => sum.add(color), new THREE.Color(0, 0, 0)).multiplyScalar(1 / colors.length);
-  const scene = new THREE.Scene();
-  addLights(scene);
-  scene.add(
-    new THREE.Mesh(geometry, makeMaterial(solid, { vertexColors: true, opacity: solid ? 1 : 0.65, emissive: average, emissiveIntensity: solid ? 0.12 : 0.2 })),
-    makeEdges(geometry, solid)
-  );
-
+  const scene  = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
+  const values = colors.split('|').filter(Boolean);
+  if (!values.length) values.push(PEARL);
+  if (geometry.userData.surface) addStone(scene, camera, geometry, values);
+  else addCrystal(scene, geometry, solid !== undefined, values);
+
   camera.position.set(2.8, 2, 2.8);
   const controls = new OrbitControls(camera, holder.el);
   Object.assign(controls, { enableDamping: true, enableZoom: false, enablePan: false, autoRotate: !reduced, autoRotateSpeed: 2 });

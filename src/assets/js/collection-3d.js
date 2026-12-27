@@ -2,7 +2,7 @@
    canvases, so one hidden canvas draws all the shapes and each picture is copied to its card. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { loadShape, addLights, makeMaterial, makeEdges } from './habit-model.js';
+import { loadShape, addLights, makeMaterial, makeEdges, addStone } from './habit-model.js';
 
 const PEARL   = 0xfff8ec;
 const coll    = document.getElementById('coll');
@@ -28,14 +28,22 @@ async function build(tile) {
   const scale = 1.8 / (geometry.boundingSphere.radius || 1);
   geometry.scale(scale, scale, scale);
 
-  const scene = new THREE.Scene();
-  const glow = 0.2, opacity = solid ? 1 : 0.55;
-  const material = makeMaterial(solid, { color: PEARL, emissive: PEARL, emissiveIntensity: glow, opacity });
-  addLights(scene);
-  scene.add(new THREE.Mesh(geometry, material), makeEdges(geometry, solid));
-
+  const scene  = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   camera.position.set(0, 1.6, 6.8).applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.6);
+
+  const stone = !!geometry.userData.surface;
+  const glow = stone ? 0 : 0.2, hoverGlow = stone ? 0.18 : 0.6, opacity = solid ? 1 : 0.55;
+  let material;
+  if (stone) {
+    material = addStone(scene, camera, geometry, [new THREE.Color(PEARL).multiplyScalar(0.75)]);   // as bright as the shapes around it
+    material.emissive.set(PEARL);
+  } else {
+    material = makeMaterial(solid, { color: PEARL, emissive: PEARL, opacity });
+    addLights(scene);
+    scene.add(new THREE.Mesh(geometry, material), makeEdges(geometry, solid));
+  }
+  material.emissiveIntensity = glow;
 
   const controls = new OrbitControls(camera, canvas);
   Object.assign(controls, { enableDamping: true, enableZoom: false, enablePan: false, autoRotate: !reduced, autoRotateSpeed: 1.2 });
@@ -44,7 +52,7 @@ async function build(tile) {
 
   const hover = on => {
     controls.autoRotateSpeed = on ? 4 : 1.2;
-    material.emissiveIntensity = on ? glow + 0.4 : glow;
+    material.emissiveIntensity = on ? hoverGlow : glow;
     material.opacity = on ? Math.min(1, opacity + 0.1) : opacity;
     tile.changed = true;
   };
