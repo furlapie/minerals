@@ -2,6 +2,8 @@ node_modules/
 _site/
 originals/
 .wrangler/
+scripts/worldmap/work/
+scripts/worldmap/package-lock.json
 .DS_Store
 __pycache__/
 Backup/

@@ -203,6 +203,9 @@ main { max-width: 2600px; padding-inline: 2rem; }
 .oc-map .area { fill: color-mix(in srgb, var(--surface-3) 85%, #000); stroke: rgb(255 255 255 / .1); stroke-width: 1px; }
 .oc-map .area.active { fill: color-mix(in srgb, var(--c) 75%, #111); }
 .oc-map .oc-border { fill: none; stroke: color-mix(in srgb, var(--c) 55%, #fff); stroke-width: 1.6px; }
+.oc-map .borders { stroke: rgb(0 0 0 / .4); stroke-width: .7px; }
+@media (prefers-reduced-motion: no-preference) { .oc-map.seen .map-pin.exact .halo { animation: ping 2s ease-out 1.1s 3; } }
+@keyframes ping { from { transform: scale(.5); opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
 
 .oc-overlay {
   position: absolute; bottom: 14px; left: 14px; z-index: 1; max-width: min(75%, 260px);

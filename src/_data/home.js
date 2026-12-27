@@ -5,5 +5,6 @@ module.exports = () => buildHome(
   readJson("specimens.json"),
   readJson("types.json"),
   readJson("modelgallery.json"),
-  [readJson("mohsScale.json"), readYaml("minerali.yml"), readYaml("materiali.yaml")]
+  [readJson("mohsScale.json"), readYaml("minerali.yml"), readYaml("materiali.yaml")],
+  readYaml("places.yml")
 );

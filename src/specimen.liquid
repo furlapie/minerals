@@ -10,14 +10,14 @@ eleventyComputed:
 ---
 {%- comment -%}
   One page for each specimen. `minerali` and `materiali` hold what is known about each species.
-  The filters list, colorName, region, modelFile, hardness and pickRandom are in eleventy.config.js.
+  The filters list, colorName, origin, modelFile, hardness and pickRandom are in eleventy.config.js.
 {%- endcomment -%}
 {%- assign name     = specimen.name | escape -%}
 {%- assign colors   = specimen.colors | uniq -%}
 {%- assign minerals = specimen.main | list -%}
 {%- assign habits   = specimen.habit | list -%}
 {%- assign hardness = specimen | hardness: minerali, materiali -%}
-{%- assign region   = specimen.from_where | region -%}
+{%- assign origin   = specimen.from_where | origin: places -%}
 {%- assign related  = specimens | where: "type", specimen.type | where_exp: "m", "m.slug != specimen.slug" | pickRandom: 5 -%}
 {%- capture photo -%}{{ specimen.box }}.{{ specimen.number }}.jpg{%- endcapture -%}
 {%- assign years_ago = 0 -%}
@@ -190,16 +190,16 @@ eleventyComputed:
 
     <!-- ── WHERE IT COMES FROM, AND THE CRYSTAL SHAPE OF THE MINERAL THAT IS SHOWN ── -->
     <div class="hero-visual">
-      <div class="oc-map" data-region="{{ region.id }}">
-        {% include "worldmap.svg" %}
+      <div class="oc-map" data-region="{{ origin.region.id }}">
+        {% include "worldmap.liquid", origin: origin %}
         <div class="oc-overlay">
           <span class="oc-label">From</span>
           <span class="oc-value{% if specimen.from_who == blank %} empty{% endif %}">{{ specimen.from_who | default: "— unknown —" | escape }}</span>
           <span class="oc-label">Origin</span>
           <span class="oc-value{% if specimen.from_where == blank %} empty{% endif %}">{{ specimen.from_where | default: "— unspecified —" | escape }}</span>
-          {% if region %}<span class="oc-region">{{ region.name }}</span>{% endif %}
+          {% if origin.region %}<span class="oc-region">{{ origin.region.name }}</span>{% endif %}
         </div>
-        {% unless region %}<span class="oc-nomap">Origin not mapped</span>{% endunless %}
+        {% unless origin.region %}<span class="oc-nomap">Origin not mapped</span>{% endunless %}
       </div>
 
       {% if specimen.models.size > 0 %}

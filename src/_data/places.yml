@@ -1,6 +1,6 @@
 # Where the origins are on the map: "latitude, longitude", as Google Maps copies them.
 # The name must be the same as from_where: all the specimens with that origin share the point.
-# An origin that is not in this file has no point. Left out on purpose:
+# An origin that is not in this file has no pin on the maps. Left out on purpose:
 #   Laboratorio: the salt 6-12 was made in a school laboratory.
 # A comment with specimen numbers says why a place is more exact than what was first written.
 

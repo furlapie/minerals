@@ -203,6 +203,14 @@ main {
 :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
 :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
+/* A pin on the world map: a dot for a known place, a dashed circle if only the region or the country is known.
+   It lies at --x, --y, and --px is one screen pixel in map units: it has the same size at every zoom (home.js, specimen.js). */
+.map-pin { transform: translate(var(--x), var(--y)) scale(var(--px)); pointer-events: none; }
+.map-pin .halo { fill: rgb(255 250 225 / .32); }
+.map-pin .ring { fill: #221a02; }
+.map-pin .dot { fill: #fffdf2; }
+.map-pin.rough .halo { stroke: rgb(34 26 2 / .75); stroke-width: 1.1px; stroke-dasharray: 2.4 2.2; }
+
 /* Some texts have a short version for the phone: <span class="full">…</span><span class="abbr">…</span> */
 .abbr { display: none; }
 

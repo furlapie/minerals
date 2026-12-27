@@ -275,6 +275,10 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .lens-row i { height: 3px; border-radius: 2px; background: linear-gradient(var(--f, var(--gold)), var(--f, var(--gold))) left / calc(var(--w) * 100%) 100% no-repeat, var(--border); }
 .lens-row b { text-align: right; font-variant-numeric: tabular-nums; color: var(--gold); }
 .lens-row:is(.on, :focus-visible) :is(span, a) { color: var(--gold); }
+/* Tiers and regions: the name is a link to the catalog, and the button is the row for the keyboard, as a link cannot be inside a button */
+.lens-row a { justify-self: start; margin: -6px -8px; padding: 6px 8px; color: inherit; text-underline-offset: 3px; transition: color .2s; }
+.lens-row a:hover { text-decoration-thickness: 2px; }
+.lens-row button { padding: 0; border: 0; background: none; font: inherit; text-align: right; cursor: pointer; }
 .lens-tools { right: 14px; bottom: 14px; transform-origin: bottom right; display: grid; gap: 6px; }
 .lens-close { top: 14px; right: 14px; transform-origin: top right; }
 .lens-tools button, .lens-close, .ex-close {
@@ -325,7 +329,16 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .wm-hl.on { opacity: 1; }
 .wm-hl-glow { stroke: rgba(255,214,120,.3); stroke-width: 7px; }
 .wm-hl-edge { stroke: #ffe9a8; stroke-width: 2px; }
+.wm-hl.small .wm-hl-glow { fill: rgb(255 244 205 / .45); stroke: none; }   /* a country: thin lines, or there would be nothing left of it */
+.wm-hl.small .wm-hl-edge { stroke-width: 1px; }
+.wm-stage .borders { stroke: rgb(28 20 0 / .42); stroke-width: .7px; pointer-events: none; }
+.wm-stage .country { fill: transparent; }
 .wm-stage path { stroke-linejoin: round; vector-effect: non-scaling-stroke; }   /* the same outline at every zoom */
+.wm-stage :is(.borders, .wm-pins) { transition: opacity .8s ease .7s; }   /* after the regions */
+.wm-stage .map-pin circle { transition: transform .2s ease; }
+.wm-stage .map-pin.on circle { transform: scale(1.25); }
+.wm-stage .map-pin.on .ring { fill: var(--gold); }
+.lens.open .wm-stage.grouped { cursor: zoom-in; }
 
 .wm-hud .lens-row { grid-template-columns: 1fr 32px 24px; }   /* narrow, so that South America stays free */
 .wm-key { display: flex; align-items: center; gap: 6px; margin: -1px 0 7px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 8px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
@@ -366,7 +379,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .chart-tag.off { opacity: 0; }
 
 /* The label next to the pointer: one line below the other. A click keeps it open, and its lines become links. */
-.chart-tip { flex-direction: column; align-items: stretch; gap: 4px; }
+.chart-tip { flex-direction: column; align-items: stretch; gap: 4px; width: max-content; max-width: calc(100vw - 16px); white-space: normal; }
 .chart-tip > * { display: flex; justify-content: space-between; gap: 18px; margin: 0; color: inherit; text-decoration: none; }
 .chart-tip > :first-child:not(:only-child) { padding-bottom: 4px; border-bottom: 1px solid var(--border); }
 .chart-tip.pinned { pointer-events: auto; gap: 0; padding: 0; border-color: var(--gold); }
@@ -437,9 +450,6 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 
 .tier-hud { top: 14px; bottom: auto; transform-origin: top left; width: 404px; max-height: calc((100% - 28px) / var(--inv, 1)); padding: 0; overflow-y: auto; font-size: 12px; }
 .tier-hud .lens-row { --f: var(--t); padding: 0; }
-.tier-hud a { justify-self: start; margin: -6px -8px; padding: 6px 8px; color: inherit; text-underline-offset: 3px; transition: color .2s; }
-.tier-hud a:hover { text-decoration-thickness: 2px; }
-.tier-hud button { padding: 0; border: 0; background: none; font: inherit; text-align: right; cursor: pointer; }   /* the row for the keyboard: a link cannot be inside a button */
 .tier-group { padding: 9px 11px; cursor: pointer; transition: background .2s ease; }
 .tier-group + .tier-group { border-top: 1px solid var(--border); }
 .tier-group:has(.on) { background: color-mix(in srgb, var(--t) 9%, transparent); }
@@ -572,7 +582,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .home.animate .in .yr-bar { transform: none; transition: transform .9s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--i) * 55ms), filter .25s ease, box-shadow .25s ease; }
 .home.animate .yr-chart:not(.in) .yr-val { opacity: 0; }
 .home.animate .yr-chart.in:not(.hov) .yr-val { transition: opacity .5s ease calc(.9s + var(--i) * 55ms); }
-.home.animate .lens:not(.in) .area { opacity: 0; }
+.home.animate .lens:not(.in) :is(.area, .borders, .wm-pins) { opacity: 0; }
 .home.animate .mh-col { transform: translateX(-50%) scaleY(0); }
 .home.animate .in .mh-col { transform: translateX(-50%); transition: transform .9s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--i) * 30ms), opacity .2s ease; }
 .home.animate .mh-name { opacity: 0; }
@@ -594,7 +604,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .lens-box.sheet { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
 .lens-box.sheet > * { grid-area: 1 / 1; }
 .lens-box.sheet > .lens-hud { grid-area: 2 / 1; }
-.lens-box.sheet .lens-stage { min-height: 0; aspect-ratio: auto; border-width: 0; border-radius: 0; }
+.lens-box.sheet .lens-stage { min-height: 0; max-height: none; aspect-ratio: auto; border-width: 0; border-radius: 0; }
 .lens-box.sheet .chart-stage { padding: 72px 20px 56px; }   /* the flat chart stays clear of the title and the buttons */
 .lens-box.sheet .mh-plot { margin-top: 0; }
 .lens:not(.open) .sheet > :not(.lens-stage) { opacity: 0; transition: opacity .2s ease; }   /* closing: only the drawing goes back into the card */
@@ -616,8 +626,8 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .lens-box.sheet .tier-hud { max-height: none; }
 .lens-box.sheet .tier-group { display: contents; }
 .lens-box.sheet .tier-hud .lens-row { padding: 2px 0; }
-.lens-box.sheet .tier-hud a { margin: -10px -10px -16px; padding: 10px 10px 16px; }   /* large enough for a finger */
-.lens-box.sheet .lens-row:not(.on) a { pointer-events: none; text-decoration: none; }   /* the first tap shows the reason, then the name is a link */
+.lens-box.sheet .lens-row a { margin: -10px -10px -16px; padding: 10px 10px 16px; }   /* large enough for a finger */
+.lens-box.sheet .lens-row:not(.on) a { pointer-events: none; text-decoration: none; }   /* the first tap shows the reason or the region, then the name is a link */
 .lens-box.sheet .tier-why { grid-area: 9 / 1 / auto / -1; display: block; margin: 10px 0 0; visibility: hidden; }
 .lens-box.sheet :is(.lens-row.on + .tier-why, .tier-hud:not(:has(.on)) .tier-ask) { visibility: visible; }
 
@@ -626,7 +636,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   .lens-box.sheet { grid-template: minmax(0, 1fr) / 236px minmax(0, 1fr); }
   .lens-box.sheet > * { grid-area: 1 / 2; }
   .lens-box.sheet > .lens-title { grid-area: 1 / 1; }
-  .lens-box.sheet > .lens-hud { grid-area: 1 / 1; grid-template-columns: 1fr; align-content: start; margin-top: 48px; padding: 0 1.25rem 10px; border: 0; background: none; overflow-y: auto; }
+  .lens-box.sheet > .lens-hud { grid-area: 1 / 1; grid-template-columns: 1fr; align-content: start; margin-top: 46px; padding: 6px 1.25rem 10px; border: 0; background: none; overflow-y: auto; }
   .lens-box.sheet > .tier-hud { grid-template-columns: 1fr 1fr; }   /* leaves room for the reason */
   .lens-box.sheet .wm-stage { border-width: 0 0 0 1px; border-color: var(--border); }
   .lens-box.sheet .chart-stage::before { border: solid var(--border); border-width: 0 0 0 1px; }
@@ -724,7 +734,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   & .wm-stage::after { content: none; }
   & .wm-stage .area { fill: #c3c1b7; stroke: #fff; }
   & .wm-stage .area.has { fill: var(--f); }
-  & .wm-hl-glow { stroke: rgb(22 21 15 / .2); }
+  & .wm-hl:not(.small) .wm-hl-glow { stroke: rgb(22 21 15 / .2); }
   & .wm-hl-edge { stroke: var(--ink); }
 
   & [data-shelf-color="0"] { --c: #1f7a48; }

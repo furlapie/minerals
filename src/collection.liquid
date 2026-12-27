@@ -168,7 +168,8 @@ permalink: /collection/
         {% for s in specimens -%}
         {% assign colors = s.colors | uniq -%}
         {% assign hardness = s | hardness: minerali, materiali -%}
-        <tr data-type="{{ s.type }}" data-tier="{{ s.tier }}" data-colors="{{ colors | join: "|" }}" data-main="{{ s.main | escape }}" data-habit="{{ s.habit | escape }}" data-img="/images/the_collection/thumb/{{ s.box }}.{{ s.number }}.jpg"{% if s.shiny %} data-shiny{% endif %}{% if s.wip %} data-wip{% endif %} style="--i:{{ forloop.index0 }};--row-tint:{{ s.colors | swatch: "26" | default: "none" }}">
+        {% assign origin = s.from_where | origin: places -%}
+        <tr data-type="{{ s.type }}" data-tier="{{ s.tier }}" data-colors="{{ colors | join: "|" }}" data-main="{{ s.main | escape }}" data-habit="{{ s.habit | escape }}" data-region="{{ origin.region.name }}" data-country="{{ origin.country | escape }}" data-img="/images/the_collection/thumb/{{ s.box }}.{{ s.number }}.jpg"{% if s.shiny %} data-shiny{% endif %}{% if s.wip %} data-wip{% endif %} style="--i:{{ forloop.index0 }};--row-tint:{{ s.colors | swatch: "26" | default: "none" }}">
           <td class="locate-cell"><span class="locate-dot"></span><span class="locate-txt">S{{ s.shelf }} · B{{ s.box }} <span class="locate-hash">#</span>{{ s.number }}</span></td>
           <td class="color-cell" style="--swatch:{{ s.colors | swatch | default: "var(--surface-2)" }}" title="{% for hex in colors %}{{ hex | colorName }}{% unless forloop.last %}, {% endunless %}{% endfor %}"></td>
           <td class="title-cell"><a href="/collection/{{ s.slug }}/">{{ s.name | escape }}</a></td>

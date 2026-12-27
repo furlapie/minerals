@@ -200,27 +200,28 @@ title: Home
 
     <!-- ══════════════════════ WORLD MAP ══════════════════════ -->
     <h2 class="home-h">By origin</h2>
-    <div class="lens" id="worldmap" data-regions="{{ home.regions | json | escape }}">
+    <div class="lens" id="worldmap">
       <div class="lens-box">
         <div class="lens-title" aria-hidden="true">By origin</div>
         <div class="lens-stage wm-stage" role="button" tabindex="0" aria-label="Expand world map" aria-expanded="false">
-          {% include "worldmap.svg" %}
+          {% include "worldmap.liquid" %}
           <span class="lens-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="lens-hint" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
             Explore map
           </span>
         </div>
-        <span class="lens-tip" hidden></span>
+        <span class="lens-tip chart-tip" hidden></span>
         <div class="lens-hud wm-hud">
           <div class="wm-key" aria-hidden="true"><em>Fewer</em><i></i><em>More</em></div>
           <div class="lens-hud-h">Origins</div>
-          {% for r in home.regions %}{% if r.count > 0 %}
-            <button class="lens-row" type="button" data-id="{{ r.id }}"><span>{{ r.name }}</span><i style="--w: {{ r.share }}"></i><b>{{ r.count }}</b></button>
+          {% for r in home.map.regions %}{% if r.count > 0 %}
+            <div class="lens-row" data-id="{{ r.id }}"><a href="/collection/?region={{ r.name | url_encode }}">{{ r.name }}</a><i style="--w: {{ r.share }}"></i><button type="button" aria-label="Show {{ r.name }} on the map, {{ r.count }} specimens"><b>{{ r.count }}</b></button></div>
           {% endif %}{% endfor %}
         </div>
         {% include "lens-buttons.liquid", what: "map" %}
       </div>
+      <script type="application/json">{{ home.map | json | replace: "<", "\\u003c" }}</script>
     </div>
 
   </section>

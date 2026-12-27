@@ -205,7 +205,8 @@
 
 
   /* ══════════════════════════════════════════════════════════════
-     3. MAP — zooms in on the region the specimen comes from
+     3. MAP — zooms in on the region the specimen comes from, with a
+     pin on the place
      ══════════════════════════════════════════════════════════════ */
   const map    = $('.oc-map', root);
   const world  = $('svg', map);
@@ -217,27 +218,48 @@
     const outline = region.cloneNode();
     outline.removeAttribute('id');
     outline.setAttribute('class', 'oc-border');
-    world.append(outline);
+    $('.borders', world).after(outline);
 
     const box  = region.getBBox();
     const view = margin => [box.x - box.width * margin, box.y - box.height * margin, box.width * (1 + 2 * margin), box.height * (1 + 2 * margin)];
-    const wide = view(1.9), close = view(0.35);
-    const look = p => world.setAttribute('viewBox', wide.map((n, i) => n + (close[i] - n) * p).join(' '));
+    const unit = ([, , w, h]) => Math.max(w / map.clientWidth, h / map.clientHeight);   // map units per pixel
+    const wide = view(1.9);
+    let close, zoom = reduced ? 1 : 0;
 
-    // the text goes to the side where the rest of the world is
-    const { width, height } = world.viewBox.baseVal;
-    $('.oc-overlay', map).classList.toggle('at-right', box.x + box.width  / 2 < width  / 2);
-    $('.oc-overlay', map).classList.toggle('at-top',   box.y + box.height / 2 > height / 2);
+    // the text goes to the corner that is farthest from the pin, or else to the side where the rest of the world is
+    const text = $('.oc-overlay', map), pin = $('.map-pin', world), at = name => parseFloat(pin.style.getPropertyValue(name));
+    const midX = box.x + box.width / 2, midY = box.y + box.height / 2, { width, height } = world.viewBox.baseVal;
+    const onTop = pin ? at('--y') > midY : midY > height / 2;
+    text.classList.toggle('at-right', pin ? at('--x') < midX : midX < width / 2);
+    text.classList.toggle('at-top', onTop);
 
-    look(reduced ? 1 : 0);
-    if (!reduced) new IntersectionObserver((entries, observer) => {
+    const look = () => {
+      const now = wide.map((n, i) => n + (close[i] - n) * zoom);
+      world.setAttribute('viewBox', now.join(' '));
+      world.style.setProperty('--px', unit(now));
+    };
+    const fit = () => {
+      close = view(0.35);
+      if (pin) {   // the map moves up or down if the text would cover the pin
+        const size = unit(close), pinY = map.clientHeight / 2 + (at('--y') - midY) / size, free = map.clientHeight - text.offsetHeight - 32;
+        close[1] += size * (onTop ? Math.min(0, pinY - map.clientHeight + free) : Math.max(0, pinY - free));
+      }
+      look();
+    };
+    fit();
+    new ResizeObserver(fit).observe(map);
+
+    new IntersectionObserver((entries, observer) => {
       if (!entries[0].isIntersecting) return;
       observer.disconnect();
+      map.classList.add('seen');
+      if (reduced) return;
       let start = 0;
       requestAnimationFrame(function step(now) {
         start = start || now;
         const p = Math.min((now - start) / 1600, 1);
-        look(1 - (1 - p) ** 4);
+        zoom = 1 - (1 - p) ** 4;
+        look();
         if (p < 1) requestAnimationFrame(step);
       });
     }, { threshold: 0.3 }).observe(map);

@@ -77,6 +77,7 @@
   const nothing = () => ({
     search: '', text: {}, number: {},                 // number: { weight: { op: 'gt', value: 100 } }
     color: '', only: false, type: '', shiny: false, wip: false,
+    region: '', country: '', origin: [],              // from the world map; origin: complete texts of that column
     habit: '', species: [], shape: '', sort: ''       // sort: 'weight:desc', shape: the habit chosen in the 3D view
   });
   let state = nothing();
@@ -94,8 +95,10 @@
     eq: (range, n) => range.lo <= n && n <= range.hi
   };
 
+  const same = (a, b) => a.toLowerCase() === b.toLowerCase();
+
   function matches(row) {
-    const { search, text, number, color, only, type, shiny, wip, habit, species } = state;
+    const { search, text, number, color, only, type, shiny, wip, region, country, origin, habit, species } = state;
     if (search && !row.search.includes(search)) return false;
     for (const key in text) {
       if (!(key === 'locate' ? isAt(row.text[key], text[key]) : row.text[key].includes(text[key]))) return false;
@@ -107,6 +110,9 @@
     if (type  && row.el.dataset.type !== type) return false;
     if (shiny && row.el.dataset.shiny === undefined) return false;
     if (wip   && row.el.dataset.wip   === undefined) return false;
+    if (region  && !same(row.el.dataset.region, region))   return false;
+    if (country && !same(row.el.dataset.country, country)) return false;
+    if (origin.length && !origin.some(name => same(row.text.origin, name))) return false;
     if (habit || species.length) {
       // both have to be true for the same mineral of the specimen
       if (!row.species.some((name, i) => (!habit || row.habits[i] === habit) && (!species.length || species.includes(name)))) return false;
@@ -169,7 +175,8 @@
       fill(number, n ? n.value : '');
       fill(operator, n ? n.op : 'gt');
       toggle.classList.toggle('active', !!(state.text[key] || n || state.sort.startsWith(key + ':')
-        || (key === 'color' && (state.color || state.shiny)) || (key === 'type' && state.type) || (key === 'locate' && state.wip)));
+        || (key === 'color' && (state.color || state.shiny)) || (key === 'type' && state.type) || (key === 'locate' && state.wip)
+        || (key === 'origin' && (state.region || state.country || state.origin.length))));
     });
     buttons.color.forEach(b => {
       press(b, b.dataset.color === state.color);
@@ -203,7 +210,8 @@
       list.push(chip);
     };
 
-    const { color, only, type, shiny, wip, habit, species, sort } = state;
+    const { color, only, type, shiny, wip, region, country, origin, habit, species, sort } = state;
+    const more = list => (list.length > 1 ? ' +' + (list.length - 1) : '');
     if (state.search) add('Search: ' + state.search, () => { state.search = ''; });
     columns.forEach(({ key, name }) => {
       const text = state.text[key], n = state.number[key];
@@ -214,10 +222,11 @@
     if (shiny) add('Shiny', () => { state.shiny = false; });
     if (wip)   add('Work in progress', () => { state.wip = false; });
     if (type)  add('Type: ' + type, () => { state.type = ''; });
+    if (region)  add('Region: ' + region, () => { state.region = ''; });
+    if (country) add('Country: ' + country, () => { state.country = ''; });
+    if (origin.length) add('Origin: ' + (origin.length > 1 ? origin[0].split(',')[0] : origin[0]) + more(origin), () => { state.origin = []; });
     if (habit) add('Habit: ' + habit, () => { state.habit = ''; });
-    if (species.length) {
-      add('Species: ' + capitalize(species[0]) + (species.length > 1 ? ' +' + (species.length - 1) : ''), () => { state.species = []; });
-    }
+    if (species.length) add('Species: ' + capitalize(species[0]) + more(species), () => { state.species = []; });
     if (sort) {
       const [key, direction] = sort.split(':');
       add(columns.find(c => c.key === key).name + (direction === 'asc' ? ' ↑' : ' ↓'), () => { state.sort = ''; });
@@ -538,6 +547,7 @@
      8. START — a link can open the catalog with filters on
      ?color=%23C0392B ?type=Gem ?tier=5 ?year=2021 ?shiny=1 ?wip=1
      ?locate=B7 ?habit=cubico ?species=Pirite,Galena
+     ?region=Africa ?country=Marocco ?origin=Bou Azzer, Marocco (more than once: any of them)
      ?sort=weight:desc ?view=grid
      ══════════════════════════════════════════════════════════════ */
   const params = new URLSearchParams(location.search);
@@ -549,6 +559,9 @@
   state.sort    = known('sort', buttons.sort, 'sort');
   state.shiny   = param('shiny') === '1';
   state.wip     = param('wip') === '1';
+  state.region  = param('region');
+  state.country = param('country');
+  state.origin  = params.getAll('origin').filter(Boolean);
   state.habit   = param('habit').toLowerCase();
   state.species = readList(param('species')).filter(Boolean);
   if (param('locate')) state.text.locate = param('locate').toLowerCase();

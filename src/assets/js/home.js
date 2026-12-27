@@ -295,9 +295,9 @@
 
       const landed = () => {
         busy = false;
+        if (closeNext) { closeNext = false; close(); return; }
         if (!item.sheet) home.classList.add('settled');
         if (item.onLanded) item.onLanded();
-        if (closeNext) { closeNext = false; close(); }
       };
       if (item.sheet) {
         if (item.root !== item.box) item.root.style.height = item.root.offsetHeight + 'px';   // keeps its place in the page
@@ -387,12 +387,16 @@
     };
   })();
 
-  /* A label next to the pointer. The position is in card pixels, so it also fits while the page is enlarged. */
+  /* A label next to the pointer: at its right or left, or above or below it, where the window has room. It never covers the
+     point itself, or the tap that opened it would also press the link that is there.
+     The position is in card pixels, so it also fits while the page is enlarged. */
   function placeTip(tip, stage, x, y) {
     const r = stage.getBoundingClientRect(), k = stage.offsetWidth / r.width;
-    const left = x + 24 + tip.offsetWidth > innerWidth;
-    tip.style.transform = 'translate(' + (x - r.left) * k + 'px,' + (y - r.top) * k + 'px) scale(' + k + ') ' +
-      'translate(' + (left ? 'calc(-100% - 12px)' : '12px') + ',-50%)';
+    const { offsetWidth: w, offsetHeight: h } = tip, gap = 12, edge = 8;
+    const right = x + gap + w < innerWidth - edge, left = x - gap - w > edge, above = y - gap - h > edge;
+    const tipX = right ? x + gap : left ? x - gap - w : clamp(x - w / 2, edge, innerWidth - edge - w);
+    const tipY = right || left ? clamp(y - h / 2, edge, Math.max(edge, innerHeight - edge - h)) : above ? y - gap - h : y + gap;
+    tip.style.transform = 'translate(' + (tipX - r.left) * k + 'px,' + (tipY - r.top) * k + 'px) scale(' + k + ')';
   }
 
 
@@ -400,6 +404,9 @@
      7. WORLD MAP
      Zooming changes the viewBox of the drawing instead of scaling it
      with CSS, so the coastlines stay sharp at every size.
+     Under the pointer there can be a pin, a country and a region. The
+     mouse gets the smallest of them, and a click opens the catalog with
+     its specimens. A finger gets a label with a link to each of them.
      ══════════════════════════════════════════════════════════════ */
   (function () {
     const root = document.getElementById('worldmap');
@@ -408,70 +415,72 @@
     const svg   = stage.querySelector('svg');
     const tip   = root.querySelector('.lens-tip');
     const hud   = root.querySelector('.lens-hud');
+    const rows  = Array.from(hud.querySelectorAll('.lens-row'));
 
-    const regions = JSON.parse(root.dataset.regions);
+    const { regions, countries, pins } = JSON.parse(root.querySelector('script').textContent);
     const byId    = new Map(regions.map(r => [r.id, r]));
     const most    = Math.max(1, ...regions.map(r => r.count));
+    const catalog = (key, ...names) => '/collection/?' + names.map(name => key + '=' + encodeURIComponent(name)).join('&');
+    const make    = (tag, attributes) => {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const key in attributes) el.setAttribute(key, attributes[key]);
+      return el;
+    };
 
     /* How many specimens a region has, from 0 to 1. The colors are in home.css. */
     const level = count => (0.2 + 0.8 * Math.sqrt(count / most)).toFixed(3);
 
     regions.forEach((r, i) => {
       r.el = svg.getElementById(r.id);
-      if (!r.el) return;
       r.el.style.setProperty('--k', i);
       if (!r.count) return;
+      r.href = catalog('region', r.name);
       r.el.classList.add('has');
       r.el.style.setProperty('--level', level(r.count));
     });
-    const rows = Array.from(hud.querySelectorAll('.lens-row'));
     rows.forEach(row => row.style.setProperty('--level', level(byId.get(row.dataset.id).count)));
 
+    /* The countries with specimens are not painted, they only catch the pointer */
+    countries.forEach(c => {
+      c.el = make('path', { class: 'country', d: c.d });
+      c.href = catalog('country', c.name);
+    });
+    svg.querySelector('.borders').before(...countries.map(c => c.el));
+    const areas = new Map([...regions, ...countries].map(area => [area.el, area]));
+
     /* ---- Highlight: drawn last, so a neighbour painted later can't cut the outline in half ---- */
-    const NS = 'http://www.w3.org/2000/svg';
-    const outline = document.createElementNS(NS, 'g');
-    outline.setAttribute('class', 'wm-hl');
-    const glow = document.createElementNS(NS, 'path'), edge = document.createElementNS(NS, 'path');
-    glow.setAttribute('class', 'wm-hl-glow');
-    edge.setAttribute('class', 'wm-hl-edge');
+    const outline = make('g', { class: 'wm-hl' });
+    const glow = make('path', { class: 'wm-hl-glow' }), edge = make('path', { class: 'wm-hl-edge' });
     outline.append(glow, edge);
-    svg.append(outline);
+    const layer = make('g', { class: 'wm-pins' });
+    svg.append(outline, layer);
 
     let lit = null;
-    function highlight(region) {
-      if (region === lit) return;
-      lit = region;
+    function highlight(area, region) {
       rows.forEach(row => row.classList.toggle('on', !!region && row.dataset.id === region.id));
-      outline.classList.toggle('on', !!region);
-      if (!region) return;
-      const d = region.el.getAttribute('d');
+      if (area === lit) return;
+      lit = area;
+      outline.classList.toggle('on', !!area);
+      if (!area) return;
+      outline.classList.toggle('small', countries.includes(area));
+      const d = area.el.getAttribute('d');
       glow.setAttribute('d', d);
       edge.setAttribute('d', d);
     }
 
-    /* What is under the pointer: outline it and name it */
-    function point(target, x, y) {
-      const area   = target && target.closest('.area');
-      const region = area ? byId.get(area.id) : null;
-      highlight(region);
-      tip.hidden = !region;
-      if (!region) return;
-      tip.innerHTML = '<span>' + region.name + '</span><b>' + region.count + '</b>';
-      placeTip(tip, stage, x, y);
-    }
-
     /* ---- The visible part of the map ---- */
     const { x: left, y: top, width, height } = svg.viewBox.baseVal;
-    const FULL  = { x: left, y: top, w: width, h: height };
-    const MIN_W = 3000;
-    const view  = { ...FULL };
+    const FULL    = { x: left, y: top, w: width, h: height };
+    const CLOSEST = 0.2;   // map units per screen pixel: about 100 metres
+    const view    = { ...FULL };
     let queued = false, flight = 0;
 
-    const draw  = () => { queued = false; svg.setAttribute('viewBox', view.x + ' ' + view.y + ' ' + view.w + ' ' + view.h); };
+    const draw  = () => { queued = false; placePins(); svg.setAttribute('viewBox', view.x + ' ' + view.y + ' ' + view.w + ' ' + view.h); };
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    const narrowest = () => CLOSEST * stage.getBoundingClientRect().width;
 
     /* Map units per screen pixel, and the map point under a screen point */
-    function locate(px, py) {
+    function locate(px = 0, py = 0) {
       const r = stage.getBoundingClientRect();
       const k = Math.max(view.w / r.width, view.h / r.height);
       return {
@@ -488,7 +497,7 @@
       flight++;
       const before = locate(px, py);
       const cx = view.x + view.w / 2, cy = view.y + view.h / 2;
-      view.w = clamp(view.w / factor, MIN_W, FULL.w);
+      view.w = clamp(view.w / factor, narrowest(), FULL.w);
       view.h = view.w * FULL.h / FULL.w;
       centerOn(cx, cy);
       const after = locate(px, py);
@@ -505,27 +514,123 @@
         if (p < 1) requestAnimationFrame(step);
       })(t0);
     }
-    function flyToRegion(region) {
-      const b = region.el.getBBox();
-      const w = Math.max(b.width, b.height * FULL.w / FULL.h) * 1.5, h = w * FULL.h / FULL.w;
-      flyView({ x: b.x + b.width / 2 - w / 2, y: b.y + b.height / 2 - h / 2, w, h }, 700);
+    function flyToBox({ x, y, width, height }) {
+      const w = Math.max(1.5 * width, 1.5 * height * FULL.w / FULL.h, narrowest()), h = w * FULL.h / FULL.w;
+      flyView({ x: x + width / 2 - w / 2, y: y + height / 2 - h / 2, w, h }, 700);
+    }
+
+    /* ---- Pins: a dot for a known place, a dashed circle if only the region or the country is known.
+       Dots that would touch are one dot, until the map is closer. ---- */
+    pins.forEach((pin, i) => Object.assign(pin, { i, exact: pin.kind === 'place', href: catalog('origin', pin.name) }));
+    let drawn = [], arrangement = '';
+
+    /* One pixel of a pin in map units. On the page the pins are smaller, and close to the ground they are larger. */
+    const pinUnit = () => locate().k * Math.min(1.6, (FULL.w / view.w) ** 0.12)
+      * (item.box.classList.contains('sheet') ? 0.8 : clamp(stage.getBoundingClientRect().width / 1250, 0.5, 1));
+
+    function placePins() {
+      const unit = pinUnit(), groups = [];
+      for (const pin of pins) {   // the largest first
+        const near = pin.exact && groups.find(g => g.exact && Math.hypot(g.x - pin.x, g.y - pin.y) < 9 * unit);
+        if (!near) { groups.push({ ...pin, places: [pin] }); continue; }
+        near.places.push(pin);
+        near.count += pin.count;
+        near.x += (pin.x - near.x) * pin.count / near.count;
+        near.y += (pin.y - near.y) * pin.count / near.count;
+      }
+      layer.style.setProperty('--px', unit);
+
+      const now = groups.map(g => g.places.map(p => p.i).join('+')).join();
+      if (now === arrangement) return;
+      arrangement = now;
+      drawn = groups.sort((a, b) => a.exact - b.exact);
+      layer.replaceChildren(...drawn.map(g => {
+        const size = Math.sqrt(g.count), dot = 2.1 + 0.55 * size;
+        g.radius = g.exact ? dot + 3.6 : 10 + 1.5 * size;
+        if (g.places.length > 1) Object.assign(g, { name: g.places.length + ' places', href: catalog('origin', ...g.places.map(p => p.name)) });
+        g.pin = make('g', { class: 'map-pin ' + (g.exact ? 'exact' : 'rough'), style: '--x: ' + g.x.toFixed(1) + 'px; --y: ' + g.y.toFixed(1) + 'px' });
+        g.pin.append(make('circle', { class: 'halo', r: g.radius }));
+        if (g.exact) g.pin.append(make('circle', { class: 'ring', r: dot + 1.3 }), make('circle', { class: 'dot', r: dot }));
+        return g.pin;
+      }));
+    }
+
+    /* The nearest pin. A finger is less exact than the mouse. */
+    function pinAt(px, py) {
+      const { x, y } = locate(px, py), unit = pinUnit(), reach = touch ? 20 : 9;
+      const away = g => Math.hypot(g.x - x, g.y - y) / unit;
+      return drawn
+        .filter(g => away(g) < (g.exact ? Math.max(g.radius, reach) : g.radius))
+        .sort((a, b) => b.exact - a.exact || away(a) - away(b))[0];
+    }
+
+    /* ---- What is under the pointer, the smallest first: it is marked and named ---- */
+    const find = (px, py) => [pinAt(px, py), ...document.elementsFromPoint(px, py).map(el => areas.get(el))].filter(Boolean);
+    const isGroup = found => !!found && !!found.places && found.places.length > 1;
+
+    function point(px, py, pinned = false) {
+      const found = px === undefined ? [] : find(px, py), [first, ...around] = found;
+      highlight(first && first.el ? first : null, found.find(f => f.id));
+      drawn.forEach(g => g.pin.classList.toggle('on', g === first));
+      stage.classList.toggle('pointing', !!first && !!first.href);
+      stage.classList.toggle('grouped', isGroup(first));
+      tip.classList.toggle('pinned', pinned && !!first);
+      tip.hidden = !first;
+      if (!first) return;
+
+      const lines = [first], most = 8;
+      if (isGroup(first)) {
+        lines.push(...first.places.slice(0, most));
+        if (first.places.length > most) lines.push({ name: '+ ' + (first.places.length - most) + ' more', count: first.places.slice(most).reduce((sum, p) => sum + p.count, 0) });
+      }
+      if (pinned) lines.push(...around.filter((area, i) => area.count !== (around[i - 1] || first).count));   // not the same specimens twice
+      tip.replaceChildren(...lines.map(({ name, kind, count, href }) => {
+        const link = pinned && !!href, line = document.createElement(link ? 'a' : 'p'), number = document.createElement('b');
+        if (link) line.href = href;
+        line.textContent = name + (kind === 'region' || kind === 'country' ? ', no exact place' : '');
+        number.textContent = count + (link ? ' ›' : '');
+        line.append(number);
+        return line;
+      }));
+      placeTip(tip, stage, px, py);
+    }
+
+    /* A click, or a tap */
+    let wentCloser = 0;
+    function choose(e) {
+      const [first] = find(e.clientX, e.clientY);
+      if (performance.now() - wentCloser < 500) return;   // the second half of a double click
+      if (isGroup(first) && view.w > narrowest() * 1.01) {
+        const xs = first.places.map(p => p.x), ys = first.places.map(p => p.y), x = Math.min(...xs), y = Math.min(...ys);
+        wentCloser = performance.now();
+        point();
+        flyToBox({ x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y });
+      }
+      else if (touch) point(e.clientX, e.clientY, true);
+      else if (first && first.href) {
+        if (e.ctrlKey || e.metaKey) window.open(first.href); else location.href = first.href;
+      }
     }
 
     /* ---- One finger or the mouse moves the map, two fingers also zoom ---- */
     const item = {
       name: 'map', root, box: root.querySelector('.lens-box'), opener: stage,
       frame: () => lens.frameCard(stage, { w: 0.62, h: 0.7, x: 0.58, y: 0.56 }),
-      onOpen: () => point(null),
+      onOpen: () => point(),
       onLanded: () => {
+        placePins();
         // On an upright phone the whole world is a thin strip: start closer, on the region with most specimens
         const r = stage.getBoundingClientRect(), w = FULL.h * 1.05 * r.width / r.height;
         if (!item.sheet || w > FULL.w * 0.8) return;
         const b = regions[0].el.getBBox(), h = w * FULL.h / FULL.w;
         flyView({ x: b.x + b.width / 2 - w / 2, y: FULL.y + (FULL.h - h) / 2, w, h }, 900);
       },
-      onClose: instant => { point(null); flyView(FULL, instant ? 0 : 450); }
+      onClose: instant => { point(); flyView(FULL, instant ? 0 : 450); },
+      onClosed: () => placePins()
     };
     lens.add(item);
+    new ResizeObserver(placePins).observe(stage);
+    window.addEventListener('resize', placePins);   // opened, the page around the map is only enlarged
 
     const fingers = new Map();
     let moved = false;
@@ -548,10 +653,10 @@
     });
     stage.addEventListener('pointermove', e => {
       const f = fingers.get(e.pointerId);
-      if (!f) { if (!touch) point(e.target, e.clientX, e.clientY); return; }
+      if (!f) { if (!touch) point(e.clientX, e.clientY); return; }
       if (Math.hypot(e.clientX - f.x0, e.clientY - f.y0) > 6 || fingers.size > 1) moved = true;
       if (!moved) return;
-      point(null);
+      point();
       const a = middle();
       f.x = e.clientX; f.y = e.clientY;
       const b = middle(), k = locate(b.x, b.y).k;
@@ -562,21 +667,23 @@
     const lift = e => {
       if (!fingers.delete(e.pointerId) || fingers.size) return;
       stage.classList.remove('dragging');
-      if (touch && !moved && e.type === 'pointerup') point(document.elementFromPoint(e.clientX, e.clientY), e.clientX, e.clientY);
+      if (!moved && e.type === 'pointerup') choose(e);
     };
     stage.addEventListener('pointerup', lift);
     stage.addEventListener('pointercancel', lift);
-    stage.addEventListener('pointerleave', () => { if (!touch) point(null); });
+    stage.addEventListener('pointerleave', () => { if (!touch) point(); });
 
     stage.addEventListener('wheel', e => {
       if (!lens.isOpen(item)) return;
       e.preventDefault();
+      point();
       zoomAt(e.clientX, e.clientY, Math.exp(-clamp(e.deltaY, -120, 120) * 0.0015));
     }, { passive: false });
 
     /* Double click or double tap: closer, and back again */
     stage.addEventListener('dblclick', e => {
-      if (!lens.isOpen(item)) return;
+      if (!lens.isOpen(item) || performance.now() - wentCloser < 500) return;
+      point();
       if (view.w < FULL.w * 0.98) flyView(FULL, 450);
       else zoomAt(e.clientX, e.clientY, 2.5);
     });
@@ -584,22 +691,23 @@
     root.querySelector('.lens-tools').addEventListener('click', e => {
       const btn = e.target.closest('button');
       if (!btn) return;
-      point(null);
+      point();
       if (btn.dataset.zoom === 'reset') { flyView(FULL, 450); return; }
       const r = stage.getBoundingClientRect();
-      zoomAt(r.left + r.width / 2, r.top + r.height / 2, btn.dataset.zoom === 'in' ? 1.5 : 1 / 1.5);
+      zoomAt(r.left + r.width / 2, r.top + r.height / 2, btn.dataset.zoom === 'in' ? 2 : 1 / 2);
     });
 
-    /* ---- Origins panel ---- */
+    /* ---- Origins panel: the name of a region is a link, the rest of its row shows it on the map ---- */
     const rowRegion = e => { const row = e.target.closest('.lens-row'); return row ? byId.get(row.dataset.id) : null; };
-    hud.addEventListener('pointerover', e => { if (!touch) highlight(rowRegion(e)); });
-    hud.addEventListener('pointerleave', () => { if (!touch) highlight(null); });
+    const mark = region => highlight(region, region);
+    hud.addEventListener('pointerover', e => { if (!touch) mark(rowRegion(e)); });
+    hud.addEventListener('pointerleave', () => { if (!touch) mark(null); });
     hud.addEventListener('click', e => {
       const region = rowRegion(e);
-      if (!region) return;
-      point(null);
-      highlight(region);
-      flyToRegion(region);
+      if (!region || e.target.closest('a')) return;
+      point();
+      mark(region);
+      flyToBox(region.el.getBBox());
     });
   })();
 
@@ -630,7 +738,7 @@
       return loading;
     };
     // A mouse over the card, or the focus on it: it is likely to be opened. A finger also touches it to scroll past.
-    stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') create(); });
+    stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !touch) create(); });   // a tap is followed by events of a mouse
     stage.addEventListener('focus', () => { if (!touch) create(); });
 
     const unfold = () => {

@@ -1,0 +1,16 @@
+{%- comment -%}
+  The world map: one shape for each region, and on top of them the borders of its countries (_data/worldmap.json).
+  Each page has its own colors for them. With an origin, its pin is drawn too.
+  Usage: {% raw %}{% include "worldmap.liquid", origin: origin %}{% endraw %}
+{%- endcomment -%}
+<svg viewBox="0 0 {{ worldmap.width }} {{ worldmap.height }}" fill="none" aria-hidden="true">
+  {% for r in worldmap.regions -%}
+  <path class="area" id="{{ r.id }}" d="{{ r.d }}"/>
+  {% endfor -%}
+  <path class="borders" d="{{ worldmap.borders }}"/>
+  {% if origin.kind -%}
+  <g class="map-pin {% if origin.kind == "place" %}exact{% else %}rough{% endif %}" style="--x: {{ origin.x }}px; --y: {{ origin.y }}px">
+    {%- if origin.kind == "place" %}<circle class="halo" r="9"/><circle class="ring" r="5.6"/><circle class="dot" r="4"/>{% else %}<circle class="halo" r="15"/>{% endif -%}
+  </g>
+  {% endif -%}
+</svg>

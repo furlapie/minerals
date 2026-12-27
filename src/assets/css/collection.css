@@ -50,7 +50,7 @@ html.coll-boot :is(.coll-toolbar, .rail, .table-responsive, .coll-footer) { opac
 .ct-chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; align-items: center; }
 .ct-chips[hidden] { display: none; }
 .chip {
-  display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 9px; max-width: 220px;
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 9px; max-width: min(100%, 380px);
   background: color-mix(in srgb, var(--gold) 8%, var(--surface-2));
   border: 1px solid color-mix(in srgb, var(--gold) 32%, var(--border)); border-radius: 999px;
   font-family: inherit; font-size: 11px; line-height: 1; color: var(--ink); white-space: nowrap; cursor: pointer;
