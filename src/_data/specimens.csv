@@ -228,8 +228,8 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 3,16,11,3,0,Rock,Pietra Lavica,Pietra Lavica,,,Papà,,Islanda,Pietra grigia,2018,39,1,1,1,0,5-6.5
 3,16,12,3,0,Rock,Pietra Lavica,Pietra Lavica,,,,,,Pietra vulcanica grigia scura,2025,13,1,4,1,0,5-6.5
 3,16,13,3,0,Rock,Pietra Lavica,Pietra Lavica,,,,,,Pietra vulcanica grigia scura,2025,17,1,4,1,0,5-6.5
-3,17,1,5 1,0,Crystal,Quarzo,Quarzo,prismatico,,Me,"Bechaz, VdA",Italia,Minerali rosa acceso su matrice beige rocciosa,2025,482,1,15,5,1,7
-3,17,2,5 1,0,Crystal,Quarzo,Quarzo,prismatico,,Me,"Bechaz, VdA",Italia,Cristalli interrati ancora da pulire bene,2025,880,1,15,5,1,7
+3,17,1,5 1,0,Crystal,Quarzo,Quarzo,prismatico,,Me,"Bechaz, VdA",Italia,"Cristalli di quarzo a punta, bianchi e giallo miele, con macchie di ruggine su matrice marrone.",2025,482,1,15,5,1,7
+3,17,2,5 1,0,Crystal,Quarzo,Quarzo,prismatico,,Me,"Bechaz, VdA",Italia,"Cristalli di quarzo a punta, bianchi e giallo miele, ancora interrati nella matrice marrone con macchie di ruggine, da pulire bene.",2025,880,1,15,5,1,7
 3,17,3,2,0,Mineral,Barite,Barite,tabulare,,Fiera Minerali,"Civitella Paganico, Grosseto, Toscana",Italia,Sfogliettature di barite chiara su matrice grigia scura.,2025,69,1,5,3,1,3-3.5
 3,17,4,2,0,Rock,Argilla,Argilla,,,Fiera Minerali,Toscana,Italia,"Non identificabile ulteriormente, cristalli grigi.",2025,215,1,10,3,1,1-2.5
 3,17,5,1,1,Crystal,Quarzo,Quarzo,prismatico,,Me,"Bechaz, VdA",Italia,Monocristallo chiaro ialino su matrice grigia bianca.,2026,8,1,5,3,1,7
@@ -279,6 +279,6 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 4,0,24,13,1,Crystal,Uvarovite,Uvarovite,dodecaedrico,,Fiera Minerali,"Sarany, Perm Krai",Russia,"Saranovskli Mine, Sarany, Gornozavodskli Distr., Perm Krai. Cristalli di granato verdi su matrice scura",2025,61,1,60,5,1,6.5-7.5
 4,0,25,9,1,Crystal,Vanadinite,Vanadinite,tabulare,,Fiera Minerali,"Mibladen, Midelt",Marocco,"Cristalli rosso fuoco esagonali sopra matrice marron chiaro con puà neri, ossido di ferro?",2025,62,1,20,5,1,3-4
 4,0,26,9,1,Crystal,Vanadinite,Vanadinite,tabulare,,Fiera Minerali,"Mibladen, Midelt",Marocco,Cristalli rosso fuoco esagonali sopra matrice marron chiaro.,2025,29,1,5,5,1,3-4
-4,0,27,13 13 10,1,Crystal,Dioptasio,Dioptasio,prismatico,,Muie,,Congo,Cristalli verdi scuri su matrice beige,2025,114,1,120,5,1,5
+4,0,27,13 13 10,1,Crystal,Dioptasio,Dioptasio,prismatico,,Muie,"Sanda Hills, Mindouli",Repubblica del Congo,Cristalli verdi scuri su matrice beige,2025,114,1,120,5,1,5
 4,0,28,4 4 1,0,Crystal,Scorl,Scorl,prismatico,,Fiera Minerali,Gilgit Baltistan,Pakistan,Tormalina Scorl definita su quarzite.,2025,12,1,5,4,1,7-7.5
 4,0,29,4,0,Mineral,Galena,Galena,massiccio,,Me,"Lago Blu, VdA",Italia,"Cristallo massivo di galena, date le dimensioni ridotte il proprio peso è molto sproporzionato. Forte magnetismo.",2026,65,1,10,4,0,2.5-2.75

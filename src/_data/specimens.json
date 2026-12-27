@@ -7251,7 +7251,7 @@
     "quantity": 1,
     "price": 15,
     "tier": 5,
-    "description": "Minerali rosa acceso su matrice beige rocciosa",
+    "description": "Cristalli di quarzo a punta, bianchi e giallo miele, con macchie di ruggine su matrice marrone.",
     "wip": true,
     "models": [
       {
@@ -7284,7 +7284,7 @@
     "quantity": 1,
     "price": 15,
     "tier": 5,
-    "description": "Cristalli interrati ancora da pulire bene",
+    "description": "Cristalli di quarzo a punta, bianchi e giallo miele, ancora interrati nella matrice marrone con macchie di ruggine, da pulire bene.",
     "wip": true,
     "models": [
       {
@@ -8966,7 +8966,7 @@
     "mohs": "5",
     "matrix": "",
     "from_who": "Muie",
-    "from_where": "Congo",
+    "from_where": "Sanda Hills, Mindouli, Repubblica del Congo",
     "date_acquired": 2025,
     "weight_g": 114,
     "quantity": 1,
