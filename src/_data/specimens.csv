@@ -3,15 +3,15 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 1,1,2,8 2,1,Crystal,Vesuvianite,Vesuvianite,prismatico,,Me,"Lago Blu, VdA",Italia,"Cristalli di piccola grandezza, color verdastro scuro, matrice danneggiata.",2021,270,1,10,3,0,6.5-7
 1,1,3,5 4,0,Mineral,Orneblenda,Orneblenda,massiccio,,Margherita Rei,,Marocco,"Sfera levigata, l’agglomerato si chiama Dalmantina dal pattern di puà neri di Orneblenda sulla matrice beige.",2019,50,1,20,2,0,5-6
 1,1,4,3 7,0,Mineral,Agata,Quarzo,botroidale,,Margherita Rei,"Champoluc, VdA",Italia,Agata piramidale levigata color marrone e grigia. Non conosco l’attuale origine del pezzo.,2018,51,1,15,2,0,7
-1,1,5,16,0,Mineral,Agata,Quarzo,botroidale,,Lauren,Rio Grande do Sul ,Brasile,"Scaglia di agata colore blu scuro, comprata al museo di storia naturale di londra, non conosco l’attuale origine.",2025,25,1,5,1,0,7
+1,1,5,16,0,Mineral,Agata,Quarzo,botroidale,,Lauren,Rio Grande do Sul,Brasile,"Scaglia di agata colore blu scuro, comprata al museo di storia naturale di londra, non conosco l’attuale origine.",2025,25,1,5,1,0,7
 1,1,6,19,0,Crystal,Ametista,Quarzo,massiccio,,Nonna,,,"Matrice color verde, poco colorito viola.",2024,293,1,8,1,0,7
 1,1,7,10 11,0,Gem,Topazio,Topazio,prismatico,,Mamma,,,Gemma di topazio giallo rotta da un vecchio anello di mia mamma comprato da Pomellato.,2025,1,1,5,1,0,8
 1,1,8,6,0,Mineral,Occhio di Tigre,Quarzo,fibroso,,Nonna,,,"Cristallo lungo, con appiglio per ciondolo.",2025,17,1,5,2,0,7
-1,1,9,14,0,Mineral,Larimar,Pectolite,massiccio,,Mamma,Laromana,Repubblica Domenicana,"Minerale azzurro cielo, trasparente se preso sotto luce, matrice grigio scuro.",2025,23,1,20,2,0,4.5-5
+1,1,9,14,0,Mineral,Larimar,Pectolite,massiccio,,Mamma,La Romana,Repubblica Domenicana,"Minerale azzurro cielo, trasparente se preso sotto luce, matrice grigio scuro.",2025,23,1,20,2,0,4.5-5
 1,1,10,15,0,Mineral,Larimar,Pectolite,massiccio,,Mamma,Puerto Plata,Repubblica Domenicana,"Scaglia di larimar, con inclusioni di matrice, trasparente se preso sotto luce, matrice grigio scuro.",2025,45,1,70,4,0,4.5-5
 1,2,1,5 1,0,Geode,Geode Quarzo,Quarzo,geodico,,Nonna,,,"Scaglia spessa di agata, con all'interno un inclusione raggruppata a cerchio di quarzo semitrasparente",2021,485,1,40,2,0,7
 1,2,2,2,0,Crystal,Smithsonite,Smithsonite,botroidale,,Nonna,,Grecia,"Cristallo molto spesso, attaccato ancora alla matrice di sabbia indurita e roccia scura, infiltrazioni ferrose (magnetite) la colorano di grigio",2021,76,1,20,2,0,4-4.5
-1,2,3,3 19,0,Mineral,Rodonite,Rodonite,massiccio,,Nonna,Valsesia,Italia,"Cristallo rosa, con inclusioni di un altro minerale color beige sul lato opposto, accompagnato da un mantello scuro che potrebbe essere un'altra specie.",2021,59,1,10,2,0,5.5-6.5
+1,2,3,3 19,0,Mineral,Rodonite,Rodonite,massiccio,,Nonna,"Vallone d'Otro, Alagna Valsesia",Italia,"Cristallo rosa, con inclusioni di un altro minerale color beige sul lato opposto, accompagnato da un mantello scuro che potrebbe essere un'altra specie.",2021,59,1,10,2,0,5.5-6.5
 1,2,4,3 8,1,Crystal,Piropo,Piropo,dodecaedrico,,Nonna,Messina,Italia,"Cristalli di grossularia rosso intenso, abbinati da clorite (grigia) su matrice arancione e a tratti bianca",2021,30,1,15,3,0,7-7.5
 1,2,5,19,0,Crystal,Smithsonite,Smithsonite,botroidale,,Nonna,,Messico,"Smithsonite circolare, rosa agli estremi e bianca all'interno, tracce interne di cobalto le donano il colore rosa.",2021,16,1,10,2,0,4-4.5
 1,2,6,4 1,0,Rock,Ossidiana,Ossidiana,,,Nonna,,,Ossidiana varietà fiocco di neve,2021,14,1,5,2,0,5-5.5
@@ -57,7 +57,7 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 1,3,15,4,0,Crystal,Magnetite,Magnetite,ottaedrico,,Me,"Sarezza, VdA",Italia,Numerosi cristalli su ambe facciate,2025,7,1,1,1,0,5.5-6.5
 1,3,16,4,0,Crystal,Magnetite,Magnetite,ottaedrico,,Me,"Sarezza, VdA",Italia,Due cristalli definiti,2025,4,1,1,1,0,5.5-6.5
 1,3,17,1,1,Gem,Zirconia,Zirconia,,,Nonna,,,"Brillante di zirconia cubica sintetica, taglio brillante, nota della nonna: ""con cccc""",2022,0.296,1,50,5,0,8-8.5
-1,4,1,18 1,0,Geode,"Ametista, Okenite","Quarzo, Okenite","prismatico, aciculare",,BDP,"Nasik, Maharastra",India,Geode di ametista con uno splatter di okenite,2017,170,1,70,4,0,"7, 4.5-5"
+1,4,1,18 1,0,Geode,"Ametista, Okenite","Quarzo, Okenite","prismatico, aciculare",,BDP,"Nashik, Maharashtra",India,Geode di ametista con uno splatter di okenite,2017,170,1,70,4,0,"7, 4.5-5"
 1,4,2,13 4 4,0,Mineral,Orneblenda,Orneblenda,prismatico,,Me,"Lago Blu, VdA",Italia,Pietra di epidoto (verde) con cristalli di horneblenda inclusi sulla matrice,2025,115,1,5,4,1,5-6
 1,4,3,4,0,Mineral,Orneblenda,Orneblenda,prismatico,,Me,"Lago Blu, VdA",Italia,"Pezzo piccolo di matrice verde/grigia, con cristalli evidenti di orneblenda",2022,4,1,5,2,1,5-6
 1,5,1,17 1,0,Mineral,Diopside,Diopside,prismatico,,Nonna,"Saint Marcel, VdA",Italia,"Diopside manganesifero varietà violano, pietra rarissima dall'unico giacimento in Valle d'Aosta",2017,50,1,50,3,0,5.5-6.5
@@ -101,7 +101,7 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 1,7,11,18,0,Geode,Geode di Ametista,Quarzo,massiccio,,Nonna,,Tunisia,Cristalli finti di ametista su matrice sabbiosa beige,2020,157,2,5,1,0,7
 1,7,12,1,1,Geode,Geode di Calcite,Calcite,geodico,,MSN,Marrakesh-Safi,Marocco,"Cristalli ben definiti su matrice fragile, ho paura sia finta, comprato al museo di storia naturale di Milano.",2017,115,2,15,3,0,3
 1,8,1,4,0,Crystal,Magnetite,Magnetite,ottaedrico,,"Me, Papà","Sarezza, VdA",Italia,"Monocristalli di grandezza mini, piccola e media",2020,10,182,25,4,0,5.5-6.5
-1,8,2,1,0,Crystal,Mesolite,Mesolite,aciculare,,Fiera Minerali,"Jalgaon, Maharastra",India,Cristalli sfusi caduti dall’esemplare di Mesolite S2 B20.,2025,15,40,5,2,0,5-5.5
+1,8,2,1,0,Crystal,Mesolite,Mesolite,aciculare,,Fiera Minerali,"Jalgaon, Maharashtra",India,Cristalli sfusi caduti dall’esemplare di Mesolite S2 B20.,2025,15,40,5,2,0,5-5.5
 1,9,1,1,1,Crystal,Quarzo,Quarzo,prismatico,,Me,"Bechaz, VdA",Italia,"Sezione Work In Progress, cristalli ancora da processare meglio.",2026,119,45,5,1,1,7
 1,9,2,5,0,Crystal,Quarzo,Quarzo,prismatico,,Me,"Bechaz, VdA",Italia,"Qualità D, cristalli di varie grandezze, infiltrazioni aurifere, WIP",2020,33,17,10,1,1,7
 1,9,3,2,0,Crystal,Quarzo,Quarzo,prismatico,,Me,"Bechaz, VdA",Italia,"Qualità C, cristalli di varie grandezze, infiltrazioni aurifere, WIP",2020,68,64,20,2,1,7
@@ -125,11 +125,11 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 1,10,14,12 12 1,0,Crystal,Epidoto,Epidoto,prismatico,,Me,"Guide d'Ayas, VdA",Italia,Cristalli verdi e semidefiniti su matrice verde/quarzite,2017,84,1,15,3,1,6-7
 1,10,15,1,0,Crystal,Quarzo,Quarzo,prismatico,,Nonna,,,Sezione di cristallo opaco poco definita,2021,18,1,1,1,1,7
 1,10,16,20,1,Crystal,Pirite,Pirite,massiccio,,Edicola,,Perù,"Costellazione di cristalli semiformati, non cubi definiti",2017,46,1,10,3,0,6-6.5
-1,10,17,1,0,Crystal,Danburite,Danburite,prismatico,,Professore,St. Luis Potosi,Messico,"E' un borosilcato di calcio, il suo abito cristallino è quella del topazio (rombica), con durezza 7,2",2023,5,1,15,4,0,7-7.5
-1,10,18,1,0,Crystal,Danburite,Danburite,prismatico,,Professore,St. Luis Potosi,Messico,Cristallo chiaro sulla punta ma giallo alla base,2023,1,1,10,4,0,7-7.5
-1,10,19,1,0,Crystal,Danburite,Danburite,prismatico,,Professore,St. Luis Potosi,Messico,Tris di cristalli paralleli con base opaca e punta trasparente,2023,1,1,10,4,0,7-7.5
-1,10,20,1,0,Crystal,Danburite,Danburite,prismatico,,Professore,St. Luis Potosi,Messico,Coppia di cristalli che si intrecciano,2023,2,1,10,4,0,7-7.5
-1,10,21,1,0,Crystal,Danburite,Danburite,prismatico,,Professore,St. Luis Potosi,Messico,Monocristallo trasparente con struttura rombica,2023,1,1,10,4,0,7-7.5
+1,10,17,1,0,Crystal,Danburite,Danburite,prismatico,,Professore,San Luis Potosí,Messico,"E' un borosilcato di calcio, il suo abito cristallino è quella del topazio (rombica), con durezza 7,2",2023,5,1,15,4,0,7-7.5
+1,10,18,1,0,Crystal,Danburite,Danburite,prismatico,,Professore,San Luis Potosí,Messico,Cristallo chiaro sulla punta ma giallo alla base,2023,1,1,10,4,0,7-7.5
+1,10,19,1,0,Crystal,Danburite,Danburite,prismatico,,Professore,San Luis Potosí,Messico,Tris di cristalli paralleli con base opaca e punta trasparente,2023,1,1,10,4,0,7-7.5
+1,10,20,1,0,Crystal,Danburite,Danburite,prismatico,,Professore,San Luis Potosí,Messico,Coppia di cristalli che si intrecciano,2023,2,1,10,4,0,7-7.5
+1,10,21,1,0,Crystal,Danburite,Danburite,prismatico,,Professore,San Luis Potosí,Messico,Monocristallo trasparente con struttura rombica,2023,1,1,10,4,0,7-7.5
 1,10,22,19,0,Crystal,Sconosciuto,Sconosciuto,,,Nonna,,,"Cristallo sembra vetro rotto rosa, quasi come un'ossidiana ma rosa/bianca trasparente",2022,7,1,5,2,1,
 1,10,23,13,0,Crystal,Epidoto,Epidoto,prismatico,,Me,"Monte Rosso, VdA",Italia,Cristalli piccoli sopra matrice verde/grigia,2022,10,1,3,2,0,6-7
 2,11,1,9 19,0,Crystal,Dolomite,Dolomite,romboedrico,,BDP,Bou Azzer,Marocco,Minerali rosa acceso su matrice beige rocciosa,2017,10,1,20,4,0,3.5-4
@@ -183,11 +183,11 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 2,14,6,12,0,Mineral,Actinolite,Actinolite,massiccio,,Professore,"Col D'Olen, 2800mt",Italia,Minerale color azzurro-verde,2023,19,1,5,2,0,5-6
 2,14,7,1,0,Crystal,Topazio,Topazio,prismatico,,Professore,Ouro Preto,Brasile,"Cristallo rombico, fluoro silicato basico d'alluminio",2023,48,1,20,4,0,8
 2,14,8,1,1,Crystal,Topazio,Topazio,prismatico,,Nonna,,,"Cristallo unico, trasparente",2023,16,1,15,4,0,8
-2,14,9,10,0,Mineral,Apofillite,Apofillite,massiccio,,Professore,"Poona, Bombai",India,Cristalli arancioni e bianchi tetragonali pseudocubici,2023,5,1,5,2,1,4.5-5
+2,14,9,10,0,Mineral,Apofillite,Apofillite,massiccio,,Professore,"Pune, Maharashtra",India,Cristalli arancioni e bianchi tetragonali pseudocubici,2023,5,1,5,2,1,4.5-5
 2,14,10,19 19 1,1,Mineral,Sconosciuto,Sconosciuto,,,Nonna,,,"Cristalli visibili rosa, su minerale rosa, con anche tratti esposti di cristallini bianchi non definiti ma brillanti",2022,8,1,5,2,1,
 2,14,11,1,0,Crystal,Datolite,Datolite,prismatico,,Nonna,Appennino Modenese,Italia,Cristalli opachi bianchi,2023,17,1,15,3,0,5-5.5
 2,14,12,2,0,Crystal,Adularia,Ortoclasio,prismatico,,Nonna,,India,"Pietra di luna, trasparente alla luce ma allo stesso tempo molto opaca, al giusto angolo si vedono colori petrolei",2023,13,1,10,2,0,6
-2,14,13,19 3,0,Mineral,Rodonite,Rodonite,massiccio,,Professore,"Vallone d'Otro, Alagna",Italia,"Rodonite è silicato di manganese con calcio, da notare la crosta nera esterna di ossido di manganese.",2023,53,1,40,4,0,5.5-6.5
+2,14,13,19 3,0,Mineral,Rodonite,Rodonite,massiccio,,Professore,"Vallone d'Otro, Alagna Valsesia",Italia,"Rodonite è silicato di manganese con calcio, da notare la crosta nera esterna di ossido di manganese.",2023,53,1,40,4,0,5.5-6.5
 2,14,14,4 10,0,Crystal,Magnetite,Magnetite,ottaedrico,,Me,"Sarezza, VdA",Italia,"Cristalli di magnetite su matrice marrone e grigia, erano esposti ad erosione quindi molto rotti e ancora fragili",2021,13,1,3,2,0,5.5-6.5
 2,14,15,4 3 10,0,Crystal,Magnetite,Magnetite,ottaedrico,,Me,"Sarezza, VdA",Italia,"Cristalli di magnetite su matrice marrone e grigia, un paio di cristalli ben definiti son presenti ma a causa dell'erosione sono pochi e ancora fragili",2021,15,1,3,2,0,5.5-6.5
 2,14,16,1 1 2,0,Mineral,Calcite,Calcite,romboedrico,,Me,"Lago Blu, VdA",Italia,"Cristalli di calcite poco definiti ma presenti in grande quantità, appoggiati su in parte tremolite e matrice verde come epidoto",2022,176,1,10,3,0,3
@@ -201,7 +201,7 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 2,14,24,4,0,Crystal,Magnetite,Magnetite,ottaedrico,,Me,"Sarezza, VdA",Italia,"Matrice lunga di colore grigio e poco marrone, cristalli di magnetite presenti maggiormente su uno dei lati e alcuni cristalli sono ben definiti, purtroppo molti di essi son saltati, lasciando buchi quadrati",2025,112,1,15,4,0,5.5-6.5
 2,14,25,13,0,Crystal,Vesuvianite,Vesuvianite,prismatico,,Me,"Lago Blu, VdA",Italia,"Cristalli di vesuvianite varietà verde, ben lucenti ma poco definiti, su matrice grigio/verde",2022,72,1,5,1,0,6.5-7
 2,14,26,13,0,Crystal,Vesuvianite,Vesuvianite,prismatico,,Me,"Lago Blu, VdA",Italia,"Cristalli abbastanza definiti di vesuvianite verde, attenzione all'erosione sui bordi",2022,48,1,5,1,0,6.5-7
-2,20,1,1 19,0,Crystal,"Mesolite, Stilbite","Mesolite, Stilbite","aciculare, tabulare",,Fiera Minerali,"Jalgaon, Maharastra",India,Mesolite bianca chiara a forma di sfera sopra matrice di stilbite rosa/arancione.,2025,750,1,250,5,1,"5-5.5, 3.5-4"
+2,20,1,1 19,0,Crystal,"Mesolite, Stilbite","Mesolite, Stilbite","aciculare, tabulare",,Fiera Minerali,"Jalgaon, Maharashtra",India,Mesolite bianca chiara a forma di sfera sopra matrice di stilbite rosa/arancione.,2025,750,1,250,5,1,"5-5.5, 3.5-4"
 3,15,1,8,0,Crystal,Vesuvianite,Vesuvianite,prismatico,,Me,"Lago Blu, VdA",Italia,"Cristalli di vesuvianite rossi scuri / neri, ce ne sono due piccoli e ben definiti e accanto un grande cristallo tristemente spaccato, la matrice è molto grossa sarebbe da tagliare, WIP",2021,669,1,20,4,0,6.5-7
 3,15,2,4,0,Rock,Ossido di Ferro,Ossido di Ferro,,,Me,"Sarezza, VdA",Italia,"Rose ferrose su parete scura, aggiunta di di muschi verdi sulla stessa superficie",2025,191,1,10,3,0,5-6
 3,15,3,5,0,Rock,Roccia Calcare,Roccia Calcare,,,Me,"Porto Roxa, Zante",Grecia,Roccia calcare per ricordarmi della grecia,2022,147,1,1,1,0,3
@@ -228,31 +228,31 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 3,16,11,3,0,Rock,Pietra Lavica,Pietra Lavica,,,Papà,,Islanda,Pietra grigia,2018,39,1,1,1,0,5-6.5
 3,16,12,3,0,Rock,Pietra Lavica,Pietra Lavica,,,,,,Pietra vulcanica grigia scura,2025,13,1,4,1,0,5-6.5
 3,16,13,3,0,Rock,Pietra Lavica,Pietra Lavica,,,,,,Pietra vulcanica grigia scura,2025,17,1,4,1,0,5-6.5
-3,17,1,5 1,0,Crystal,Quarzo,Quarzo,prismatico,,Me,Bechaz,Italia,Minerali rosa acceso su matrice beige rocciosa,2025,482,1,15,5,1,7
-3,17,2,5 1,0,Crystal,Quarzo,Quarzo,prismatico,,Me,Bechaz,Italia,Cristalli interrati ancora da pulire bene,2025,880,1,15,5,1,7
+3,17,1,5 1,0,Crystal,Quarzo,Quarzo,prismatico,,Me,"Bechaz, VdA",Italia,Minerali rosa acceso su matrice beige rocciosa,2025,482,1,15,5,1,7
+3,17,2,5 1,0,Crystal,Quarzo,Quarzo,prismatico,,Me,"Bechaz, VdA",Italia,Cristalli interrati ancora da pulire bene,2025,880,1,15,5,1,7
 3,17,3,2,0,Mineral,Barite,Barite,tabulare,,Fiera Minerali,"Civitella Paganico, Grosseto, Toscana",Italia,Sfogliettature di barite chiara su matrice grigia scura.,2025,69,1,5,3,1,3-3.5
 3,17,4,2,0,Rock,Argilla,Argilla,,,Fiera Minerali,Toscana,Italia,"Non identificabile ulteriormente, cristalli grigi.",2025,215,1,10,3,1,1-2.5
 3,17,5,1,1,Crystal,Quarzo,Quarzo,prismatico,,Me,"Bechaz, VdA",Italia,Monocristallo chiaro ialino su matrice grigia bianca.,2026,8,1,5,3,1,7
 3,18,1,16 16 1,1,Crystal,Cavansite,Cavansite,prismatico,,Fiera Minerali,,India,Cristalli blu sopra matrice chiara calcite/quarzo.,2025,173,1,25,4,1,3-4
 3,18,2,1,0,Crystal,Quarzo,Quarzo,prismatico,,Me,"Bechaz, VdA",Italia,Cristalli chiari su matrice non formati,2026,20,1,3,2,1,7
 3,18,3,1,1,Crystal,Quarzo,Quarzo,prismatico,,Me,"Bechaz, VdA",Italia,Cristalli ialini intersecati nel quarzo massivo.,2026,47,1,3,2,1,7
-3,18,4,7,1,Crystal,Vesuvianite,Vesuvianite,prismatico,,Me,Lago Blu,Italia,"Cristallo chiaro brillante trovato nella pietraia sciolto, colorito marron scuro.",2026,46,1,10,3,0,6.5-7
-3,18,5,4 2 1,0,Mineral,Galena,Galena,massiccio,,Me,Lago Blu,Italia,"Vena di galena, forte magnetismo sull’esemplare.",2026,238,1,10,3,0,2.5-2.75
-3,18,6,4 3 1,1,Crystal,"Vesuvianite, Calcite","Vesuvianite, Calcite","prismatico, romboedrico",,Me,Lago Blu,Italia,Tratti di vesuvianite nera e tratti di insenature di calcite attorno l’esemplare.,2026,573,1,15,3,1,"6.5-7, 3"
-3,18,7,7,0,Crystal,Vesuvianite,Vesuvianite,prismatico,,Me,Lago Blu,Italia,"Cristalli lunghi massivi non totalmente formati, lungo la matrice non sporgono.",2026,205,1,15,3,1,6.5-7
-3,18,8,9 2,1,Crystal,"Piropo, Muscovite","Piropo, Muscovite","dodecaedrico, lamellare",,Me,Monte Rosso,Italia,Cristalli rossi fuoco di granato attorno a muscovite grigia.,2026,16,1,4,2,1,"7-7.5, 2-4"
-3,18,9,10 2,1,Crystal,"Spessartina, Muscovite","Spessartina, Muscovite","dodecaedrico, lamellare",,Me,Monte Rosso,Italia,Cristalli arancioni di granato attorno a muscovite grigia.,2026,201,1,5,3,1,"7-7.5, 2-4"
-3,18,10,7 2,0,Mineral,"Muscovite, Piropo","Muscovite, Piropo","lamellare, dodecaedrico",,Me,Monte Rosso,Italia,Cristalli di muscovite ben formati e cristalli non formati di granato attorno.,2026,64,1,3,2,1,"2-4, 7-7.5"
-3,18,11,12 5,1,Crystal,Forsterite,Forsterite,prismatico,,Me,Monte Rosso,Italia,Cristalli verde chiaro/gialli di olivina su matrice beige.,2026,90,1,5,2,1,6.5-7
-3,18,12,2 4,1,Crystal,Orneblenda,Orneblenda,prismatico,,Me,Monte Rosso,Italia,Cristalli lunghi neri ben formati su matrice soffice al tatto.,2026,377,1,15,4,1,5-6
-3,18,13,2 4,1,Crystal,Orneblenda,Orneblenda,prismatico,,Me,Monte Rosso,Italia,Cristalli lunghi neri ben formati su matrice soffice al tatto.,2026,81,1,5,4,1,5-6
-3,18,14,2 4,1,Crystal,Orneblenda,Orneblenda,prismatico,,Me,Monte Rosso,Italia,Cristalli lunghi neri ben formati su matrice soffice al tatto.,2026,6,4,3,3,0,5-6
-3,18,15,2 4,0,Crystal,Orneblenda,Orneblenda,prismatico,,Me,Monte Rosso,Italia,Cristalli lunghi neri su pietra grigia.,2026,133,1,10,3,1,5-6
-3,18,16,8 8 3,0,Crystal,Piropo,Piropo,dodecaedrico,,Me,Monte Rosso,Italia,Cristalli di piropo rossi intenso non ben formati.,2026,69,1,10,3,1,7-7.5
+3,18,4,7,1,Crystal,Vesuvianite,Vesuvianite,prismatico,,Me,"Lago Blu, VdA",Italia,"Cristallo chiaro brillante trovato nella pietraia sciolto, colorito marron scuro.",2026,46,1,10,3,0,6.5-7
+3,18,5,4 2 1,0,Mineral,Galena,Galena,massiccio,,Me,"Lago Blu, VdA",Italia,"Vena di galena, forte magnetismo sull’esemplare.",2026,238,1,10,3,0,2.5-2.75
+3,18,6,4 3 1,1,Crystal,"Vesuvianite, Calcite","Vesuvianite, Calcite","prismatico, romboedrico",,Me,"Lago Blu, VdA",Italia,Tratti di vesuvianite nera e tratti di insenature di calcite attorno l’esemplare.,2026,573,1,15,3,1,"6.5-7, 3"
+3,18,7,7,0,Crystal,Vesuvianite,Vesuvianite,prismatico,,Me,"Lago Blu, VdA",Italia,"Cristalli lunghi massivi non totalmente formati, lungo la matrice non sporgono.",2026,205,1,15,3,1,6.5-7
+3,18,8,9 2,1,Crystal,"Piropo, Muscovite","Piropo, Muscovite","dodecaedrico, lamellare",,Me,"Monte Rosso, VdA",Italia,Cristalli rossi fuoco di granato attorno a muscovite grigia.,2026,16,1,4,2,1,"7-7.5, 2-4"
+3,18,9,10 2,1,Crystal,"Spessartina, Muscovite","Spessartina, Muscovite","dodecaedrico, lamellare",,Me,"Monte Rosso, VdA",Italia,Cristalli arancioni di granato attorno a muscovite grigia.,2026,201,1,5,3,1,"7-7.5, 2-4"
+3,18,10,7 2,0,Mineral,"Muscovite, Piropo","Muscovite, Piropo","lamellare, dodecaedrico",,Me,"Monte Rosso, VdA",Italia,Cristalli di muscovite ben formati e cristalli non formati di granato attorno.,2026,64,1,3,2,1,"2-4, 7-7.5"
+3,18,11,12 5,1,Crystal,Forsterite,Forsterite,prismatico,,Me,"Monte Rosso, VdA",Italia,Cristalli verde chiaro/gialli di olivina su matrice beige.,2026,90,1,5,2,1,6.5-7
+3,18,12,2 4,1,Crystal,Orneblenda,Orneblenda,prismatico,,Me,"Monte Rosso, VdA",Italia,Cristalli lunghi neri ben formati su matrice soffice al tatto.,2026,377,1,15,4,1,5-6
+3,18,13,2 4,1,Crystal,Orneblenda,Orneblenda,prismatico,,Me,"Monte Rosso, VdA",Italia,Cristalli lunghi neri ben formati su matrice soffice al tatto.,2026,81,1,5,4,1,5-6
+3,18,14,2 4,1,Crystal,Orneblenda,Orneblenda,prismatico,,Me,"Monte Rosso, VdA",Italia,Cristalli lunghi neri ben formati su matrice soffice al tatto.,2026,6,4,3,3,0,5-6
+3,18,15,2 4,0,Crystal,Orneblenda,Orneblenda,prismatico,,Me,"Monte Rosso, VdA",Italia,Cristalli lunghi neri su pietra grigia.,2026,133,1,10,3,1,5-6
+3,18,16,8 8 3,0,Crystal,Piropo,Piropo,dodecaedrico,,Me,"Monte Rosso, VdA",Italia,Cristalli di piropo rossi intenso non ben formati.,2026,69,1,10,3,1,7-7.5
 3,19,1,3 16,0,Geode,Geode di Agata,Quarzo,geodico,,Mamma,,,Geode di agata colorato di blu artificialmente,2026,134,1,5,1,0,7
 3,19,2,3 18,0,Geode,Geode di Agata,Quarzo,geodico,,Mamma,,,Geode di agata colorato di viola artificialmente,2026,82,1,5,1,0,7
 3,19,3,5,0,Mineral,Agata,Quarzo,botroidale,,Zia Myriam,,Egitto,Sezioni di agate incollate levigate a forma di piramide,2025,373,1,10,1,0,7
-3,19,4,8,0,Crystal,Vesuvianite,Vesuvianite,prismatico,,Me,Lago Blu,Italia,Cristalli sfusi di vesuvianite raccolti al lago blu durante lo spaccamento di una vena.,2026,20,31,5,2,1,6.5-7
+3,19,4,8,0,Crystal,Vesuvianite,Vesuvianite,prismatico,,Me,"Lago Blu, VdA",Italia,Cristalli sfusi di vesuvianite raccolti al lago blu durante lo spaccamento di una vena.,2026,20,31,5,2,1,6.5-7
 4,0,1,1,0,Mineral,Selenite,Gesso,massiccio,,Margherita Rei,,Brasile,"Sfera di selenite, opaca e lucente a tratti.",2017,403,1,20,2,0,1.5-2
 4,0,2,1 1 19,0,Crystal,"Apofillite, Prenhite, Stilbite","Apofillite, Prehnite, Stilbite","prismatico, botroidale, tabulare",,Margherita Rei,,India,"Cristallo di stilbite rosa ben definito, appoggiato sopra cristalli di prehnite (piccola e ruvida) e su cristalli cubici di apofillite bianca.",2017,132,1,25,5,0,"4.5-5, 6-6.5, 3.5-4"
 4,0,3,3 18,0,Mineral,Ematite,Ematite,tabulare,,Margherita Rei,Isola d'Elba,Italia,"Ematite ricoperta da cristalli e formazioni cristallinee ferrose, molto pesante al tatto.",2017,641,1,25,4,0,5.5-6.5
@@ -280,5 +280,5 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 4,0,25,9,1,Crystal,Vanadinite,Vanadinite,tabulare,,Fiera Minerali,"Mibladen, Midelt",Marocco,"Cristalli rosso fuoco esagonali sopra matrice marron chiaro con puà neri, ossido di ferro?",2025,62,1,20,5,1,3-4
 4,0,26,9,1,Crystal,Vanadinite,Vanadinite,tabulare,,Fiera Minerali,"Mibladen, Midelt",Marocco,Cristalli rosso fuoco esagonali sopra matrice marron chiaro.,2025,29,1,5,5,1,3-4
 4,0,27,13 13 10,1,Crystal,Dioptasio,Dioptasio,prismatico,,Muie,,Congo,Cristalli verdi scuri su matrice beige,2025,114,1,120,5,1,5
-4,0,28,4 4 1,0,Crystal,Scorl,Scorl,prismatico,,Fiera Minerali,Giligit Baltistan,Pakistan,Tormalina Scorl definita su quarzite.,2025,12,1,5,4,1,7-7.5
-4,0,29,4,0,Mineral,Galena,Galena,massiccio,,Me,Lago Blu,Italia,"Cristallo massivo di galena, date le dimensioni ridotte il proprio peso è molto sproporzionato. Forte magnetismo.",2026,65,1,10,4,0,2.5-2.75
+4,0,28,4 4 1,0,Crystal,Scorl,Scorl,prismatico,,Fiera Minerali,Gilgit Baltistan,Pakistan,Tormalina Scorl definita su quarzite.,2025,12,1,5,4,1,7-7.5
+4,0,29,4,0,Mineral,Galena,Galena,massiccio,,Me,"Lago Blu, VdA",Italia,"Cristallo massivo di galena, date le dimensioni ridotte il proprio peso è molto sproporzionato. Forte magnetismo.",2026,65,1,10,4,0,2.5-2.75
