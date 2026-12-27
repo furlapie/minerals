@@ -297,6 +297,8 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .lens-tip[hidden] { display: none; }
 .lens-tip b { font-variant-numeric: tabular-nums; }
 .lens-tip span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+/* On a large screen an opened card gets the shape of the window: it becomes --room taller, over what is below it (home.js, 6) */
+.lens.grown { z-index: 2; }
 /* The page around an opened card: dimmed, and nothing keeps moving during the flight */
 .collection-head, .home-left > *, .home-right > * { transition: opacity .5s ease; }
 .home.focus:not(.focus-explore) :is(.collection-head, .home-left > :not(.open), .home-right > :not(.open)) { opacity: .45; }
@@ -322,6 +324,8 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
     radial-gradient(90% 70% at 20% 0%, rgba(255,255,255,.08), transparent 60%),
     radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(0,0,0,.45) 100%);
 }
+#worldmap.grown .lens-box { margin-bottom: calc(-1 * var(--room) * var(--flown)); }
+#worldmap.grown .wm-stage { aspect-ratio: auto; max-height: none; height: calc(var(--closed) + var(--room) * var(--flown)); }
 .wm-stage > svg { display: block; width: 100%; height: 100%; -webkit-user-select: none; user-select: none; }
 .wm-stage .area { fill: color-mix(in srgb, var(--surface-3) 80%, #000); stroke: rgb(255 255 255 / .16); stroke-width: .8px; transition: opacity .8s ease calc(var(--k, 0) * 90ms); }
 .wm-stage .area.has { fill: var(--f); stroke: rgb(255 236 170 / calc(.35 + .35 * var(--level))); }
@@ -346,18 +350,17 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .wm-key i { flex: 1; height: 4px; border: 1px solid var(--border); border-radius: 2px; background: linear-gradient(to right, var(--few), var(--some), var(--many)); }
 
 /* ══════════════════════ 10. CHARTS THAT OPEN IN 3D ══════════════════════
-   Opened, a card gets the shape of the window: it is --room taller, over what is below it (home.js, 8). It has this
-   size from the start, but its frame grows during the flight, and --hidden is the part that is still missing. */
+   The 3D chart cannot change its size during the flight. The card has all of its --room from the start, but the frame
+   still grows: --hidden is the part of it that is missing. */
 .chart-stage { isolation: isolate; border: 0; overflow: visible; }
 .chart-stage::before {
   content: ""; position: absolute; inset: 0 0 var(--hidden, 0); z-index: -1; border: 1px solid var(--border); border-radius: inherit; background: var(--surface);
   transition: border-color .25s ease, box-shadow .6s ease;
 }
 .lens.open .chart-stage::before { border-color: var(--gold); }
-.lens.grown { z-index: 2; }
 .lens.grown .lens-box { margin-bottom: calc(-1 * var(--room)); }
 .lens.grown .chart-stage { --hidden: calc(var(--room) * (1 - var(--flown))); padding-bottom: var(--room); outline: none; }
-.lens.grown .lens-corners { bottom: calc(5px + var(--hidden)); }
+.lens.grown .chart-stage .lens-corners { bottom: calc(5px + var(--hidden)); }
 .lens.grown .chart-view { clip-path: inset(calc(1px * var(--k)) calc(1px * var(--k)) calc((1px + var(--hidden)) * var(--k)) round calc(9px * var(--k))); }
 
 /* The 3D chart covers the flat one. Its view has the size that it has on screen (--k is how much the page is enlarged),

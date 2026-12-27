@@ -176,10 +176,11 @@
      In the one-column layout the card itself becomes a full-screen
      sheet, and the Back button closes it.
      An item is { name, root, box, opener, frame() } with optional
-     onOpen, onLanded, onStep, onClose and onClosed.
+     onOpen, onFly, onLanded, onStep, onClose and onClosed.
      .home has .focus while a card is open, .settled once it has landed,
      .closing on the way back, and .focus-<name> all the time.
-     --flown of the card goes from 0 (in its place) to 1 (landed).
+     --flown of the card goes from 0 (in its place) to 1 (landed), and
+     onFly gets the same number.
      ══════════════════════════════════════════════════════════════ */
   const lens = (() => {
     const DUR    = reduced ? 0 : 1100;
@@ -197,21 +198,23 @@
       Object.assign(cam, to);
       home.style.transform = cam.s === 1 && !cam.tx && !cam.ty ? ''
         : 'translate3d(' + cam.tx.toFixed(2) + 'px,' + cam.ty.toFixed(2) + 'px,0) scale(' + cam.s.toFixed(4) + ')';
-      home.style.setProperty('--inv', (1 / cam.s).toFixed(4));
     }
 
+    /* The buttons on a card keep their size when the page is enlarged. Every element of the page inherits --inv, so it
+       does not change during the flight, when they cannot be seen anyway. */
+    const setInv = s => home.style.setProperty('--inv', (1 / s).toFixed(4));
+
     function flyTo(to, ms, done) {
-      const from = { ...cam }, t0 = performance.now(), { root } = current;
+      const from = { ...cam }, t0 = performance.now(), { root, onFly } = current;
       home.classList.add('anim');
+      if (to !== REST) setInv(to.s);
       (function step(now) {
-        const p = ms ? clamp((now - t0) / ms, 0, 1) : 1, k = ease(p);
-        root.style.setProperty('--flown', to === REST ? 1 - k : k);
-        if (p < 1) {
-          setCam({ tx: lerp(from.tx, to.tx, k), ty: lerp(from.ty, to.ty, k), s: lerp(from.s, to.s, k) });
-          requestAnimationFrame(step);
-          return;
-        }
-        setCam(to);
+        const p = ms ? clamp((now - t0) / ms, 0, 1) : 1, k = ease(p), flown = to === REST ? 1 - k : k;
+        root.style.setProperty('--flown', flown);
+        setCam(p < 1 ? { tx: lerp(from.tx, to.tx, k), ty: lerp(from.ty, to.ty, k), s: lerp(from.s, to.s, k) } : to);
+        if (onFly) onFly(flown);
+        if (p < 1) { requestAnimationFrame(step); return; }
+        if (to === REST) setInv(1);
         home.classList.remove('anim');
         done();
       })(t0);
@@ -252,18 +255,24 @@
       return { top, width: document.documentElement.clientWidth, height: innerHeight - top };
     }
 
-    /* The camera position that shows `el` at w × h of this space, centred at x, y of it, and `max` times enlarged at most */
-    function frameCard(el, { w, h, x, y, max = 2.2 }) {
-      const { top, width, height } = space();
-      const r = el.getBoundingClientRect(), page = home.getBoundingClientRect();
-      const s  = Math.max(1.15, Math.min(width * w / r.width, height * h / r.height, max));
-      const bw = r.width * s, bh = r.height * s;
-      const cx = clamp(width * x, MARGIN + bw / 2, width - MARGIN - bw / 2);
-      const cy = clamp(top + height * y, top + MARGIN + bh / 2, innerHeight - MARGIN - bh / 2);
+    /* The camera position for a card. Opened, it gets the shape of the window: --room is what it grows downwards (home.css, 8) */
+    function fill({ root, opener: card }) {
+      const share = 0.86, max = 2.6, { top, width, height } = space();
+      const set = (name, value) => root.style.setProperty(name, value);
+      root.classList.remove('grown');
+      set('--closed', card.getBoundingClientRect().height + 'px');
+      root.classList.add('grown');
+      set('--room', '0px');
+      set('--flown', 1);   // the flight sets it back
+      const { width: w, height: h } = card.getBoundingClientRect();
+      const s = clamp(Math.min(width * share / w, height * share / h), 1.15, max);
+      set('--room', Math.max(0, Math.round(height * share / s - h)) + 'px');
+
+      const r = card.getBoundingClientRect(), page = home.getBoundingClientRect();
       return {
         s,
-        tx: cx - page.left - s * (r.left + r.width  / 2 - page.left),
-        ty: cy - page.top  - s * (r.top  + r.height / 2 - page.top)
+        tx: width / 2        - page.left - s * (r.left + r.width  / 2 - page.left),
+        ty: top + height / 2 - page.top  - s * (r.top  + r.height / 2 - page.top)
       };
     }
 
@@ -319,6 +328,7 @@
 
       const done = () => {
         item.box.classList.remove('sheet');
+        item.root.classList.remove('grown');
         item.root.style.height = '';
         home.classList.remove('closing', 'focus-' + item.name);
         setInert(item, false);
@@ -365,10 +375,11 @@
       if (small.matches) { close(true); return; }
       setCam(REST);
       setCam(current.frame());
+      setInv(cam.s);
     });
 
     return {
-      space, frameCard, framePanel, resume,
+      fill, framePanel, resume,
       isOpen: item => current === item && !busy,
       step: data => { if (current && current.sheet) history.pushState({ ...history.state, ...data, depth: history.state.depth + 1 }, ''); },
       add(item) {
@@ -417,7 +428,7 @@
     const hud   = root.querySelector('.lens-hud');
     const rows  = Array.from(hud.querySelectorAll('.lens-row'));
 
-    const { regions, countries, pins } = JSON.parse(root.querySelector('script').textContent);
+    const { land, regions, countries, pins } = JSON.parse(root.querySelector('script').textContent);
     const byId    = new Map(regions.map(r => [r.id, r]));
     const most    = Math.max(1, ...regions.map(r => r.count));
     const catalog = (key, ...names) => '/collection/?' + names.map(name => key + '=' + encodeURIComponent(name)).join('&');
@@ -514,10 +525,15 @@
         if (p < 1) requestAnimationFrame(step);
       })(t0);
     }
-    function flyToBox({ x, y, width, height }) {
-      const w = Math.max(1.5 * width, 1.5 * height * FULL.w / FULL.h, narrowest()), h = w * FULL.h / FULL.w;
-      flyView({ x: x + width / 2 - w / 2, y: y + height / 2 - h / 2, w, h }, 700);
+
+    /* The view that shows a part of the map with some space around it, as large as the card allows */
+    function around({ x, y, width, height }, space) {
+      const r = stage.getBoundingClientRect(), k = space * Math.max(width / r.width, height / r.height);
+      const w = Math.max(k * Math.min(r.width, r.height * FULL.w / FULL.h), narrowest()), h = w * FULL.h / FULL.w;
+      return { x: x + width / 2 - w / 2, y: y + height / 2 - h / 2, w, h };
     }
+    const flyToBox = box => flyView(around(box, 1.5), 700);
+    const world    = () => around(land, 1.05);   // the opened map begins with it. On the page there is more sea around the land.
 
     /* ---- Pins: a dot for a known place, a dashed circle if only the region or the country is known.
        Dots that would touch are one dot, until the map is closer. ---- */
@@ -613,20 +629,31 @@
     }
 
     /* ---- One finger or the mouse moves the map, two fingers also zoom ---- */
+    let opened = FULL;   // the view that the flight goes to, or comes from
     const item = {
       name: 'map', root, box: root.querySelector('.lens-box'), opener: stage,
-      frame: () => lens.frameCard(stage, { w: 0.62, h: 0.7, x: 0.58, y: 0.56 }),
-      onOpen: () => point(),
-      onLanded: () => {
-        placePins();
-        // On an upright phone the whole world is a thin strip: start closer, on the region with most specimens
-        const r = stage.getBoundingClientRect(), w = FULL.h * 1.05 * r.width / r.height;
-        if (!item.sheet || w > FULL.w * 0.8) return;
-        const b = regions[0].el.getBBox(), h = w * FULL.h / FULL.w;
-        flyView({ x: b.x + b.width / 2 - w / 2, y: FULL.y + (FULL.h - h) / 2, w, h }, 900);
+      frame: () => lens.fill(item),
+      onOpen: () => {
+        point();
+        if (!item.sheet) { item.frame(); opened = world(); }
       },
-      onClose: instant => { point(); flyView(FULL, instant ? 0 : 450); },
-      onClosed: () => placePins()
+      onFly: flown => {
+        for (const key in view) view[key] = lerp(FULL[key], opened[key], flown);
+        draw();
+      },
+      onLanded: () => {
+        if (!item.sheet) return;
+        // On an upright phone the whole world is a thin strip: start closer, on the region with most specimens
+        const r = stage.getBoundingClientRect(), w = FULL.h * 1.05 * r.width / r.height, h = w * FULL.h / FULL.w;
+        const b = regions[0].el.getBBox();
+        flyView(w > FULL.w * 0.8 ? world() : { x: b.x + b.width / 2 - w / 2, y: FULL.y + (FULL.h - h) / 2, w, h }, 900);
+      },
+      onClose: instant => {
+        point();
+        flight++;
+        opened = { ...view };
+        if (item.sheet) flyView(FULL, instant ? 0 : 450);
+      }
     };
     lens.add(item);
     new ResizeObserver(placePins).observe(stage);
@@ -684,7 +711,7 @@
     stage.addEventListener('dblclick', e => {
       if (!lens.isOpen(item) || performance.now() - wentCloser < 500) return;
       point();
-      if (view.w < FULL.w * 0.98) flyView(FULL, 450);
+      if (view.w < world().w * 0.98) flyView(world(), 450);
       else zoomAt(e.clientX, e.clientY, 2.5);
     });
 
@@ -692,7 +719,7 @@
       const btn = e.target.closest('button');
       if (!btn) return;
       point();
-      if (btn.dataset.zoom === 'reset') { flyView(FULL, 450); return; }
+      if (btn.dataset.zoom === 'reset') { flyView(world(), 450); return; }
       const r = stage.getBoundingClientRect();
       zoomAt(r.left + r.width / 2, r.top + r.height / 2, btn.dataset.zoom === 'in' ? 2 : 1 / 2);
     });
@@ -750,22 +777,12 @@
       });
     };
 
-    /* Opened, a card gets the shape of the window: --room is what it grows downwards (home.css, 10) */
-    let room = 0;
-    const setRoom = height => { room = height; root.style.setProperty('--room', height + 'px'); };
-    const frame = () => {
-      const share = 0.86, max = 2.6, { width, height } = lens.space(), closed = stage.offsetHeight - room;
-      const s = Math.min(width * share / stage.offsetWidth, height * share / closed, max);
-      setRoom(Math.max(0, Math.round(height * share / s - closed)));
-      return lens.frameCard(stage, { w: share, h: share, x: 0.5, y: 0.5, max });
-    };
-
     const item = {
-      name, root, box: root.querySelector('.lens-box'), opener: stage, frame,
+      name, root, box: root.querySelector('.lens-box'), opener: stage,
+      frame: () => lens.fill(item),
       onOpen: () => {
         if (onOpen) onOpen();
-        root.classList.toggle('grown', !item.sheet);
-        view.style.setProperty('--k', item.sheet ? 1 : frame().s);
+        view.style.setProperty('--k', item.sheet ? 1 : item.frame().s);
         if (item.sheet) load().catch(() => {}); else unfold();
       },
       onLanded: () => { if (item.sheet) unfold(); },   // first the sheet, then the chart: both at once would not be smooth
@@ -774,7 +791,7 @@
         choose(-1);
         if (chart) chart.close(instant ? 0 : item.sheet ? 300 : 600).then(flat => { if (flat) stage.classList.remove('in-3d'); });
       },
-      onClosed: () => { root.classList.remove('grown'); stage.classList.remove('in-3d'); setRoom(0); }
+      onClosed: () => stage.classList.remove('in-3d')
     };
     lens.add(item);
     const isLive = () => chart && lens.isOpen(item);   // not while the card is still opening or closing
