@@ -1,0 +1,108 @@
+# Where the origins are on the map: "latitude, longitude", as Google Maps copies them.
+# The name must be the same as from_where: all the specimens with that origin share the point.
+# An origin that is not in this file has no point. Left out on purpose:
+#   Milano, Italia: the salt 6-12 was given there, it does not come from there.
+# A comment with specimen numbers says why a place is more exact than what was first written.
+
+# A known place: a mine, a village, a mountain.
+place:
+
+  # Valle d'Aosta and around
+  Bechaz, VdA, Italia: 45.73094, 7.73807
+  Lago Blu, VdA, Italia: 45.89313, 7.74403
+  Monte Rosso, VdA, Italia: 45.88572, 7.76383
+  Sarezza, VdA, Italia: 45.83582, 7.76831
+  Colle Bettaforca, VdA, Italia: 45.87641, 7.78335
+  Champoluc, VdA, Italia: 45.83190, 7.72620
+  Bellecombe, VdA, Italia: 45.72947, 7.63113
+  Guide d'Ayas, VdA, Italia: 45.92078, 7.76725
+  Praborna, Saint-Marcel, VdA, Italia: 45.67957, 7.44947 # 5-1: the violano of the Aosta Valley
+  Col D'Olen, 2800mt, Italia: 45.87050, 7.86879
+  Vallone d'Otro, Alagna Valsesia, Italia: 45.84636, 7.92432 # Feglierec, the old manganese mine with rhodonite
+
+  # Rest of Italy
+  Passo del Faiallo, Liguria, Italia: 44.45885, 8.66919 # 5-12: from its description
+  Reggio Emilia, Italia: 44.69959, 10.63056
+  Bolzano, Italia: 46.49337, 11.34063
+  Isola d'Elba, Italia: 42.77998, 10.27311
+  Gavorrano, Italia: 42.92527, 10.90777
+  Civitella Paganico, Grosseto, Toscana, Italia: 43.00397, 11.29409
+  Vulcano, Italia: 38.40003, 14.96419
+  Messina, Italia: 38.18748, 15.55189
+  Etna, Italia: 37.74815, 14.99150
+  Agrigento, Sicilia, Italia: 37.30969, 13.58611
+
+  # Rest of Europe
+  Habachtal, Salisburgo, Austria: 47.203, 12.369 # 5-5: the emeralds of the Austrian Alps
+  Porto Roxa, Zante, Grecia: 37.72834, 20.70980
+  Sarany, Perm Krai, Russia: 58.54203, 58.75116 # 0-24: from its description
+
+  # Africa
+  Mibladen, Midelt, Marocco: 32.76426, -4.63399 # 0-10: vanadinite on white barite
+  Tazouta, Marocco: 33.67010, -4.63411
+  Kerrouchen, Marocco: 32.79953, -5.32140
+  Bou Azzer, Marocco: 30.51732, -6.91001
+  Tanfit, Marocco: 30.77647, -8.14307
+  Djerba, Tunisia: 33.79064, 10.87583
+  Kolwezi, Congo: -10.72173, 25.49935
+  Winza Region, Tanzania: -7.02149, 36.36441
+  Monte Malosa, Zomba, Malawi: -15.2717, 35.3014 # 0-18: smoky quartz on orthoclase
+  Sakoany, Mahajanga, Madagascar: -15.855, 46.2306 # 12-14: blue celestine
+
+  # Asia
+  Jalgaon, Maharashtra, India: 21.00198, 75.56548
+  Nashik, Maharashtra, India: 19.99928, 73.79115
+  Pune, Maharashtra, India: 18.51236, 73.86533
+  Wagholi, Pune, Maharashtra, India: 18.58063, 73.98331 # 18-1, 0-22: cavansite
+  Valle di Shigar, Pakistan: 35.42635, 75.72832
+  Saar-e-Sang, Afghanistan: 36.20997, 70.79487
+  Altyn-Tyube, Karaganda Region, Kazakhstan: 49.81645, 73.99500 # 11-2: dioptase
+  Murun, Siberia, Russia: 58.34684, 119.05962 # 11-4: charoite comes only from here
+  Dalnegorsk, Primorsky Krai, Russia: 44.55521, 135.56697
+
+  # America
+  Charcas, San Luis Potosí, Messico: 23.13038, -101.11367 # 10-17 to 10-21: danburite
+  La Romana, Repubblica Domenicana: 18.42813, -68.97527
+  Puerto Plata, Repubblica Domenicana: 19.78985, -70.69107
+  Ouro Preto, Brasile: -20.38824, -43.50114
+  Capillitas, Catamarca, Argentina: -27.34039, -66.38328 # 12-28: rhodochrosite
+
+# Only the region is known: this is its middle.
+region:
+
+  Valle d’Aosta, Italia: 45.74268, 7.37921
+  Alpi Occidentali, Italia: 45.14073, 6.91166
+  Appennino Modenese, Italia: 44.49696, 10.84692
+  Toscana, Italia: 43.47248, 11.09555
+  Sardegna, Italia: 40.06561, 9.08278
+  Alpi Svizzere, Switzerland: 46.36739, 8.58008
+  Marrakesh-Safi, Marocco: 31.71343, -8.13075
+  Maharashtra, India: 19.56703, 76.41644 # 12-27, 0-2, 0-16, 0-23: apophyllite, stilbite, okenite
+  Gilgit Baltistan, Pakistan: 35.93333, 74.30625
+  Hunan, Cina: 27.54749, 111.73417
+  Arizona, U.S.A.: 34.40460, -111.62681
+  Colorado, U.S.A.: 39.07526, -105.47916
+  Nevada, U.S.A.: 39.44045, -116.72294
+  Minas Gerais, Brasile: -18.06295, -44.49351
+  Rio Grande do Sul, Brasile: -29.69388, -53.13539
+
+# Only the country, or the continent, is known: this is its middle.
+country:
+
+  Islanda: 64.86216, -18.53352
+  Spagna: 39.92112, -3.09840
+  Grecia: 39.18673, 22.03880
+  Africa: 6.34596, 19.57295
+  Algeria: 28.61465, 2.45830
+  Congo: -1.59748, 15.36325
+  Egitto: 27.04297, 29.22665
+  Madagascar: -19.24596, 46.47069
+  Marocco: 32.50873, -6.83293
+  Namibia: -22.66265, 17.07464
+  Tunisia: 33.83241, 9.34064
+  India: 22.14302, 78.27933
+  Myanmar: 21.72700, 96.20148
+  Messico: 23.11029, -102.85085
+  Argentina: -36.76021, -66.01553
+  Brasile: -11.55788, -51.21339
+  Perù: -9.47646, -74.92719
