@@ -484,6 +484,33 @@ Cianite:
     livello: "nessuna"
     nota: "Silicato stabile e insolubile."
 
+Clorite:
+  formula: "(Mg,Fe)₅Al(Si₃Al)O₁₀(OH)₈"
+  sistema: Monoclino
+  classe: Prismatico (2/m)
+  abiti:
+    lamellare: { nome: "Lamellare", nota: "Lamine flessibili, spesso a contorno esagonale." }
+    massiccio: { nome: "Massiccio", nota: "Masse scagliose, granulari o terrose." }
+    tabulare:  { nome: "Tabulare",  nota: "Tavolette pseudo-esagonali con i bordi inclinati." }
+  nota: "Non è una sola specie ma un gruppo di silicati a strati, parenti delle miche. La specie più comune è il clinocloro, ricco di magnesio, che sfuma nella chamosite quando prevale il ferro. Si forma soprattutto dove fluidi caldi o un metamorfismo leggero trasformano minerali scuri come biotite, anfiboli e pirosseni: è la clorite a dare il colore agli scisti verdi. Nelle Alpi si trova nelle rodingiti, accanto a granato, diopside e vesuvianite, e nelle fessure della roccia, dove ricopre o colora di verde i cristalli di quarzo. Campioni famosi vengono dal Piemonte (Val d'Ala, Traversella), da Zermatt in Svizzera, dalla miniera Tilly Foster (New York) e da West Chester (Pennsylvania), dove il clinocloro fu descritto nel 1851. La kämmererite, dal rosa al rosso, contiene cromo; 'serafinite' è il nome commerciale di un clinocloro russo usato come pietra ornamentale."
+  proprieta:
+    durezza: "2–2,5"
+    densita: "2,6–3,0 nel clinocloro, di più con molto ferro"
+    lucentezza: "Vitrea o perlacea sulle lamine, grassa od opaca nelle masse"
+    colore: "Verde, da chiaro a quasi nero, anche grigio-verde; più di rado bianco, giallo o rosa"
+    striscio: "Bianco o bianco-verdastro"
+    sfaldatura: "Perfetta basale su {001}; lamine flessibili ma non elastiche"
+    frattura: "Irregolare"
+  paragenesi: [Granato, Diopside, Vesuvianite, Epidoto, Actinolite, Albite, Calcite, Quarzo]
+  riconoscimento: "Lamine verdi che si piegano e restano piegate: le miche, come la muscovite, tornano invece alla forma di prima e si staccano più facilmente. Il talco è ancora più tenero e untuoso al tatto; epidoto e actinolite, verdi anche loro, sono molto più duri (5–7). Per distinguere le specie del gruppo serve un'analisi."
+  etimologia: "Dal greco 'chloros', 'verde'; non contiene cloro, che deve il nome alla stessa parola. Il nome fu usato da Abraham Gottlob Werner nel 1789. 'Clinocloro' unisce 'inclinato' e 'verde', per gli assi ottici obliqui."
+  usi: "Pochi: carica minerale nell'industria; serafinite e scisti cloritici come pietre ornamentali; collezionistico."
+  cura: "Molto tenera: le lamine si piegano e si staccano, quindi non strofinare e non premere. Spolverare con un pennello morbido; niente spazzole, ultrasuoni o acidi."
+  fluorescenza_uv: "Variabile: in genere inerte; alcuni campioni del Québec danno verde a onde corte."
+  tossicita:
+    livello: "nessuna"
+    nota: "Silicato stabile e insolubile, non pericoloso nella manipolazione normale; evitare solo di respirarne la polvere."
+
 Corindone:
   formula: "Al₂O₃"
   sistema: Trigonale
@@ -1426,7 +1453,7 @@ Quarzo:
     Ametista:            { nome: "Ametista",            nota: "Viola, da tracce di Fe³⁺.",                    abito_default: prismatico }
     Quarzo Fumé:         { nome: "Quarzo Fumé",         nota: "Grigio-marrone, da irradiazione naturale.",    abito_default: prismatico }
     Quarzo Rosa:         { nome: "Quarzo Rosa",         nota: "Rosa pallido, da tracce di Ti/Fe.",            abito_default: massiccio }
-    Quarzo Citrino:      { nome: "Quarzo Citrino",      nota: "Giallo-arancio; spesso è ametista scaldata.",  abito_default: prismatico }
+    Citrino:             { nome: "Citrino",             nota: "Giallo-arancio; spesso è ametista scaldata.",  abito_default: prismatico }
     Occhio di Tigre:     { nome: "Occhio di Tigre",     nota: "Pseudomorfosi di quarzo su crocidolite.",      abito_default: fibroso }
     Agata:               { nome: "Agata",               nota: "Calcedonio a bande concentriche.",             abito_default: botroidale }
     Calcedonio Dendritico: { nome: "Calcedonio Dendritico", nota: "Calcedonio con inclusioni dendritiche di Mn/Fe.", abito_default: dendritico }

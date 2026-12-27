@@ -105,6 +105,14 @@
     "specimen_count": 2
   },
   {
+    "habit": "lamellare",
+    "file": "clorite-lamellare",
+    "species": [
+      "Clorite"
+    ],
+    "specimen_count": 3
+  },
+  {
     "habit": "prismatico",
     "file": "corindone-prismatico",
     "species": [
@@ -308,7 +316,7 @@
     "species": [
       "Muscovite"
     ],
-    "specimen_count": 4
+    "specimen_count": 1
   },
   {
     "habit": "prismatico",

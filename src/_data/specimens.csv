@@ -12,7 +12,7 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 1,2,1,5 1,0,Geode,Geode Quarzo,Quarzo,geodico,,Nonna,,,"Scaglia spessa di agata, con all'interno un inclusione raggruppata a cerchio di quarzo semitrasparente",2021,485,1,40,2,0,7
 1,2,2,2,0,Crystal,Smithsonite,Smithsonite,botroidale,,Nonna,Lavrio,Grecia,"Cristallo molto spesso, attaccato ancora alla matrice di sabbia indurita e roccia scura, infiltrazioni ferrose (magnetite) la colorano di grigio",2021,76,1,20,2,0,4-4.5
 1,2,3,3 19,0,Mineral,Rodonite,Rodonite,massiccio,,Nonna,"Vallone d'Otro, Alagna Valsesia",Italia,"Cristallo rosa, con inclusioni di un altro minerale color beige sul lato opposto, accompagnato da un mantello scuro che potrebbe essere un'altra specie.",2021,59,1,10,2,0,5.5-6.5
-1,2,4,3 8,1,Crystal,Grossularia,Grossularia,dodecaedrico,,Nonna,Messina,Italia,"Cristalli di grossularia rosso intenso, abbinati da clorite (grigia) su matrice arancione e a tratti bianca",2021,30,1,15,3,0,6.5-7
+1,2,4,3 8,1,Crystal,Grossularia,Grossularia,dodecaedrico,,Nonna,,,"Cristalli di grossularia rosso intenso, abbinati da clorite (grigia) su matrice arancione e a tratti bianca, probabilmente comprato a Messina. Non conosco l’attuale origine del pezzo.",2021,30,1,15,3,0,6.5-7
 1,2,5,19,0,Crystal,Smithsonite,Smithsonite,botroidale,,Nonna,"Choix, Sinaloa",Messico,"Smithsonite circolare, rosa agli estremi e bianca all'interno, tracce interne di cobalto le donano il colore rosa.",2021,16,1,10,2,0,4-4.5
 1,2,6,4 1,0,Rock,Ossidiana,Ossidiana,,,Nonna,,,Ossidiana varietà fiocco di neve,2021,14,1,5,2,0,5-5.5
 1,2,7,9,0,Crystal,Rubino,Corindone,prismatico,,Nonna,Winza Region,Tanzania,Rubino Grezzo,2021,4,2,10,3,0,9
@@ -71,7 +71,7 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 1,5,9,19 1 10,1,Crystal,"Rodocrosite, Quarzo","Rodocrosite, Quarzo","romboedrico, prismatico",,Nonna,,,"Cristalli di quarzo piccoli e appuntiti evidenti su rodocrosite e presenza di magnetite, tutto su una matrice gialla",2017,94,1,30,4,0,"3.5-4, 7"
 1,5,10,3 6,0,Rock,Sconosciuto,Sconosciuto,,,Me,"Champoluc, VdA",Italia,"Struttura cristallinea, robusto",2017,31,1,5,3,1,
 1,5,11,12 2,0,Rock,Sconosciuto,Sconosciuto,,,Me,"Monte Rosso, VdA",Italia,Pietra strana grigio blu chiara rustica,2016,108,1,5,3,0,
-1,5,12,1 8 8,1,Crystal,Quarzo Citrino,Quarzo,prismatico,,Nonna,"Passo del Faiallo, Liguria",Italia,"Cristalli di quarzo citrino, arancioni con punte rosso scuro, su base bianca. Probabile ametista scaldata.",2017,17,1,15,4,0,7
+1,5,12,1 8 8,1,Crystal,Citrino,Quarzo,prismatico,,Nonna,"Passo del Faiallo, Liguria",Italia,"Cristalli di quarzo citrino, arancioni con punte rosso scuro, su base bianca. Probabile ametista scaldata.",2017,17,1,15,4,0,7
 1,5,13,2 9,0,Fossil,Legno Pietrificato,Legno Pietrificato,,,Papà,"Holbrook, Arizona",U.S.A.,"Legno pietrificato dal viaggio in America 2010, questo ha un colore grigio marrone.",2016,158,1,30,2,0,6.5-7
 1,6,1,13,1,Crystal,Vesuvianite,Vesuvianite,prismatico,,Nonna,,,"Vesuvianite di varietà verde scura, un paio di cristalli ben formati e visibili",2018,15,1,15,4,0,6.5-7
 1,6,2,13,1,Crystal,Epidoto,Epidoto,prismatico,,Nonna,,,"Cristalli visibili molto lucenti di piccole e medie dimensioni, su matrice verde chiara",2018,12,1,15,4,0,6-7
@@ -240,9 +240,9 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 3,18,5,4 2 1,0,Mineral,Galena,Galena,massiccio,,Me,"Lago Blu, VdA",Italia,"Vena di galena, forte magnetismo sull’esemplare.",2026,238,1,10,3,0,2.5-2.75
 3,18,6,4 3 1,1,Crystal,"Vesuvianite, Calcite","Vesuvianite, Calcite","prismatico, romboedrico",,Me,"Lago Blu, VdA",Italia,Tratti di vesuvianite nera e tratti di insenature di calcite attorno l’esemplare.,2026,573,1,15,3,1,"6.5-7, 3"
 3,18,7,7,0,Crystal,Vesuvianite,Vesuvianite,prismatico,,Me,"Lago Blu, VdA",Italia,"Cristalli lunghi massivi non totalmente formati, lungo la matrice non sporgono.",2026,205,1,15,3,1,6.5-7
-3,18,8,9 2,1,Crystal,"Grossularia, Muscovite","Grossularia, Muscovite","dodecaedrico, lamellare",,Me,"Monte Rosso, VdA",Italia,Cristalli rossi fuoco di granato attorno a muscovite grigia.,2026,16,1,4,2,1,"6.5-7, 2-4"
-3,18,9,10 2,1,Crystal,"Grossularia, Muscovite","Grossularia, Muscovite","dodecaedrico, lamellare",,Me,"Monte Rosso, VdA",Italia,Cristalli arancioni di granato attorno a muscovite grigia.,2026,201,1,5,3,1,"6.5-7, 2-4"
-3,18,10,7 2,0,Mineral,"Muscovite, Grossularia","Muscovite, Grossularia","lamellare, dodecaedrico",,Me,"Monte Rosso, VdA",Italia,Cristalli di muscovite ben formati e cristalli non formati di granato attorno.,2026,64,1,3,2,1,"2-4, 6.5-7"
+3,18,8,9 2,1,Crystal,"Grossularia, Clorite","Grossularia, Clorite","dodecaedrico, lamellare",,Me,"Monte Rosso, VdA",Italia,Cristalli rossi fuoco di granato attorno a clorite grigio-verde.,2026,16,1,4,2,1,"6.5-7, 2-2.5"
+3,18,9,10 2,1,Crystal,"Grossularia, Clorite","Grossularia, Clorite","dodecaedrico, lamellare",,Me,"Monte Rosso, VdA",Italia,Cristalli arancioni di granato attorno a clorite grigio-verde.,2026,201,1,5,3,1,"6.5-7, 2-2.5"
+3,18,10,7 2,0,Mineral,"Clorite, Grossularia","Clorite, Grossularia","lamellare, dodecaedrico",,Me,"Monte Rosso, VdA",Italia,Cristalli di clorite ben formati e cristalli non formati di granato attorno.,2026,64,1,3,2,1,"2-2.5, 6.5-7"
 3,18,11,12 5,1,Crystal,Forsterite,Forsterite,prismatico,,Me,"Monte Rosso, VdA",Italia,Cristalli verde chiaro/gialli di olivina su matrice beige.,2026,90,1,5,2,1,6.5-7
 3,18,12,2 4,1,Crystal,Orneblenda,Orneblenda,prismatico,,Me,"Monte Rosso, VdA",Italia,Cristalli lunghi neri ben formati su matrice soffice al tatto.,2026,377,1,15,4,1,5-6
 3,18,13,2 4,1,Crystal,Orneblenda,Orneblenda,prismatico,,Me,"Monte Rosso, VdA",Italia,Cristalli lunghi neri ben formati su matrice soffice al tatto.,2026,81,1,5,4,1,5-6

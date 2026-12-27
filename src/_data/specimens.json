@@ -445,13 +445,13 @@
     "mohs": "6.5-7",
     "matrix": "",
     "from_who": "Nonna",
-    "from_where": "Messina, Italia",
+    "from_where": "",
     "date_acquired": 2021,
     "weight_g": 30,
     "quantity": 1,
     "price": 15,
     "tier": 3,
-    "description": "Cristalli di grossularia rosso intenso, abbinati da clorite (grigia) su matrice arancione e a tratti bianca",
+    "description": "Cristalli di grossularia rosso intenso, abbinati da clorite (grigia) su matrice arancione e a tratti bianca, probabilmente comprato a Messina. Non conosco l’attuale origine del pezzo.",
     "wip": false,
     "models": [
       {
@@ -2304,7 +2304,7 @@
     ],
     "shiny": true,
     "type": "Crystal",
-    "name": "Quarzo Citrino",
+    "name": "Citrino",
     "main": "Quarzo",
     "habit": "prismatico",
     "mohs": "7",
@@ -7630,10 +7630,10 @@
     ],
     "shiny": true,
     "type": "Crystal",
-    "name": "Grossularia, Muscovite",
-    "main": "Grossularia, Muscovite",
+    "name": "Grossularia, Clorite",
+    "main": "Grossularia, Clorite",
     "habit": "dodecaedrico, lamellare",
-    "mohs": "6.5-7, 2-4",
+    "mohs": "6.5-7, 2-2.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -7642,7 +7642,7 @@
     "quantity": 1,
     "price": 4,
     "tier": 2,
-    "description": "Cristalli rossi fuoco di granato attorno a muscovite grigia.",
+    "description": "Cristalli rossi fuoco di granato attorno a clorite grigio-verde.",
     "wip": true,
     "models": [
       {
@@ -7651,9 +7651,9 @@
         "file": "dodecaedrico"
       },
       {
-        "main": "Muscovite",
+        "main": "Clorite",
         "habit": "lamellare",
-        "file": "muscovite-lamellare"
+        "file": "clorite-lamellare"
       }
     ]
   },
@@ -7668,10 +7668,10 @@
     ],
     "shiny": true,
     "type": "Crystal",
-    "name": "Grossularia, Muscovite",
-    "main": "Grossularia, Muscovite",
+    "name": "Grossularia, Clorite",
+    "main": "Grossularia, Clorite",
     "habit": "dodecaedrico, lamellare",
-    "mohs": "6.5-7, 2-4",
+    "mohs": "6.5-7, 2-2.5",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -7680,7 +7680,7 @@
     "quantity": 1,
     "price": 5,
     "tier": 3,
-    "description": "Cristalli arancioni di granato attorno a muscovite grigia.",
+    "description": "Cristalli arancioni di granato attorno a clorite grigio-verde.",
     "wip": true,
     "models": [
       {
@@ -7689,9 +7689,9 @@
         "file": "dodecaedrico"
       },
       {
-        "main": "Muscovite",
+        "main": "Clorite",
         "habit": "lamellare",
-        "file": "muscovite-lamellare"
+        "file": "clorite-lamellare"
       }
     ]
   },
@@ -7706,10 +7706,10 @@
     ],
     "shiny": false,
     "type": "Mineral",
-    "name": "Muscovite, Grossularia",
-    "main": "Muscovite, Grossularia",
+    "name": "Clorite, Grossularia",
+    "main": "Clorite, Grossularia",
     "habit": "lamellare, dodecaedrico",
-    "mohs": "2-4, 6.5-7",
+    "mohs": "2-2.5, 6.5-7",
     "matrix": "",
     "from_who": "Me",
     "from_where": "Monte Rosso, VdA, Italia",
@@ -7718,13 +7718,13 @@
     "quantity": 1,
     "price": 3,
     "tier": 2,
-    "description": "Cristalli di muscovite ben formati e cristalli non formati di granato attorno.",
+    "description": "Cristalli di clorite ben formati e cristalli non formati di granato attorno.",
     "wip": true,
     "models": [
       {
-        "main": "Muscovite",
+        "main": "Clorite",
         "habit": "lamellare",
-        "file": "muscovite-lamellare"
+        "file": "clorite-lamellare"
       },
       {
         "main": "Grossularia",
