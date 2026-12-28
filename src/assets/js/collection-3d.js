@@ -3,7 +3,8 @@
    A click on a card shows its shape on the whole screen: see model-show.js. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { loadShape, sizeTo, addLights, makeMaterial, makeEdges, addStone } from './habit-model.js';
+import { loadShape, sizeTo, addLights, makeMaterial, makeEdges } from './habit-model.js';
+import { addLook } from './habit-looks.js';
 import { createShow } from './model-show.js';
 
 const PEARL    = 0xfff8ec;
@@ -36,10 +37,10 @@ async function build(tile) {
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
   camera.position.copy(CAMERA);
 
-  const stone = !!geometry.userData.surface, opacity = solid ? 1 : 0.55;
+  const { look } = geometry.userData, opacity = solid ? 1 : 0.55;
   let material;
-  if (stone) {
-    material = addStone(scene, camera, geometry, [new THREE.Color(PEARL).multiplyScalar(0.75)]);   // as bright as the shapes around it
+  if (look) {
+    material = addLook(scene, camera, geometry, [new THREE.Color(PEARL).multiplyScalar(0.75)]);   // as bright as the shapes around it
     material.emissive.set(PEARL);
   } else {
     material = makeMaterial(solid, { color: PEARL, emissive: PEARL, opacity });
@@ -49,7 +50,7 @@ async function build(tile) {
     tile.lines = { material: edges.material, opacity: edges.material.opacity };
   }
   // under the mouse it is brighter
-  const [glow, hoverGlow] = stone ? [0, 0.18] : [0.2, 0.6];
+  const [glow, hoverGlow] = look ? [0, 0.18] : [0.2, 0.6];
   tile.shine = light => {
     material.emissiveIntensity = THREE.MathUtils.lerp(glow, hoverGlow, light);
     material.opacity = Math.min(1, opacity + 0.1 * light);

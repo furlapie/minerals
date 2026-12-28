@@ -17,12 +17,12 @@ function fetchShape(url) {
 }
 
 async function build(holder) {
-  const { model, solid, colors } = holder.el.dataset;
+  const { model, solid, colors, own } = holder.el.dataset;
   const geometry = sizeTo((await fetchShape(model)).clone(), RADIUS);
   const scene  = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
   camera.position.set(2.8, 2, 2.8);
-  addShape(scene, camera, geometry, { colors: colors.split('|').filter(Boolean), solid: solid !== undefined });
+  addShape(scene, camera, geometry, { colors: colors.split('|').filter(Boolean), solid: solid !== undefined, own: Number(own || 0) });
   const controls = new OrbitControls(camera, holder.el);
   Object.assign(controls, { enableDamping: true, enableZoom: false, enablePan: false, autoRotate: !reduced, autoRotateSpeed: 2 });
   holder.el.style.touchAction = 'pan-y';   // a finger can still scroll the page

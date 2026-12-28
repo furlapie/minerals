@@ -209,7 +209,7 @@ eleventyComputed:
       <div class="crystal">
         {% for mineral in minerals %}{% assign shape = specimen | modelFile: mineral, habits[forloop.index0] %}
         {% if shape != "" %}
-        <div class="comp-3d" data-model="/habits/{{ shape }}.stl" data-colors="{{ colors | join: '|' }}"{% if macroHabits contains shape %} data-solid{% endif %}{% unless forloop.first %} hidden{% endunless %}></div>
+        <div class="comp-3d" data-model="/habits/{{ shape }}.stl" data-colors="{{ colors | join: '|' }}"{% if macroHabits contains shape %} data-solid{% endif %}{% if forloop.index0 > 0 and colors.size == minerals.size %} data-own="{{ forloop.index0 }}"{% endif %}{% unless forloop.first %} hidden{% endunless %}></div>
         {% else %}
         <div class="no-shape"{% unless forloop.first %} hidden{% endunless %}><svg viewBox="0 0 24 24" aria-hidden="true">{% include "type-icon.liquid", type: "Crystal" %}</svg></div>
         {% endif %}
