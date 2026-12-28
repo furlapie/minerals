@@ -1,4 +1,4 @@
-/* What the catalog and the specimen page share to draw a crystal shape (/habits/*.stl).
+/* What the catalog, the specimen page and the shelves of the homepage share to draw a crystal shape (/habits/*.stl).
    A crystal is see-through. A massive, fibrous or geodic habit is `solid`: see _data/macroHabits.json. */
 import * as THREE from 'three';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
@@ -35,6 +35,15 @@ export async function loadShape(url) {
   return geometry;
 }
 
+/* Around its centre, and with this radius */
+export function sizeTo(geometry, radius) {
+  geometry.computeVertexNormals();
+  geometry.center();
+  geometry.computeBoundingSphere();
+  const scale = radius / (geometry.boundingSphere.radius || 1);
+  return geometry.scale(scale, scale, scale);
+}
+
 export function addLights(scene) {
   const sun = new THREE.DirectionalLight(0xffffff, 1.5);
   sun.position.set(5, 5, 5);
@@ -66,6 +75,44 @@ export function makeEdges(geometry, solid) {
   const lines = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity, depthWrite: false }));
   lines.renderOrder = 1;
   return lines;
+}
+
+/* Horizontal bands in the colors of the specimen, from the bottom up, each running into the next */
+function paint(geometry, colors) {
+  geometry.computeBoundingBox();
+  const { min, max } = geometry.boundingBox;
+  const position = geometry.attributes.position;
+  const values   = new Float32Array(position.count * 3);
+  const color    = new THREE.Color();
+  for (let i = 0; i < position.count; i++) {
+    const at    = (position.getY(i) - min.y) / (max.y - min.y || 1) * colors.length;
+    const band  = Math.min(Math.floor(at), colors.length - 1);
+    const next  = colors[band + 1];
+    color.copy(colors[band]);
+    if (next && at - band > 0.75) color.lerp(next, (at - band - 0.75) * 4);
+    color.toArray(values, i * 3);
+  }
+  geometry.setAttribute('color', new THREE.BufferAttribute(values, 3));
+}
+
+/* A shape as one of the specimens has it, in its colors. The camera is where it looks from, at the shape in the middle. */
+export function addShape(scene, camera, geometry, { colors, solid }) {
+  const values = colors.length ? colors : ['#fff8ec'];
+  if (geometry.userData.surface) { addStone(scene, camera, geometry, values); return; }
+
+  const hsl = {};
+  const tints = values.map(value => {   // dark colors are lightened, or the edges would not be seen
+    const color = new THREE.Color(value);
+    color.getHSL(hsl);
+    return color.setHSL(hsl.h, hsl.s, Math.max(hsl.l, 0.55));
+  });
+  paint(geometry, tints);
+  const average = tints.reduce((sum, color) => sum.add(color), new THREE.Color(0, 0, 0)).multiplyScalar(1 / tints.length);
+  addLights(scene);
+  scene.add(
+    new THREE.Mesh(geometry, makeMaterial(solid, { vertexColors: true, opacity: solid ? 1 : 0.65, emissive: average, emissiveIntensity: solid ? 0.12 : 0.2 })),
+    makeEdges(geometry, solid)
+  );
 }
 
 /* A stone in the colors of the specimen, from the bottom up. They meet in ragged borders, as in a rock, and each covers an
@@ -112,12 +159,16 @@ export function addStone(scene, camera, geometry, colors) {
         outgoingLight = min(outgoingLight, .55) + .45 * (1. - exp(-max(outgoingLight - .55, 0.) / .45));     // bright stones keep their relief
         #include <opaque_fragment>`);
   };
+  const distance = camera.position.length();
   const light = (color, strength, ...place) => {
     const lamp = new THREE.DirectionalLight(color, strength);
     lamp.position.set(...place);
-    return lamp;
+    lamp.target.position.set(0, 0, -distance);   // always from the same side, also when the camera comes closer
+    camera.add(lamp, lamp.target);
   };
-  camera.add(light(0xfff6ea, 3, -5, 5.5, 0.5), light(0xdfe9ff, 0.55, 6, -1, 1), light(0xffffff, 1.1, 3, 4, -9));   // main light, fill, rim
+  light(0xfff6ea, 3, -5, 5.5, 0.5);     // the main light
+  light(0xdfe9ff, 0.55, 6, -1, 1);      // fills the shadows
+  light(0xffffff, 1.1, 3, 4, -9);       // along the rim
   scene.add(camera, new THREE.HemisphereLight(0xffffff, 0x8d8a86, 0.75), new THREE.Mesh(geometry, material));
   return material;
 }

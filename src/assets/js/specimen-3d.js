@@ -2,9 +2,8 @@
    Only one shape is on screen at a time, so they all share one canvas. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { loadShape, addLights, makeMaterial, makeEdges, addStone } from './habit-model.js';
+import { loadShape, sizeTo, addShape } from './habit-model.js';
 
-const PEARL   = '#fff8ec';   // a specimen without colors
 const RADIUS  = 1.5;
 const FOV     = 45;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,58 +16,13 @@ function fetchShape(url) {
   return files.get(url);
 }
 
-/* Horizontal bands in the colors of the specimen, from the bottom up, each running into the next.
-   Dark colors are lightened, or the edges would not be seen. */
-function paint(geometry, colors) {
-  const { min, max } = geometry.boundingBox;
-  const position = geometry.attributes.position;
-  const values   = new Float32Array(position.count * 3);
-  const color    = new THREE.Color();
-  for (let i = 0; i < position.count; i++) {
-    const at    = (position.getY(i) - min.y) / (max.y - min.y || 1) * colors.length;
-    const band  = Math.min(Math.floor(at), colors.length - 1);
-    const next  = colors[band + 1];
-    color.copy(colors[band]);
-    if (next && at - band > 0.75) color.lerp(next, (at - band - 0.75) * 4);
-    color.toArray(values, i * 3);
-  }
-  geometry.setAttribute('color', new THREE.BufferAttribute(values, 3));
-}
-
-function addCrystal(scene, geometry, solid, values) {
-  const hsl = {};
-  const colors = values.map(value => {
-    const color = new THREE.Color(value);
-    color.getHSL(hsl);
-    return color.setHSL(hsl.h, hsl.s, Math.max(hsl.l, 0.55));
-  });
-  paint(geometry, colors);
-  const average = colors.reduce((sum, color) => sum.add(color), new THREE.Color(0, 0, 0)).multiplyScalar(1 / colors.length);
-  addLights(scene);
-  scene.add(
-    new THREE.Mesh(geometry, makeMaterial(solid, { vertexColors: true, opacity: solid ? 1 : 0.65, emissive: average, emissiveIntensity: solid ? 0.12 : 0.2 })),
-    makeEdges(geometry, solid)
-  );
-}
-
 async function build(holder) {
   const { model, solid, colors } = holder.el.dataset;
-  const geometry = (await fetchShape(model)).clone();
-  geometry.computeVertexNormals();
-  geometry.center();
-  geometry.computeBoundingSphere();
-  const scale = RADIUS / (geometry.boundingSphere.radius || 1);
-  geometry.scale(scale, scale, scale);
-  geometry.computeBoundingBox();
-
+  const geometry = sizeTo((await fetchShape(model)).clone(), RADIUS);
   const scene  = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
-  const values = colors.split('|').filter(Boolean);
-  if (!values.length) values.push(PEARL);
-  if (geometry.userData.surface) addStone(scene, camera, geometry, values);
-  else addCrystal(scene, geometry, solid !== undefined, values);
-
   camera.position.set(2.8, 2, 2.8);
+  addShape(scene, camera, geometry, { colors: colors.split('|').filter(Boolean), solid: solid !== undefined });
   const controls = new OrbitControls(camera, holder.el);
   Object.assign(controls, { enableDamping: true, enableZoom: false, enablePan: false, autoRotate: !reduced, autoRotateSpeed: 2 });
   holder.el.style.touchAction = 'pan-y';   // a finger can still scroll the page

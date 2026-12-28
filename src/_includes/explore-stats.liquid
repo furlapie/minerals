@@ -1,8 +1,9 @@
-{%- comment -%} The figures of one shelf or box in Explore {%- endcomment -%}
+{%- comment -%} The figures of one shelf or box in Explore. Only a shelf has boxes. {%- endcomment -%}
 <dl class="ex-stats">
-  <div><dt>Specimens</dt><dd>{{ of.count }}</dd></div>
+  <div><dt>Specimen{% if of.count != 1 %}s{% endif %}</dt><dd>{{ of.count }}</dd></div>
+  {% if of.boxes %}<div><dt>Box{% if of.boxes.size != 1 %}es{% endif %}</dt><dd>{% if of.boxes.size == 0 %}No{% else %}{{ of.boxes.size }}{% endif %}</dd></div>{% endif %}
   <div><dt>Species</dt><dd>{{ of.species }}</dd></div>
-  <div><dt>Pieces</dt><dd>{{ of.pieces }}</dd></div>
+  <div><dt>Piece{% if of.pieces != 1 %}s{% endif %}</dt><dd>{{ of.pieces }}</dd></div>
   <div><dt>Weight</dt><dd>{{ of.kg }}<small>kg</small></dd></div>
   <div class="value-item"><dt>Invested</dt><dd>€{{ of.price }}</dd></div>
 </dl>

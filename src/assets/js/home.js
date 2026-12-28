@@ -276,11 +276,14 @@
       };
     }
 
-    /* The same for a panel that starts at the top left and may fill the whole view */
+    /* The same for a panel that starts at the top left: it gets the size that fills the whole view */
     function framePanel(el) {
       const { top, width, height } = space();
+      el.style.width = el.style.height = '';
+      const s = Math.min((width - 2 * MARGIN) / el.offsetWidth, 2.4);
+      el.style.width  = (width  - 2 * MARGIN) / s + 'px';
+      el.style.height = (height - 2 * MARGIN) / s + 'px';
       const r = el.getBoundingClientRect(), page = home.getBoundingClientRect();
-      const s = Math.min((width - 2 * MARGIN) / r.width, (height - 2 * MARGIN) / r.height, 2.4);
       return {
         s,
         tx: MARGIN       - page.left - s * (r.left - page.left),
@@ -801,6 +804,8 @@
 
   /* ══════════════════════════════════════════════════════════════
      11. EXPLORE — shelves → boxes → catalog
+     The shelves as they are, in 3D (shelves-3d.js). A browser that cannot draw them shows cards: one for each shelf,
+     then one for each of its boxes.
      ══════════════════════════════════════════════════════════════ */
   (function () {
     const btn   = document.getElementById('exploreBtn');
@@ -809,29 +814,76 @@
     const levels = Array.from(panel.querySelectorAll('.ex-level'));   // the shelves, then the boxes of each shelf
     const sub    = panel.querySelector('.ex-sub');
     const body   = panel.querySelector('.ex-body');
+    let shelves = null, loading = null;
 
+    /* Closer to one shelf, or back to all of them */
+    function name(shelf = '') { sub.textContent = levels.find(l => l.dataset.shelf === shelf).dataset.title; }
     function show(shelf = '') {
       levels.forEach(l => { l.hidden = l.dataset.shelf !== shelf; });
-      sub.textContent = levels.find(l => !l.hidden).dataset.title;
+      name(shelf);
       body.scrollTop = 0;
     }
 
-    lens.add({
-      name: 'explore', root: panel, box: panel, opener: btn,
-      frame: () => lens.framePanel(panel),
-      onOpen:   state => { show(state.shelf); panel.hidden = false; },
-      onStep:   state => show(state.shelf),
-      onClosed: () => { panel.hidden = true; }
+    panel.classList.add('in-3d');
+    levels.forEach(l => { l.hidden = false; });
+    const create = () => {
+      loading = loading || import('./shelves-3d.js')
+        .then(module => {
+          shelves = module.createShelves(panel, {
+            reduced,
+            onShelf(shelf) {
+              if (item.sheet) history.replaceState({ ...history.state, shelf }, '');   // for the way back from the catalog
+              else name(shelf);
+            }
+          });
+        })
+        .catch(error => {
+          console.error('No 3D shelves:', error);
+          panel.classList.remove('in-3d');
+        });
+      return loading;
+    };
+    // the mouse is over the button, or it has the focus: Explore is likely to be opened
+    btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !touch) create(); });
+    btn.addEventListener('focus', () => { if (!touch) create(); });
+
+    const unfold = shelf => create().then(() => {
+      if (!panel.classList.contains('open')) return;
+      if (shelves) shelves.open(shelf); else show(shelf);
     });
 
+    let first;   // the shelf to begin with
+    const item = {
+      name: 'explore', root: panel, box: panel, opener: btn,
+      frame() {
+        const to = lens.framePanel(panel);
+        panel.style.setProperty('--k', to.s);
+        return to;
+      },
+      onOpen(state) {
+        first = state.shelf;
+        panel.hidden = false;
+        name();
+        if (item.sheet) panel.style.cssText = ''; else unfold(first);
+      },
+      onLanded() { if (item.sheet) unfold(first); },   // first the sheet, then the drawing: both at once would not be smooth
+      onStep:   state => { if (!shelves) show(state.shelf); },
+      onClose:  () => { if (shelves) shelves.close(); },
+      onClosed: () => { panel.hidden = true; }
+    };
+    lens.add(item);
+    window.addEventListener('resize', () => { if (shelves && lens.isOpen(item)) shelves.resize(); });
+
     panel.addEventListener('click', e => {
-      const card = e.target.closest('.ex-shelf');
-      if (card) {
-        e.preventDefault();
+      const card = e.target.closest('.ex-shelf'), back = e.target.closest('.ex-back');
+      if (card) e.preventDefault();
+      if (shelves) {
+        if (card || back) shelves.go(card ? card.dataset.shelf : '');
+      } else if (card) {
         show(card.dataset.shelf);
         lens.step({ shelf: card.dataset.shelf });
-      } else if (e.target.closest('.ex-back')) {
-        if (panel.classList.contains('sheet')) history.back(); else show();
+      } else if (back) {
+        if (item.sheet) history.back(); else show();
       }
     });
 

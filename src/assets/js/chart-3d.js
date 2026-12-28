@@ -1,6 +1,7 @@
-/* What the 3D charts of the homepage share (mohs-3d.js and tiers-3d.js): the light, the camera, the labels,
-   and finding what is under the pointer.
-   Dragging moves a chart, the wheel or two fingers zoom, the right button or two fingers turn it.
+/* What the 3D drawings of the homepage share (mohs-3d.js, tiers-3d.js and shelves-3d.js): the light, the camera,
+   the labels, and finding what is under the pointer.
+   Dragging moves a chart, the wheel or two fingers zoom, the right button or two fingers turn it. The shelves have
+   `handling` of their own.
 
    A chart first draws the picture that is on the page, seen straight from the front (shape 0), and unfolds
    from there (shape 1). It is made of groups (a mineral, a tier) with pieces (its specimens). */
@@ -14,7 +15,7 @@ const BLACK = new THREE.Color(0x000000), WHITE = new THREE.Color(0xffffff);
 /* How far a part of a chart is unfolded, at a shape from 0 to 1. The camera goes with the first ones, others come `later`. */
 export const unfolded = (shape, later = 0) => smoothstep(shape * 1.5 - later, 0, 1);
 
-export function createStage(view, { overlays, reduced }) {
+export function createStage(view, { overlays = [], reduced, handling }) {
   let chart = null;   // what start() was given
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -133,7 +134,8 @@ export function createStage(view, { overlays, reduced }) {
     enabled: false, enableDamping: !reduced, dampingFactor: 0.12, zoomToCursor: true, zoomSpeed: 1.4, rotateSpeed: 0.6,
     minDistance: 7, minPolarAngle: 0.25, maxPolarAngle: 1.54, minAzimuthAngle: -1.4, maxAzimuthAngle: 1.4,
     mouseButtons: { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE },
-    touches: { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE }
+    touches: { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE },
+    ...handling
   });
   controls.addEventListener('change', invalidate);
   const around = new THREE.Spherical();
@@ -196,17 +198,26 @@ export function createStage(view, { overlays, reduced }) {
     renderer.shadowMap.needsUpdate = true;
   }
 
-  /* Moves the camera, and unfolds the chart if it isn't yet (or folds it). It can interrupt another flight. */
+  /* Moves the camera, and unfolds the chart if it isn't yet (or folds it). It can interrupt another flight.
+     After a swipe it is `gliding`: already in motion, and only gets slower. */
   let flight = null, queued = false;
   function stop() {
     if (flight && flight.done) flight.done(false);
     flight = null;
     controls.enabled = false;
   }
-  function fly(goal, ms, { to = 1, delay = 0, done } = {}) {
+  function fly(goal, ms, { to = 1, delay = 0, done, gliding } = {}) {
     stop();
     limits.copy(chart.space).expandByPoint(goal.target);
-    flight = { from: current(), goal, start: shape, to, ms: reduced ? 0 : ms, delay, done };
+    flight = { from: current(), goal, start: shape, to, ms: reduced ? 0 : ms, delay, done, gliding };
+    invalidate();
+  }
+
+  /* A finger pushes the drawing sideways */
+  function push(x) {
+    if (flight) { stop(); controls.enabled = true; }
+    controls.target.x += x;
+    camera.position.x += x;
     invalidate();
   }
 
@@ -216,6 +227,7 @@ export function createStage(view, { overlays, reduced }) {
     const shadows = renderer.shadowMap.needsUpdate;
     renderer.render(scene, camera);
     if (shadows) renderer.info.render.frame++;
+    if (chart.drawn) chart.drawn(renderer, camera);
   }
   function invalidate() {
     if (!queued) { queued = true; requestAnimationFrame(frame); }
@@ -224,9 +236,9 @@ export function createStage(view, { overlays, reduced }) {
     queued = false;
     if (flight) {
       flight.t0 = flight.t0 || now + flight.delay;   // counts from the first frame, which can take long
-      const { from, goal, start, to, ms, t0, done } = flight;
+      const { from, goal, start, to, ms, t0, done, gliding } = flight;
       const p = ms ? clamp((now - t0) / ms, 0, 1) : 1;
-      const k = to > start ? unfolded(p) : to < start ? 1 - unfolded(1 - p) : p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
+      const k = to > start ? unfolded(p) : to < start ? 1 - unfolded(1 - p) : gliding ? 1 - (1 - p) ** 3 : p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
       look({
         target: controls.target.lerpVectors(from.target, goal.target, k), distance: lerp(from.distance, goal.distance, k),
         azimuth: lerp(from.azimuth, goal.azimuth, k), polar: lerp(from.polar, goal.polar, k)
@@ -242,6 +254,10 @@ export function createStage(view, { overlays, reduced }) {
       controls.update();
       keepInside();
     }
+    if (chart.move && chart.move(now)) {
+      renderer.shadowMap.needsUpdate = true;
+      invalidate();
+    }
     draw();
     if (shape > 0.8) placeLabels();
   }
@@ -250,14 +266,14 @@ export function createStage(view, { overlays, reduced }) {
   /* ---------- Pointer ---------- */
   const ray = new THREE.Raycaster(), pointer = new THREE.Vector2();
 
-  /* { group, piece } at a point of the screen. The label of a group only gives the group. */
+  /* What the drawing has at a point of the screen: { group, piece }. The label of a group only gives the group. */
   function pick(clientX, clientY) {
     const { x, y } = toView(clientX, clientY);
     const label = taken.find(t => t.group && x > t.x && x < t.x + t.w && y > t.y && y < t.y + t.h);
     if (label) return { group: label.group };
     ray.setFromCamera(pointer.set(x / view.clientWidth * 2 - 1, 1 - y / view.clientHeight * 2), camera);
     const hit = ray.intersectObjects(chart.meshes)[0];
-    return hit ? chart.found(hit.object, hit.instanceId) : null;
+    return hit ? chart.found(hit.object, hit.instanceId, hit.point) : null;
   }
 
   function resize() {
@@ -272,12 +288,14 @@ export function createStage(view, { overlays, reduced }) {
   /* The drawing itself:
        labels             [{ el, at, group, below }], the most important one first
        space              a Box3 that the camera keeps looking at
-       meshes, found()    what can be pointed at, and which { group, piece } the copy i of a mesh is
+       meshes, found()    what can be pointed at, and which { group, piece } the copy i of a mesh is, there
        isIn(group, part)  whether a group belongs to a part of the panel
        area(part)         a Box3 around the place of a part
        setShape(0…1), paint(marked, pointed)
        flat()             the camera position from which the chart looks like the picture on the page
-       whole(), near(group), around(part)   other camera positions */
+       whole(), near(group), around(part)   other camera positions
+       move(now)          optional: before each picture, returns whether something still moves by itself
+       drawn(renderer, camera)   optional: after each picture */
   function start(drawing) {
     chart = drawing;
     for (const label of chart.labels) {
@@ -341,5 +359,5 @@ export function createStage(view, { overlays, reduced }) {
     };
   }
 
-  return { scene, theme, lightFrom, makeCopies, putCopy, paintCopy, facing, fit, isUpright, isFlat: () => shape < 0.99, start };
+  return { scene, theme, controls, lightFrom, makeCopies, putCopy, paintCopy, facing, fit, fly, push, pick, invalidate, isUpright, isFlat: () => shape < 0.99, start };
 }

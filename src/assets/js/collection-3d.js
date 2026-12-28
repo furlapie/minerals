@@ -3,7 +3,7 @@
    A click on a card shows its shape on the whole screen: see model-show.js. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { loadShape, addLights, makeMaterial, makeEdges, addStone } from './habit-model.js';
+import { loadShape, sizeTo, addLights, makeMaterial, makeEdges, addStone } from './habit-model.js';
 import { createShow } from './model-show.js';
 
 const PEARL    = 0xfff8ec;
@@ -30,12 +30,7 @@ async function build(tile) {
     return;
   }
 
-  geometry.computeVertexNormals();
-  geometry.center();
-  geometry.computeBoundingSphere();
-  const scale = RADIUS / (geometry.boundingSphere.radius || 1);
-  geometry.scale(scale, scale, scale);
-  tile.extent = extentOf(geometry);
+  tile.extent = extentOf(sizeTo(geometry, RADIUS));
 
   const scene  = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);

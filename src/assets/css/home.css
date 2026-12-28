@@ -541,7 +541,75 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .ex-box:nth-child(2n) { --fd: 7s; }
 .ex-box:nth-child(3n) { --fd: 5.5s; }
 .ex-box-badge { align-self: flex-start; padding: 4px 10px; border-radius: 8px; font-size: 13px; }
+.ex-box-badge i { font-style: normal; }
 .ex-box dd { font-size: 13px; }
+.ex-piece em { font-style: normal; font-size: 12px; color: var(--muted); }
+.ex-all svg { width: 14px; height: 14px; margin-left: 4px; vertical-align: -3px; }
+.ex-tabs { display: none; }
+
+/* ---------- In 3D (shelves-3d.js) ----------
+   The drawing fills the panel. It has the size that it has on screen, like the charts in section 10. The links of the
+   cards are the texts on it: one on the front of its box, one above its shelf, one below its specimen. */
+.in-3d .ex-head { position: relative; z-index: 3; flex-shrink: 0; width: calc(100% * var(--k, 1)); transform: scale(calc(1 / var(--k, 1))); transform-origin: 0 0; pointer-events: none; }
+.in-3d .ex-close { pointer-events: auto; }
+.ex-panel.in-3d .ex-body {   /* up to the edges of the window and to the header, which are 28px away (home.js, 6) */
+  position: absolute; top: calc(-28px / var(--k, 1)); left: calc(-28px / var(--k, 1)); width: calc(100% * var(--k, 1) + 56px); height: calc(100% * var(--k, 1) + 56px); margin: 0; padding: 0; overflow: hidden;
+  transform: scale(calc(1 / var(--k, 1))); transform-origin: 0 0; container-type: size; cursor: grab;
+  -webkit-mask-image: none; mask-image: none; opacity: 0; transition: opacity .25s ease;
+}
+.ex-panel.in-3d.drawn .ex-body { opacity: 1; }
+.ex-panel.in-3d .ex-body.pointing { cursor: pointer; }
+.ex-panel.in-3d .ex-body.dragging { cursor: grabbing; }
+.in-3d canvas { display: block; width: 100%; height: 100%; }
+.in-3d :is(.ex-level, .ex-box-grid) { position: absolute; inset: 0; z-index: 1; display: block; padding: 0; pointer-events: none; }
+.in-3d :is(.ex-shelf, .ex-box):nth-child(n) {
+  position: absolute; top: 0; left: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; animation: none; pointer-events: none;
+  opacity: var(--shown, 0); transition: none; font-size: clamp(11px, 1.35cqh, 17px);
+}
+.in-3d :is(.ex-shelf, .ex-box)::before, .in-3d :is(.ex-share, .ex-shelf-badge, .ex-box-badge i) { display: none; }
+.in-3d .ex-stats > div { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: .45em; }
+.in-3d .ex-stats :is(dt, dd, small) { font-size: inherit; letter-spacing: 0; text-transform: lowercase; color: inherit; white-space: nowrap; }
+.in-3d .ex-stats dt:has(+ dd small) { display: none; }   /* kg says that it is the weight */
+.in-3d .ex-stats small { margin-left: .35em; }
+
+.in-3d .ex-shelf:nth-child(n) { width: max-content; align-items: center; gap: .3em; text-align: center; transition: opacity .3s ease; }
+.in-3d .ex-shelf-name { font-size: 1.35em; font-weight: 700; letter-spacing: .1em; color: var(--c); }
+.in-3d .ex-shelf.on .ex-shelf-name { text-decoration: underline; text-underline-offset: .3em; }
+.in-3d .ex-shelf .ex-stats { display: flex; justify-content: center; gap: 0 1.2em; }
+.in-3d .ex-shelf .ex-stats :is(dt, small) { color: var(--muted); }
+.in-3d .ex-shelf:not(.near) .ex-stats > :nth-child(n+3) { display: none; }
+.in-3d.near .ex-shelf:not(.near) { opacity: 0; }
+@container (width < 1180px) {   /* each has only the room above its own shelf */
+  .in-3d:not(.near) .ex-shelf .ex-stats { flex-direction: column; align-items: center; }
+}
+
+.in-3d .ex-box { container-type: size; transform-origin: 0 0; color: #0d120e; }
+.in-3d .ex-box-badge { position: absolute; left: 4cqw; top: 50%; translate: 0 -50%; padding: 0; border: 0; background: none; font-size: min(48cqh, 15cqw); line-height: 1; color: inherit; }
+.in-3d.near:not(.sheet) .ex-boxes:not(.current) .ex-box { color: color-mix(in srgb, var(--ink) 75%, transparent); }
+.in-3d .ex-box .ex-stats {
+  position: absolute; left: calc(8cqw + min(54cqh, 17cqw)); top: 50%; translate: 0 -50%; grid-template: auto auto / 13ch; grid-auto-flow: column; gap: .1em 1.4em;
+  font-size: clamp(10px, min(17cqh, 4.8cqw), 18px); line-height: 1.25; opacity: 0; transition: opacity .3s ease;
+}
+.in-3d .ex-box .value-item dt { display: none; }
+@container (aspect-ratio < 4) {   /* two boxes next to each other: what they cost takes the place of the pieces, and on a phone there is only room for the first two figures */
+  html:not(.values-hidden) .in-3d .ex-box .ex-stats > :nth-child(3) { display: none; }
+}
+@container (width < 180px) {
+  .in-3d .ex-box .ex-stats { font-size: 11px; }
+  .in-3d .ex-box .ex-stats > :nth-child(n+3) { display: none; }
+}
+.in-3d .ex-boxes.near .ex-stats { opacity: 1; }
+
+.in-3d .ex-piece.ex-piece.ex-piece { display: grid; justify-items: center; gap: 0; container-type: normal; padding: .2em .6em; border-radius: 5px; line-height: 1.25; color: var(--ink); background: color-mix(in srgb, var(--surface) 88%, transparent); opacity: 0; transition: opacity .3s ease; }
+.in-3d .open .ex-piece.ex-piece.ex-piece { opacity: 1; }
+.in-3d .ex-piece.ex-piece.on { box-shadow: 0 0 0 1px var(--gold); }
+.in-3d .ex-piece em { font-size: .9em; }
+@container (width < 500px) or (height < 500px) {
+  .in-3d .ex-piece em { display: none; }
+}
+
+.in-3d .ex-box-toolbar { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; flex-wrap: nowrap; width: max-content; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+.in-3d .ex-boxes.current .ex-box-toolbar { opacity: var(--shown, 0); visibility: visible; transition-delay: 0s; pointer-events: auto; }
 
 /* ══════════════════════ 14. ENTRANCE ══════════════════════
    home.js adds .animate to the page, then .in to each block when it scrolls into view. */
@@ -630,6 +698,25 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 }
 
 .ex-panel.sheet { padding: 12px 1.25rem 0; gap: 0; animation: none; }
+.ex-panel.sheet.in-3d .ex-head { width: auto; }
+.ex-panel.sheet.in-3d .ex-tabs { position: absolute; left: 0; right: 0; bottom: 78px; z-index: 3; display: flex; justify-content: center; gap: 8px; }
+.ex-tabs button { width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font: inherit; font-weight: 700; color: var(--muted); }
+.ex-tabs [aria-current="true"] { border-color: var(--c); color: var(--c); }
+.ex-panel.sheet.in-3d .ex-body { top: 0; left: 0; width: 100%; height: 100%; padding: 0; }
+.ex-panel.sheet.in-3d .ex-shelf .ex-stats { flex-wrap: wrap; max-width: 20em; }   /* specimens and boxes, and the rest below them */
+.ex-panel.sheet.in-3d .ex-box-toolbar { position: absolute; top: auto; }
+.ex-panel.sheet.in-3d .ex-back { display: none; }
+@media (max-height: 480px) {   /* a phone on its side: the texts are in a column to the left of the shelf */
+  .ex-panel.sheet.in-3d .ex-sub { display: none; }
+  .ex-panel.sheet.in-3d .ex-body::before { content: ""; position: absolute; inset: 0 auto 0 0; z-index: 2; width: 236px; border-right: 1px solid var(--border); background: var(--bg); }
+  .ex-panel.sheet.in-3d .ex-level { z-index: 3; }
+  .ex-panel.sheet.in-3d .ex-box-grid { clip-path: inset(0 0 0 237px); }
+  .ex-panel.sheet.in-3d .ex-shelf { top: 68px; left: 20px; width: 204px; align-items: flex-start; text-align: left; }
+  .ex-panel.sheet.in-3d .ex-shelf .ex-stats { justify-content: flex-start; }
+  .ex-panel.sheet.in-3d .ex-tabs { left: 20px; right: auto; bottom: 72px; gap: 7px; }
+  .ex-panel.sheet.in-3d .ex-box-toolbar { left: 20px; bottom: 16px; translate: none; }
+  .ex-panel.sheet.in-3d .ex-all { padding-inline: 12px; letter-spacing: .04em; }
+}
 .ex-panel.sheet .ex-close { width: 44px; height: 44px; }
 .ex-panel.sheet .ex-body { padding-top: 14px; }
 .ex-panel.sheet .ex-box-toolbar { position: sticky; top: 0; z-index: 2; }
@@ -721,6 +808,9 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   & .wm-hl:not(.small) .wm-hl-glow { stroke: rgb(22 21 15 / .2); }
   & .wm-hl-edge { stroke: var(--ink); }
 
+  & .in-3d .ex-box:not(.ex-piece) { color: #fff; }
+  & .in-3d .ex-box-badge { background: none; }
+  & .in-3d.near:not(.sheet) .ex-boxes:not(.current) .ex-box { color: color-mix(in srgb, var(--ink) 75%, transparent); }
   & [data-shelf-color="0"] { --c: #1f7a48; }
   & [data-shelf-color="1"] { --c: #1f6ea8; }
   & [data-shelf-color="2"] { --c: #7450a8; }
