@@ -50,6 +50,7 @@ window.worldMap = function ({ stage, svg, pins = [], pinSize = () => 1, here, ca
     queue();
   }
   function flyView(to, ms) {
+    if (!(to.w > 0)) return;   // the page has no size at the moment, as in a minimized window: that is not a view to go to
     const from = { ...view }, t0 = performance.now(), id = ++flight;
     (function step(now) {
       if (id !== flight) return;

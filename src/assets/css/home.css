@@ -53,7 +53,7 @@ html::-webkit-scrollbar { display: none; }
 /* The stealth controls: prices on / off, and the way into the editor */
 .sys-values-toggle, .sys-admin-link {
   padding: 0; border: 0; background: none; cursor: pointer; user-select: none;
-  font-family: Consolas, monospace; font-size: 9px; letter-spacing: .22em; text-transform: uppercase; text-decoration: none;
+  font-family: Consolas, Menlo, monospace; font-size: 9px; letter-spacing: .22em; text-transform: uppercase; text-decoration: none;
   color: color-mix(in srgb, var(--muted) 30%, transparent); transition: color .2s ease;
 }
 .sys-values-toggle:is(:hover, :focus-visible), .sys-admin-link:hover { color: var(--muted); }
@@ -404,11 +404,11 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   .mh-degree:nth-child(even of .mh-degree) { --row: 1; }
 }
 @container (max-width: 460px) {
-  .mh-plot { margin: 34px 16px 68px; }
+  .mh-plot { margin: 34px 22px 68px 16px; }
   .mh-zone, .mh-caption { display: none; }
   .mh-degree em { font-size: 11px; }
 }
-@container (max-width: 316px) {
+@container (max-width: 340px) {
   .mh-plot { margin-bottom: 82px; }
   .mh-degree:nth-child(3n+1 of .mh-degree) { --row: 0; }
   .mh-degree:nth-child(3n+2 of .mh-degree) { --row: 1; }
@@ -579,6 +579,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   .home { grid-template: none / minmax(0, 1fr); gap: 0; }
   .collection-head { margin-bottom: 1.25rem; }
   .yr-wrap { min-height: 260px; }
+  .lens-box:not(.sheet) > .lens-hud { display: none; }   /* only the sheet shows it. Hidden but there, it would make the page wider than the screen. */
 }
 
 .site-header[inert] { visibility: hidden; }   /* covered by the sheet */
@@ -687,6 +688,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   .yr-chart { padding: 12px 12px 10px 10px; }
   .yr-area { top: 20px; }
   .yr-readout { min-height: 3em; font-size: 12px; line-height: 1.5; letter-spacing: 0; }
+  .yr-readout span { white-space: nowrap; }
   .yr-readout a { padding: 8px 0; font-weight: 700; }
   .yr-line span, .yr-labels span, .yr-val { font-size: 11px; }
 

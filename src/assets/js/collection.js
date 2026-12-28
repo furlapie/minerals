@@ -438,10 +438,16 @@
       + '<div class="mt-sort"><button type="button" data-order="name" aria-pressed="true">A–Z</button>'
       + '<button type="button" data-order="habit" aria-pressed="false">By habit</button></div>';
 
-    // by the name of the mineral, or by habit and then by name
-    const mineral = card => $('.model-name', card).textContent;
+    // by the name of the mineral or by habit: that is the title of the cards, and the other one is below it
+    const texts = new Map(crystals.map(card => [card, { name: $('.model-name', card).textContent, habit: $('.model-what', card).textContent }]));
     function sortCrystals(order) {
-      crystals.sort((a, b) => (order === 'habit' && collator.compare(a.dataset.habit, b.dataset.habit)) || collator.compare(mineral(a), mineral(b)));
+      const [title, below] = order === 'habit' ? ['habit', 'name'] : ['name', 'habit'];
+      const compare = (a, b, what) => collator.compare(texts.get(a)[what], texts.get(b)[what]);
+      crystals.sort((a, b) => compare(a, b, title) || compare(a, b, below));
+      crystals.forEach(card => {
+        $('.model-name', card).textContent = texts.get(card)[title];
+        $('.model-what', card).textContent = texts.get(card)[below];
+      });
       crystals[0].parentElement.append(...crystals);
     }
     sortCrystals('name');

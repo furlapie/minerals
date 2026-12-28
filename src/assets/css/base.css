@@ -133,7 +133,7 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: Consolas, "Courier New", monospace;
+    font-family: Consolas, Menlo, monospace;   /* phones and Macs have no Consolas: theirs that is most like it */
 }
 ::-webkit-scrollbar             { width: 4px; height: 4px; }
 ::-webkit-scrollbar-button      { display: none; }

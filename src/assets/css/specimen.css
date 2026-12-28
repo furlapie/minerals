@@ -147,7 +147,7 @@ main { max-width: 2600px; padding-inline: 2rem; }
 .props dd { font-size: 14.5px; line-height: 1.3; }
 
 /* What is known about the mineral. The panel takes the height that is left, and scrolls. */
-.tabs { grid-row: tabs; display: flex; gap: 4px; margin-top: 14px; border-bottom: 1px solid var(--border); font-family: Consolas, monospace; }
+.tabs { grid-row: tabs; display: flex; gap: 4px; margin-top: 14px; border-bottom: 1px solid var(--border); font-family: Consolas, Menlo, monospace; }
 .tab { flex: 1 1 auto; padding: 9px 8px; margin-bottom: -1px; background: none; border: 0; border-bottom: 2px solid transparent; font: inherit; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); cursor: pointer; transition: color .2s ease, border-color .2s ease; }
 .tab:hover { color: var(--ink); }
 .tab[aria-selected="true"] { color: var(--c); border-color: var(--c); }
@@ -239,11 +239,13 @@ main { max-width: 2600px; padding-inline: 2rem; }
 .oc-map:not(.active) :is(.oc-heat, .map-pins) { opacity: 0; pointer-events: none; }
 .oc-map.active :is(.oc-overlay, .oc-nomap), .oc-map.active.loaded svg > .map-pin { opacity: 0; }
 .oc-map.active.loaded .area.active { fill: color-mix(in srgb, var(--surface-3) 85%, #000); }
+/* The place of this specimen: the others are light with a thin dark ring, this one is dark with a wide light ring */
+.map-pin.here circle { transform: scale(1.35); }
+.map-pin.here .halo { fill: rgb(20 18 12 / .5); }
+.map-pin.here .ring { fill: #fffdf2; transform: scale(1.7); }
+.map-pin.here .dot { fill: #17150f; }
+.map-pin.here.rough .halo { stroke: #fffdf2; stroke-width: 1.8px; }
 .map-pin.on .ring { fill: var(--c); }
-.map-pin.here .halo { fill: rgb(255 215 0 / .4); }
-.map-pin.here circle { transform: scale(1.25); }
-.map-pin.here .dot { fill: #ffd700; }
-.map-pin.here.rough .halo { stroke: #ffd700; stroke-width: 1.8px; }
 
 .oc-map :is(.lens-tools, .lens-close) { position: absolute; z-index: 3; right: 10px; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
 .oc-map .lens-tools { bottom: 10px; display: grid; gap: 5px; }
@@ -261,7 +263,7 @@ main { max-width: 2600px; padding-inline: 2rem; }
 .oc-list > a:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--c) 16%, transparent); }
 .oc-list img { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; background: var(--surface-3); }
 .oc-list em { font-size: 10px; font-style: normal; color: var(--muted); }
-.oc-list .own em { color: var(--gold); }
+.oc-list .own em { color: var(--ink); }
 
 /* ══ 7. MORE SPECIMENS — faded until it is used ══════════════ */
 .bottom { row-gap: .65rem; margin-top: .625rem; opacity: .2; transition: opacity .45s ease; }
@@ -384,7 +386,7 @@ main { max-width: 2600px; padding-inline: 2rem; }
   .spec-nav { min-height: 210px; }
   /* as tall as its own text */
   .panel { contain: none; min-height: 0; overflow: visible; padding-bottom: 0; -webkit-mask-image: none; mask-image: none; }
-  .comp-slide[hidden] :is(.panel, .comp-note) { display: none; }
+  .comp-slide[hidden] { display: none; }
 }
 
 @media (max-width: 770px) {
@@ -406,6 +408,7 @@ main { max-width: 2600px; padding-inline: 2rem; }
   .eb-colors a { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--swatch-line); }
 
   .comp-name { font-size: 11px; }
+  .has-nav .comp-name { min-height: 28px; }   /* the texts begin below the arrows */
   .comp-formula { font-size: 26px; }
   .comp-formula.long { font-size: 21px; }
   .comp-formula.xlong { font-size: 17px; }

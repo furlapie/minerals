@@ -235,7 +235,7 @@ permalink: /collection/
         <div class="model-card" data-habit="{{ m.habit | escape }}" data-search="{{ m.file }} {{ m.habit | escape }} {{ m.species | join: " " | downcase | escape }}" title="{{ minerals | escape }}">
           <div class="model-thumb" data-model="/habits/{{ m.file }}.stl"></div>
           <a class="model-name" href="/collection/?habit={{ m.habit | url_encode }}{% if shapes > 1 %}&amp;species={{ m.species | join: "," | url_encode }}{% endif %}&amp;view=table">{% if kind == "crystal" %}{{ minerals | escape }}{% else %}{{ m.habit | capitalize | escape }}{% endif %}</a>
-          <span class="model-sub">{% if kind == "crystal" %}{{ m.habit | capitalize | escape }}{% elsif m.species.size == 1 %}{{ minerals | escape }}{% else %}{{ m.species.size }} minerals{% endif %} · {{ m.specimen_count }} specimen{% if m.specimen_count != 1 %}s{% endif %}</span>
+          <span class="model-sub"><span class="model-what">{% if kind == "crystal" %}{{ m.habit | capitalize | escape }}{% elsif m.species.size == 1 %}{{ minerals | escape }}{% else %}{{ m.species.size }} minerals{% endif %}</span> · {{ m.specimen_count }} specimen{% if m.specimen_count != 1 %}s{% endif %}</span>
         </div>
         {% endif -%}
         {% endfor %}
