@@ -1,7 +1,7 @@
 /* Catalog page.
    1 layout · 2 command bar · 3 filter rail · 4 table · 5 column popups · 6 rows and cells
-   7 compact rows · 8 gallery · 9 3D models · 10 photo on hover · 11 empty state
-   12 footer · 13 phone · 14 light theme
+   7 compact rows · 8 gallery · 9 3D models · 10 one 3D model on the whole screen
+   11 photo on hover · 12 empty state · 13 footer · 14 phone · 15 light theme
    A button that is switched on has aria-pressed="true". The colors of the types
    (--c) and tiers (--t) are in base.css. */
 
@@ -370,13 +370,13 @@ th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: cente
 .mt-sort button[aria-pressed="true"] { background: var(--on); color: var(--on-ink); }
 
 .model-cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); overflow: hidden; }
-.model-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 18px 14px 22px; box-shadow: -1px -1px 0 0 var(--border); text-align: center; }
+.model-card { position: relative; cursor: zoom-in; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 18px 14px 22px; box-shadow: -1px -1px 0 0 var(--border); text-align: center; }
 .model-card[hidden] { display: none; }
 .model-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(70% 55% at 50% 40%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 75%); transition: opacity .45s ease; }
 .model-card:hover::before { opacity: 1; }
 
 .model-thumb { position: relative; width: 100%; aspect-ratio: 1; margin-bottom: 3px; }
-.model-thumb canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; opacity: 0; transform: scale(.94); transition: opacity .6s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.model-thumb canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(.94); transition: opacity .6s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
 .model-thumb canvas:active { cursor: grabbing; }
 .model-thumb.is-ready canvas { opacity: 1; transform: none; }
 .model-card:hover .is-ready canvas { transform: scale(1.05); }
@@ -388,7 +388,68 @@ th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: cente
 .model-name:hover { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .model-sub { font-size: 10.5px; letter-spacing: .04em; color: var(--muted); }
 
-/* ══ 10. PHOTO ON HOVER ══════════════════════════════════════ */
+/* ══ 10. ONE 3D MODEL ON THE WHOLE SCREEN ════════════════════
+   From back to front: the page color, what can be dragged, the strip with the small models, the large model, the texts. */
+.show { position: fixed; inset: 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; color: var(--ink); touch-action: none; }
+.show::backdrop { background: none; }
+.show[open] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+.show-back { position: absolute; inset: 0; background: var(--bg); opacity: 0; transition: opacity .5s ease; }
+.show.on .show-back { opacity: 1; }
+.show-grip { position: relative; grid-area: 1 / 1; cursor: grab; }
+.show-grip:active { cursor: grabbing; }
+.show-stage { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.show-text { position: relative; grid-area: 1 / 1; place-self: center start; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: clamp(210px, 25vw, 460px); padding-left: clamp(20px, 3.4vw, 80px); pointer-events: none; }
+.show-text a { color: inherit; text-decoration: none; pointer-events: auto; transition: color .2s ease; }
+.show-text a:hover { color: var(--gold); }
+.show-kind { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.show-name { font-size: clamp(24px, 2.5vw, 46px); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.show-text .show-more { font-size: clamp(12.5px, 1vw, 15px); line-height: 1.55; color: var(--muted); }
+.show-text .show-more:hover { color: var(--gold); }
+.show-text .show-go { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; padding: 11px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 14px; white-space: nowrap; transition: color .2s ease, border-color .2s ease, background .2s ease; }
+.show-go svg { width: 16px; height: 16px; color: var(--gold); transition: transform .25s ease; }
+.show-text .show-go:hover { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--surface)); }
+.show-go:hover svg { transform: translateX(4px); }
+
+.show-strip { position: relative; grid-area: 2 / 1; padding: 8px 24px 18px; overflow-x: auto; overscroll-behavior: contain; touch-action: pan-x; scrollbar-width: none; }
+.show-strip::-webkit-scrollbar { display: none; }
+.show-strip.flying { overflow: visible; }
+.show-row { display: grid; justify-content: center; gap: 6px; width: max-content; min-width: 100%; }
+.show-slot { position: relative; padding: 0; border: 1px solid transparent; border-radius: 10px; background: none; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.show-slot:hover { background: var(--surface-2); border-color: var(--border); }
+.show-slot[aria-current] { border: 1px dashed color-mix(in srgb, var(--muted) 70%, transparent); background: none; cursor: default; }
+.show-slot canvas { position: absolute; top: -18%; left: -18%; width: 136%; height: 136%; transform-origin: 0 0; pointer-events: none; }   /* a shape does not fill its canvas */
+.show-slot.out canvas { visibility: hidden; }
+.show-slot:not(.ready)::after { content: ""; position: absolute; inset: 0; margin: auto; width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--gold); border-radius: 50%; animation: m-spin .8s linear infinite; }
+
+.show-tip { position: fixed; display: grid; justify-items: center; gap: 1px; width: max-content; max-width: 320px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); text-align: center; font-size: 12px; line-height: 1.3; transform: translate(-50%, -100%); pointer-events: none; opacity: 0; transition: opacity .15s ease; }
+.show-tip.on { opacity: 1; }
+.show-tip em { font-size: 10px; font-style: normal; color: var(--muted); }
+.show .lens-close { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; }
+.show :is(.show-text, .lens-close) { opacity: 0; transition: opacity .35s ease; }
+.show.on :is(.show-text, .lens-close) { opacity: 1; }
+.show:not(.on) .show-slot { border-color: transparent; }
+
+/* In a window that is taller than wide the texts are below the model */
+@media (max-aspect-ratio: 1/1) {
+  .show[open] { grid-template-rows: minmax(0, 1fr) auto auto; }
+  .show-text { grid-area: 2 / 1; place-self: auto; width: auto; gap: 6px; padding: 0 20px 12px; }
+  .show-text .show-go { margin-top: 6px; }
+  .show-strip { grid-area: 3 / 1; }
+}
+/* A phone, upright or sideways */
+@media (max-width: 770px), (max-height: 480px) {
+  .show-text { gap: 6px; }
+  .show-name { font-size: 24px; }
+  .show-strip { padding: 4px 16px 12px; }
+  .show .lens-close { top: 12px; right: 12px; }
+}
+@media (max-height: 480px) {
+  .show-text .show-more { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; font-size: 11px; }
+  .show-text .show-go { margin-top: 4px; padding: 10px 12px; font-size: 13px; }
+}
+
+/* ══ 11. PHOTO ON HOVER ══════════════════════════════════════ */
 .peek { position: fixed; top: 0; left: 0; z-index: 200; width: 216px; pointer-events: none; opacity: 0; transition: opacity .16s ease; }
 .peek.on { opacity: 1; will-change: transform; }
 .peek-card { padding: 7px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--c) 50%, var(--border)); border-radius: 14px; box-shadow: 0 24px 60px -20px rgb(0 0 0 / calc(.65 * var(--shade))), 0 0 40px -14px color-mix(in srgb, var(--c) 70%, transparent); transform: scale(.94); transform-origin: left; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
@@ -400,7 +461,7 @@ th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: cente
 .peek b { display: block; padding: 8px 3px 2px; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (hover: none), (max-width: 900px) { .peek { display: none; } }
 
-/* ══ 11. EMPTY STATE ═════════════════════════════════════════ */
+/* ══ 12. EMPTY STATE ═════════════════════════════════════════ */
 .empty-state { padding: 4rem 1rem 5rem; text-align: center; color: var(--muted); }
 .empty-ico { width: 72px; height: 72px; margin: 0 auto 18px; display: grid; place-items: center; opacity: .55; border: 1px dashed var(--border); border-radius: 50%; }
 .empty-ico svg { width: 34px; height: 34px; }
@@ -409,7 +470,7 @@ th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: cente
 .empty-clear-btn { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 16px; font-family: inherit; font-size: 13px; color: var(--ink); cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease; }
 .empty-clear-btn:hover { background: color-mix(in srgb, var(--gold) 14%, var(--surface-2)); border-color: var(--gold); color: var(--gold); }
 
-/* ══ 12. FOOTER ══════════════════════════════════════════════ */
+/* ══ 13. FOOTER ══════════════════════════════════════════════ */
 .coll-footer {
   display: flex; margin-top: 20px; overflow: hidden;
   border: 1px solid var(--border); border-radius: 12px;
@@ -434,7 +495,7 @@ th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: cente
 .cf-back svg { width: 22px; height: 22px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
 .cf-back:hover svg { transform: translateY(-3px); }
 
-/* ══ 13. PHONE — no table; the filters fold open under the toolbar ═════ */
+/* ══ 14. PHONE — no table; the filters fold open under the toolbar ═════ */
 @media (max-width: 770px) {
   main { padding-inline: 1rem; }
 
@@ -488,7 +549,7 @@ th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: cente
   .cf-back svg { width: 16px; height: 16px; }
 }
 
-/* ══ 14. LIGHT THEME — what the colors in base.css do not cover ═════════ */
+/* ══ 15. LIGHT THEME — what the colors in base.css do not cover ═════════ */
 :root[data-theme="light"] {
   /* The table is a white sheet, tinted by the colors of the specimens */
   & .specimen-table :is(tbody, .locate-cell) { background: var(--surface); }
