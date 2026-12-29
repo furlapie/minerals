@@ -61,7 +61,7 @@ const LOOKS = {
   /* Botryoidal, "like a bunch of grapes": a crust of glossy balls on a rock. Its broken front shows how they grew: needles that
      spread from one point, in layers. RIGHT and UP are the directions of the picture of that break, see scripts/habits/botroidale.py */
   botroidale: {
-    faces: part => part > 0.5 ? 0.96 : 2, surface: 'botroidale.jpg', slice: 'botroidale-cut.jpg', rock: true, ownFirst: true, roughness: 0.5,
+    faces: part => part > 0.5 ? 0.96 : 2, surface: 'botroidale.jpg', slice: 'botroidale-cut.jpg', rock: true, ownFirst: true, thin: true, roughness: 0.5,
     shared: `${ROCK}
       uniform sampler2D slice;
       const vec3 RIGHT = vec3(.766, 0., -.6428), UP = vec3(-.1336, .9781, -.1593);`,
@@ -114,44 +114,85 @@ const LOOKS = {
       reflectedLight.directSpecular = (reflectedLight.directSpecular * .5 + silk * sheen * .55 * (1. - .35 * luminance(tint))) * tone.r;`
   },
 
-  /* Lamellar: thin plates, one behind the other like the pages of a book (mica), or loose leaves (gold) */
+  /* Lamellar, "in thin leaves": books of thin sheets (mica, leaves of gold) on a rock. Broad faces have low steps and scratches,
+     edges show the pages. `ways`: in place of its own direction each face in the file has the one across its book.
+     `bend` is `bent` in scripts/habits/lamellare.py, and has to stay the same as there */
   lamellare: {
-    faces: () => 0.88, roughness: 0.4,
+    faces: part => part < 0.2 ? 0.4 : 0.9, rock: true, leaf: true, ways: true, roughness: 0.4,
+    shared: `${ROCK}
+      uniform sampler2D leaf;
+      varying vec3 vWay;
+      vec3 bend(vec3 p) {                                      // how far the books are bent at this place
+        return 1.5 * sin(vec3(.061 * p.y + .043 * p.z + 1., .052 * p.x - .047 * p.z + 2., .057 * p.x + .049 * p.y + .5))
+          + .45 * sin(vec3(.13 * p.z - .11 * p.y, .14 * p.x + .10 * p.z + 1., .12 * p.y + .13 * p.x + 2.));
+      }
+      vec3 lean(vec3 p, vec3 way) {                            // how much more they are bent along the way, a step further along x, y and z
+        vec3 a = 1.5 * way * cos(vec3(.061 * p.y + .043 * p.z + 1., .052 * p.x - .047 * p.z + 2., .057 * p.x + .049 * p.y + .5));
+        vec3 b = .45 * way * cos(vec3(.13 * p.z - .11 * p.y, .14 * p.x + .10 * p.z + 1., .12 * p.y + .13 * p.x + 2.));
+        return vec3(.052 * a.y + .057 * a.z + .14 * b.y + .13 * b.z, .061 * a.x + .049 * a.z - .11 * b.x + .12 * b.z, .043 * a.x - .047 * a.y + .13 * b.x + .10 * b.y);
+      }
+      float hash(float v) { return fract(sin(v * 127.1) * 43758.5453); }
+      float line(float v) {                                    // uneven stripes, that fade where they would be finer than a pixel
+        float i = floor(v), t = fract(v);
+        return mix(.5, mix(hash(i), hash(i + 1.), smoothstep(.35, .65, t)), 1. - smoothstep(.3, .9, fwidth(v)));
+      }`,
     color: `
-      bool edge = vColor.b > .5;
-      vec3 tint = tintAt(fract(vColor.b * 2.), .09);
-      diffuseColor.rgb = tint * (1. + (vColor.g * 2. - 1.) * .8);
-      float glow = vColor.r;`,
-    normal: `
-      vec3 at = vFrom * 1.5, wavy = vec3(sin(at.x * 5.1 + at.z * 3.3 + 1.), sin(at.y * 4.3 - at.x * 2.7), sin(at.z * 5.9 + at.y * 3.1 + 2.)) + .6 * sin(at.zxy * 11.3 + at.yzx * 7.1);
-      normal = normalize(normal + normalMatrix * wavy * .045);`,
+      bool stone = vColor.b < .2;
+      vec3 at = vFrom * reach, side = normalize(vSide), tint = tintAt(vColor.g, .3);
+      vec3 flat_ = at - bend(at), way = normalize(vWay), wide = normalize(cross(way, abs(way.y) < .9 ? vec3(0., 1., 0.) : vec3(1., 0., 0.))), rise = cross(way, wide);
+      bool face = !stone && abs(dot(side, way)) > .75;
+      float grain = 0., pages = .5;
+      if (stone) side = rockAt(vFrom * 1.4, side, grain);
+      else if (face) {                                         // a broad side: low steps with straight edges, and the bend of the book
+        vec3 skin = texture2D(leaf, vec2(dot(flat_, wide), dot(flat_, rise)) / 52. + vColor.g * 7.3).xyz * 2. - 1.;
+        vec3 slope = lean(at, way);
+        side = normalize(way * sign(dot(side, way)) - slope * sign(dot(side, way)) + (wide * skin.x + rise * skin.y) * .55);
+        grain = skin.z;
+      } else {                                                 // the edge: the pages of the book
+        float up = dot(flat_, way), along = dot(flat_, cross(way, side));
+        up += .05 * sin(along * .7 + up * 3.);
+        pages = .45 * line(up * 1.9) + .35 * line(up * 4.7 + 9.) + .20 * line(up * 11. + 3.);
+        side = normalize(side + way * (line(up * 3.1 + 5.) - .5) * 1.1);
+        grain = texture2D(leaf, vec2(along * .02, up * .15)).z * 2. - 1.;
+      }
+      diffuseColor.rgb = stone ? mix(vec3(.40, .37, .33), tint, .10) * (1. + grain * 1.1)
+        : tint * (face ? 1.02 + .5 * grain : .42 + .95 * pages + .3 * grain);
+      float glow = vColor.r * (stone ? .8 + .2 * smoothstep(-.6, .3, grain) : 1.);`,
+    normal: 'normal = normalize(normalMatrix * side);',
     light: `
-      float facing = saturate(dot(normal, geometryViewDir));
-      reflectedLight.directDiffuse *= mix(1., vColor.r, .8);
-      if (!edge) reflectedLight.directDiffuse += diffuseColor.rgb * .55 * saturate(dot(-normal, directionalLights[0].direction)) * (.4 + .6 * vColor.r);     // light that comes through a leaf
-      reflectedLight.indirectDiffuse = (reflectedLight.indirectDiffuse + diffuseColor.rgb * .10) * vColor.r;
-      vec3 mirror = studio(reflect(-geometryViewDir, normal), 3.) * (.28 + .6 * pow(1. - facing, 4.));
-      reflectedLight.directSpecular = (reflectedLight.directSpecular * .6 + mirror * mix(vec3(1.), tint / max(max(tint.r, tint.g), tint.b), .7)) * (edge ? .35 : 1.) * vColor.r;`
+      reflectedLight.directDiffuse *= mix(1., glow, .85);
+      reflectedLight.indirectDiffuse *= glow;
+      if (stone) reflectedLight.directSpecular *= .4 * glow;
+      else {
+        float facing = saturate(dot(normal, geometryViewDir));
+        vec3 metal = mix(vec3(1.), tint / max(max(tint.r, tint.g), tint.b), .8), mirror = studio(reflect(-geometryViewDir, normal), 4.5) * (.55 + .5 * pow(1. - facing, 4.));
+        reflectedLight.indirectDiffuse += diffuseColor.rgb * .16 * glow;
+        reflectedLight.directSpecular = (reflectedLight.directSpecular * .6 + mirror * metal) * (face ? 1. : .55 * pages + .1) * glow;
+      }`
   },
 
   /* Acicular, "like needles": stiff, pointed crystals as thin as hair that grow out of one spot, here on a piece of rock */
   aciculare: {
     faces: part => part < 0.2 ? 0.4 : 0.75, rock: true, ownFirst: true, roughness: 0.45,
-    shared: ROCK,
+    shared: `${ROCK}
+      const vec4 SPRAYS[6] = vec4[6](      // the spots the needles grow from, and how long they are (from aciculare.py)
+        vec4(-16.8, -3.1, -7.9, 106.0), vec4(49.6, -8.4, 16.8, 60.0), vec4(29.8, -5.5, -31.7, 44.0), vec4(19.0, -6.7, 36.7, 40.0), vec4(-51.8, -9.8, 27.8, 36.0), vec4(71.8, -15.2, -11.9, 25.0));`,
     color: `
       bool stone = vColor.b < .2;
       float grain = 0.;
       vec3 side = stone ? rockAt(vFrom * 1.4, normalize(vSide), grain) : normalize(vSide);
       vec3 ground = TINTS > 1 ? mix(tints[TINTS - 1], vec3(.069, .061, .051), .35) : mix(vec3(.105, .091, .075), tints[0], .22);
+      vec4 spray = SPRAYS[clamp(int((vColor.b - .3) / .12 + .5), 0, 5)];
+      vec3 needle = vFrom * reach - spray.xyz;
       diffuseColor.rgb = stone ? ground * (1. + grain * 1.3) : tints[0] * mix(.55, 1.12, vColor.g);
-      float glow = stone ? vColor.r * (.8 + .2 * smoothstep(-.6, .3, grain)) : mix(.5, 1., vColor.r) * mix(.28, 1., smoothstep(.02, .5, length(vFrom)));`,
+      float glow = stone ? vColor.r * (.8 + .2 * smoothstep(-.6, .3, grain)) : mix(.5, 1., vColor.r) * mix(.28, 1., smoothstep(.02, .55, length(needle) / spray.w));`,
     normal: 'if (stone) normal = normalize(normalMatrix * side);',
     light: `
       reflectedLight.directDiffuse *= mix(1., glow, .85);
       reflectedLight.indirectDiffuse *= glow;
       if (stone) reflectedLight.directSpecular *= .4 * glow;
       else {
-        vec3 along = normalize(normalMatrix * vFrom), sun = directionalLights[0].direction;
+        vec3 along = normalize(normalMatrix * needle), sun = directionalLights[0].direction;
         float slant = dot(along, normalize(sun + geometryViewDir)), facing = saturate(dot(normal, geometryViewDir));
         reflectedLight.directDiffuse = mix(reflectedLight.directDiffuse, BRDF_Lambert(diffuseColor.rgb) * directionalLights[0].color * (.45 + .55 * dot(along, sun)) * glow, .55);
         reflectedLight.indirectDiffuse += diffuseColor.rgb * .22 * glow;                  // light passes through the thin glass
@@ -163,16 +204,25 @@ const LOOKS = {
   /* Dendritic, "like a tree": arms that carry smaller arms at the same angle, all made of small crystals, on a stone. With two
      colors the stone has the first and the branches the last */
   dendritico: {
-    faces: part => part < 0.2 ? 0.4 : 2, rock: true, roughness: 0.4,
-    shared: ROCK,
+    faces: part => part < 0.2 ? 0.4 : 0.72, rock: true, leaf: true, roughness: 0.4,
+    shared: `${ROCK}
+      uniform sampler2D leaf;
+      vec3 skinAt(vec3 at, vec3 side, out float tone) {        // the skin of the crystals, laid on from three sides
+        vec3 w = pow(abs(side), vec3(6.));
+        w /= w.x + w.y + w.z;
+        vec3 x = texture2D(leaf, at.zy).xyz * 2. - 1., y = texture2D(leaf, at.xz).xyz * 2. - 1., z = texture2D(leaf, at.xy).xyz * 2. - 1.;
+        tone = dot(w, vec3(x.z, y.z, z.z));
+        return normalize(side + (w.x * vec3(0., x.y, x.x) + w.y * vec3(y.x, 0., y.y) + w.z * vec3(z.x, z.y, 0.)));
+      }`,
     color: `
       bool stone = vColor.b < .2;
       float grain = 0.;
-      vec3 side = stone ? rockAt(vFrom * 1.4, normalize(vSide), grain) : normalize(vSide), tint = tints[TINTS - 1];
+      vec3 side = stone ? rockAt(vFrom * 1.4, normalize(vSide), grain) : skinAt(vFrom * 2.6, normalize(vSide), grain), tint = tints[TINTS - 1];
       vec3 ground = TINTS > 1 ? tints[0] * .75 : mix(vec3(.105, .091, .075), tint, .15);
-      diffuseColor.rgb = stone ? ground * (1. + grain * 1.3) : tint * (.6 + .8 * vColor.g);
+      float deep = stone ? 1. : smoothstep(.05, .75, vColor.r);                              // metal is dull and dark where nothing rubs it
+      diffuseColor.rgb = stone ? ground * (1. + grain * 1.3) : tint * (.35 + .75 * vColor.g) * mix(.45, 1., deep) * (1. + .5 * grain);
       float glow = vColor.r * (stone ? .8 + .2 * smoothstep(-.6, .3, grain) : 1.);`,
-    normal: 'if (stone) normal = normalize(normalMatrix * side);',
+    normal: 'normal = normalize(normalMatrix * side);',
     light: `
       reflectedLight.directDiffuse *= mix(1., glow, .85);
       reflectedLight.indirectDiffuse *= glow;
@@ -180,7 +230,7 @@ const LOOKS = {
       else {
         float facing = saturate(dot(normal, geometryViewDir));
         vec3 metal = mix(vec3(1.), tint / max(max(tint.r, tint.g), tint.b), .6);
-        reflectedLight.directSpecular = (reflectedLight.directSpecular * .6 + studio(reflect(-geometryViewDir, normal), 2.) * (.34 + .5 * pow(1. - facing, 4.)) * metal) * glow;
+        reflectedLight.directSpecular = (reflectedLight.directSpecular * .6 + studio(reflect(-geometryViewDir, normal), 3.) * (.42 + .5 * pow(1. - facing, 4.)) * metal) * glow * deep;
       }`
   },
 
@@ -200,7 +250,7 @@ const LOOKS = {
         : cut ? mix(tint * (1. + light * .8), vec3(1.), max(light, 0.) * .22)
         : mix(tint, vec3(.62), deep * .35) * (.85 + .3 * vColor.g);                    // the crystals are paler at the foot
       float glow = shell ? vColor.r * (.75 + .25 * smoothstep(-.6, .3, grain)) : cut ? tone.r : vColor.r * mix(1., .62, deep);`,
-    normal: 'if (shell) normal = normalize(normalMatrix * side);',
+    normal: 'if (shell || cut) normal = normalize(normalMatrix * (cut ? vec3(0., 0., 1.) : side));',   // the cut face is one flat surface
     light: `
       reflectedLight.directDiffuse *= mix(1., glow, .8);
       reflectedLight.indirectDiffuse *= glow;
@@ -245,8 +295,8 @@ function loadPicture(name) {
 export async function loadLook(url) {
   const name = url.split('/').pop().replace('.stl', ''), look = LOOKS[name];
   if (!look) return null;
-  const [surface, rock, slice] = await Promise.all([look.surface && loadSurface(look.surface), look.rock && loadPicture('rock.jpg'), look.slice && loadPicture(look.slice)]);
-  return { name, ...look, pictures: { ...surface, ...(rock && { rock }), ...(slice && { slice }) } };
+  const [surface, rock, leaf, slice] = await Promise.all([look.surface && loadSurface(look.surface), look.rock && loadPicture('rock.jpg'), look.leaf && loadPicture('leaf.jpg'), look.slice && loadPicture(look.slice)]);
+  return { name, ...look, pictures: { ...surface, ...(rock && { rock }), ...(leaf && { leaf }), ...(slice && { slice }) } };
 }
 
 /* Rounds off the edges where faces meet at a small angle, and lets their shadows run into each other */
@@ -287,7 +337,8 @@ export function addLook(scene, camera, geometry, colors, own = 0) {
   if (look.ownFirst) tints.unshift(...tints.splice(own, 1));
   if (look.faces) smooth(geometry, look.faces);
 
-  const material = new THREE.MeshStandardMaterial({ roughness: look.roughness, vertexColors: !!look.faces, side: look.thin || look.faces ? THREE.DoubleSide : THREE.FrontSide });
+  // `thin`: a shape that is open somewhere, so the back of its faces is drawn as well
+  const material = new THREE.MeshStandardMaterial({ roughness: look.roughness, vertexColors: !!look.faces, side: look.thin ? THREE.DoubleSide : THREE.FrontSide });
   material.defines.TINTS = tints.length;
   material.customProgramCacheKey = () => look.name;
   material.onBeforeCompile = shader => {
@@ -297,8 +348,8 @@ export function addLook(scene, camera, geometry, colors, own = 0) {
       stretch: { value: look.stretch || 1 }
     });
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nuniform vec3 from;\nuniform float size, stretch;\nvarying vec3 vFrom, vSide;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvFrom = (position - from) / size * vec3(1., 1., stretch);\nvSide = normal;');
+      .replace('#include <common>', `#include <common>\nuniform vec3 from;\nuniform float size, stretch;\nvarying vec3 vFrom, vSide;${look.ways ? '\nattribute vec3 way;\nvarying vec3 vWay;' : ''}`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\nvFrom = (position - from) / size * vec3(1., 1., stretch);\nvSide = normal;${look.ways ? '\nvWay = way;' : ''}`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
         varying vec3 vFrom, vSide;

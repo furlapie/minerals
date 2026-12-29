@@ -1,84 +1,91 @@
 """Dendritic, "like a tree" or a fern (native silver, copper and gold, manganese in chalcedony): a crystal that grows fastest at its
-corners shoots out a stem, the stem sends out arms on both sides, and those smaller ones, always at the same angle, here 60 degrees,
-so that all arms of one side are parallel, like the ribs of a feather. Each arm is a row of small crystals that ends in a point.
-Here several such fronds grow out of one stone, each in a plane of its own. An arm ends before it meets another frond or the stone,
-so nothing passes through anything. Green is lighter and darker. Blue is the part: 0 the stone, 1 the fronds."""
+corners shoots out a stem, the stem sends out arms on both sides, and those smaller ones, always at the same angle, here 60 degrees.
+The arms are not alike, because they compete: one that is ahead takes the room of its neighbors, and these stay short. So a frond is
+grown here step by step, tip by tip. Old arms are thick, young ones thin, and all of them are rows of blunt crystals, grown
+together, that lie the same way throughout a frond. Several fronds stand on a piece of rock.
+Green is lighter and darker. Blue is the part: 0 the rock, 1 the fronds."""
 import sys, fast_simplification, numpy as np, trimesh
+from numba import njit
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
-from shared import across, bend, crossings, hollows, light, noise, save_model, unit
+from skimage.measure import marching_cubes
+from shared import crossings, hill, light, noise, save_model
 
-random = np.random.default_rng(int(sys.argv[1]) if len(sys.argv) > 1 else 1); SIXTY = np.pi / 3
+random = np.random.default_rng(int(sys.argv[1]) if len(sys.argv) > 1 else 1); SIXTY, CELL, FUSE = np.pi / 3, .55, .16      # the side of a cell in space, and how softly crystals run into each other
+rock = hill(62, 23, 48, 1500, 19)
+at_, face_ = trimesh.sample.sample_surface(rock, 60000, seed=1); ground, out_ = cKDTree(at_), rock.face_normals[face_]; taken = cKDTree(np.full((1, 3), 1e9))
+def blocked(p, gap):
+    """In the rock, or too close to a frond that was there before"""
+    i = ground.query(p)[1]; return (p - at_[i]) @ out_[i] < .6 or taken.query(p)[0] < gap
 
-# ---------------------------------------------------------------- the stone they stand on
-ball = trimesh.creation.icosphere(6); d = ball.vertices; r = np.minimum(1 / np.sqrt(((d / [46, 17, 38]) ** 2).sum(1)), np.where(d[:, 1] < -.05, 10 / np.maximum(-d[:, 1], .05), 1e9)); p = d * r[:, None]
-p *= (1 + .10 * noise(p, 34, 2, seed=3) - .11 * hollows(bend(p, 10, 3, 2, seed=5), 17, seed=4) + .035 * hollows(bend(p, 5, 1.4, 1, seed=6), 7, seed=7))[:, None]
-points, corners = fast_simplification.simplify(p.astype('f4'), ball.faces.astype('i4'), target_count=1500); stone = trimesh.Trimesh(points, corners)
+# ---------------------------------------------------------------- one frond, flat: 0 is up, along the stem
+def grow(tall, wide, put):
+    """Points on the arms: where, how long ago they grew, the level of the arm (0 stem, 1, 2, 3), and how far it is to the tip"""
+    cells = {}; key = lambda p: (int(np.floor(p[0] / 1.8)), int(np.floor(p[1] / 1.8)))                      # which arms have been where
+    turned = lambda a: np.array([np.sin(a), np.cos(a)]); STEP = .5
+    class Arm:
+        def __init__(self, at, angle, speed, level, mother, now): self.at, self.angle, self.speed, self.level, self.mother, self.path, self.debt, self.live = at, angle, speed, level, mother, [(at, now)], 0., True; self.next = [random.uniform(2, 6) * (1 + (level == 0)) for _ in (0, 1)]
+    stem = Arm(np.zeros(2), 0., 1., 0, None, 0); arms, now = [stem], 0
+    while stem.live:
+        now += 1
+        for arm in list(arms):
+            if not arm.live: continue
+            arm.debt += arm.speed
+            while arm.debt >= 1 and arm.live:
+                arm.debt -= 1; way = turned(arm.angle); to = arm.at + way * STEP; ahead = [to + turned(arm.angle + s) * far for far in (1.6, 3.4) for s in (-.75, -.35, 0, .35, .75)]
+                if any(k not in (arm, arm.mother) for q in ahead for k in cells.get(key(q), ())) or abs(to[0]) > wide * (1.15 - to[1] / tall) ** .8 * 1.25 or arm.level and len(arm.path) % 3 == 0 and blocked(put(np.array([[*to, 0]]))[0], 4.5): arm.live = False; break
+                arm.at = to; arm.path.append((to, now)); cells.setdefault(key(to), set()).add(arm); grown = len(arm.path) * STEP
+                if arm.level == 0 and grown > tall: arm.live = False
+                for hand in (0, 1):                                                                         # the arms it sends out itself
+                    if arm.level < 3 and grown > arm.next[hand]:
+                        big = [random.lognormal(0, .30) * .56, random.lognormal(0, .35) * .34, random.uniform(.10, .24)][arm.level]
+                        arm.next[hand] = grown + [random.uniform(4.2, 8), random.uniform(3.6, 6.4), random.uniform(3.6, 6.5)][arm.level]
+                        arms.append(Arm(to, arm.angle + (hand * 2 - 1) * SIXTY + random.normal() * .035, min(big, .9 * arm.speed + .05), arm.level + 1, arm, now))
+    return [(np.array([p for p, _ in a.path]), now - np.array([t for _, t in a.path]), a.level) for a in arms if len(a.path) > 2], now
 
-# ---------------------------------------------------------------- one frond, flat. An arm: where it starts, its direction, length and thickness, its level, the arm it grows on and where
-def turned(a): return np.array([np.sin(a), np.cos(a)])                                                       # 0 is up, along the stem
-def room(at, way, arms, far):
-    """How far an arm can grow from here before it meets another"""
-    a = np.array([q[0] for q in arms]); b = np.array([q[1] * q[2] for q in arms]); c = a - at; s = way[0] * b[:, 1] - way[1] * b[:, 0]; s = np.where(np.abs(s) < 1e-6, 1e-6, s)
-    t, u = (c[:, 0] * b[:, 1] - c[:, 1] * b[:, 0]) / s, (c[:, 0] * way[1] - c[:, 1] * way[0]) / s; hit = t[(t > .5) & (u > 0) & (u < 1.05)]; return min(far, hit.min()) if len(hit) else far
+# ---------------------------------------------------------------- the crystals on the arms, melted into one body
+@njit(cache=False)
+def fill(grid, low, spots, sizes, frame):
+    """Each crystal is a cube without its corners, in the position that all crystals of a frond share. What lies in several of them runs together"""
+    for i in range(len(spots)):
+        big = sizes[i].max(); reach = big * 1.5 + .8; a = np.maximum(((spots[i] - reach - low) / CELL).astype(np.int64), 0); b = np.minimum(((spots[i] + reach - low) / CELL).astype(np.int64) + 2, np.array(grid.shape))
+        for x in range(a[0], b[0]):
+            for y in range(a[1], b[1]):
+                for z in range(a[2], b[2]):
+                    px, py, pz = low[0] + x * CELL - spots[i, 0], low[1] + y * CELL - spots[i, 1], low[2] + z * CELL - spots[i, 2]
+                    u, v, w = abs(px * frame[0, 0] + py * frame[0, 1] + pz * frame[0, 2]) / sizes[i, 0], abs(px * frame[1, 0] + py * frame[1, 1] + pz * frame[1, 2]) / sizes[i, 1], abs(px * frame[2, 0] + py * frame[2, 1] + pz * frame[2, 2]) / sizes[i, 2]
+                    grid[x, y, z] += np.exp(-(max(max(u, v, w), (u + v + w) * .60) - 1) * big / FUSE)
 
-def grow(tall, wide):
-    thick = 1.3 + tall * .013; arms = [(np.zeros(2), turned(0), tall, thick, 0, -1, 0.)]
-    for hand in (-1, 1):
-        at, wait = tall * .04, random.integers(2, 7)
-        while at < tall * .95:
-            t = at / tall; wait -= 1; ahead = wait == 0; long = (wide * min(1, .42 + t / .30) * (1 - t) ** .72 + 1.5) * random.uniform(.80, 1.06) * (random.uniform(1.25, 1.6) if ahead else 1)
-            if ahead: wait = random.integers(4, 8)
-            big = 1.75 * (.52 + .48 * (1 - t)); arms.append((np.array([0, at]), turned(hand * SIXTY), long, big * (1.12 if ahead else 1), 1, 0, at)); at += big * random.uniform(2.35, 2.7)
-    for level in (2, 3):                                                                                    # smaller ones, wherever there is room
-        now, before = [(k, q) for k, q in enumerate(arms) if q[4] == level - 1 and q[2] > 5], list(arms)
-        for k, (start, way, long, big, _, _, _) in now:
-            for turn in (-1, 1):
-                go = turned(np.arctan2(*way) + turn * SIXTY); s = 1.5
-                while s < long * .92:
-                    free = room(start + way * s, go, before, 60); most = min(.47 * free, (long - s) * .75, 13 if level == 2 else 4) * random.uniform(.8, 1)
-                    if most > 2.4: arms.append((start + way * s, go, most, big * .72, level, k, s)); s += big * random.uniform(1.75, 2.1)
-                    else: s += 1
-    return arms
+def body(tall, wide, put):
+    arms, now = grow(tall, wide, put); spots, sizes = [], []; scale = .72 + tall / 260
+    for path, age, level in arms:
+        thick = scale * [(1.15 + 2.5 * (a := age / now) ** .7), (.95 + 1.55 * a ** .6), (.85 + 1.05 * a ** .5), (.75 + .60 * a ** .5)][level]; at = 0.
+        while at < len(path) - 1:
+            i = int(at); r = thick[i] * random.uniform(.78, 1.22); lift = random.normal() * .16 * r; spots.append([*(path[i] + random.normal(size=2) * .14 * r), lift]); sizes.append(r * random.uniform(.82, 1.12, 3)); at += max(1, r * random.uniform(.95, 1.5) / .5)
+            if level < 2 and random.random() < (.55, .22)[level]:                                          # crystals that stand out of the plane of the frond, on either side
+                hand = random.choice([-1, 1]); tip = r * random.uniform(1.2, 2.6)
+                for h in np.arange(.6 * r, tip, .55 * r): spots.append([*(path[i] + random.normal(size=2) * .2 * r), hand * h]); sizes.append(np.full(3, r * .78 * (1.05 - .5 * h / tip)))
+    spots, sizes = np.array(spots), np.array(sizes); low = spots.min(0) - 4; grid = np.zeros(((spots.max(0) + 4 - low) / CELL).astype(int) + 1, 'f4')
+    frame = np.linalg.qr(np.array([[.8, .33, .2], [-.3, .9, .35], [.1, -.4, .9]]) + random.normal(size=(3, 3)) * .15)[0]; fill(grid, low, spots, sizes, frame)
+    p, corners, _, _ = marching_cubes(np.clip(FUSE * np.log(np.maximum(grid, 1e-9)), -2, 2), 0., allow_degenerate=False)
+    piece = connected_components(coo_matrix((np.ones(len(corners) * 2), (corners[:, [0, 0]].ravel(), corners[:, [1, 2]].ravel())), shape=(len(p),) * 2), directed=False)[1]      # without crumbs that hang in the air
+    return p * CELL + low, corners[piece[corners[:, 0]] == np.bincount(piece).argmax(), ::-1], spots
 
-# ---------------------------------------------------------------- all of them in space
-def stand(foot, turn, lean, twist, hollow, sweep, bow):
-    """How a frond stands: it leans towards `turn` and, if it is not twisted, looks up like the leaf of a palm. It is a little hollow, bent back, and bowed to one side"""
-    turn, lean, twist = np.radians([turn, lean, twist]); out, up = np.array([np.sin(turn), 0, np.cos(turn)]), np.array([0, 1., 0]); foot = out * foot + up
+def stand(x, z, turn, lean, twist, hollow, sweep, bow):
+    """How a frond stands on the rock at x, z: it leans towards `turn`. It is a little hollow, bent back, and bowed to one side"""
+    turn, lean, twist = np.radians([turn, lean, twist]); out, up = np.array([np.sin(turn), 0, np.cos(turn)]), np.array([0, 1., 0]); foot = rock.ray.intersects_location([[x, 90, z]], [[0, -1, 0]])[0]; foot = foot[foot[:, 1].argmax()] - up * 2.5
     stem, top = out * np.sin(lean) + up * np.cos(lean), up * np.sin(lean) - out * np.cos(lean); normal = top * np.cos(twist) + np.cross(stem, top) * np.sin(twist); side = np.cross(stem, normal)
-    return lambda u, v, h: foot + (u + bow * v * v)[..., None] * side + v[..., None] * stem + (h + hollow * u * u - sweep * v * v)[..., None] * normal
+    def put(p): u, v, h = p.T; return foot + (u + bow * v * v)[:, None] * side + v[:, None] * stem + (h + hollow * u * u - sweep * v * v)[:, None] * normal
+    return put
 
-def crystals(start, way, long, big, level):
-    """The small crystals an arm is made of, one behind the other and smaller towards its end: each has four corners in the middle and a point at both ends"""
-    side = np.array([way[1], -way[0]]); at, out = 0., []
-    while at < long - .3:
-        t = at / long; size = big * (1 - .55 * t) * random.uniform(.84, 1.14); most = size * random.uniform(3.8, 4.7); most = most if long - at - .76 * most > 2.6 * size else long - at; lean = side * random.uniform(-.10, .10) * size
-        a, b, m = start + way * max(at - size * .5, 0), start + way * (at + most) + lean * (at + most < long), start + way * (at + most * random.uniform(.46, .58)); high = .92 * size
-        ring = [(*(m + side * size), 0.), (*m, high), (*(m - side * size), 0.), (*m, -high)]; out.append([(ring[i], ring[(i + 1) % 4], (*b, 0.)) for i in range(4)] + [(ring[(i + 1) % 4], ring[i], (*a, 0.)) for i in range(4)]); at += most if at + most >= long else .76 * most
-    return out
-
-taken, faces, own, tone = np.zeros((0, 4)), [], [], []
-def place(tall, wide, *how):
-    """Lets a frond grow until it meets the stone or one of the others"""
-    global taken
-    put, arms, kept, dots = stand(38 - .32 * tall, *how), grow(tall, wide), {}, []; tree = cKDTree(taken[:, :3]) if len(taken) else None
-    for k, (start, way, long, thick, level, parent, s) in enumerate(arms):
-        if level and (parent not in kept or s > kept[parent][2] * .97): continue
-        t = np.arange(0, long + .8, .8); q = put(*(start + way * t[:, None]).T, 0 * t); hidden = stone.contains(q); near = 0 * hidden
-        if tree is not None: far, i = tree.query(q, k=6); near = (far - taken[i, 3]).min(1) < thick + .7
-        bad = near | hidden if level else near & ~hidden                                                    # the stems start inside the stone
-        if bad.any(): long = t[bad.argmax()] - 1.6
-        if long < (1.1 if level else tall * .4): continue
-        kept[k] = (start, way, long, thick, level); dots.append(np.column_stack([q, np.full(len(t), thick)])[t <= long + .4])
-    print(f'{sum(q[2] for q in kept.values()) / sum(q[2] for q in arms):.0%} of a frond', end=', ')
-    if not kept: return
-    taken = np.concatenate([taken] + dots); flat = [(f, .42 + .05 * q[4]) for q in kept.values() for f in crystals(*q)]
-    q = np.array([face for f, _ in flat for face in f]); p = put(q[..., 0], q[..., 1], q[..., 2]); piece = np.repeat(np.arange(len(flat)), [len(f) for f, _ in flat]); middle = np.stack([np.bincount(piece, p[:, :, k].mean(1)) / np.bincount(piece) for k in range(3)], 1)[piece]
-    back = (np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0]) * (p.mean(1) - middle)).sum(1) < 0; p[back] = p[back][:, ::-1]
-    faces.append(p); own.append(np.full(len(p), len(own))); tone.append((np.array([c for _, c in flat]) + .26 * (random.random(len(flat)) - .5))[piece])
-
-for frond in (                                                                                             # length and half the width, then how it stands
-        (100, 33, 286, 20, -52, .0040, .0016, .0006), (92, 29, 138, 36, 62, .0045, .0020, -.0011), (84, 27, 214, 32, -120, .006, .0026, .0008), (56, 20, 44, 10, 24, .008, .0022, .0010),
-        (66, 22, 336, 40, 133, .008, .0024, -.0012), (68, 23, 176, 44, 123, .007, .0024, -.0010), (64, 22, 252, 46, -122, .007, .0024, .0012), (58, 20, 92, 44, 107, .008, .0022, -.0012), (44, 16, 8, 38, -128, .008, .0020, .0010)): place(*frond)
-faces, own, tone = map(np.concatenate, (faces, own, tone)); print('\n', np.bincount(own), 'triangles; fronds that cross:', crossings(faces, own).tolist(), 'through the stone:', stone.contains(faces.reshape(-1, 3)).mean().round(3))
-rest = len(stone.triangles); faces = np.concatenate([stone.triangles, faces]); part = np.arange(len(faces)) >= rest; tint = np.concatenate([np.full(rest, .5), np.clip(tone, 0, 1)])
-shade, seen = light(trimesh.Trimesh(faces.reshape(-1, 3), np.arange(len(faces) * 3).reshape(-1, 3), process=False), 4, 32); keep = seen > 0; save_model('dendritico.stl', faces[keep], shade[keep], tint[keep], part[keep].astype(float))
+faces, tone, dots = [], [], []
+for tall, wide, triangles, *how in (                                                                       # length, half the width, how many triangles, where on the rock, and how it stands
+        (106, 44, 6000, -8, -8, 212, 5, 14, .0025, .0008, .0005), (84, 35, 4000, 20, -8, 128, 38, -66, .0030, .0014, -.0009), (72, 31, 3200, -26, 0, 300, 40, 62, .0035, .0018, .0010),
+        (50, 23, 1900, 14, 20, 60, 34, 200, .005, .0026, -.0010), (44, 21, 1500, -14, 22, 350, 44, 150, .005, .0026, .0012), (46, 22, 1500, 6, -28, 190, 46, 30, .005, .003, .0010), (28, 14, 800, 40, 14, 85, 44, -140, .006, .003, 0)):
+    put = stand(*how); p, corners, spots = body(tall, wide, put); full = len(corners); p, corners = fast_simplification.simplify(p.astype('f4'), corners.astype('i4'), target_count=triangles); dots.append(put(spots)); taken = cKDTree(np.concatenate(dots))
+    print(tall, wide, len(spots), 'crystals,', full, 'to', len(corners)); t = p[corners]; faces.append(put(t.reshape(-1, 3).astype(float)).reshape(-1, 3, 3)); tone.append(.5 + .22 * noise(t.mean(1) + 300 * len(faces), 14, 2, seed=5) + .10 * (random.random(len(t)) - .5))
+print(len(crossings(np.concatenate(faces), np.repeat(np.arange(len(faces)), [len(f) for f in faces]))), 'fronds go through another one')
+faces = np.concatenate(faces); rest = len(rock.triangles); mesh = np.concatenate([rock.triangles, faces]); tint = np.concatenate([np.full(rest, .5), *tone]); part = np.arange(len(mesh)) >= rest
+if (faces.min(1)[:, 1] < rock.vertices[:, 1].min()).any(): print('below the rock!')
+shade, seen = light(trimesh.Trimesh(mesh.reshape(-1, 3), np.arange(len(mesh) * 3).reshape(-1, 3), process=False), 4, 32); keep = seen > 0; save_model('dendritico.stl', mesh[keep], shade[keep], tint[keep], part[keep].astype(float))

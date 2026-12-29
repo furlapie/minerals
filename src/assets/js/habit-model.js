@@ -10,6 +10,7 @@ const loader = new STLLoader();
 export async function loadShape(url) {
   const [geometry, look] = await Promise.all([loader.loadAsync(url), loadLook(url)]);
   if (look) geometry.userData.look = look;
+  if (look?.ways) geometry.setAttribute('way', geometry.attributes.normal.clone());   // the file has a direction of its own for each face
   return geometry;
 }
 

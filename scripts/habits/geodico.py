@@ -4,10 +4,11 @@ cut face, 1 crystals. geodico.jpg is the cut face seen from the front, 192 units
 import fast_simplification, numpy as np, trimesh
 from scipy.optimize import linprog
 from scipy.spatial import HalfspaceIntersection
-from shapely.geometry import Polygon
+from shapely import make_valid, union_all
+from shapely.geometry import LineString, Point, Polygon
 from shared import across, bend, hollows, light, noise, old, save_model, save_picture, unit
 
-WIDE, DEEP, HOLE, PICTURE = 96., 47., .69, 640                        # half the picture, the depth of the hollow, its share of the width
+WIDE, DEEP, HOLE, SAW, PICTURE = 96., 47., .69, .04, 1024                      # half the picture, the depth of the hollow, its share of the width, how far the crystals end below the cut face
 random = np.random.default_rng(12)
 
 # ---------------------------------------------------------------- the outline, by angle, and by how far below the cut face
@@ -40,13 +41,13 @@ axis = unit(inward[chosen] + unit(-foot) * .35 + random.normal(size=foot.shape) 
 tall = size * random.uniform(1.7, 2.9, len(foot)); TILT = np.radians(51.8)                                 # between the axis of quartz and the way its end faces look
 
 def quartz(i):
-    """The faces of one crystal: six sides, a point of three larger and three smaller faces, and the cut of the saw at height 0.
+    """The faces of one crystal: six sides, a point of three larger and three smaller faces, and the cut of the saw, a hair below height 0.
     Two more planes only end it inside the rock, so they are not drawn: below its foot, and under the ring"""
     planes, way = [], np.arctan2(foot[i, 1], foot[i, 0])
     for k in range(6):
         m = np.cos(k * np.pi / 3) * x[i] + np.sin(k * np.pi / 3) * y[i]; planes.append([*m, -(m @ foot[i] + size[i] * random.uniform(.82, 1.08))])
         e = np.cos(TILT) * axis[i] + np.sin(TILT) * m; planes.append([*e, -(e @ (foot[i] + axis[i] * tall[i]) + size[i] * (random.uniform(0, .10) if k % 2 else random.uniform(.06, .42)))])
-    planes = np.array(planes + [[0, 0, 1, 0], [*-axis[i], axis[i] @ foot[i] - size[i] * .9], [np.cos(way), np.sin(way), 0, -.95 * at(wall_, way)]])
+    planes = np.array(planes + [[0, 0, 1, SAW], [*-axis[i], axis[i] @ foot[i] - size[i] * .9], [np.cos(way), np.sin(way), 0, -.95 * at(wall_, way)]])
     inside = linprog([0, 0, 0, -1], A_ub=np.column_stack([planes[:, :3], np.linalg.norm(planes[:, :3], axis=1)]), b_ub=-planes[:, 3], bounds=[(None, None)] * 3 + [(0, None)])
     if inside.status or inside.x[3] < .25: return
     corners = HalfspaceIntersection(planes, inside.x[:3]).intersections
@@ -58,16 +59,37 @@ def quartz(i):
 crystals = [(i, cut, fan) for i in range(len(foot)) for cut, fan in quartz(i)]
 
 # ---------------------------------------------------------------- the wall behind them, and the cut face around them
-a = np.linspace(0, 2 * np.pi, 49)[:-1]; rows = [bowl(a, np.full(48, h)) * 1.02 for h in np.linspace(np.pi / 2, .02, 7)]; wall = []
+a = np.linspace(0, 2 * np.pi, 49)[:-1]; rows = [bowl(a, np.full(48, h)) * 1.02 - [0, 0, .5] for h in np.linspace(np.pi / 2, .02, 7)]; wall = []
 for low, high in zip(rows, rows[1:]): c, e = np.roll(low, -1, 0), np.roll(high, -1, 0); wall += [np.stack([low, high, c], 1), np.stack([c, high, e], 1)]
 wall = np.concatenate(wall); inwards = (np.cross(wall[:, 1] - wall[:, 0], wall[:, 2] - wall[:, 0]) * (np.array([0, 0, -10.]) - wall.mean(1))).sum(1) > 0; wall = wall if inwards.mean() > .5 else wall[:, ::-1]
 edge = shell.reshape(-1, 3); edge = np.unique(np.round(edge[np.abs(edge[:, 2]) < 1e-5], 4), axis=0); edge = edge[np.argsort(np.arctan2(edge[:, 1], edge[:, 0]))][:, :2]
-points, corners = trimesh.creation.triangulate_polygon(Polygon(edge, [(bowl(a, np.full(48, np.pi / 2)) * .90)[:, :2]]), engine='earcut'); inside = np.hypot(*points.T) < at(rim, np.arctan2(points[:, 1], points[:, 0])) * .8
-ring = np.column_stack([points, inside * .1])[corners]                                                       # just above the crystals that the saw cut
-down = np.cross(ring[:, 1] - ring[:, 0], ring[:, 2] - ring[:, 0])[:, 2] < 0; ring[down] = ring[down][:, ::-1]
+sawn = [make_valid(Polygon(np.vstack([fan[0, :2], fan[1:, 1], fan[-1:, 2]])[:, :2])) for _, cut, fan in crystals if cut]
+face = union_all([Polygon(edge, [(bowl(a, np.full(48, np.pi / 2)) * .90)[:, :2]])] + sawn).buffer(.1, join_style='mitre').buffer(-.1, join_style='mitre').simplify(.02)       # one flat face: the ring, and the crystals that the saw went through
+ring = []
+for piece in getattr(face, 'geoms', [face]): points, corners = trimesh.creation.triangulate_polygon(piece, engine='earcut'); ring.append(np.column_stack([points, 0 * points[:, 0]])[corners])
+ring = np.concatenate(ring); down = np.cross(ring[:, 1] - ring[:, 0], ring[:, 2] - ring[:, 0])[:, 2] < 0; ring[down] = ring[down][:, ::-1]
+covered = face.buffer(-.4, join_style='mitre')
+
+def below(fan):
+    """Where the side of a crystal ends under the cut face, it ends deeper down, or its edge would shine through as a thin line"""
+    shorter = lambda p, to: p + (to - p) * min(1, 1.2 / max(p[2] - to[2], 1e-9))
+    for t in fan:
+        top = np.flatnonzero(t[:, 2] > -SAW - 1e-4)
+        if len(top) == 0: yield t
+        if len(top) == 1:
+            p, q, r = np.roll(t, -top[0], 0)
+            if covered.contains(Point(p[:2])): a_, b_ = shorter(p, q), shorter(p, r); yield from ([a_, q, r], [a_, r, b_])
+            else: yield t
+        if len(top) == 2:
+            k = ({0, 1, 2} - set(top)).pop(); p, q, r = np.roll(t, -k, 0); line = LineString([q[:2], r[:2]]); under = line.intersection(covered)
+            ends = sorted({0., line.length} | {line.project(Point(c)) for piece in getattr(under, 'geoms', [under]) for c in piece.coords})
+            for e0, e1 in zip(ends, ends[1:]):
+                a_, b_ = q + (r - q) * e0 / line.length, q + (r - q) * e1 / line.length
+                if e1 - e0 > 1e-3: yield [p, shorter(a_, p), shorter(b_, p)] if covered.contains(line.interpolate((e0 + e1) / 2)) else [p, a_, b_]
+crystals = [(i, cut, np.array(list(below(fan)))) for i, cut, fan in crystals if not cut]
 
 faces = np.concatenate([shell, ring, wall] + [fan for _, _, fan in crystals]); rest = len(shell) + len(ring) + len(wall)
-part = np.concatenate([np.zeros(len(shell)), np.full(len(ring), .5), np.ones(len(wall))] + [np.full(len(fan), .5 if cut else 1) for _, cut, fan in crystals])
+part = np.concatenate([np.zeros(len(shell)), np.full(len(ring), .5), np.ones(len(wall))] + [np.ones(len(fan)) for _, _, fan in crystals])
 own = np.concatenate([np.full(rest, -1)] + [np.full(len(fan), i) for i, _, fan in crystals]); facet = np.concatenate([np.arange(rest)] + [np.full(len(fan), rest + k) for k, (_, _, fan) in enumerate(crystals)])
 mesh = trimesh.Trimesh(faces.reshape(-1, 3), np.arange(len(faces) * 3).reshape(-1, 3), process=False); shade, seen = light(mesh, 8, 48, .06)
 weight = mesh.area_faces * seen; total = np.bincount(facet, weight); shade = np.where(own >= 0, (np.bincount(facet, weight * shade) / np.maximum(total, 1e-9))[facet], shade)      # one light for a whole face of a crystal
@@ -78,7 +100,7 @@ save_model('geodico.stl', faces[keep], np.where(part == .5, 1, shade)[keep], tin
 n = PICTURE * 2; v, u = np.indices((n, n)); x, y = (u + .5) / n * 2 * WIDE - WIDE, WIDE - (v + .5) / n * 2 * WIDE; r, a = np.hypot(x, y), np.arctan2(y, x); flat = np.stack([x.ravel(), y.ravel(), np.zeros(x.size)], 1)
 cloud = lambda size, seed, octaves=2: noise(flat, size, octaves, seed=seed).reshape(x.shape); inner = at(wall_, a); t = (r - inner) / (at(rounder(rim, 40), a) - inner)              # 0 at the wall of the hollow, 1 at the outline
 s = np.where(t < 0, t, t + np.clip(4 * t * (1 - t), 0, 1) * (.075 * cloud(38, 1, 1) + .030 * cloud(14, 2, 1) + .009 * cloud(5, 3, 1)))
-START, STOP, BANDS = .13, .90, 34; wide = np.exp(random.normal(size=BANDS) * .75); line = START + (STOP - START) * np.append(0, np.cumsum(wide) / wide.sum()); odd = np.arange(BANDS) % 2 == 1
+START, STOP, BANDS = .13, .90, 34; wide = np.maximum(np.exp(random.normal(size=BANDS) * .75), .5); line = START + (STOP - START) * np.append(0, np.cumsum(wide) / wide.sum()); odd = np.arange(BANDS) % 2 == 1
 bright = np.where(odd, random.uniform(.60, .92, BANDS), random.uniform(.16, .44, BANDS)); color = np.clip(1 - np.arange(BANDS) / BANDS + np.where(odd, .75, -.75) * random.uniform(.3, 1, BANDS) * .62, .02, .98)
 k = np.clip(np.searchsorted(line, s) - 1, 0, BANDS - 1); after = np.minimum(k + 1, BANDS - 1); soft = np.clip((np.clip((s - line[k]) / (line[k + 1] - line[k]), 0, 1) - .55) / .45, 0, 1) ** 2; mix = lambda q: q[k] * (1 - soft) + q[after] * soft
 hair = np.interp(s * 620, np.arange(700), random.normal(size=700)); tone, place = mix(bright) + .050 * hair, mix(color)

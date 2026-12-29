@@ -1,94 +1,91 @@
-"""Lamellar: thin plates. The sheets that split off one crystal (a "book" of mica) are parallel and have much the same outline. A
-lamellar piece, though, is a group of such books or of single leaves (gold) that grew out of one base in different directions, each
-leaf with an outline of its own. Here no two leaves are alike, those of a book come apart and bend, and none passes through another:
-a leaf that grew later ends where it meets one that was there before. Green is lighter and darker. Blue is the place of the leaf
-among the colors of the specimen, from 0 to half on its faces and from half to 1 along its edge."""
-import sys, numpy as np, shapely, trimesh
-from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import connected_components
-from scipy.spatial import Delaunay, cKDTree
-from shapely.geometry import Polygon
-from shared import across, crossings, light, noise, save_model, unit
+"""Lamellar, "in thin leaves": crystals made of thin parallel sheets, like the pages of a book (micas, and gold where it grew as leaves).
+In a book no two sheets are alike: some end earlier, so that the broad faces have steps, some have a broken corner, and the outer ones
+come loose. Several such books stand on a piece of rock, each at an angle of its own. The large ones come first; a sheet that meets a
+book that was there before ends at it, so nothing passes through anything. In the end all of them are bent a little (`bent`, which
+habit-looks.js has to know too). Green is a random number for each sheet. Blue is the part: 0 the rock, 1 the sheets.
+In place of its own direction each face of a sheet has the one across the book in the file."""
+import sys, numpy as np, trimesh
+from shapely.affinity import translate
+from shapely.geometry import LineString, Polygon
+from shared import across, crossings, hill, light, save_model, unit
 
-random = np.random.default_rng(int(sys.argv[1]) if len(sys.argv) > 1 else 11); leaves = []
+random = np.random.default_rng(int(sys.argv[1]) if len(sys.argv) > 1 else 1); GAP = .5
+rock = hill(68, 22, 50, 1500, 19)
 
-def lay(o, q, h=0.):
-    """From a leaf to space: u across, v from its foot to its tip, along which it is bent, h above it"""
-    k, u, v = o['k'], q[:, 0], q[:, 1]; s, c = np.sin(k * v), np.cos(k * v)
-    return o['foot'] + u[:, None] * o['x'] + (s / k - h * s)[:, None] * o['y'] + ((1 - c) / k + h * c)[:, None] * o['n']
-def above(o, p):
-    """And back: u, v and the height above it"""
-    k = o['k']; r, d = 1 / abs(k), np.sign(k); q = p - o['foot']; b, c = q @ o['y'], q @ o['n'] * d
-    return q @ o['x'], np.arctan2(b, r - c) * r, (r - np.hypot(b, r - c)) * d
-def largest(q): return max((g for g in getattr(q, 'geoms', [q]) if g.geom_type == 'Polygon'), key=lambda g: g.area, default=Polygon())
+def bent(p):
+    x, y, z = p.T; s = np.sin
+    return p + 1.5 * np.stack([s(.061 * y + .043 * z + 1), s(.052 * x - .047 * z + 2), s(.057 * x + .049 * y + .5)], 1) + .45 * np.stack([s(.13 * z - .11 * y), s(.14 * x + .10 * z + 1), s(.12 * y + .13 * x + 2)], 1)
 
-def beyond(o, e, q, side, reach):
-    """The part of the plane of leaf `o` that lies on one side of leaf `e`, and at least `reach` away from it"""
-    c = np.array(q.centroid.coords[0]); far = 260.; h = lambda p: side * above(e, lay(o, p))[2] - reach
-    g = unit(np.array([h((c + [1, 0])[None]) - h((c - [1, 0])[None]), h((c + [0, 1])[None]) - h((c - [0, 1])[None])]).T)[0]; along, out = np.arange(-120, 121, 5.), np.linspace(-120, 120, 81)
-    f = h((c + along[:, None, None] * np.array([-g[1], g[0]]) + out[None, :, None] * g).reshape(-1, 2)).reshape(len(along), -1); last = np.where((f < 0).any(1), 81 - (f < 0)[:, ::-1].argmax(1), 0); i = np.clip(last, 1, 80); low, high = f[np.arange(len(along)), i - 1], f[np.arange(len(along)), i]
-    cut = np.where(last == 0, -far, np.where(last == 81, far, out[i - 1] + 3 * np.clip(low / np.where(low == high, 1, low - high), 0, 1))); line = c + along[:, None] * np.array([-g[1], g[0]]) + cut[:, None] * g
-    return Polygon(np.concatenate([line, [line[-1] + g * 3 * far, line[0] + g * 3 * far]])).buffer(0)
+def halves(shape, planes):
+    """What is left of a flat convex shape on the inner side of all the lines (a, b, c): a x + b y + c < 0"""
+    for a, b, c in planes:
+        out = []
+        for p, q in zip(shape, np.roll(shape, -1, 0)):
+            dp, dq = a * p[0] + b * p[1] + c, a * q[0] + b * q[1] + c
+            if dp <= 0: out.append(p)
+            if dp * dq < 0: out.append(p + (q - p) * dp / (dp - dq))
+        shape = np.array(out)
+        if len(shape) < 3: return None
+    return shape
+SQUARE = np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]]) * 300.
 
-def outline(size, six, own):
-    """A hexagon of its own, with sides at different distances, broken corners and a frayed edge, that stands on v = 0"""
-    a = np.arange(220) / 220 * 2 * np.pi; way = np.stack([np.cos(a), np.sin(a)], 1); turn = np.cos(a[:, None] - six); r = np.where(turn > .05, own / np.maximum(turn, .05), 1e9).min(1)
-    for _ in range(random.integers(1, 4)):
-        w, wide = random.random() * 2 * np.pi, random.uniform(.12, .5); r -= size * random.uniform(.05, .34) * np.exp(-(((a - w + np.pi) % (2 * np.pi) - np.pi) / wide) ** 2)
-    level = random.random() * 900; r += size * .020 * noise(np.column_stack([way * size, np.full(220, level)]), 8, 3, .6) + size * .035 * noise(np.column_stack([way * size, np.full(220, level + 50)]), 30, 2)
-    q = way * np.maximum(r, size * .25)[:, None] + [0, size]; return largest(Polygon(q).buffer(0).intersection(shapely.box(-400, 0, 400, 400)))
+def ragged(shape):
+    """The edge of a sheet: straight by and large, but chipped and a little uneven"""
+    line = np.array(shape.exterior.coords)[:-1]; out = []
+    for p, q in zip(line, np.roll(line, -1, 0)):
+        long = np.linalg.norm(q - p); side = np.array([q[1] - p[1], p[0] - q[0]]) / max(long, 1e-9); n = max(1, int(long / random.uniform(5, 9))); t = np.sort(np.append(0, (np.arange(1, n) + random.uniform(-.35, .35, n - 1)) / n))
+        off = np.where((t > 0) & (random.random(n) < .75), random.normal(size=n) * .28 - .1, 0) - (random.random(n) < .08) * (t > 0) * random.uniform(.8, 2.4); out.append(p + (q - p) * t[:, None] + side * off[:, None])
+    good = Polygon(np.concatenate(out)).buffer(0); return max(getattr(good, 'geoms', [good]), key=lambda g: g.area)
 
-def plant(foot, up, normal, size, count, fan, bend, more, book, least=.4, small=.25):
-    """A book. Several leaves lie close together, then there is a gap: the next ones lean by up to `fan` degrees more, and are bent more.
-    The ones in the middle are the largest"""
-    normal = unit(normal - (normal @ up) * up); side = np.cross(up, normal); six = random.random() * np.pi / 3 + np.arange(6) * np.pi / 3; most = size; made = []; a, k, half = -np.radians(fan) * count * .16, bend, 0.; shape = random.uniform(.80, 1.12, 6)
-    for j in range(count):
-        if j > 4 and len(made) < j * .5: return 0                                                            # no room here
-        size = most * (1 - small * abs(2 * j / max(count - 1, 1) - 1) ** 1.5) * random.uniform(.86, 1.04); far = size * shape; before, half = half, random.choice([.35, .5, .7, 1.], p=[.35, .35, .2, .1]); y, n = np.cos(a) * up + np.sin(a) * normal, np.cos(a) * normal - np.sin(a) * up
-        close = random.random() < .62; step = before + half + (random.uniform(.10, .35) + 9 * abs(k) if close else random.uniform(.8, 2.2)); foot = foot + n * step; k = k / (1 - step * k)      # parallel to the one before
-        if not close: a += np.radians(fan) * random.uniform(.3, 1); k += more * random.uniform(.3, 1) * (k < .012); y, n = np.cos(a) * up + np.sin(a) * normal, np.cos(a) * normal - np.sin(a) * up
-        o = dict(foot=foot, x=side, y=y, n=n, k=k if abs(k) > 2e-4 else 2e-4, half=half, book=book)
-        q = outline(size, six + random.normal(size=6) * .04, far * random.uniform(.60, 1.08, 6)); whole = q.area
-        for e in leaves:                                                                                    # it ends where it meets an older one
-            if e['book'] == book or q.is_empty or np.linalg.norm(lay(o, np.array([[0, size]]))[0] - e['middle']) > size * 1.5 + e['far']: continue
-            x0, y0, x1, y1 = q.bounds; g = np.stack(np.meshgrid(np.arange(x0, x1 + 3, 3.), np.arange(y0, y1 + 3, 3.), indexing='ij'), -1).reshape(-1, 2); g = g[shapely.contains_xy(q, *g.T)]
-            if not len(g): break
-            u, v, h = above(e, lay(o, g)); both = shapely.contains_xy(e['wide'], u, v); reach = e['half'] + half + .35
-            if both.any() and h[both].min() < reach + 1.2 and h[both].max() > -reach - 1.2: q = largest(q.intersection(beyond(o, e, q, 1 if (h > 0).mean() > .5 else -1, reach)))
-        if q.is_empty or q.area < least * whole or q.area < 90: continue
-        ring = lay(o, np.array(q.exterior.coords)); o.update(shape=q, wide=q.buffer(2.5), middle=ring.mean(0)); o['far'] = np.linalg.norm(ring - o['middle'], axis=1).max(); made.append(o)
-    leaves.extend(made); return len(made)
+books, faces, ways, own, tint = [], [], [], [], []
+def book(x, z, turn, lean, spin, size, slim, thick, sheets, loose):
+    """One book: where its foot is, which way it leans, how it is turned around itself, how large, how narrow and how thick it is, and how many of its outer sheets are loose"""
+    turn, lean, spin = np.radians([turn, lean, spin]); out, up = np.array([np.sin(turn), 0, np.cos(turn)]), np.array([0, 1., 0]); hit = rock.ray.intersects_location([[x, 90, z]], [[0, -1, 0]])[0]; foot = hit[hit[:, 1].argmax()]
+    stem = out * np.sin(lean) + up * np.cos(lean); a, b = np.cross(up, out), np.cross(stem, np.cross(up, out)); axis = np.cos(spin) * b + np.sin(spin) * a; wide = np.cross(stem, axis); middle = foot + stem * size * .40
+    angles = np.radians(np.arange(6) * 60 + 30 + random.normal(size=6) * 3); far = size * .62 * np.where(np.abs(np.sin(angles)) > .8, 1, slim) * random.uniform(.88, 1.12, 6)                       # six sides at 120 degrees, more or less
+    outline = lambda r: halves(SQUARE, np.stack([np.cos(angles), np.sin(angles), -r], 1))
+    layer = np.exp(random.normal(size=sheets) * .7) + .25; edge = np.append(0, np.cumsum(layer)); edge = edge / edge[-1] * thick - thick / 2; stack = []; drift = random.normal(size=(sheets, 6)).cumsum(0); drift = (drift - drift.mean(0)) / max(drift.std(), 1e-9)
+    for k in range(sheets):
+        t = (edge[k] + edge[k + 1]) / thick; shape = Polygon(outline(far * (1 + .045 * drift[k] - .13 * t * t * random.uniform(.3, 1.4, 6))))
+        if random.random() < .16 + .34 * abs(t):                                                             # a broken one: only a part of it is left
+            c = random.uniform(-.2, 1.1) * np.pi; far_ = size * random.uniform(.02, .42); line = np.array([[np.cos(c), np.sin(c), -far_]]); piece = halves(np.array(shape.exterior.coords)[:-1], line); shape = Polygon(piece) if piece is not None and len(piece) > 2 else shape
+        stack.append([edge[k], edge[k + 1], shape, 0.])
+    for hand in (-1, 1):                                                                                      # the loose ones: thin, at a distance, a little tilted
+        at = hand * thick / 2; tilt = 0
+        for _ in range(loose[(hand + 1) // 2]): at += hand * random.uniform(.7, 1.5); tilt += hand * random.uniform(.010, .045); thin = random.uniform(.32, .5); stack.append([*sorted((at, at + hand * thin)), Polygon(outline(far * random.uniform(.70, .98, 6))), tilt]); at += hand * (thin + abs(tilt) * size * .35)
+    low, high = min(s[0] for s in stack) - 1, max(s[1] + abs(s[3]) * size for s in stack) + 1; hull = np.array(Polygon(outline(far * 1.12)).exterior.coords)[:-1]
+    done = []
+    for k, (h0, h1, shape, tilt) in enumerate(stack):
+        way = unit(axis - stem * tilt); rise = np.cross(way, wide); rise *= np.sign(rise @ stem); base = middle + axis * (h0 + h1) / 2; shape = ragged(shape)
+        for planes in books:                                                                                 # it ends at every book that was there before
+            cut = halves(SQUARE, np.stack([planes[:, :3] @ wide, planes[:, :3] @ rise, planes[:, :3] @ base + planes[:, 3]], 1))
+            if cut is not None and len(cut) > 2: rest = shape.difference(Polygon(cut).buffer(GAP)); shape = max(getattr(rest, 'geoms', [rest]), key=lambda g: g.area) if rest.area > 0 else Polygon()
+        if shape.area < 12: done.append(None); continue
+        done.append((shape.simplify(.05), way, rise, base, (h1 - h0) / 2))
+    top = lambda k, hand: done[k + hand][0] if 0 <= k + hand < sheets and k < sheets and done[k + hand] else None  # what covers a sheet of the book on this side
+    for k, sheet in enumerate(done):
+        if sheet is None: continue
+        shape, way, rise, base, half = sheet; put = lambda q, h: base + q[:, :1] * wide + q[:, 1:2] * rise + h * way; mark = random.random(); mine = []
+        for hand in (-1, 1):
+            cover = top(k, hand); bare = shape.difference(cover.buffer(-.02)) if cover is not None else shape
+            for piece in getattr(bare, 'geoms', [bare]):
+                if piece.geom_type != 'Polygon' or piece.area < .05: continue
+                q, corners = trimesh.creation.triangulate_polygon(piece, engine='earcut'); t = put(q, hand * half)[corners]; wrong = (np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]) @ way) * hand < 0; t[wrong] = t[wrong][:, ::-1]; mine.append(t)
+        for line in [shape.exterior, *shape.interiors]:
+            q = np.array(line.coords); q = q if line.is_ccw else q[::-1]; a_, b_ = put(q, -half), put(q, half); mine += [np.stack([a_[:-1], a_[1:], b_[1:]], 1), np.stack([a_[:-1], b_[1:], b_[:-1]], 1)]
+        mine = np.concatenate(mine); flip = np.cross(wide, rise) @ way < 0; count = len(mine)
+        if flip: walls = slice(count - sum(2 * (len(l.coords) - 1) for l in [shape.exterior, *shape.interiors]), count); mine[walls] = mine[walls][:, ::-1]
+        faces.append(mine); ways.append(np.tile(way, (count, 1))); own.append(np.full(count, len(books))); tint.append(np.full(count, mark))
+    planes = [[*axis, -(middle @ axis) - high], [*-axis, middle @ axis + low]]; up_ = np.cross(axis, wide); up_ *= np.sign(up_ @ stem)
+    for p, q in zip(hull, np.roll(hull, -1, 0)): side = (q[1] - p[1]) * wide - (q[0] - p[0]) * up_; side /= np.linalg.norm(side); planes.append([*side, -(side @ (middle + p[0] * wide + p[1] * up_))])
+    planes = np.array(planes); planes[planes[:, :3] @ middle + planes[:, 3] > 0] *= -1; books.append(planes)
 
-plant(np.array([4., -8, 0]), unit(np.array([-.10, .86, -.50])), np.array([.09, .5, .86]), 48, 24, 6, -.0030, .0014, 0, small=.55)      # the largest book stands in the middle
-book = 1; tries = 0
-while book < 19 and tries < 160:
-    tries += 1; a = book * 2.39996 + random.normal() * .5; tilt = np.radians(random.uniform(22, 90)); d = np.array([np.sin(tilt) * np.cos(a), np.cos(tilt), np.sin(tilt) * np.sin(a)])
-    x, y = across(d[None]); w = random.random() * np.pi * 2; n = np.cos(w) * x[0] + np.sin(w) * y[0]; size = (33 - book) * random.uniform(.75, 1.1) * (1.12 - .3 * np.sin(tilt)); before = len(leaves); count = int(random.integers(6, 14))
-    got = plant(d * random.uniform(2, 18) + random.normal(size=3) * [5, 3, 5], d, n, size, count, random.uniform(3, 8), random.normal() * .005, random.uniform(.001, .004), book)
-    if got < max(3, count * .55): del leaves[before:]
-    else: book += 1
-
-def sheet(o):
-    """The triangles of a leaf: its two faces, and its edge"""
-    fine = min(1, (.004 / abs(o['k'])) ** .5)
-    for step in (12, 8, 5, 3):                                                                              # closer points along the edge, if a face would come out with a hole
-        ring = np.array(shapely.segmentize(o['shape'].simplify(.45), step * fine).exterior.coords[:-1]); area = Polygon(ring); x0, y0, x1, y1 = area.bounds; inner = area.buffer(-3.5)
-        g = np.stack(np.meshgrid(np.arange(x0 + 6, x1, 14), np.arange(y0 + 5, y1, 10 * fine), indexing='ij'), -1).reshape(-1, 2); p = np.concatenate([ring, g[shapely.contains_xy(inner, *g.T)]])
-        t = Delaunay(p).simplices; t = t[shapely.contains_xy(area, *p[t].mean(1).T)]; e, f = p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]]; s = e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0]; t[s < 0] = t[s < 0][:, ::-1]
-        if abs(np.abs(s).sum() / 2 / area.area - 1) < .002: break
-    if not area.exterior.is_ccw: ring = ring[::-1]
-    top, low = lay(o, p, o['half'])[t], lay(o, p, -o['half'])[t][:, ::-1]; a, b = lay(o, ring, -o['half']), lay(o, ring, o['half']); c, d = np.roll(a, -1, 0), np.roll(b, -1, 0); q = np.concatenate([top, low, np.stack([a, c, d], 1), np.stack([a, d, b], 1)])
-    edge = np.arange(len(q)) >= 2 * len(t); real = np.linalg.norm(np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]), axis=1) > 1e-4; q = q if np.cross(o['x'], o['y']) @ o['n'] > 0 else q[:, ::-1]; return q[real], edge[real]
-def spots(o):
-    """Points all over a leaf, 2 apart"""
-    x0, y0, x1, y1 = o['shape'].bounds; g = np.stack(np.meshgrid(np.arange(x0, x1, 2.), np.arange(y0, y1, 2.)), -1).reshape(-1, 2); return lay(o, np.concatenate([np.array(shapely.segmentize(o['shape'], 2).exterior.coords), g[shapely.contains_xy(o['shape'], *g.T)]]))
-
-sheets = [sheet(o) for o in leaves]; pairs = crossings(np.concatenate([q for q, _ in sheets]), np.repeat(np.arange(len(sheets)), [len(q) for q, _ in sheets])); kept = np.setdiff1d(np.arange(len(sheets)), pairs[:, 1])      # of two that still cross the later one goes
-dots = [spots(leaves[i]) for i in kept]; near = cKDTree(np.concatenate(dots)).query_pairs(5, output_type='ndarray'); who = np.repeat(np.arange(len(dots)), [len(d) for d in dots])
-group = connected_components(coo_matrix((np.ones(len(near)), who[near].T), (len(dots),) * 2))[1]; kept = kept[group == np.bincount(group).argmax()]                                                                       # and what touches nothing
-print(len(kept), 'leaves in', book, 'books,', tries, 'tries;', len(pairs), 'left out because they cross,', (group != np.bincount(group).argmax()).sum(), 'because they touch nothing')
-
-faces = np.concatenate([sheets[i][0] for i in kept]); edge = np.concatenate([sheets[i][1] for i in kept]); own = np.repeat(np.arange(len(kept)), [len(sheets[i][0]) for i in kept])
-shade, seen = light(trimesh.Trimesh(faces.reshape(-1, 3), np.arange(len(faces) * 3).reshape(-1, 3), process=False), 6, 32); keep = seen > 0
-tint = .5 + .20 * (random.random(len(kept))[own] - .5) + .10 * edge; place = (random.random(len(kept))[own] * .96 + edge) / 2
-save_model('lamellare.stl', faces[keep], shade[keep] ** .8, tint[keep], place[keep])
+#     x    z   turn lean spin size slim thick sheets loose
+for one in ((-6, -8, 215, 10, 28, 88, .82, 13, 14, (2, 2)), (24, -4, 120, 30, -52, 66, .85, 10, 12, (1, 2)), (-32, 2, 292, 32, 44, 62, .9, 9, 11, (2, 1)), (8, 20, 40, 24, 118, 46, .95, 7, 10, (2, 1)),
+            (36, 16, 75, 44, 24, 42, .9, 6, 8, (1, 1)), (-20, 26, 335, 40, -48, 42, .9, 6, 9, (1, 1)), (4, -30, 185, 40, -20, 52, .9, 8, 9, (1, 1)), (-44, -14, 255, 50, -40, 36, 1, 5, 7, (0, 1)), (44, -18, 110, 52, 50, 34, 1, 5, 6, (1, 0)),
+            (20, 36, 30, 50, -150, 30, 1, 4, 6, (0, 1)), (-4, 38, 350, 52, 60, 24, 1, 4, 5, (0, 0)), (-46, 14, 285, 58, 10, 26, 1, 4, 5, (0, 0)), (56, 4, 90, 58, -10, 24, 1, 4, 5, (0, 0))): book(*one)
+faces, ways, own, tint = map(np.concatenate, (faces, ways, own, tint)); print(len(books), 'books,', len(np.unique(tint)), 'sheets')
+p, corners, index = trimesh.remesh.subdivide_to_size(faces.reshape(-1, 3), np.arange(len(faces) * 3).reshape(-1, 3), 17, return_index=True); faces, ways, own, tint = bent(p)[corners], ways[index], own[index], tint[index]
+met = crossings(faces, own); print(len(faces), 'triangles; books that go through another one:', met.tolist())
+rest = len(rock.triangles); mesh = np.concatenate([rock.triangles, faces]); part = np.arange(len(mesh)) >= rest; shade, seen = light(trimesh.Trimesh(mesh.reshape(-1, 3), np.arange(len(mesh) * 3).reshape(-1, 3), process=False), 5, 40); keep = seen > 0
+save_model('lamellare.stl', mesh[keep], shade[keep], np.concatenate([np.full(rest, .5), tint])[keep], part[keep].astype(float), np.concatenate([rock.face_normals, ways])[keep])
