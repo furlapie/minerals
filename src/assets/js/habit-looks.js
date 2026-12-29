@@ -27,7 +27,7 @@ const SHARED = `
   }`;
 
 /* Rough rock: a picture that repeats, laid on from three sides, each where the surface faces it */
-const ROCK = `
+export const ROCK = `
   uniform sampler2D rock;
   vec3 rockAt(vec3 at, vec3 side, out float grain) {
     vec3 w = pow(abs(side), vec3(4.));
@@ -37,7 +37,7 @@ const ROCK = `
     return normalize(side + w.x * vec3(0., x.y, x.x) + w.y * vec3(y.x, 0., y.y) + w.z * vec3(z.x, z.y, 0.));
   }`;
 
-const LOOKS = {
+export const LOOKS = {
   /* Massive: no shape of its own, a piece of rock. The colors meet in ragged borders */
   massiccio: {
     surface: 'massiccio.jpg', roughness: 0.82, sun: 3, sky: 0.75,
@@ -293,7 +293,7 @@ function loadPicture(name) {
 
 /* The pictures that a model needs, or null if it has no look of its own */
 export async function loadLook(url) {
-  const name = url.split('/').pop().replace('.stl', ''), look = LOOKS[name];
+  const name = url.split('/').pop().replace('.stl', ''), looks = url.includes('/old/') ? (await import('./old-looks.js')).OLD_LOOKS : LOOKS, look = looks[name];
   if (!look) return null;
   const [surface, rock, leaf, slice] = await Promise.all([look.surface && loadSurface(look.surface), look.rock && loadPicture('rock.jpg'), look.leaf && loadPicture('leaf.jpg'), look.slice && loadPicture(look.slice)]);
   return { name, ...look, pictures: { ...surface, ...(rock && { rock }), ...(leaf && { leaf }), ...(slice && { slice }) } };

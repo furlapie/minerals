@@ -1,0 +1,33 @@
+{
+  "aciculare": [
+    { "file": "aciculare-1", "date": "October 2026", "note": "the first one" },
+    { "file": "aciculare-2", "date": "28 December 2026", "note": "finer needles, on real rock" },
+    { "file": "aciculare-3", "date": "29 December 2026", "note": "one spray around a solid ball" }
+  ],
+  "botroidale": [
+    { "file": "botroidale-1", "date": "October 2026", "note": "the first one" },
+    { "file": "botroidale-2", "date": "28 December 2026", "note": "smooth, glossy bubbles" }
+  ],
+  "dendritico": [
+    { "file": "dendritico-1", "date": "October 2026", "note": "the first one, a bare tree" },
+    { "file": "dendritico-2", "date": "29 December 2026", "note": "tidy rows of crystals" }
+  ],
+  "fibroso": [
+    { "file": "fibroso-1", "date": "October 2026", "note": "the first one" }
+  ],
+  "geodico": [
+    { "file": "geodico-1", "date": "October 2026", "note": "the first one" },
+    { "file": "geodico-2", "date": "28 December 2026", "note": "dark lines on the cut" }
+  ],
+  "lamellare": [
+    { "file": "lamellare-1", "date": "October 2026", "note": "the first one" },
+    { "file": "lamellare-2", "date": "October 2026", "note": "the tablet of muscovite", "crystal": true },
+    { "file": "lamellare-3", "date": "27 December 2026", "note": "the tablet of chlorite", "crystal": true },
+    { "file": "lamellare-4", "date": "28 December 2026", "note": "the lasagna" },
+    { "file": "lamellare-5", "date": "29 December 2026", "note": "smooth leaves, no rock" },
+    { "file": "lamellare-6", "date": "29 December 2026", "note": "books, some chopped" }
+  ],
+  "massiccio": [
+    { "file": "massiccio-1", "date": "October 2026", "note": "the first one, flat triangles" }
+  ]
+}

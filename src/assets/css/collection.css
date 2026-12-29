@@ -410,6 +410,14 @@ th:is([data-col="type"], [data-col="tier"]) .th-content { justify-content: cente
 .show-go svg { width: 16px; height: 16px; color: var(--gold); transition: transform .25s ease; }
 .show-text .show-go:hover { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--surface)); }
 .show-go:hover svg { transform: translateX(4px); }
+.show-past { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; font-size: 11px; line-height: 1.4; color: var(--muted); pointer-events: auto; }   /* older models */
+.show-past[hidden] { display: none; }
+.show-past div { display: flex; gap: 5px; }
+.show-past button { min-width: 28px; height: 28px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font: inherit; color: var(--muted); cursor: pointer; transition: color .2s ease, border-color .2s ease; }
+.show-past button:hover { color: var(--ink); border-color: var(--muted); }
+.show-past button[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+.show-past.busy span { animation: past-wait 1s ease-in-out infinite alternate; }
+@keyframes past-wait { to { opacity: .35; } }
 
 .show-strip { position: relative; grid-area: 2 / 1; padding: 8px 24px 18px; overflow-x: auto; overscroll-behavior: contain; touch-action: pan-x; scrollbar-width: none; }
 .show-strip::-webkit-scrollbar { display: none; }

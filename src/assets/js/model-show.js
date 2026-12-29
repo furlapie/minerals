@@ -3,7 +3,10 @@
    Dragging turns the shape, the wheel or two fingers come closer.
 
    The large shape is drawn on a canvas that covers the window (collection-3d.js calls frame()). The small ones keep
-   the canvas of their card: it moves into the strip and back. */
+   the canvas of their card: it moves into the strip and back.
+
+   Some habits have older models as well (_data/oldModels.json). Buttons below the text put one of them in place of
+   today's, until another shape is chosen or the show is closed. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
@@ -11,10 +14,10 @@ const EASE = 'cubic-bezier(.25,.75,.2,1)';
 const { lerp, clamp } = THREE.MathUtils;
 
 /* `distance` is that of the camera, `fill` the part of its picture that a shape takes up */
-export function createShow({ tiles, load, draw, resize, pause, reduced, distance, fill }) {
+export function createShow({ tiles, load, setScene, draw, resize, pause, reduced, distance, fill }) {
   const show = document.getElementById('modelShow');
   const [stage, grip, strip, row, text, tip] = ['stage', 'grip', 'strip', 'row', 'text', 'tip'].map(name => show.querySelector('.show-' + name));
-  const [kind, name, more, go] = ['kind', 'name', 'more', 'go'].map(part => text.querySelector('.show-' + part));
+  const [kind, name, more, go, past] = ['kind', 'name', 'more', 'go', 'past'].map(part => text.querySelector('.show-' + part));
   const tall = matchMedia('(max-aspect-ratio: 1/1)');   // the text is below the shape, and not next to it
   const MS = reduced ? 0 : 800;
 
@@ -117,6 +120,7 @@ export function createShow({ tiles, load, draw, resize, pause, reduced, distance
   /* The large canvas takes a shape over from its small one */
   function take(tile, from) {
     const now = performance.now();
+    if (chosen) putInPlace(chosen, null);
     if (controls) controls.dispose();
     controls = null;
     wanted = null;
@@ -132,7 +136,10 @@ export function createShow({ tiles, load, draw, resize, pause, reduced, distance
     tile.hovered = false;
     tile.slot.classList.add('out');
     tile.slot.setAttribute('aria-current', 'true');
+    steer(tile);
+  }
 
+  function steer(tile) {
     controls = new OrbitControls(tile.camera, grip);
     Object.assign(controls, { enableDamping: true, enablePan: false, autoRotate: !reduced, autoRotateSpeed: 1.2, minDistance: 2.9, maxDistance: 10 });
     controls.addEventListener('start', () => { controls.autoRotate = false; wanted = null; });   // it stays the way it was turned
@@ -146,7 +153,64 @@ export function createShow({ tiles, load, draw, resize, pause, reduced, distance
     more.textContent = crystal ? card.querySelector('.model-what').textContent : card.title;
     go.firstElementChild.textContent = n === 1 ? 'See the specimen' : 'See the ' + n + ' specimens';
     for (const a of [name, more, go]) a.href = link.href;
+    tile.old ||= JSON.parse(card.dataset.old || '[]');
+    if (past.contains(document.activeElement)) go.focus({ preventScroll: true });   // that button goes away, and the arrow keys need a place in the show
+    past.hidden = !tile.old.length;
+    past.firstElementChild.replaceChildren(...[...tile.old, null].map((model, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = model ? i + 1 : 'Today';
+      button.setAttribute('aria-label', model ? `Version ${i + 1}, ${model.date}: ${model.note}` : 'The model of today');
+      button.addEventListener('click', () => goBackTo(tile, model));
+      return button;
+    }));
+    tellVersion(tile, null);
     if (!reduced) text.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: 180, fill: 'backwards', easing: EASE });
+  }
+
+
+  /* ---------- Older models of the same habit ---------- */
+  function tellVersion(tile, model) {
+    [...past.firstElementChild.children].forEach((button, i) => button.setAttribute('aria-pressed', String((tile.old[i] || null) === model)));
+    past.lastElementChild.textContent = model ? model.date + ': ' + model.note : tile.old.length + (tile.old.length === 1 ? ' older version' : ' older versions');
+  }
+
+  /* Swaps what is drawn for this shape, seen from the same side: an older model, or with null the one of today */
+  function putInPlace(tile, model) {
+    if ((tile.model || null) === model) return;
+    const { scene, camera, extent, lines, shine } = tile;
+    tile.today ||= { scene, camera, extent, lines, shine };
+    Object.assign(tile, model ? model.parts : tile.today, { model });
+    tile.camera.position.copy(camera.position);
+    tile.camera.quaternion.copy(camera.quaternion);
+    tile.shine(tile.light);
+  }
+
+  let asking = null;                       // the version that was clicked last
+  async function goBackTo(tile, model) {
+    if (tile !== chosen || state === 'closing') return;
+    asking = model;
+    if (model && !model.parts) {
+      past.classList.add('busy');
+      try {
+        const parts = await setScene(`/habits/old/${model.file}.stl`, !model.crystal);
+        await renderer.compileAsync(parts.scene, parts.camera);
+        model.parts = parts;
+      } catch (error) {
+        console.error('No older model:', error);
+      }
+      if (asking === model) past.classList.remove('busy');
+    }
+    if (asking !== model || tile !== chosen || state === 'closing' || state === 'closed' || (model && !model.parts)) return;
+    past.classList.remove('busy');
+    const turning = controls.autoRotate;
+    controls.dispose();
+    putInPlace(tile, model);
+    steer(tile);
+    controls.autoRotate = turning;
+    tellVersion(tile, model);
+    measure();
+    if (!reduced) stage.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' });
   }
 
 
@@ -246,6 +310,7 @@ export function createShow({ tiles, load, draw, resize, pause, reduced, distance
     state = 'closing';
     hideTip();
     const tile = chosen, now = performance.now(), box = tile.el.getBoundingClientRect();
+    putInPlace(tile, null);
     if (box.top < 0 || box.bottom > innerHeight) tile.card.scrollIntoView({ block: 'center', behavior: 'instant' });
     hold(true);
     [...flights.keys()].forEach(t => { if (t !== tile) land(t); });
@@ -267,6 +332,7 @@ export function createShow({ tiles, load, draw, resize, pause, reduced, distance
 
   /* Everything is back in its card */
   function finish(animations = []) {
+    putInPlace(chosen, null);
     [...flights.keys()].forEach(land);
     if (controls) controls.dispose();
     controls = null;

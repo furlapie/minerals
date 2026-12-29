@@ -232,7 +232,7 @@ permalink: /collection/
         {% if m_kind == kind -%}
         {% assign minerals = m.species | join: ", " -%}
         {% assign shapes = modelgallery | where: "habit", m.habit | size -%}
-        <div class="model-card" data-habit="{{ m.habit | escape }}" data-search="{{ m.file }} {{ m.habit | escape }} {{ m.species | join: " " | downcase | escape }}" data-count="{{ m.specimen_count }}" title="{{ minerals | escape }}">
+        <div class="model-card" data-habit="{{ m.habit | escape }}" data-search="{{ m.file }} {{ m.habit | escape }} {{ m.species | join: " " | downcase | escape }}" data-count="{{ m.specimen_count }}"{% if oldModels[m.file] %} data-old="{{ oldModels[m.file] | json | escape }}"{% endif %} title="{{ minerals | escape }}">
           <div class="model-thumb" data-model="/habits/{{ m.file }}.stl"></div>
           <a class="model-name" href="/collection/?habit={{ m.habit | url_encode }}{% if shapes > 1 %}&amp;species={{ m.species | join: "," | url_encode }}{% endif %}&amp;view=table">{% if kind == "crystal" %}{{ minerals | escape }}{% else %}{{ m.habit | capitalize | escape }}{% endif %}</a>
           <span class="model-sub"><span class="model-what">{% if kind == "crystal" %}{{ m.habit | capitalize | escape }}{% elsif m.species.size == 1 %}{{ minerals | escape }}{% else %}{{ m.species.size }} minerals{% endif %}</span> · {{ m.specimen_count }} specimen{% if m.specimen_count != 1 %}s{% endif %}</span>
@@ -287,6 +287,7 @@ permalink: /collection/
     <a class="show-name"></a>
     <a class="show-more" tabindex="-1"></a>
     <a class="show-go" autofocus><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="show-past" role="group" aria-label="Versions of this model"><div></div><span></span></div>
   </div>
   <button class="lens-close" type="button" aria-label="Close the model"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </dialog>

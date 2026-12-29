@@ -21,24 +21,31 @@ const load = tile => tile.loading ||= build(tile);
 
 async function build(tile) {
   const { el, canvas } = tile;
-  const solid = !!el.closest('[data-kind="macro"]');
-  let geometry;
   try {
-    geometry = await loadShape(el.dataset.model);
+    Object.assign(tile, await setScene(el.dataset.model, !!el.closest('[data-kind="macro"]')));
   } catch (error) {
     el.classList.add('is-failed');
     console.error('No 3D shape:', error);
     return;
   }
+  const controls = new OrbitControls(tile.camera, canvas);
+  Object.assign(controls, { enableDamping: true, enableZoom: false, enablePan: false, autoRotate: !reduced });
+  canvas.style.touchAction = 'pan-y';   // a finger can still scroll the page
+  controls.addEventListener('change', () => { tile.changed = true; });
+  Object.assign(tile, { controls, changed: true });
+  el.classList.add('is-ready');
+}
 
-  tile.extent = extentOf(sizeTo(geometry, RADIUS));
+/* A shape with its own light and camera, ready to be drawn. An older model of a habit is set up in the same way. */
+async function setScene(url, solid) {
+  const geometry = await loadShape(url), extent = extentOf(sizeTo(geometry, RADIUS));
 
   const scene  = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
   camera.position.copy(CAMERA);
 
   const { look } = geometry.userData, opacity = solid ? 1 : 0.55;
-  let material;
+  let material, lines = null;
   if (look) {
     material = addLook(scene, camera, geometry, [new THREE.Color(PEARL).multiplyScalar(0.75)]);   // as bright as the shapes around it
     material.emissive.set(PEARL);
@@ -47,23 +54,16 @@ async function build(tile) {
     addLights(scene);
     const edges = makeEdges(geometry, solid);
     scene.add(new THREE.Mesh(geometry, material), edges);
-    tile.lines = { material: edges.material, opacity: edges.material.opacity };
+    lines = { material: edges.material, opacity: edges.material.opacity };
   }
   // under the mouse it is brighter
   const [glow, hoverGlow] = look ? [0, 0.18] : [0.2, 0.6];
-  tile.shine = light => {
+  const shine = light => {
     material.emissiveIntensity = THREE.MathUtils.lerp(glow, hoverGlow, light);
     material.opacity = Math.min(1, opacity + 0.1 * light);
   };
-  tile.shine(0);
-
-  const controls = new OrbitControls(camera, canvas);
-  Object.assign(controls, { enableDamping: true, enableZoom: false, enablePan: false, autoRotate: !reduced });
-  canvas.style.touchAction = 'pan-y';   // a finger can still scroll the page
-  controls.addEventListener('change', () => { tile.changed = true; });
-
-  Object.assign(tile, { scene, camera, controls, changed: true });
-  el.classList.add('is-ready');
+  shine(0);
+  return { scene, camera, extent, lines, shine };
 }
 
 /* How far a shape reaches sideways, up and down on the screen while it turns: 1 is the edge of the ball around it.
@@ -158,7 +158,7 @@ function setUp() {
   window.addEventListener('scroll', () => { pausedUntil = performance.now() + 120; }, { passive: true });
 
   show = createShow({
-    tiles, load, draw, resize, reduced,
+    tiles, load, setScene, draw, resize, reduced,
     pause: ms => { pausedUntil = performance.now() + ms; },
     distance: CAMERA.length(),
     fill: RADIUS / CAMERA.length() / Math.tan(THREE.MathUtils.degToRad(FOV / 2))

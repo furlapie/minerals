@@ -7,6 +7,7 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy("src/images");
   eleventyConfig.addPassthroughCopy("src/habits/*.stl");   // the .glb and .svg sources stay in the repository
+  eleventyConfig.addPassthroughCopy("src/habits/old");     // older models, see _data/oldModels.json
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/_headers");
