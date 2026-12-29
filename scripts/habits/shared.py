@@ -1,18 +1,20 @@
 """What the makers of the models share. Each of them makes one model of a habit that is not a single crystal, after the way
-mineralogy describes that habit, in the outline that the model of the site had before (outlines.json; the sheets of lamellare are new).
-How each is drawn is in src/assets/js/habit-looks.js.
+mineralogy describes that habit. fibroso and geodico keep the outline of an older model (outlines.json). Where a model has pieces that
+could pass through each other, its maker tests that none does. How each model is drawn is in src/assets/js/habit-looks.js.
   pip install numpy scipy numba pillow trimesh embreex fast-simplification mapbox-earcut shapely
-  python botroidale.py            (and fibroso, lamellare, aciculare, geodico, rock: up to four minutes each)
+  python botroidale.py            (and fibroso, lamellare, aciculare, dendritico, geodico, rock: up to four minutes each)
+A number after the name of botroidale, lamellare or dendritico gives another arrangement.
 There are two kinds of models:
 - botroidale and fibroso are like the stone of ../stone/make.py: the triangles give the outline, a picture the fine surface as seen
-  from a point inside, on the six sides of a cube.
-- lamellare, aciculare and geodico have flat faces, and each face says how it looks: an STL file has two spare bytes for every
+  from a point inside, on the six sides of a cube. The broken front of botroidale has a picture of its own.
+- lamellare, aciculare, dendritico and geodico have flat faces, and each face says how it looks: an STL file has two spare bytes for every
   triangle, where some programs keep a color, five bits each of red, green and blue.
 In both, red is the shadow (1 = in full light), green lighter and darker spots (half is the plain color), and blue the place among
 the colors of the specimen or the part of the model: each maker explains its own."""
 import json, struct, sys
 from pathlib import Path
 import numpy as np
+import trimesh
 from PIL import Image
 
 here, src = Path(__file__).parent, Path(__file__).parents[2] / 'src'
@@ -34,6 +36,12 @@ def light(mesh, points=6, rays=40, gap=.05):
         sky[:, k] = 1 - np.concatenate(hit).reshape(count, rays).mean(1)
     seen = sky > .02; weight = seen * np.append(np.ones(points), np.full(3, 1e-3))                         # the corners count for the light only if nothing else is seen
     return (sky * weight).sum(1) / np.maximum(weight.sum(1), 1e-9), seen.mean(1)
+
+def crossings(triangles, own):
+    """Pairs of pieces that pass through each other: an edge of the one goes through a face of the other. `own` = the piece of each face"""
+    a = triangles.reshape(-1, 3); way = np.roll(triangles, -1, 1).reshape(-1, 3) - a; long = np.linalg.norm(way, axis=1); way = way / np.maximum(long, 1e-9)[:, None]; whose = np.repeat(own, 3)
+    hit, ray, face = trimesh.Trimesh(a, np.arange(len(a)).reshape(-1, 3), process=False).ray.intersects_location(a, way, multiple_hits=True); at = ((hit - a[ray]) * way[ray]).sum(1)
+    through = (at > .02) & (at < long[ray] - .02) & (own[face] != whose[ray]); return np.unique(np.sort(np.stack([own[face[through]], whose[ray[through]]], 1), 1), axis=0)
 
 def save_model(name, triangles, shade, tint, place):
     def code(v): v = np.clip(v, 0, 1); return np.round(31 * np.where(v <= .0031308, v * 12.92, 1.055 * np.maximum(v, 1e-9) ** (1 / 2.4) - .055)).astype('u2')      # three.js reads them as sRGB

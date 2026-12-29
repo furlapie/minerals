@@ -18,7 +18,7 @@ export function createShow({ tiles, load, draw, resize, pause, reduced, distance
   const tall = matchMedia('(max-aspect-ratio: 1/1)');   // the text is below the shape, and not next to it
   const MS = reduced ? 0 : 800;
 
-  let state = 'closed';                    // opening, open, closing
+  let state = 'closed';                    // loading, opening, open, closing
   let renderer = null, controls = null;
   let width = 0, height = 0, middle = null;
   let chosen = null, listed = [];          // the large shape, and all that the filters let through
@@ -176,15 +176,17 @@ export function createShow({ tiles, load, draw, resize, pause, reduced, distance
 
   async function open(tile, sudden) {
     if (state !== 'closed') return;
-    state = 'opening';
-    try {
-      await prepare(tile);
-    } catch (error) {   // without it, the text of the card is still a link
+    state = 'loading';
+    asked = tile;
+    const problem = await prepare(tile).catch(error => error);
+    if (state !== 'loading' || asked !== tile) return;   // Back was pressed before there was anything to see
+    if (problem) {   // without it, the text of the card is still a link
       state = 'closed';
-      console.error('The model could not be opened:', error);
+      console.error('The model could not be opened:', problem);
       location.href = tile.card.querySelector('.model-name').href;
       return;
     }
+    state = 'opening';
     leave = false;
     listed = Array.from(document.querySelectorAll('.model-card:not([hidden])'), card => tiles.find(t => t.card === card));
     const places = new Map(listed.map(t => [t, t.scene && !sudden ? t.canvas.getBoundingClientRect() : null]));
@@ -238,7 +240,8 @@ export function createShow({ tiles, load, draw, resize, pause, reduced, distance
   }
 
   async function close() {
-    if (state === 'opening') { leave = true; return; }
+    if (state === 'loading') { state = 'closed'; scrollFreely(); }
+    if (state === 'opening') leave = true;
     if (state !== 'open') return;
     state = 'closing';
     hideTip();
@@ -307,7 +310,7 @@ export function createShow({ tiles, load, draw, resize, pause, reduced, distance
   });
   show.querySelector('.lens-close').addEventListener('click', back);
   show.addEventListener('cancel', e => { e.preventDefault(); back(); });                     // Escape
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && state === 'opening' && !show.open) back(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && state === 'loading') back(); });
   show.addEventListener('close', () => { if (state === 'open') { finish(); back(); } });     // the browser closed it by itself
 
   show.addEventListener('keydown', e => {
@@ -350,5 +353,5 @@ export function createShow({ tiles, load, draw, resize, pause, reduced, distance
     listed.forEach(t => resize(t, small(t)));
   }).observe(show);
 
-  return { open: enter, reopen: tile => open(tile, true), prepare, frame, get isOpen() { return state !== 'closed'; } };
+  return { open: enter, reopen: tile => open(tile, true), prepare, frame, get isOpen() { return show.open; } };
 }

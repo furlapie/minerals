@@ -58,23 +58,38 @@ const LOOKS = {
       reflectedLight.indirectDiffuse *= tone.r;`
   },
 
-  /* Botryoidal, "like a bunch of grapes": smooth, glossy bubbles that grew into each other */
+  /* Botryoidal, "like a bunch of grapes": a crust of glossy balls on a rock. Its broken front shows how they grew: needles that
+     spread from one point, in layers. RIGHT and UP are the directions of the picture of that break, see scripts/habits/botroidale.py */
   botroidale: {
-    surface: 'botroidale.jpg', roughness: 0.5,
+    faces: part => part > 0.5 ? 0.96 : 2, surface: 'botroidale.jpg', slice: 'botroidale-cut.jpg', rock: true, ownFirst: true, roughness: 0.5,
+    shared: `${ROCK}
+      uniform sampler2D slice;
+      const vec3 RIGHT = vec3(.766, 0., -.6428), UP = vec3(-.1336, .9781, -.1593);`,
     color: `
-      vec3 tone = textureCube(tones, vFrom).rgb;
-      vec3 tint = tintAt(tone.b, .10);
-      float light = tone.g * 2. - 1.;
-      diffuseColor.rgb = mix(tint * (1. + light * .8), vec3(1.), max(light, 0.) * .12);
-      float glow = tone.r;`,
-    normal: 'normal = normalize(normalMatrix * (textureCube(relief, vFrom).xyz * 2. - 1.));',
+      bool cut = vColor.b > .5;
+      vec2 spot = vec2(dot(vFrom, RIGHT), dot(vFrom, UP)) * reach / 176. + .5;
+      vec3 tone = cut ? texture2D(slice, spot).rgb : textureCube(tones, vFrom).rgb, side = cut ? vSide : textureCube(relief, vFrom).xyz * 2. - 1.;
+      float crust = smoothstep(.05, .13, tone.b), grain = 0., light = tone.g * 2. - 1.;
+      if (cut) {
+        vec2 d = vec2(1. / 800., 0.);                                                    // what is lighter stands out a little
+        vec2 slope = vec2(texture2D(slice, spot + d).g - texture2D(slice, spot - d).g, texture2D(slice, spot + d.yx).g - texture2D(slice, spot - d.yx).g);
+        side = normalize(normalize(side) - RIGHT * (slope.x * .8 - (tone.r - .5) * 1.1) - UP * slope.y * .8);
+      }
+      vec3 bare = crust < 1. ? rockAt(vFrom * 1.4, side, grain) : side;
+      vec3 ground = mix(vec3(.105, .091, .075), tints[TINTS - 1], TINTS > 1 ? .3 : .15);
+      vec3 tint = tintAt((tone.b - .2) / .8, cut ? .25 : .12);
+      tint = mix(tint * (1. + light * (cut ? .95 : .8)), vec3(1.), max(light, 0.) * (cut ? .30 : .12));
+      diffuseColor.rgb = mix(ground * (1. + grain * 1.3 + light * .5), tint, crust);
+      side = normalize(mix(bare, side, crust));
+      float shadow = cut ? 1. : tone.r, glow = shadow * mix(.8 + .2 * smoothstep(-.6, .3, grain), 1., crust);`,
+    normal: 'normal = normalize(normalMatrix * side);',
     light: `
       float facing = saturate(dot(normal, geometryViewDir));
-      reflectedLight.directDiffuse *= mix(1., tone.r, .8);
-      reflectedLight.indirectDiffuse *= tone.r;
-      reflectedLight.indirectDiffuse += diffuseColor.rgb * pow(1. - facing, 2.5) * .35 * tone.r;      // light that passes through the rim
-      reflectedLight.directSpecular = reflectedLight.directSpecular * tone.r * 1.2
-        + studio(reflect(-geometryViewDir, normal), 1.) * (.034 + .375 * pow(1. - facing, 5.)) * smoothstep(.1, .8, tone.r);`
+      reflectedLight.directDiffuse *= mix(1., glow, .8);
+      reflectedLight.indirectDiffuse *= glow;
+      if (!cut) reflectedLight.indirectDiffuse += diffuseColor.rgb * pow(1. - facing, 2.5) * .35 * glow * crust;      // light that passes through the rim
+      vec3 mirror = studio(reflect(-geometryViewDir, normal), cut ? 2.5 : 1.) * ((cut ? .10 : .034) + .375 * pow(1. - facing, 5.)) * smoothstep(.1, .8, glow);
+      reflectedLight.directSpecular = mix(reflectedLight.directSpecular * .4 * glow, reflectedLight.directSpecular * glow * (cut ? .6 : 1.2) + mirror, crust);`
   },
 
   /* Fibrous: very fine parallel fibres, packed into one mass with a silky sheen. The third number is how the fibres lean */
@@ -99,30 +114,24 @@ const LOOKS = {
       reflectedLight.directSpecular = (reflectedLight.directSpecular * .5 + silk * sheen * .55 * (1. - .35 * luminance(tint))) * tone.r;`
   },
 
-  /* Lamellar: thin parallel sheets like the pages of a book, which come apart (mica). AXIS is across the sheets */
+  /* Lamellar: thin plates, one behind the other like the pages of a book (mica), or loose leaves (gold) */
   lamellare: {
     faces: () => 0.88, roughness: 0.4,
-    shared: `
-      const vec3 AXIS = vec3(.211, .869, -.448);
-      float chance(float i) { return fract(sin(i * 91.17) * 4375.85); }
-      float layers(float x) { float i = floor(x), f = x - i; return mix(chance(i), chance(i + 1.), f * f * (3. - 2. * f)) * 2. - 1.; }`,
     color: `
-      float height = dot(vFrom, AXIS), wall = smoothstep(.6, .4, abs(dot(normalize(vSide), AXIS)));
-      float fine = (layers(height * 157.) * .6 + layers(height * 390.) * .5) * saturate(.008 / fwidth(height) - .4) * wall;     // the edges of the thinnest sheets
-      if (vColor.b > .85) fine = 0.;                                                    // not on the pages that lift: AXIS is not across them
-      vec3 tint = tintAt(vColor.b, .09);
-      diffuseColor.rgb = tint * (1. + (vColor.g * 2. - 1. + fine * .22) * .8);
+      bool edge = vColor.b > .5;
+      vec3 tint = tintAt(fract(vColor.b * 2.), .09);
+      diffuseColor.rgb = tint * (1. + (vColor.g * 2. - 1.) * .8);
       float glow = vColor.r;`,
     normal: `
       vec3 at = vFrom * 1.5, wavy = vec3(sin(at.x * 5.1 + at.z * 3.3 + 1.), sin(at.y * 4.3 - at.x * 2.7), sin(at.z * 5.9 + at.y * 3.1 + 2.)) + .6 * sin(at.zxy * 11.3 + at.yzx * 7.1);
-      normal = normalize(normal + normalMatrix * (AXIS * fine * .55 + wavy * .016));`,
+      normal = normalize(normal + normalMatrix * wavy * .045);`,
     light: `
       float facing = saturate(dot(normal, geometryViewDir));
       reflectedLight.directDiffuse *= mix(1., vColor.r, .8);
-      reflectedLight.directDiffuse += diffuseColor.rgb * .55 * saturate(dot(-normal, directionalLights[0].direction)) * (.4 + .6 * vColor.r) * (1. - wall);     // light that comes through a sheet
-      reflectedLight.indirectDiffuse *= vColor.r;
-      vec3 mirror = studio(reflect(-geometryViewDir, normal), 3.) * (.10 + .6 * pow(1. - facing, 4.));
-      reflectedLight.directSpecular = (reflectedLight.directSpecular * .6 + mirror * mix(vec3(1.), tint / max(max(tint.r, tint.g), tint.b), .5)) * mix(1., .35, wall) * vColor.r;`
+      if (!edge) reflectedLight.directDiffuse += diffuseColor.rgb * .55 * saturate(dot(-normal, directionalLights[0].direction)) * (.4 + .6 * vColor.r);     // light that comes through a leaf
+      reflectedLight.indirectDiffuse = (reflectedLight.indirectDiffuse + diffuseColor.rgb * .10) * vColor.r;
+      vec3 mirror = studio(reflect(-geometryViewDir, normal), 3.) * (.28 + .6 * pow(1. - facing, 4.));
+      reflectedLight.directSpecular = (reflectedLight.directSpecular * .6 + mirror * mix(vec3(1.), tint / max(max(tint.r, tint.g), tint.b), .7)) * (edge ? .35 : 1.) * vColor.r;`
   },
 
   /* Acicular, "like needles": stiff, pointed crystals as thin as hair that grow out of one spot, here on a piece of rock */
@@ -131,11 +140,11 @@ const LOOKS = {
     shared: ROCK,
     color: `
       bool stone = vColor.b < .2;
-      float far = saturate(length(vFrom)), grain = 0.;
+      float grain = 0.;
       vec3 side = stone ? rockAt(vFrom * 1.4, normalize(vSide), grain) : normalize(vSide);
       vec3 ground = TINTS > 1 ? mix(tints[TINTS - 1], vec3(.069, .061, .051), .35) : mix(vec3(.105, .091, .075), tints[0], .22);
       diffuseColor.rgb = stone ? ground * (1. + grain * 1.3) : tints[0] * mix(.55, 1.12, vColor.g);
-      float glow = stone ? vColor.r * (.8 + .2 * smoothstep(-.6, .3, grain)) : mix(.5, 1., vColor.r) * (vColor.b > .8 ? mix(.28, 1., smoothstep(.02, .5, far)) : .8);`,
+      float glow = stone ? vColor.r * (.8 + .2 * smoothstep(-.6, .3, grain)) : mix(.5, 1., vColor.r) * mix(.28, 1., smoothstep(.02, .5, length(vFrom)));`,
     normal: 'if (stone) normal = normalize(normalMatrix * side);',
     light: `
       reflectedLight.directDiffuse *= mix(1., glow, .85);
@@ -148,6 +157,30 @@ const LOOKS = {
         reflectedLight.indirectDiffuse += diffuseColor.rgb * .22 * glow;                  // light passes through the thin glass
         reflectedLight.directSpecular = (reflectedLight.directSpecular * .5 + mix(tints[0], vec3(1.), .6) * pow(max(1. - slant * slant, 0.), 30.) * .4      // a thin rod shines where it lies across the light
           + studio(reflect(-geometryViewDir, normal), 2.) * (.05 + .5 * pow(1. - facing, 4.))) * glow;
+      }`
+  },
+
+  /* Dendritic, "like a tree": arms that carry smaller arms at the same angle, all made of small crystals, on a stone. With two
+     colors the stone has the first and the branches the last */
+  dendritico: {
+    faces: part => part < 0.2 ? 0.4 : 2, rock: true, roughness: 0.4,
+    shared: ROCK,
+    color: `
+      bool stone = vColor.b < .2;
+      float grain = 0.;
+      vec3 side = stone ? rockAt(vFrom * 1.4, normalize(vSide), grain) : normalize(vSide), tint = tints[TINTS - 1];
+      vec3 ground = TINTS > 1 ? tints[0] * .75 : mix(vec3(.105, .091, .075), tint, .15);
+      diffuseColor.rgb = stone ? ground * (1. + grain * 1.3) : tint * (.6 + .8 * vColor.g);
+      float glow = vColor.r * (stone ? .8 + .2 * smoothstep(-.6, .3, grain) : 1.);`,
+    normal: 'if (stone) normal = normalize(normalMatrix * side);',
+    light: `
+      reflectedLight.directDiffuse *= mix(1., glow, .85);
+      reflectedLight.indirectDiffuse *= glow;
+      if (stone) reflectedLight.directSpecular *= .4 * glow;
+      else {
+        float facing = saturate(dot(normal, geometryViewDir));
+        vec3 metal = mix(vec3(1.), tint / max(max(tint.r, tint.g), tint.b), .6);
+        reflectedLight.directSpecular = (reflectedLight.directSpecular * .6 + studio(reflect(-geometryViewDir, normal), 2.) * (.34 + .5 * pow(1. - facing, 4.)) * metal) * glow;
       }`
   },
 

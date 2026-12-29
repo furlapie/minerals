@@ -1,6 +1,7 @@
 /* Homepage: Explore, as the piece of furniture that it is about. home.js loads this file when the panel is about to open.
 
-   Cubes in a row, closed everywhere but at the front, where bars cross. In each are its boxes, as large as there is room.
+   Cubes in a row, made of boards that cross and stick out at every end, and closed at the back. In each are its boxes, as
+   large as there is room.
    A shelf without boxes has a door, and behind it are some of its specimens. The texts are the links of the panel: they
    lie on the front of a box, above a shelf and below a specimen.
 
@@ -10,11 +11,10 @@ import * as THREE from 'three';
 import { createStage, unfolded } from './chart-3d.js';
 import { loadShape, sizeTo, addShape } from './habit-model.js';
 
-const SIDE  = 8;             // of a cube, from the middle of one bar to the middle of the next
-const BAR   = 0.7;
-const REACH = 1.5 * BAR;     // the bars stick out beyond the last one they cross
-const ROOM  = SIDE - BAR;    // between two bars
-const WALL  = 0.16;
+const SIDE  = 8;             // of a cube, from the middle of one board to the middle of the next
+const BOARD = 0.7;           // how thick they are
+const REACH = 1.5 * BOARD;   // they stick out beyond the last one they cross
+const ROOM  = SIDE - BOARD;  // between two boards
 const LID   = 0.17;          // of the height of a box
 const SLIT  = 0.2;           // the door, when the mouse is over it
 const WIDE  = 1.95;          // the door, opened
@@ -54,19 +54,11 @@ export function createShelves(panel, { reduced, onShelf }) {
   const add = copies => { furniture.add(copies.mesh, copies.lines); return copies; };
   const block = new THREE.BoxGeometry(1, 1, 1).translate(0.5, 0.5, -0.5);   // its place is the corner at the front, at the bottom left
 
-  /* The bars at the front and at the back, in one piece each */
-  const frame = add(makeCopies(frameGeometry(posts), 2));
+  /* The boards in one piece, and a wall behind each shelf */
+  const frame = add(makeCopies(frameGeometry(posts), 1));
   putCopy(frame, 0, [1, 1, 1], [0, 0, 0]);
-  putCopy(frame, 1, [1, 1, 1], [0, 0, -SIDE]);
-
-  const parts = [
-    ...posts.flatMap(x => [0, SIDE].map(y => [[BAR, BAR, SIDE - BAR], [x - BAR / 2, y - BAR / 2, -BAR]])),       // bars to the back
-    ...posts.map(x => [[WALL, ROOM, SIDE - BAR], [x - WALL / 2, BAR / 2, -BAR]]),                                // walls
-    ...shelves.flatMap(({ left }) => [0, SIDE].map(y => [[ROOM, WALL, SIDE - BAR], [left + BAR / 2, y - WALL / 2, -BAR]])),
-    ...shelves.map(({ left }) => [[ROOM, ROOM, WALL], [left + BAR / 2, BAR / 2, -SIDE - BAR / 2]])
-  ];
-  const walls = add(makeCopies(block, parts.length));
-  parts.forEach(([size, place], i) => putCopy(walls, i, size, place));
+  const walls = add(makeCopies(block, shelves.length));
+  shelves.forEach(({ left }, i) => putCopy(walls, i, [ROOM, ROOM, 0.16], [left + BOARD / 2, BOARD / 2, -SIDE - BOARD / 2]));
 
   /* Up to six boxes are on top of each other, more of them in two columns: they always fill the shelf */
   const boxes = shelves.flatMap(shelf => {
@@ -76,7 +68,7 @@ export function createShelves(panel, { reduced, onShelf }) {
       return Object.assign(box, {
         shelf, out: 0, later: 0.12 + 0.36 * n / boxes.length,
         w: ROOM / inRow - gap, h: ROOM / rows - gap,
-        x: left + BAR / 2 + (n % columns) * ROOM / inRow + gap / 2, y: BAR / 2 + (rows - 1 - row) * ROOM / rows + gap / 2
+        x: left + BOARD / 2 + (n % columns) * ROOM / inRow + gap / 2, y: BOARD / 2 + (rows - 1 - row) * ROOM / rows + gap / 2
       });
     });
   });
@@ -94,21 +86,21 @@ export function createShelves(panel, { reduced, onShelf }) {
 
     // behind it: a glass plate in the middle, a lamp, and the specimens in two rows
     const plate = add(makeCopies(block, 1, { transparent: true, depthWrite: false, roughness: 0.1, opacity: 0.22 })), height = SIDE / 2;
-    putCopy(plate, 0, [ROOM, 0.1, SIDE - 2 * BAR], [left + BAR / 2, height, -BAR]);
+    putCopy(plate, 0, [ROOM, 0.1, SIDE - 2 * BOARD], [left + BOARD / 2, height, -BOARD]);
     const lamp = new THREE.SpotLight(0xffeedd, 0, 0, 1.35, 1, 1);
     lamp.position.set(left + SIDE / 2, SIDE - 0.5, -0.8);
     lamp.target.position.set(left + SIDE / 2, 1.5, -SIDE * 0.85);
     // the sun does not shine in, it would leave hard shadows
     const shade = new THREE.Mesh(new THREE.PlaneGeometry(SIDE, SIDE), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide }));
-    shade.position.set(left + SIDE / 2, SIDE / 2, -BAR);
+    shade.position.set(left + SIDE / 2, SIDE / 2, -BOARD);
     shade.castShadow = true;
     furniture.add(hinge, lamp, lamp.target, shade);
 
     const { pieces } = shelf, columns = Math.ceil(pieces.length / 2);
     pieces.forEach((piece, n) => {
-      const floor = n < columns ? height + 0.1 : BAR / 2;
+      const floor = n < columns ? height + 0.1 : BOARD / 2;
       const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: softSpot(), transparent: true, depthWrite: false, opacity: 0 }));
-      const place = new THREE.Vector3(left + BAR / 2 + (n % columns + 0.5) * ROOM / columns, floor, -2.6);
+      const place = new THREE.Vector3(left + BOARD / 2 + (n % columns + 0.5) * ROOM / columns, floor, -2.6);
       shadow.position.copy(place).setY(floor + 0.02);
       furniture.add(shadow);
       Object.assign(piece, { shelf, place, shadow, size: 0, turn: n * 1.3 });
@@ -170,8 +162,9 @@ export function createShelves(panel, { reduced, onShelf }) {
   const color = new THREE.Color(), grey = new THREE.Color(0xd9d9d9), shade = new THREE.Color(0xb4b4b4), WHITE = new THREE.Color(0xffffff);
   function paint() {
     const line = (copies, i, strength) => copies.ink.setXYZW(i, 0, 0, 0, strength);
-    [0, 1].forEach(i => { paintCopy(frame, i, color.copy(grey), true, false); line(frame, i, 0.35); });
-    parts.forEach((_, i) => { paintCopy(walls, i, color.copy(i < posts.length * 2 ? grey : shade), true, false); line(walls, i, 0.25); });
+    paintCopy(frame, 0, color.copy(grey), true, false);
+    line(frame, 0, 0.35);
+    shelves.forEach((_, i) => { paintCopy(walls, i, color.copy(shade), true, false); line(walls, i, 0.25); });
     shelves.forEach(shelf => { shelf.color = new THREE.Color(getComputedStyle(shelf.el).getPropertyValue('--c').trim()); });
     boxes.forEach((box, i) => {
       const lit = !current || current === box.shelf || isSheet();
@@ -196,7 +189,7 @@ export function createShelves(panel, { reduced, onShelf }) {
   /* A box: from the front into the shelf while the drawing unfolds, and a little out of it when it is pointed at */
   function putBox(box, i) {
     const { x, y, w, h, later, out } = box, k = unfolded(shape, later), size = smoothstep(k, 0, 0.35);
-    const front = lerp(SIDE * 1.6, -0.12, k) + out * 0.85, depth = SIDE - BAR - 0.1, lid = h * LID, rim = 0.05;
+    const front = lerp(SIDE * 1.6, -0.12, k) + out * 0.85, depth = SIDE - BOARD - 0.1, lid = h * LID, rim = 0.05;
     putCopy(cardboard, i, [w * size, (h - lid) * size, depth * size], [x + w / 2 * (1 - size), y, front]);
     putCopy(cardboard, i + boxes.length, [w * size, lid * size, (depth + rim) * size], [x + w / 2 * (1 - size), y + (h - lid) * size, front + rim]);
     box.front = front;
@@ -300,7 +293,7 @@ export function createShelves(panel, { reduced, onShelf }) {
     placeNames(at);
     shelves.forEach(({ pieces }) => {
       pieces.forEach(piece => {
-        const { place, el, scale = 1, height = 0 } = piece, [x, y] = at(place.x, place.y, 0.2 - BAR);   // on the edge that it stands on
+        const { place, el, scale = 1, height = 0 } = piece, [x, y] = at(place.x, place.y, 0.2 - BOARD);   // on the edge that it stands on
         el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, 2px)`;
         // it is hit from its top down to its name
         const [middle, top] = at(place.x, place.y + height / scale, place.z), half = el.offsetWidth / 2;
@@ -310,7 +303,7 @@ export function createShelves(panel, { reduced, onShelf }) {
     });
   }
 
-  /* Above the ends of the bars around its shelf, and above everything else that is in the way */
+  /* Above the ends of the boards around its shelf, and above everything else that is in the way */
   function placeNames(at) {
     if (isSheet() && isLow.matches) { shelves.forEach(({ el }) => { el.style.transform = ''; }); return; }
     const ends = posts.map(x => [at(x, SIDE + REACH, 0), at(x, SIDE + REACH, -SIDE)]), placed = [];
@@ -535,9 +528,9 @@ export function createShelves(panel, { reduced, onShelf }) {
 }
 
 
-/* The bars seen from the front: where they cross they are one, and they stick out at every end */
+/* The boards seen from the front: where they cross they are one, and they stick out at every end. They go through to the back. */
 function frameGeometry(posts) {
-  const half = BAR / 2, end = posts[posts.length - 1], points = [];
+  const half = BOARD / 2, end = posts[posts.length - 1], points = [];
   const add = (...list) => points.push(...list.map(([x, y]) => new THREE.Vector2(x, y)));
   add([-REACH, half], [-REACH, -half]);
   posts.forEach(x => add([x - half, -half], [x - half, -REACH], [x + half, -REACH], [x + half, -half]));
@@ -548,10 +541,10 @@ function frameGeometry(posts) {
   posts.slice(0, -1).forEach(x => outline.holes.push(new THREE.Path(
     [[half, half], [half, SIDE - half], [SIDE - half, SIDE - half], [SIDE - half, half]].map(([dx, y]) => new THREE.Vector2(x + dx, y))
   )));
-  return new THREE.ExtrudeGeometry(outline, { depth: BAR, bevelEnabled: false }).translate(0, 0, -BAR);
+  return new THREE.ExtrudeGeometry(outline, { depth: SIDE + BOARD, bevelEnabled: false }).translate(0, 0, -SIDE - BOARD);
 }
 
-/* From the hinge to the left. It covers half of the bars around the shelf. */
+/* From the hinge to the left. It covers half of the boards around the shelf. */
 function doorGeometry() {
   const r = 0.46, shape = new THREE.Shape(), corner = (x, y, from) => shape.absarc(x, y, r, from, from + Math.PI / 2, false);
   corner(-r, SIDE - r, 0);
