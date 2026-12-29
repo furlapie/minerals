@@ -27,6 +27,7 @@ export function createShow({ tiles, load, setScene, draw, resize, pause, reduced
   let chosen = null, listed = [];          // the large shape, and all that the filters let through
   let asked = null;                        // the shape that was clicked last: it is the large one as soon as it is ready
   let wanted = null, leave = false;        // the distance that the wheel asked for · Back was pressed while the show was opening
+  let asking = null;                       // the older model that was clicked last, see goBackTo()
   const flights = new Map();               // the shapes on the large canvas, the front one last: tile → { from, home, start, distance }
 
   tiles.forEach(tile => {
@@ -156,6 +157,8 @@ export function createShow({ tiles, load, setScene, draw, resize, pause, reduced
     tile.old ||= JSON.parse(card.dataset.old || '[]');
     if (past.contains(document.activeElement)) go.focus({ preventScroll: true });   // that button goes away, and the arrow keys need a place in the show
     past.hidden = !tile.old.length;
+    past.classList.remove('busy');
+    asking = null;                         // one that is still on its way comes too late
     past.firstElementChild.replaceChildren(...[...tile.old, null].map((model, i) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -186,7 +189,6 @@ export function createShow({ tiles, load, setScene, draw, resize, pause, reduced
     tile.shine(tile.light);
   }
 
-  let asking = null;                       // the version that was clicked last
   async function goBackTo(tile, model) {
     if (tile !== chosen || state === 'closing') return;
     asking = model;

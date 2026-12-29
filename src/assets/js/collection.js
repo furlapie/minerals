@@ -64,7 +64,7 @@
     row.species = readList(el.dataset.main);
     row.order.color  = row.colors.length ? colorOrder.indexOf(row.colors[0]) : '';
     row.order.locate = row.text.locate.match(/\d+/g).reduce((place, n) => place * 1000 + Number(n), 0);   // shelf, box, number
-    row.search = columns.filter(c => c.key !== 'price' || !pricesHidden).map(c => row.text[c.key]).join(' ');
+    row.search = columns.filter(c => c.key !== 'price' || !pricesHidden).map(c => row.text[c.key]).concat(row.species).join(' ');   // an amethyst is also found as quartz
     return row;
   });
 
