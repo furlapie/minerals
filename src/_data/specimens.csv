@@ -240,9 +240,9 @@ shelf,box,number,color,shiny,type,display_name,main,habit,matrix,from_who,from_w
 3,18,5,4 2 1,0,Mineral,Galena,Galena,massiccio,,Me,"Lago Blu, VdA",Italia,"Vena di galena, forte magnetismo sull’esemplare.",2026,238,1,10,3,0,2.5-2.75
 3,18,6,4 3 1,1,Crystal,"Vesuvianite, Calcite","Vesuvianite, Calcite","prismatico, romboedrico",,Me,"Lago Blu, VdA",Italia,Tratti di vesuvianite nera e tratti di insenature di calcite attorno l’esemplare.,2026,573,1,15,3,1,"6.5-7, 3"
 3,18,7,7,0,Crystal,Vesuvianite,Vesuvianite,prismatico,,Me,"Lago Blu, VdA",Italia,"Cristalli lunghi massivi non totalmente formati, lungo la matrice non sporgono.",2026,205,1,15,3,1,6.5-7
-3,18,8,9 2,1,Crystal,"Grossularia, Clorite","Grossularia, Clorite","dodecaedrico, lamellare",,Me,"Monte Rosso, VdA",Italia,Cristalli rossi fuoco di granato attorno a clorite grigio-verde.,2026,16,1,4,2,1,"6.5-7, 2-2.5"
-3,18,9,10 2,1,Crystal,"Grossularia, Clorite","Grossularia, Clorite","dodecaedrico, lamellare",,Me,"Monte Rosso, VdA",Italia,Cristalli arancioni di granato attorno a clorite grigio-verde.,2026,201,1,5,3,1,"6.5-7, 2-2.5"
-3,18,10,7 2,0,Mineral,"Clorite, Grossularia","Clorite, Grossularia","lamellare, dodecaedrico",,Me,"Monte Rosso, VdA",Italia,Cristalli di clorite ben formati e cristalli non formati di granato attorno.,2026,64,1,3,2,1,"2-2.5, 6.5-7"
+3,18,8,9 2,1,Crystal,"Grossularia, Muscovite","Grossularia, Muscovite","dodecaedrico, lamellare",,Me,"Monte Rosso, VdA",Italia,Cristalli rossi fuoco di granato attorno a muscovite grigia.,2026,16,1,4,2,1,"6.5-7, 2-4"
+3,18,9,10 2,1,Crystal,"Grossularia, Muscovite","Grossularia, Muscovite","dodecaedrico, lamellare",,Me,"Monte Rosso, VdA",Italia,Cristalli arancioni di granato attorno a muscovite grigia.,2026,201,1,5,3,1,"6.5-7, 2-4"
+3,18,10,2 7,0,Mineral,"Muscovite, Grossularia","Muscovite, Grossularia","lamellare, dodecaedrico",,Me,"Monte Rosso, VdA",Italia,Cristalli di muscovite ben formati e cristalli non formati di granato attorno.,2026,64,1,3,2,1,"2-4, 6.5-7"
 3,18,11,12 5,1,Crystal,Forsterite,Forsterite,prismatico,,Me,"Monte Rosso, VdA",Italia,Cristalli verde chiaro/gialli di olivina su matrice beige.,2026,90,1,5,2,1,6.5-7
 3,18,12,2 4,1,Crystal,Orneblenda,Orneblenda,prismatico,,Me,"Monte Rosso, VdA",Italia,Cristalli lunghi neri ben formati su matrice soffice al tatto.,2026,377,1,15,4,1,5-6
 3,18,13,2 4,1,Crystal,Orneblenda,Orneblenda,prismatico,,Me,"Monte Rosso, VdA",Italia,Cristalli lunghi neri ben formati su matrice soffice al tatto.,2026,81,1,5,4,1,5-6

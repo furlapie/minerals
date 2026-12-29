@@ -118,7 +118,7 @@ const LOOKS = {
      edges show the pages. `ways`: in place of its own direction each face in the file has the one across its book.
      `bend` is `bent` in scripts/habits/lamellare.py, and has to stay the same as there */
   lamellare: {
-    faces: part => part < 0.2 ? 0.4 : 0.9, rock: true, leaf: true, ways: true, roughness: 0.4,
+    faces: part => part < 0.2 ? 0.4 : 0.9, rock: true, leaf: true, ways: true, ownFirst: true, roughness: 0.4,
     shared: `${ROCK}
       uniform sampler2D leaf;
       varying vec3 vWay;
@@ -138,7 +138,7 @@ const LOOKS = {
       }`,
     color: `
       bool stone = vColor.b < .2;
-      vec3 at = vFrom * reach, side = normalize(vSide), tint = tintAt(vColor.g, .3);
+      vec3 at = vFrom * reach, side = normalize(vSide), tint = tints[0];
       vec3 flat_ = at - bend(at), way = normalize(vWay), wide = normalize(cross(way, abs(way.y) < .9 ? vec3(0., 1., 0.) : vec3(1., 0., 0.))), rise = cross(way, wide);
       bool face = !stone && abs(dot(side, way)) > .75;
       float grain = 0., pages = .5;
@@ -155,7 +155,7 @@ const LOOKS = {
         side = normalize(side + way * (line(up * 3.1 + 5.) - .5) * 1.1);
         grain = texture2D(leaf, vec2(along * .02, up * .15)).z * 2. - 1.;
       }
-      diffuseColor.rgb = stone ? mix(vec3(.40, .37, .33), tint, .10) * (1. + grain * 1.1)
+      diffuseColor.rgb = stone ? mix(vec3(.40, .37, .33), tints[TINTS - 1], .10) * (1. + grain * 1.1)
         : tint * (face ? 1.02 + .5 * grain : .42 + .95 * pages + .3 * grain);
       float glow = vColor.r * (stone ? .8 + .2 * smoothstep(-.6, .3, grain) : 1.);`,
     normal: 'normal = normalize(normalMatrix * side);',
