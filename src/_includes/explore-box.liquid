@@ -1,0 +1,6 @@
+{%- comment -%} One box in Explore, a link to its specimens. box: see buildHome in lib/collection.js · i: its place · color: of its shelf {%- endcomment -%}
+<a class="ex-box" href="{{ catalog.base }}/collection/?locate={{ box.name | url_encode }}" data-shelf-color="{{ color }}" style="--i:{{ i }}">
+  <span class="ex-box-badge">{% if box.name == box.box %}{{ box.box }}{% else %}<i>B</i>{{ box.box }}{% endif %}</span>
+  <span class="ex-share"><i style="--w:{{ box.share }}"></i></span>
+  {% include "explore-stats.liquid", of: box %}
+</a>

@@ -1,19 +1,30 @@
 ---
 layout: layouts/base.liquid
 title: Home
+page_assets: home
+pagination:
+  data: shown
+  size: 1
+  alias: catalog
+permalink: "{{ catalog.base }}/index.html"
 ---
 
-{% comment %} Every figure on this page is counted in _data/home.js {% endcomment %}
+{% comment %} The homepage of each collection. What is in `catalog` is explained in lib/catalogs.js, and every figure is
+   counted by buildHome in lib/collection.js. {% endcomment %}
+{% assign home = catalog.home %}
 {% assign totals = home.totals %}
+{% assign has = catalog.has %}
+{% assign explore = true %}{% if totals.boxes == 0 and home.shelves.size == 0 %}{% assign explore = false %}{% endif %}
 {% assign tier_durs = "1600|1100|2000|1300|1800" | split: "|" %}
 
-<div class="home" id="home">
+<div class="home" id="home" data-base="{{ catalog.base }}">
 
   <header class="collection-head">
-    <h1 class="collection-title">The Collection</h1>
+    <h1 class="collection-title">{{ catalog.name | escape }}</h1>
+    {% include "switch.liquid", page: "" %}
     <div class="sys-container">
       <span class="sys-status"><i></i>SYSTEM ONLINE</span>
-      <button class="sys-values-toggle" id="valuesToggle" type="button" aria-pressed="false" aria-label="Show prices">V OFF</button>
+      {% if has.prices %}<button class="sys-values-toggle" id="valuesToggle" type="button" aria-pressed="false" aria-label="Show prices">V OFF</button>{% endif %}
       <a href="/admin/" class="sys-admin-link" aria-hidden="true" tabindex="-1">ADMIN</a>
     </div>
   </header>
@@ -21,56 +32,61 @@ title: Home
   <!-- ============================ LEFT COLUMN ============================ -->
   <section class="home-left">
 
-    <div class="stat-grid">
+    <div class="stat-grid{% unless has.prices %} no-prices{% endunless %}{% unless explore %} no-explore{% endunless %}">
       <!-- The two ways into the collection -->
+      {% if explore %}
       <button class="stat stat-door" id="exploreBtn" type="button" style="--i:0; --c:var(--gold)">
-        <span class="stat-num">Shelves &amp; boxes</span>
+        <span class="stat-num">{% if home.shelves.size > 0 %}Shelves &amp; boxes{% elsif totals.boxes == 1 %}Box {{ home.looseBoxes[0].box }}{% else %}Boxes {{ home.looseBoxes[0].box }}–{{ home.looseBoxes.last.box }}{% endif %}</span>
         <span class="stat-label">Explore</span>
         <svg class="door-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
-      <a class="stat stat-door" href="/collection/" style="--i:1; --c:var(--gold)">
-        <span class="stat-num">All {{ totals.specimens }} specimens</span>
+      {% endif %}
+      <a class="stat stat-door" href="{{ catalog.base }}/collection/" style="--i:1; --c:var(--gold)">
+        <span class="stat-num">{% if totals.specimens == 1 %}1 specimen{% else %}All {{ totals.specimens }} specimens{% endif %}</span>
         <span class="stat-label">Browse</span>
         <span class="door-colors" aria-hidden="true">{% for color in palette %}<i style="background: {{ color.hex }}; --k: {{ forloop.index0 }}"></i>{% endfor %}</span>
         <svg class="door-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
 
-      <a class="stat stat-lead" style="--i:0; --c:#7cafe3" href="/collection/">
+      <a class="stat stat-lead" style="--i:0; --c:#7cafe3" href="{{ catalog.base }}/collection/">
         <span class="stat-num"><span data-count="{{ totals.specimens }}">{{ totals.specimens }}</span></span>
         <span class="stat-label">Specimens</span>
       </a>
-      <a class="stat" style="--i:1; --c:#2FA8A0" href="/collection/">
+      <a class="stat" style="--i:1; --c:#2FA8A0" href="{{ catalog.base }}/collection/">
         <span class="stat-num"><span data-count="{{ totals.species }}">{{ totals.species }}</span></span>
         <span class="stat-label">Species</span>
       </a>
-      <a class="stat" style="--i:2; --c:#9da2ca" href="/collection/?sort=qty:desc">
+      <a class="stat" style="--i:2; --c:#9da2ca" href="{{ catalog.base }}/collection/?sort=qty:desc">
         <span class="stat-num"><span data-count="{{ totals.pieces }}">{{ totals.pieces }}</span></span>
         <span class="stat-label">Pieces</span>
       </a>
-      <a class="stat" style="--i:3; --c:#E8C547" href="/collection/?sort=weight:desc">
+      <a class="stat" style="--i:3; --c:#E8C547" href="{{ catalog.base }}/collection/?sort=weight:desc">
         <span class="stat-num"><span data-count="{{ totals.kg }}">{{ totals.kg }}</span><small>kg</small></span>
         <span class="stat-label">Weight</span>
       </a>
-      <a class="stat value-item" style="--i:4; --c:#C9A227" href="/collection/?sort=price:desc">
+      {% if has.prices %}
+      <a class="stat value-item" style="--i:4; --c:#C9A227" href="{{ catalog.base }}/collection/?sort=price:desc">
         <span class="stat-num">€<span data-count="{{ totals.spent }}">{{ totals.spent }}</span></span>
         <span class="stat-label">Invested</span>
       </a>
-      <a class="stat" style="--i:5; --c:#E8A0BF" href="/collection/?shiny=1">
+      {% endif %}
+      <a class="stat" style="--i:5; --c:#E8A0BF" href="{{ catalog.base }}/collection/?shiny=1">
         <span class="stat-num"><span data-count="{{ totals.shiny }}">{{ totals.shiny }}</span></span>
         <span class="stat-label">Shiny</span>
       </a>
-      <a class="stat" style="--i:6; --c:#ff9500" href="/collection/?wip=1">
+      <a class="stat" style="--i:6; --c:#ff9500" href="{{ catalog.base }}/collection/?wip=1">
         <span class="stat-num"><span data-count="{{ totals.wip }}">{{ totals.wip }}</span></span>
         <span class="stat-label">In progress</span>
       </a>
-      <a class="stat" style="--i:7; --c:#7B4FA0" href="/collection/?view=models">
+      <a class="stat" style="--i:7; --c:#7B4FA0" href="{{ catalog.base }}/collection/?view=models">
         <span class="stat-num"><span data-count="{{ totals.models }}">{{ totals.models }}</span></span>
         <span class="stat-label">3D models</span>
       </a>
     </div>
 
     <!-- ══════════════════════ TIERS ══════════════════════
-         Opened, the columns turn into the glass boxes of tiers-3d.js. The reasons are in _data/tiers.yml. -->
+         Opened, the columns turn into the glass boxes of tiers-3d.js. The reasons are in _data/tiers.yml, and
+         those of another collection in a file of its own. -->
     <h2 class="home-h">By tier</h2>
     <div class="lens" id="tiers">
       <div class="lens-box">
@@ -98,11 +114,11 @@ title: Home
         <div class="lens-hud tier-hud">
           {% for t in home.tiers %}
             <div class="tier-group" data-tier="{{ t.tier }}">
-              <div class="lens-row"><a href="/collection/?tier={{ t.tier }}">Tier {{ t.tier }}</a><i style="--w: {{ t.height | divided_by: 100.0 }}"></i><button type="button" aria-label="Show tier {{ t.tier }} in the chart, {{ t.count }} specimens"><b>{{ t.count }}</b></button></div>
-              <p class="tier-why" lang="it">{{ tiers[t.tier] | escape }}</p>
+              <div class="lens-row"><a href="{{ catalog.base }}/collection/?tier={{ t.tier }}">Tier {{ t.tier }}</a><i style="--w: {{ t.height | divided_by: 100.0 }}"></i><button type="button" aria-label="Show tier {{ t.tier }} in the chart, {{ t.count }} specimens"><b>{{ t.count }}</b></button></div>
+              {% if catalog.tiers %}<p class="tier-why" lang="it">{{ catalog.tiers[t.tier] | escape }}</p>{% endif %}
             </div>
           {% endfor %}
-          <p class="tier-why tier-ask">Choose a tier to read why.</p>
+          {% if catalog.tiers %}<p class="tier-why tier-ask">Choose a tier to read why.</p>{% endif %}
         </div>
         {% include "lens-buttons.liquid", what: "tiers" %}
       </div>
@@ -112,7 +128,7 @@ title: Home
     <h2 class="home-h">By type</h2>
     <div class="type-cards">
       {% for ty in home.types %}
-        <a class="type-card" href="/collection/?type={{ ty.name }}" data-type="{{ ty.name }}" style="--i:{{ forloop.index0 }}; --s:{{ ty.share }};">
+        <a class="type-card" href="{{ catalog.base }}/collection/?type={{ ty.name }}" data-type="{{ ty.name }}" style="--i:{{ forloop.index0 }}; --s:{{ ty.share }};">
           <span class="type-head">
             <span class="type-ico"><svg viewBox="0 0 24 24" aria-hidden="true">{% include "type-icon.liquid", type: ty.name %}</svg></span>
             <em class="type-count" data-count="{{ ty.count }}">{{ ty.count }}</em>
@@ -124,28 +140,29 @@ title: Home
       {% endfor %}
     </div>
 
-    {% if home.years %}
-      {% assign years = home.years %}
+    <!-- One bar per year, or per box in a collection without dates -->
+    {% if home.bars %}
+      {% assign bars = home.bars %}
       <div class="yr-wrap">
-        <h2 class="home-h">By year</h2>
-        <div class="yr-chart" id="yrChart" style="--n: {{ years.columns.size }}">
-          <p class="yr-readout" data-total="{{ years.total }}"><b>{{ years.total }}</b> acquired · {{ years.columns[0].year }}–{{ years.columns.last.year }} · <span>best year <em>{{ years.best }}</em> ({{ years.max }})</span><span class="yr-avg"> · <i></i>average {{ years.average }}</span></p>
+        <h2 class="home-h">{{ bars.title }}</h2>
+        <div class="yr-chart" id="yrChart" style="--n: {{ bars.columns.size }}">
+          <p class="yr-readout" data-total="{{ bars.total }}"><b>{{ bars.total }}</b> {{ bars.counted }} · {{ bars.columns[0].name }}–{{ bars.columns.last.name }} · <span>{{ bars.largest }} <em>{{ bars.best }}</em> ({{ bars.max }})</span><span class="yr-avg"> · <i></i>average {{ bars.average }}</span></p>
           <div class="yr-plot">
             <div class="yr-area">
-              <div class="yr-line" style="--y: 1"><span>{{ years.max }}</span></div>
-              <div class="yr-line" style="--y: {{ years.middle | divided_by: years.max }}"><span>{{ years.middle }}</span></div>
+              <div class="yr-line" style="--y: 1"><span>{{ bars.max }}</span></div>
+              <div class="yr-line" style="--y: {{ bars.middle | divided_by: bars.max }}"><span>{{ bars.middle }}</span></div>
               <div class="yr-line base" style="--y: 0"><span>0</span></div>
-              <div class="yr-line avg" style="--y: {{ years.average | divided_by: years.max }}"><span style="--i: {{ years.lowest }}">avg {{ years.average }}</span></div>
+              <div class="yr-line avg" style="--y: {{ bars.average | divided_by: bars.max }}"><span style="--i: {{ bars.lowest }}">avg {{ bars.average }}</span></div>
               <div class="yr-cols">
-                {% for c in years.columns %}
-                  <a class="yr-col{% if c.count == 0 %} zero{% elsif c.year == years.best %} peak{% endif %}" href="/collection/?year={{ c.year }}" data-year="{{ c.year }}" data-n="{{ c.count }}" aria-label="{{ c.year }}: {{ c.count }} specimen{% if c.count != 1 %}s{% endif %}" style="--r: {{ c.height }}; --i: {{ forloop.index0 }};">
+                {% for c in bars.columns %}
+                  <a class="yr-col{% if c.count == 0 %} zero{% elsif c.name == bars.best %} peak{% endif %}" href="{{ catalog.base }}/collection/?{{ c.query }}" data-name="{% if has.dates %}{{ c.name }}{% else %}Box {{ c.label }}{% endif %}" data-n="{{ c.count }}" aria-label="{% if has.dates %}{{ c.name }}{% else %}Box {{ c.label }}{% endif %}: {{ c.count }} specimen{% if c.count != 1 %}s{% endif %}" style="--r: {{ c.height }}; --i: {{ forloop.index0 }};">
                     {%- if c.count > 0 %}<i class="yr-bar"></i><span class="yr-val">{{ c.count }}</span>{% endif -%}
                   </a>
                 {% endfor %}
               </div>
             </div>
             <div class="yr-labels" aria-hidden="true">
-              {% for c in years.columns %}{% assign odd = forloop.index0 | modulo: 2 %}<span>{% if years.columns.size <= 16 or odd == 0 %}'{{ c.year | slice: 2, 2 }}{% endif %}</span>{% endfor %}
+              {% for c in bars.columns %}{% assign odd = forloop.index0 | modulo: 2 %}<span>{% if bars.columns.size <= 16 or odd == 0 or c.label.size == 1 %}{{ c.label }}{% endif %}</span>{% endfor %}
             </div>
           </div>
         </div>
@@ -161,7 +178,7 @@ title: Home
       {%- assign bar = 0 -%}
       {%- for color in home.spectrum -%}
         <span class="sp-color" data-name="{{ color.name }}" data-hex="{{ color.hex }}" style="--c: {{ color.hex }}; flex-grow: {{ color.specimens.size }}">
-          {%- for s in color.specimens %}<a href="/collection/{{ s.slug }}/" title="{{ s.name | escape }}" style="--dl: {{ bar | times: 900 | divided_by: totals.specimens | round }}ms"></a>{% assign bar = bar | plus: 1 %}{% endfor -%}
+          {%- for s in color.specimens %}<a href="{{ catalog.base }}/collection/{{ s.slug }}/" title="{{ s.name | escape }}" style="--dl: {{ bar | times: 900 | divided_by: totals.specimens | round }}ms"></a>{% assign bar = bar | plus: 1 %}{% endfor -%}
         </span>
       {%- endfor -%}
     </div>
@@ -212,7 +229,7 @@ title: Home
           <div class="wm-key" aria-hidden="true"><em>Fewer</em><i></i><em>More</em></div>
           <div class="lens-hud-h">Origins</div>
           {% for r in home.map.regions %}{% if r.count > 0 %}
-            <div class="lens-row" data-id="{{ r.id }}"><a href="/collection/?region={{ r.name | url_encode }}">{{ r.name }}</a><i style="--w: {{ r.share }}"></i><button type="button" aria-label="Show {{ r.name }} on the map, {{ r.count }} specimens"><b>{{ r.count }}</b></button></div>
+            <div class="lens-row" data-id="{{ r.id }}"><a href="{{ catalog.base }}/collection/?region={{ r.name | url_encode }}">{{ r.name }}</a><i style="--w: {{ r.share }}"></i><button type="button" aria-label="Show {{ r.name }} on the map, {{ r.count }} specimens"><b>{{ r.count }}</b></button></div>
           {% endif %}{% endfor %}
         </div>
         {% include "lens-buttons.liquid", what: "map" %}
@@ -222,8 +239,10 @@ title: Home
 
   </section>
 
-  <!-- ══════════════════════ EXPLORE ══════════════════════ -->
-  <div class="ex-panel" id="exPanel" hidden>
+  <!-- ══════════════════════ EXPLORE ══════════════════════
+       In 3D (shelves-3d.js), or as cards: `explore3d` in _data/catalogs.json. Boxes that are not on shelves are the only level. -->
+  {% if explore %}
+  <div class="ex-panel" id="exPanel"{% if catalog.explore3d %} data-3d{% endif %} hidden>
     <header class="ex-head">
       <div class="ex-head-text">
         <h2 class="ex-title">Explore</h2>
@@ -234,10 +253,20 @@ title: Home
       </button>
     </header>
     <div class="ex-body">
+      {% if home.shelves.size == 0 %}
+      <div class="ex-level ex-boxes" data-shelf="" data-title="{{ totals.boxes }} box{% if totals.boxes != 1 %}es{% endif %} · {{ totals.specimens }} specimens">
+        <div class="ex-box-grid">
+          {% for box in home.looseBoxes %}
+            {% assign box_color = forloop.index0 | modulo: 4 %}
+            {% include "explore-box.liquid", box: box, i: forloop.index0, color: box_color %}
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
       <div class="ex-level ex-shelves" data-shelf="" data-title="{{ home.shelves.size }} shelves · {{ totals.boxes }} boxes">
         {% for shelf in home.shelves %}
           {% assign shelf_color = forloop.index0 | modulo: 4 %}
-          <a class="ex-shelf" href="/collection/?locate=S{{ shelf.shelf }}" data-shelf="{{ shelf.shelf }}" data-shelf-color="{{ shelf_color }}" style="--i:{{ forloop.index0 }}">
+          <a class="ex-shelf" href="{{ catalog.base }}/collection/?locate=S{{ shelf.shelf }}" data-shelf="{{ shelf.shelf }}" data-shelf-color="{{ shelf_color }}" style="--i:{{ forloop.index0 }}">
             <span class="ex-shelf-badge">{{ shelf.shelf }}</span>
             <span class="ex-shelf-name">Shelf {{ shelf.shelf }}</span>
             <span class="ex-share"><i style="--w:{{ shelf.share }}"></i></span>
@@ -250,25 +279,23 @@ title: Home
         <div class="ex-level ex-boxes" data-shelf="{{ shelf.shelf }}" data-title="Shelf {{ shelf.shelf }}{% if shelf.boxes.size > 0 %} · {{ shelf.boxes.size }} box{% if shelf.boxes.size != 1 %}es{% endif %}{% endif %}" data-shelf-color="{{ shelf_color }}" hidden>
           <div class="ex-box-toolbar">
             <button class="ex-back" type="button">← Shelves</button>
-            <a class="ex-all" href="/collection/?locate=S{{ shelf.shelf }}">See the {{ shelf.count }} specimens <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="ex-all" href="{{ catalog.base }}/collection/?locate=S{{ shelf.shelf }}">See the {{ shelf.count }} specimens <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <div class="ex-box-grid">
             {% for box in shelf.boxes %}
-              <a class="ex-box" href="/collection/?locate=B{{ box.box }}" style="--i:{{ forloop.index0 }}">
-                <span class="ex-box-badge"><i>B</i>{{ box.box }}</span>
-                <span class="ex-share"><i style="--w:{{ box.share }}"></i></span>
-                {% include "explore-stats.liquid", of: box %}
-              </a>
+              {% include "explore-box.liquid", box: box, i: forloop.index0, color: shelf_color %}
             {% endfor %}
             {% for piece in shelf.showcase %}
-              <a class="ex-box ex-piece" href="/collection/{{ piece.slug }}/" data-model="/habits/{{ piece.file }}.stl" data-colors="{{ piece.colors | join: '|' }}"{% if macroHabits contains piece.file %} data-solid{% endif %} style="--i:{{ forloop.index0 }}"><b>{{ piece.name }}</b><em>{{ piece.habit | capitalize }}</em></a>
+              <a class="ex-box ex-piece" href="{{ catalog.base }}/collection/{{ piece.slug }}/" data-model="/habits/{{ piece.file }}.stl" data-colors="{{ piece.colors | join: '|' }}"{% if macroHabits contains piece.file %} data-solid{% endif %} style="--i:{{ forloop.index0 }}"><b>{{ piece.name }}</b><em>{{ piece.habit | capitalize }}</em></a>
             {% endfor %}
           </div>
         </div>
       {% endfor %}
+      {% endif %}
     </div>
     <nav class="ex-tabs" aria-label="Shelves">
       {% for shelf in home.shelves %}{% assign shelf_color = forloop.index0 | modulo: 4 %}<button type="button" data-shelf="{{ shelf.shelf }}" data-shelf-color="{{ shelf_color }}" aria-label="Shelf {{ shelf.shelf }}">{{ shelf.shelf }}</button>{% endfor %}
     </nav>
   </div>
+  {% endif %}
 </div>

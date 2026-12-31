@@ -156,11 +156,14 @@ html.coll-boot :is(.coll-toolbar, .rail, .table-responsive, .coll-footer) { opac
 .table-responsive { overflow-x: auto; min-height: 320px; border-radius: 10px; }
 .specimen-table {
   --row: 34px;
-  --price: 82px;
-  --cols: 134px 84px 190px 134px 150px minmax(110px, 1fr) 76px 50px 110px 88px 62px var(--price) 74px;   /* the description takes the space that is left */
+  --from: 134px; --date: 76px; --price: 82px;   /* empty for a column that is not there */
+  --cols: 134px 84px 190px var(--from) 150px minmax(110px, 1fr) var(--date) 50px 110px 88px 62px var(--price) 74px;   /* the description takes the space that is left */
   display: block; min-width: 1344px; font-size: 15px;
 }
-html.values-hidden .specimen-table { --price: ; min-width: 1262px; }   /* one column less */
+:is(html.values-hidden .specimen-table, .specimen-table.no-prices) { --price: ; min-width: 1262px; }   /* one column less */
+.specimen-table.no-dates { --date: ; }
+.specimen-table.no-sellers { --from: ; }
+.specimen-table.no-dates.no-sellers { min-width: 1134px; }
 .specimen-table :is(thead, tbody) { display: block; }
 .specimen-table tr { display: grid; grid-template-columns: var(--cols); }
 .specimen-table tr[hidden] { display: none; }

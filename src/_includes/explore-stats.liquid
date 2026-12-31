@@ -5,5 +5,5 @@
   <div><dt>Species</dt><dd>{{ of.species }}</dd></div>
   <div><dt>Piece{% if of.pieces != 1 %}s{% endif %}</dt><dd>{{ of.pieces }}</dd></div>
   <div><dt>Weight</dt><dd>{{ of.kg }}<small>kg</small></dd></div>
-  <div class="value-item"><dt>Invested</dt><dd>€{{ of.price }}</dd></div>
+  {% if has.prices %}<div class="value-item"><dt>Invested</dt><dd>€{{ of.price }}</dd></div>{% endif %}
 </dl>

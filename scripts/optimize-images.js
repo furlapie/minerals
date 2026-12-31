@@ -1,5 +1,6 @@
 // scripts/optimize-images.js
-// originals/{box}.{number}.*  ->  src/images/the_collection/
+// originals/{box}.{number}.*           ->  src/images/the_collection/
+// originals/second/{box}.{number}.*    ->  src/images/second/   (one folder for each other collection in catalogs.json)
 //     thumb/{name}.jpg     600px   catalog cards, hover preview, related, prev / next
 //     display/{name}.jpg   1800px  main photo on the specimen page
 //     large/{name}.jpg     5000px  full-screen viewer
@@ -14,16 +15,15 @@ const path  = require('path');
 const sharp = require('sharp');
 
 const ROOT = path.join(__dirname, '..');
-const SRC  = path.join(ROOT, 'originals');
-const OUT  = path.join(ROOT, 'src', 'images', 'the_collection');
+const catalogs = require('../src/_data/catalogs.json');   // see lib/catalogs.js
 
 const DRY   = process.argv.includes('--dry');
 const FORCE = process.argv.includes('--force');
 
-const TIERS = [
-  { name: 'large',   dir: path.join(OUT, 'large'),   edge: 5000, quality: 85 },
-  { name: 'display', dir: path.join(OUT, 'display'), edge: 1800, quality: 82 },
-  { name: 'thumb',   dir: path.join(OUT, 'thumb'),   edge: 600,  quality: 80 },
+const SIZES = [
+  { name: 'large',   edge: 5000, quality: 85 },
+  { name: 'display', edge: 1800, quality: 82 },
+  { name: 'thumb',   edge: 600,  quality: 80 },
 ];
 
 const READABLE = /\.(jpe?g|png|webp|avif|gif|tiff?)$/i;
@@ -32,19 +32,25 @@ const kb = n => (n / 1024).toFixed(0).padStart(6) + ' KB';
 const outPath = (tier, base) => path.join(tier.dir, base + '.jpg');
 
 async function main() {
+  for (const { id, main } of catalogs) await optimize(id, path.join(ROOT, 'originals', main ? '' : id));
+}
+
+async function optimize(id, SRC) {
+  const TIERS = SIZES.map(size => ({ ...size, dir: path.join(ROOT, 'src', 'images', id, size.name) }));
+
   if (!fs.existsSync(SRC)) {
-    console.log('Originals folder not found. Skipping image optimization.');
+    console.log(`${id}: no folder with originals. Skipping image optimization.`);
     return;
   }
 
-  const all   = fs.readdirSync(SRC).filter(f => !f.startsWith('.')).sort();
+  const all   = fs.readdirSync(SRC, { withFileTypes: true }).filter(f => f.isFile() && !f.name.startsWith('.')).map(f => f.name).sort();
   const files = all.filter(f => READABLE.test(f));
   for (const f of all) {
     if (!READABLE.test(f)) console.warn(`WARNING: ${f} is not a format this script can read, so it gets no photo. Export it as JPG.`);
   }
 
   if (files.length === 0) {
-    console.log('No images found in originals/. Skipping image optimization.');
+    console.log(`${id}: no originals. Skipping image optimization.`);
     return;
   }
 

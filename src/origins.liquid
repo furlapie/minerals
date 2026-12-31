@@ -1,4 +1,8 @@
 ---
-permalink: /origins.json
+pagination:
+  data: shown
+  size: 1
+  alias: catalog
+permalink: "{{ catalog.base }}/origins.json"
 ---
-{{ originMap | json }}
+{{ catalog.originMap | json }}

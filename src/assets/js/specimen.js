@@ -5,6 +5,7 @@
   if (!root) return;
 
   const page    = document.documentElement;
+  const { base, photos } = root.dataset;   // of the collection (lib/catalogs.js)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $       = (selector, from = document) => from.querySelector(selector);
   const $$      = (selector, from = document) => Array.from(from.querySelectorAll(selector));
@@ -288,7 +289,7 @@
 
     /* ---- The other places, fetched when the map is about to be used ---- */
     let loading = null;
-    const load = () => loading ||= fetch('/origins.json').then(r => r.json()).then(fill).catch(() => { loading = null; });
+    const load = () => loading ||= fetch(base + '/origins.json').then(r => r.json()).then(fill).catch(() => { loading = null; });
     function fill({ origins, areas: all }) {
       const listOf = numbers => numbers.flatMap(i => origins[i].specimens);
       chart.setPins(origins.filter(o => o.kind).map(o => ({ ...o, count: o.specimens.length })));
@@ -388,10 +389,10 @@
         photo.loading = 'lazy';
         photo.alt = '';
         photo.onerror = () => { photo.style.visibility = 'hidden'; };
-        photo.src = '/images/the_collection/thumb/' + slug.replace('-', '.') + '.jpg';
+        photo.src = photos + '/thumb/' + slug.replace('-', '.') + '.jpg';
         label.textContent = name;
         locate.textContent = own ? 'this one' : '#' + slug;
-        if (own) item.className = 'own'; else item.href = '/collection/' + slug + '/';
+        if (own) item.className = 'own'; else item.href = base + '/collection/' + slug + '/';
         item.append(photo, label, locate);
         return item;
       }));
