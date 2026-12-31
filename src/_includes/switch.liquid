@@ -1,0 +1,16 @@
+{%- comment -%}
+  The arrows to the collections before and after this one, with one dot for each. On the homepage a finger can also
+  push the page aside (switch.js). page: the same page of the other collection, "" or "collection/"
+{%- endcomment -%}
+{%- if shown.size > 1 -%}
+{%- assign sides = "previous|next" | split: "|" -%}
+<nav class="switch" aria-label="Collections">
+  {% for side in sides -%}
+  {%- assign other = catalog[side] -%}
+  {%- if side == "next" %}<span class="switch-dots" aria-hidden="true">{% for c in shown %}<i{% if c.id == catalog.id %} class="on"{% endif %}></i>{% endfor %}</span>{% endif %}
+  {% if other %}<a class="switch-{{ side }}" href="{{ other.base }}/{{ page }}" title="{{ other.name | escape }}" aria-label="{{ side | capitalize }} collection: {{ other.name | escape }}">{% else %}<span class="switch-{{ side }}" aria-hidden="true">{% endif -%}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{% if side == "next" %}M9 6l6 6-6 6{% else %}M15 6l-6 6 6 6{% endif %}"/></svg>
+  {%- if other %}</a>{% else %}</span>{% endif %}
+  {% endfor %}
+</nav>
+{%- endif -%}

@@ -1,0 +1,4 @@
+[
+  { "id": "the_collection", "name": "The Collection", "site": "My Collection", "main": true, "explore3d": true },
+  { "id": "second", "name": "Second Collection" }
+]

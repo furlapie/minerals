@@ -1,8 +1,18 @@
 ---
 layout: layouts/base.liquid
 title: Collection
-permalink: /collection/
+page_assets: collection
+pagination:
+  data: shown
+  size: 1
+  alias: catalog
+permalink: "{{ catalog.base }}/collection/"
 ---
+
+{% comment %} The catalog of each collection. What is in `catalog` is explained in lib/catalogs.js. {% endcomment %}
+{% assign specimens = catalog.specimens %}
+{% assign modelgallery = catalog.models %}
+{% assign has = catalog.has %}
 
 <!-- The page fades in once collection.js has applied the filters of the link that opened it -->
 <script>document.documentElement.classList.add('coll-boot');</script>
@@ -59,9 +69,9 @@ permalink: /collection/
         <button class="ct-seg-btn" type="button" data-view="grid" aria-pressed="false" title="Gallery" aria-label="Gallery">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg>
         </button>
-        <button class="ct-seg-btn" type="button" data-view="models" aria-pressed="false" title="3D models" aria-label="3D models">
+        {% if modelgallery.size > 0 %}<button class="ct-seg-btn" type="button" data-view="models" aria-pressed="false" title="3D models" aria-label="3D models">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 L19 7 V17 L12 22 L5 17 V7 Z"/><path d="M5 7 L12 11 L19 7 M12 11 V22"/></svg>
-        </button>
+        </button>{% endif %}
       </div>
     </div>
   </div>
@@ -113,10 +123,10 @@ permalink: /collection/
 
   <!-- ═══════ TABLE VIEW — the columns are listed in _data/columns.json ═════ -->
   <div class="table-responsive">
-    <table class="specimen-table" id="specimenTable">
+    <table class="specimen-table{% unless has.dates %} no-dates{% endunless %}{% unless has.prices %} no-prices{% endunless %}{% unless has.sellers %} no-sellers{% endunless %}" id="specimenTable">
       <thead>
         <tr>
-          {% for col in columns -%}
+          {% for col in catalog.columns -%}
           {% assign name = col.name | default: col.label -%}
           <th data-col="{{ col.key }}" data-name="{{ name }}"{% if col.key == "price" %} class="value-col"{% endif %}>
             <div class="th-content">
@@ -169,19 +179,19 @@ permalink: /collection/
         {% assign colors = s.colors | uniq -%}
         {% assign hardness = s | hardness: minerali, materiali -%}
         {% assign origin = s.from_where | origin: places -%}
-        <tr data-type="{{ s.type }}" data-tier="{{ s.tier }}" data-colors="{{ colors | join: "|" }}" data-main="{{ s.main | escape }}" data-habit="{{ s.habit | escape }}" data-region="{{ origin.region.name }}" data-country="{{ origin.country | escape }}" data-img="/images/the_collection/thumb/{{ s.box }}.{{ s.number }}.jpg"{% if s.shiny %} data-shiny{% endif %}{% if s.wip %} data-wip{% endif %} style="--i:{{ forloop.index0 }};--row-tint:{{ s.colors | swatch: "26" | default: "none" }}">
-          <td class="locate-cell"><span class="locate-dot"></span><span class="locate-txt">S{{ s.shelf }} · B{{ s.box }} <span class="locate-hash">#</span>{{ s.number }}</span></td>
+        <tr data-type="{{ s.type }}" data-tier="{{ s.tier }}" data-colors="{{ colors | join: "|" }}" data-main="{{ s.main | escape }}" data-habit="{{ s.habit | escape }}" data-region="{{ origin.region.name }}" data-country="{{ origin.country | escape }}" data-img="{{ catalog.photos }}/thumb/{{ s.file }}.jpg"{% if s.shiny %} data-shiny{% endif %}{% if s.wip %} data-wip{% endif %} style="--i:{{ forloop.index0 }};--row-tint:{{ s.colors | swatch: "26" | default: "none" }}">
+          <td class="locate-cell"><span class="locate-dot"></span><span class="locate-txt">{{ s | place }}<span class="locate-hash">#</span>{{ s.number }}</span></td>
           <td class="color-cell" style="--swatch:{{ s.colors | swatch | default: "var(--surface-2)" }}" title="{% for hex in colors %}{{ hex | colorName }}{% unless forloop.last %}, {% endunless %}{% endfor %}"></td>
-          <td class="title-cell"><a href="/collection/{{ s.slug }}/">{{ s.name | escape }}</a></td>
-          <td class="from-cell">{{ s.from_who | escape }}</td>
+          <td class="title-cell"><a href="{{ catalog.base }}/collection/{{ s.slug }}/">{{ s.name | escape }}</a></td>
+          {% if has.sellers %}<td class="from-cell">{{ s.from_who | escape }}</td>{% endif %}
           <td class="origin-cell">{{ s.from_where | escape }}</td>
           <td class="desc-cell" title="{{ s.description | escape }}">{{ s.description | escape }}</td>
-          <td class="date-cell" data-value="{{ s.date_acquired }}">{{ s.date_acquired }}</td>
+          {% if has.dates %}<td class="date-cell" data-value="{{ s.date_acquired }}">{{ s.date_acquired }}</td>{% endif %}
           <td class="type-cell" title="{{ s.type }}"><svg class="ti" aria-hidden="true"><use href="#ti-{{ s.type }}"/></svg></td>
           <td class="num-cell mohs-cell" data-value="{% for h in hardness %}{{ h.low }}-{{ h.high }}{% unless forloop.last %}|{% endunless %}{% endfor %}" title="{% for h in hardness %}{{ h.mineral | escape }} {{ h.text }}{% unless forloop.last %}, {% endunless %}{% endfor %}">{{ hardness | map: "text" | join: " · " }}</td>
           <td class="num-cell weight-cell" data-value="{{ s.weight_g }}">{% if s.weight_g > 0 %}{{ s.weight_g }}<small>g</small>{% else %}{{ dash }}{% endif %}</td>
           <td class="num-cell qty-cell" data-value="{{ s.quantity }}">{{ s.quantity | default: dash }}</td>
-          <td class="num-cell price-cell" data-value="{{ s.price }}">{% if s.price > 0 %}€{{ s.price }}{% else %}{{ dash }}{% endif %}</td>
+          {% if has.prices %}<td class="num-cell price-cell" data-value="{{ s.price }}">{% if s.price > 0 %}€{{ s.price }}{% else %}{{ dash }}{% endif %}</td>{% endif %}
           <td class="tier-cell" data-value="{{ s.tier }}"><span class="tier-value">{{ s.tier | default: "?" }}</span></td>
         </tr>
         {% endfor %}
@@ -193,11 +203,11 @@ permalink: /collection/
   <div class="gallery" id="gallery">
     {% for s in specimens -%}
     {% assign colors = s.colors | uniq -%}
-    <a class="g-card" href="/collection/{{ s.slug }}/" data-type="{{ s.type }}" data-tier="{{ s.tier }}" style="--i:{{ forloop.index0 }}">
+    <a class="g-card" href="{{ catalog.base }}/collection/{{ s.slug }}/" data-type="{{ s.type }}" data-tier="{{ s.tier }}" style="--i:{{ forloop.index0 }}">
       <div class="g-thumb">
         <span class="g-fallback" aria-hidden="true"><svg class="ti"><use href="#ti-{{ s.type }}"/></svg></span>
-        <img src="/images/the_collection/thumb/{{ s.box }}.{{ s.number }}.jpg" alt="{{ s.name | escape }}" loading="lazy" decoding="async" onerror="this.style.display='none'">
-        <span class="g-loc">S{{ s.shelf }} · B{{ s.box }} #{{ s.number }}</span>
+        <img src="{{ catalog.photos }}/thumb/{{ s.file }}.jpg" alt="{{ s.name | escape }}" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <span class="g-loc">{{ s | place }}#{{ s.number }}</span>
         {% if s.shiny or s.wip -%}
         <span class="g-flags">{% if s.wip %}<span class="g-wip" title="Work in progress"></span>{% endif %}{% if s.shiny %}<span class="g-shiny" title="Shiny"><svg aria-hidden="true"><use href="#shiny-star"/></svg></span>{% endif %}</span>
         {% endif -%}
@@ -234,7 +244,7 @@ permalink: /collection/
         {% assign shapes = modelgallery | where: "habit", m.habit | size -%}
         <div class="model-card" data-habit="{{ m.habit | escape }}" data-search="{{ m.file }} {{ m.habit | escape }} {{ m.species | join: " " | downcase | escape }}" data-count="{{ m.specimen_count }}"{% if oldModels[m.file] %} data-old="{{ oldModels[m.file] | json | escape }}"{% endif %} title="{{ minerals | escape }}">
           <div class="model-thumb" data-model="/habits/{{ m.file }}.stl"></div>
-          <a class="model-name" href="/collection/?habit={{ m.habit | url_encode }}{% if shapes > 1 %}&amp;species={{ m.species | join: "," | url_encode }}{% endif %}&amp;view=table">{% if kind == "crystal" %}{{ minerals | escape }}{% else %}{{ m.habit | capitalize | escape }}{% endif %}</a>
+          <a class="model-name" href="{{ catalog.base }}/collection/?habit={{ m.habit | url_encode }}{% if shapes > 1 %}&amp;species={{ m.species | join: "," | url_encode }}{% endif %}&amp;view=table">{% if kind == "crystal" %}{{ minerals | escape }}{% else %}{{ m.habit | capitalize | escape }}{% endif %}</a>
           <span class="model-sub"><span class="model-what">{% if kind == "crystal" %}{{ m.habit | capitalize | escape }}{% elsif m.species.size == 1 %}{{ minerals | escape }}{% else %}{{ m.species.size }} minerals{% endif %}</span> · {{ m.specimen_count }} specimen{% if m.specimen_count != 1 %}s{% endif %}</span>
         </div>
         {% endif -%}
@@ -263,7 +273,7 @@ permalink: /collection/
     <div class="cf-cell"><span class="cf-num" data-figure="count">0</span><span class="cf-lbl">specimens</span></div>
     <div class="cf-cell"><span class="cf-num" data-figure="pieces">0</span><span class="cf-lbl">pieces</span></div>
     <div class="cf-cell"><span class="cf-num" data-figure="weight">0</span><span class="cf-lbl">kg</span></div>
-    <div class="cf-cell value-item"><span class="cf-num" data-figure="spent">€0</span><span class="cf-lbl">invested</span></div>
+    {% if has.prices %}<div class="cf-cell value-item"><span class="cf-num" data-figure="spent">€0</span><span class="cf-lbl">invested</span></div>{% endif %}
     <div class="cf-cell cf-mix">
       <div class="mix-row"><span class="mix-lbl">By type</span><div class="mix">{% for type in types %}<i data-type="{{ type }}"></i>{% endfor %}</div></div>
       <div class="mix-row"><span class="mix-lbl">By tier</span><div class="mix">{% for tier in (1..5) %}<i data-tier="{{ tier }}"></i>{% endfor %}</div></div>

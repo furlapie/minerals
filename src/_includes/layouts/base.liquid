@@ -1,16 +1,25 @@
+{%- comment -%} `catalog` is the collection that the page belongs to: see lib/catalogs.js {%- endcomment -%}
+{%- if entry -%}{%- assign catalog = shown | where: "id", entry.catalog | first -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <script>
-    document.documentElement.classList.add('is-loading');
+    {% if catalog.previous or catalog.next %}/* After a swipe the page comes in from the side (switch.js), without the loader */
+    let swiped = '';
     try {
+      swiped = sessionStorage.getItem('swiped') || '';
+      sessionStorage.removeItem('swiped');
+    } catch {}
+    document.documentElement.classList.add(swiped ? 'from-' + swiped : 'is-loading');
+    {% else %}document.documentElement.classList.add('is-loading');
+    {% endif %}try {
       const theme = localStorage.getItem('theme');
       if (theme) document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title | escape }} · My Collection</title>
+  <title>{{ title | escape }} · {{ catalog.site | escape }}</title>
 
   <script>
   (function(){
@@ -35,18 +44,11 @@
     }
   </script>
 
-  {% if page.url == '/' %}
-    {% assign page_assets = 'home' %}
-  {% elsif page.url == '/collection/' %}
-    {% assign page_assets = 'collection' %}
-  {% elsif specimen %}
-    {% assign page_assets = 'specimen' %}
-    {% if specimen.models.size > 0 %}
+  {% if entry.specimen.models.size > 0 %}
     <link rel="modulepreload" href="/assets/js/three.module.min.js">
     <link rel="modulepreload" href="/assets/js/jsm/controls/OrbitControls.js">
     <link rel="modulepreload" href="/assets/js/jsm/loaders/STLLoader.js">
     <link rel="modulepreload" href="/assets/js/habit-model.js">
-    {% endif %}
   {% endif %}
 
   <link rel="stylesheet" href="/assets/css/base.css">
@@ -56,6 +58,11 @@
   <script src="/assets/js/base.js" defer></script>
   {% if page_assets == 'home' or page_assets == 'specimen' %}<script src="/assets/js/world-map.js" defer></script>{% endif %}
   {% if page_assets %}<script src="/assets/js/{{ page_assets }}.js" defer></script>{% endif %}
+  {% if page_assets == 'home' and shown.size > 1 %}
+  <script src="/assets/js/switch.js" defer></script>
+  {% if catalog.previous %}<link rel="prefetch" href="{{ catalog.previous.base }}/">{% endif %}
+  {% if catalog.next %}<link rel="prefetch" href="{{ catalog.next.base }}/">{% endif %}
+  {% endif %}
 
   <style>
     /* LOADER — covers the page while <html> has the class is-loading */
@@ -102,26 +109,27 @@
   </div>
   <header class="site-header">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      {% if page.url == '/' %}
+      {% if page_assets == 'home' %}
         <span class="breadcrumb-current">Home</span>
-      {% elsif page.url == '/collection/' %}
-        <a class="breadcrumb-link" href="/">Home</a>
+      {% elsif page_assets == 'collection' %}
+        <a class="breadcrumb-link" href="{{ catalog.base }}/">Home</a>
         <span class="breadcrumb-separator" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </span>
-        <span class="breadcrumb-current">The Collection</span>
-      {% elsif specimen %}
-        <a class="breadcrumb-link" href="/">Home</a>
+        <span class="breadcrumb-current">{{ catalog.name | escape }}</span>
+        {% include "switch.liquid", page: "collection/" %}
+      {% elsif entry %}
+        <a class="breadcrumb-link" href="{{ catalog.base }}/">Home</a>
         <span class="breadcrumb-separator" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </span>
-        <a class="breadcrumb-link" href="/collection/">The Collection</a>
+        <a class="breadcrumb-link" href="{{ catalog.base }}/collection/">{{ catalog.name | escape }}</a>
         <span class="breadcrumb-separator" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </span>
-        <span class="breadcrumb-current"><span class="full">Specimen </span>{{ pagination.pageNumber | plus: 1 }}</span>
+        <span class="breadcrumb-current"><span class="full">Specimen </span>{{ entry.number }}</span>
       {% else %}
-        <a class="breadcrumb-link" href="/">Home</a>
+        <a class="breadcrumb-link" href="{{ catalog.base }}/">Home</a>
       {% endif %}
     </nav>
 

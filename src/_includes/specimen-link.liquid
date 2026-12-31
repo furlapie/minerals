@@ -3,15 +3,15 @@
   item: a specimen, or nothing at the two ends of the collection · side: "prev" or "next" · label
 {%- endcomment -%}
 {%- if item -%}
-<a class="nav-item nav-{{ side }}" href="/collection/{{ item.slug }}/">
+<a class="nav-item nav-{{ side }}" href="{{ catalog.base }}/collection/{{ item.slug }}/">
   <span class="nav-thumb" data-type="{{ item.type }}">
     <svg viewBox="0 0 24 24" aria-hidden="true">{% include "type-icon.liquid", type: item.type %}</svg>
-    <img src="/images/the_collection/thumb/{{ item.box }}.{{ item.number }}.jpg" alt="" loading="lazy" fetchpriority="low" decoding="async" onerror="this.remove()">
+    <img src="{{ catalog.photos }}/thumb/{{ item.file }}.jpg" alt="" loading="lazy" fetchpriority="low" decoding="async" onerror="this.remove()">
   </span>
   <span class="nav-meta">
     <span class="nav-dir">{{ label }}<svg aria-hidden="true"><use href="#chevron"/></svg></span>
     <b>{{ item.name | escape }}</b>
-    <em>S{{ item.shelf }} · B{{ item.box }} #{{ item.number }}</em>
+    <em>{{ item | place }}#{{ item.number }}</em>
   </span>
 </a>
 {%- else -%}

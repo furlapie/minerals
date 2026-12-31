@@ -63,7 +63,7 @@
     row.habits  = readList(el.dataset.habit);
     row.species = readList(el.dataset.main);
     row.order.color  = row.colors.length ? colorOrder.indexOf(row.colors[0]) : '';
-    row.order.locate = row.text.locate.match(/\d+/g).reduce((place, n) => place * 1000 + Number(n), 0);   // shelf, box, number
+    row.order.locate = i;   // the page lists them by shelf, box and number
     row.search = columns.filter(c => c.key !== 'price' || !pricesHidden).map(c => row.text[c.key]).concat(row.species).join(' ');   // an amethyst is also found as quartz
     return row;
   });
@@ -82,9 +82,14 @@
   });
   let state = nothing();
 
-  /* In the Locate column S1, B7 and #13 stand for exactly that shelf, box or number: B1 does not find box 10 */
+  /* In the Locate column S1, B7 and #13 stand for exactly that shelf, box or number: B1 does not find box 10.
+     Where the boxes are letters, A is exactly that box and A12 the specimen 12 in it. */
   function isAt(place, query) {
     const parts = place.split(/\s+/);
+    if (/^[a-z]+$/.test(parts[0])) {
+      const [, box, number] = query.replace(/[\s,·]+/g, '').match(/^([a-z]*)#?(\d*)$/) || [];
+      return box !== undefined && (!box || box === parts[0]) && (!number || '#' + number === parts[1]);
+    }
     return query.split(/[\s,·]+/).every(q => /^[sb#]\d+$/.test(q) ? parts.includes(q) : place.includes(q));
   }
 
@@ -268,7 +273,7 @@
     count('count', shown.length);
     count('pieces', sum('qty'));
     count('weight', sum('weight') / 1000, 2);
-    count('spent', spent, spent % 1 ? 2 : 0, '€');
+    if (figures.spent) count('spent', spent, spent % 1 ? 2 : 0, '€');
     mixes.forEach(part => {
       const { type, tier } = part.dataset;
       const n = shown.filter(row => type ? row.el.dataset.type === type : row.el.dataset.tier === tier).length;
@@ -372,6 +377,7 @@
   const viewButtons = $$('.ct-seg-btn');
 
   function setView(view) {
+    if (view === 'models' && !models.length) view = 'table';
     if (view === 'table' && phone.matches) view = 'grid';   // a phone has no room for the table
     coll.dataset.view = view;
     viewButtons.forEach(b => press(b, b.dataset.view === view));
@@ -448,7 +454,7 @@
         $('.model-name', card).textContent = texts.get(card)[title];
         $('.model-what', card).textContent = texts.get(card)[below];
       });
-      crystals[0].parentElement.append(...crystals);
+      if (crystals.length) crystals[0].parentElement.append(...crystals);
     }
     sortCrystals('name');
 
@@ -572,7 +578,7 @@
   state.species = readList(param('species')).filter(Boolean);
   if (param('locate')) state.text.locate = param('locate').toLowerCase();
   if (Number(param('tier'))) state.number.tier = { op: 'eq', value: Number(param('tier')) };
-  if (Number(param('year'))) state.number.date = { op: 'eq', value: Number(param('year')) };
+  if (Number(param('year')) && columns.some(c => c.key === 'date')) state.number.date = { op: 'eq', value: Number(param('year')) };
 
   const filtered = JSON.stringify(state) !== JSON.stringify(nothing());
   setView(['table', 'grid', 'models'].find(v => v === param('view')) || (!filtered && recall('coll-view')) || 'table');

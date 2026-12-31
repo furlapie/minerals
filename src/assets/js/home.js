@@ -7,6 +7,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp   = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const lerp    = (a, b, t) => a + (b - a) * t;
+  const CATALOG = home.dataset.base + '/collection/';   // each collection has its own (lib/catalogs.js)
 
   /* A finger has no hover: on a touch screen the first tap reads, the second one opens */
   let touch = false;
@@ -101,7 +102,7 @@
       dot.style.background = hex;
       note.replaceChildren(
         link(bar.href, bar.title + ' ›'),
-        link('/collection/?color=' + encodeURIComponent(hex), dot, name + ' · ' + bar.parentElement.children.length + ' ›'));
+        link(CATALOG + '?color=' + encodeURIComponent(hex), dot, name + ' · ' + bar.parentElement.children.length + ' ›'));
     };
 
     spectrum.addEventListener('pointerover',  e => { const bar = e.target.closest('a'); if (!touch && bar) show(bar); });
@@ -121,7 +122,7 @@
   }
 
 
-  /* ---------- 5. By year ---------- */
+  /* ---------- 5. By year, or by box ---------- */
   const yrChart = document.getElementById('yrChart');
   if (yrChart) {
     const readout = yrChart.querySelector('.yr-readout');
@@ -138,8 +139,8 @@
       yrChart.classList.toggle('hov', i >= 0);
       if (i < 0) { readout.innerHTML = idle; return; }
       [cols[i], labels[i]].forEach(el => el.classList.add('on'));
-      const { year, n } = cols[i].dataset;
-      readout.innerHTML = '<b>' + year + '</b> · <em>' + n + '</em> ' + (n === '1' ? 'specimen' : 'specimens') +
+      const { name, n } = cols[i].dataset;
+      readout.innerHTML = '<b>' + name + '</b> · <em>' + n + '</em> ' + (n === '1' ? 'specimen' : 'specimens') +
         ' · ' + Math.round(n / total * 100) + '% of the collection' +
         (touch && n > 0 ? ' · <a href="' + cols[i].href + '">open ›</a>' : '');
     };
@@ -433,7 +434,7 @@
     const { regions, countries, pins } = JSON.parse(root.querySelector('script').textContent);
     const byId    = new Map(regions.map(r => [r.id, r]));
     const most    = Math.max(1, ...regions.map(r => r.count));
-    const catalog = (key, ...names) => '/collection/?' + names.map(name => key + '=' + encodeURIComponent(name)).join('&');
+    const catalog = (key, ...names) => CATALOG + '?' + names.map(name => key + '=' + encodeURIComponent(name)).join('&');
 
     /* On the page the pins are smaller */
     const map = worldMap({
@@ -639,7 +640,7 @@
       tip.hidden = !found;
       if (!found) return;
       const { group, piece } = found, lines = [about(group)];
-      if (piece) lines.push(['/collection/' + piece.slug + '/', piece.name]);
+      if (piece) lines.push([CATALOG + piece.slug + '/', piece.name]);
       tip.replaceChildren(...lines.map(([href, text]) => {
         const line = document.createElement(pinned ? 'a' : 'p');
         if (pinned) line.href = href;
@@ -770,7 +771,7 @@
       load: () => import('./mohs-3d.js'),
       data, parts: data.zones,
       plot: () => ({ left: plot.offsetLeft, width: plot.clientWidth, bottom: plot.offsetTop + plot.clientHeight, height: plot.clientHeight }),
-      about: ({ mineral }) => ['/collection/?species=' + encodeURIComponent(mineral.name), mineral.name + ' · Hardness ' + mineral.text],
+      about: ({ mineral }) => [CATALOG + '?species=' + encodeURIComponent(mineral.name), mineral.name + ' · Hardness ' + mineral.text],
       onOpen: () => read()
     });
   })();
@@ -797,15 +798,15 @@
           bottom: first.offsetTop + first.clientTop + first.clientHeight, height: first.clientHeight
         };
       },
-      about: ({ tier }) => ['/collection/?tier=' + tier, 'Tier ' + tier]
+      about: ({ tier }) => [CATALOG + '?tier=' + tier, 'Tier ' + tier]
     });
   })();
 
 
   /* ══════════════════════════════════════════════════════════════
      11. EXPLORE — shelves → boxes → catalog
-     The shelves as they are, in 3D (shelves-3d.js). A browser that cannot draw them shows cards: one for each shelf,
-     then one for each of its boxes.
+     The shelves as they are, in 3D (shelves-3d.js). A browser that cannot draw them, and a collection without
+     `explore3d` (_data/catalogs.json), shows cards: one for each shelf, then one for each of its boxes.
      ══════════════════════════════════════════════════════════════ */
   (function () {
     const btn   = document.getElementById('exploreBtn');
@@ -824,10 +825,13 @@
       body.scrollTop = 0;
     }
 
-    panel.classList.add('in-3d');
-    levels.forEach(l => { l.hidden = false; });
+    const in3D = panel.dataset['3d'] !== undefined;
+    if (in3D) {
+      panel.classList.add('in-3d');
+      levels.forEach(l => { l.hidden = false; });
+    }
     const create = () => {
-      loading = loading || import('./shelves-3d.js')
+      loading = loading || !in3D && Promise.resolve() || import('./shelves-3d.js')
         .then(module => {
           shelves = module.createShelves(panel, {
             reduced,

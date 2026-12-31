@@ -24,6 +24,7 @@ html::-webkit-scrollbar { display: none; }
   #hardness, #hardness .lens-box:not(.sheet) { flex: 1 0 200px; display: flex; flex-direction: column; }
   #hardness .mh-stage { flex: 1; min-height: 0; }
 }
+.home.can-swipe { touch-action: pan-y pinch-zoom; }   /* sideways is for switch.js */
 .home-left, .home-right { display: flex; flex-direction: column; min-width: 0; }
 
 /* HUD background grid */
@@ -42,8 +43,8 @@ html::-webkit-scrollbar { display: none; }
 .home-note { margin: 8px 0 0; min-height: 1.4em; font-size: 13px; color: var(--muted); }
 
 /* ---------- 2. Header ---------- */
-.collection-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; }
-.collection-title { margin: 0; font-size: calc(30px + 10 * var(--u)); font-weight: bold; font-variant-numeric: tabular-nums; }
+.collection-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; min-height: 46px; }   /* the same with and without the switch for the prices */
+.collection-title { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: calc(30px + 10 * var(--u)); font-weight: bold; font-variant-numeric: tabular-nums; }
 
 .sys-container { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .sys-status { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .14em; color: var(--muted); }
@@ -60,7 +61,7 @@ html::-webkit-scrollbar { display: none; }
 
 /* ---------- 3. Stat cards ---------- */
 .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 10px; }
-html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of the hidden "Invested" card */
+:is(html.values-hidden, .no-prices) .stat-lead { grid-column: span 2; }   /* fills the place of the hidden "Invested" card */
 
 .stat, .type-card { position: relative; isolation: isolate; overflow: hidden; color: inherit; text-decoration: none; }
 
@@ -90,6 +91,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   container-type: inline-size; grid-column: span 2; gap: calc(3px + 2 * var(--u)); margin-bottom: 4px;   /* room for the edge */
   padding-block: calc(6px + 3 * var(--u)) calc(7px + 3 * var(--u)); text-align: left; font-family: inherit; cursor: pointer; box-shadow: 0 4px 0 var(--border);
 }
+.no-explore .stat-door { grid-column: 1 / -1; }   /* a collection without shelves and boxes */
 .stat-door .stat-num { font-size: min(18px, 8.4cqw); letter-spacing: -.01em; white-space: nowrap; }
 .door-arrow { position: absolute; right: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--gold); transition: transform .3s ease; }
 /* The colors of the collection, on Browse. They rise one after the other when the mouse is over it. */
@@ -469,7 +471,7 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
 .ex-body::-webkit-scrollbar { display: none; }
 .ex-level[hidden] { display: none; }
 
-/* One color for each shelf */
+/* One color for each shelf. Boxes that are not on shelves take turns. */
 [data-shelf-color="0"] { --c: #5bbd86; }
 [data-shelf-color="1"] { --c: #5aa6e0; }
 [data-shelf-color="2"] { --c: #a98bcf; }
@@ -735,6 +737,11 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   .collection-head { height: 44px; margin-bottom: .75rem; padding-right: 40px; }
   .collection-title { font-size: clamp(21px, 6.6vw, 28px); white-space: nowrap; }
   .sys-status, .sys-admin-link { display: none; }
+  @media (hover: none) {   /* the finger pushes the page, so only the dots are left, below the title. A screen reader still finds the arrows. */
+    .collection-head { position: relative; }
+    .collection-head .switch { position: absolute; left: 1px; bottom: -3px; }
+    .collection-head .switch > :not(.switch-dots) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  }
   .sys-values-toggle { width: 48px; height: 44px; font-size: 11px; letter-spacing: .06em; }
 
   /* All figures at a glance: three in a row, under the number of specimens (and what they cost, when shown) */
@@ -744,8 +751,9 @@ html.values-hidden .stat-lead { grid-column: span 2; }   /* fills the place of t
   .stat-label { position: static; font-size: 11px; letter-spacing: 0; }
   .stat-label::before { position: absolute; top: 14px; right: 8px; width: 5px; height: 5px; }
   .stat-lead, .stat.value-item { order: 0; grid-column: span 3; }
-  html.values-hidden .stat-lead { grid-column: 1 / -1; }
-  .stat-door { order: -1; grid-column: span 3; padding: 12px 12px 13px; margin-bottom: 6px; }
+  :is(html.values-hidden, .no-prices) .stat-lead { grid-column: 1 / -1; }
+  .stat-grid:not(.no-explore) .stat-door { grid-column: span 3; }
+  .stat-door { order: -1; padding: 12px 12px 13px; margin-bottom: 6px; }
   .stat-door .stat-num { font-size: min(17px, 9.6cqw); }
   .stat-door .stat-label::before { display: none; }
   .door-arrow { top: 11px; right: 11px; width: 16px; height: 16px; transform: none; }

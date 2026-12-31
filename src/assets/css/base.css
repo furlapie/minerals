@@ -203,6 +203,29 @@ main {
 :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
 :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
+/* The arrows and dots that lead to the other collections (_includes/switch.liquid) */
+.switch { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.switch > :is(a, span):not(.switch-dots) { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 50%; color: var(--ink); background: var(--surface); transition: border-color .15s ease, color .15s ease, transform .2s ease; }
+.switch > span:not(.switch-dots) { opacity: .3; }
+.switch > a:is(:hover, :focus-visible) { border-color: var(--gold); color: var(--gold); }
+.switch > .switch-previous:hover { transform: translateX(-2px); }
+.switch > .switch-next:hover { transform: translateX(2px); }
+.switch svg { width: 16px; height: 16px; }
+.switch-dots { display: inline-flex; gap: 6px; }
+.switch-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
+.switch-dots .on { background: var(--gold); box-shadow: 0 0 8px var(--gold-ring); }
+
+/* The homepage of the next collection comes in from the side that the finger pushed the last one away from (switch.js) */
+:is(.from-next, .from-previous) body, body.swiping { overflow-x: clip; }
+.from-next main { animation: slide-in .42s cubic-bezier(.2, .8, .2, 1); --from: 100%; }
+.from-previous main { animation: slide-in .42s cubic-bezier(.2, .8, .2, 1); --from: -100%; }
+@keyframes slide-in { from { transform: translateX(var(--from)); } }
+@media (prefers-reduced-motion: reduce) { :is(.from-next, .from-previous) main { animation: none; } }
+
+/* Its name, in the space that opens next to the page */
+.swipe-name { position: fixed; top: 50%; z-index: 1; writing-mode: vertical-rl; translate: 0 -50%; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; color: var(--muted); pointer-events: none; transition: color .15s ease; }
+.swipe-name.ready { color: var(--gold); }
+
 /* A pin on the world map: a dot for a known place, a dashed circle if only the region or the country is known.
    It lies at --x, --y, and --px is one screen pixel in map units: it has the same size at every zoom (home.js, specimen.js). */
 .map-pin { transform: translate(var(--x), var(--y)) scale(var(--px)); pointer-events: none; }
@@ -232,6 +255,8 @@ main {
     .site-header { padding: 1rem 1rem 0.5rem 1rem; }
     .breadcrumb { gap: .35rem; font-size: clamp(14px, 4vw, 18px); line-height: 1.2; min-width: 0; white-space: nowrap; }
     .breadcrumb-separator svg { width: 14px; height: 14px; }
+    .switch { gap: 5px; }
+    .breadcrumb-current { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
     .theme-toggle { flex-shrink: 0; flex-basis: 32px; width: 32px; height: 32px; }
     .theme-toggle svg { width: 20px; height: 20px; }
 }

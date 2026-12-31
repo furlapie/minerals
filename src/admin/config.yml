@@ -29,7 +29,7 @@ editor:
 
 collections:
   - name: "specimens"
-    label: "Specimen Collection"
+    label: "The Collection"
     label_singular: "Specimen"
     file: "src/_data/specimens.json"
     identifier_field: "slug"
@@ -49,7 +49,8 @@ collections:
       - { label: Box, name: box, widget: number, value_type: int }
       - { label: Number, name: number, widget: number, value_type: int }
       - { label: Name, name: name, widget: string }
-      - label: Colors
+      - &colors
+        label: Colors
         name: colors
         widget: list
         max: 3
@@ -79,26 +80,27 @@ collections:
             - { label: Plum, value: "#402B52" }
             - { label: Purple, value: "#7B4FA0" }
             - { label: Pink, value: "#E8A0BF" }
-      - { label: Shiny, name: shiny, widget: boolean, default: false }
-      - { label: Type, name: type, widget: select, options: [Crystal, Gem, Rock, Mineral, Geode, Fossil], required: false }
-      - { label: Main, name: main, widget: string, required: false, hint: "Comma + space separated, e.g. Pirite, Quarzo" }
-      - { label: Habit, name: habit, widget: string, required: false, hint: "Same order as Main" }
-      - label: Hardness (Mohs)
+      - &shiny { label: Shiny, name: shiny, widget: boolean, default: false }
+      - &type { label: Type, name: type, widget: select, options: [Crystal, Gem, Rock, Mineral, Geode, Fossil], required: false }
+      - &main { label: Main, name: main, widget: string, required: false, hint: "Comma + space separated, e.g. Pirite, Quarzo" }
+      - &habit { label: Habit, name: habit, widget: string, required: false, hint: "Same order as Main" }
+      - &mohs
+        label: Hardness (Mohs)
         name: mohs
         widget: string
         required: false
         pattern: ["^[0-9.,? -]*$", "Only numbers, ranges such as 6-6.5, commas and ?"]
         hint: "Same order as Main, e.g. 6-6.5, 7. Leave it empty for the usual value of the mineral, write ? if it is not known."
-      - { label: Matrix, name: matrix, widget: string, required: false }
+      - &matrix { label: Matrix, name: matrix, widget: string, required: false }
       - { label: From who, name: from_who, widget: string, required: false }
-      - { label: From where, name: from_where, widget: string, required: false, hint: "Include the country, e.g. Lago Blu, VdA, Italia" }
+      - &from_where { label: From where, name: from_where, widget: string, required: false, hint: "Include the country, e.g. Lago Blu, VdA, Italia" }
       - { label: Year acquired, name: date_acquired, widget: number, value_type: int, required: false }
-      - { label: Weight (g), name: weight_g, widget: number, value_type: float, required: false }
-      - { label: Quantity, name: quantity, widget: number, value_type: int, min: 1, default: 1, required: false }
-      - { label: Price (€), name: price, widget: number, value_type: float, required: false }
-      - { label: Tier, name: tier, widget: number, value_type: int, min: 1, max: 5, required: false }
-      - { label: Description, name: description, widget: text, required: false }
-      - { label: Work in progress, name: wip, widget: boolean, default: false }
+      - &weight_g { label: Weight (g), name: weight_g, widget: number, value_type: float, required: false }
+      - &quantity { label: Quantity, name: quantity, widget: number, value_type: int, min: 1, default: 1, required: false }
+      - &price { label: Price (€), name: price, widget: number, value_type: float, required: false }
+      - &tier { label: Tier, name: tier, widget: number, value_type: int, min: 1, max: 5, required: false }
+      - &description { label: Description, name: description, widget: text, required: false }
+      - &wip { label: Work in progress, name: wip, widget: boolean, default: false }
       - label: Photo
         name: photo
         widget: image
@@ -106,4 +108,46 @@ collections:
         # derive.py picks new photos up from this folder: keep the two in step.
         media_folder: "/src/_uploads"
         public_folder: "/src/_uploads"
+        hint: "Drop the original photo here. It will be renamed and optimized automatically. If a file with the same name already exists, choose Keep Both."
+
+  # Another collection, with boxes from A to Z. The fields with a * are the ones above. The site shows it once it has a
+  # specimen. `name`, `file` and the two upload folders end with its id in src/_data/catalogs.json: keep them in step.
+  - name: "specimens-second"
+    label: "Second Collection"
+    label_singular: "Specimen"
+    file: "src/_data/specimens-second.json"
+    identifier_field: "name"
+    summary: "{{box}} #{{number}} · {{name}} · {{quantity}} · {{type}} · T{{tier}}"
+    sortable_fields: [box, number, name, type, tier, weight_g]
+    view_filters:
+      - { label: Shiny, field: shiny, pattern: true }
+      - { label: Work in progress, field: wip, pattern: true }
+    view_groups:
+      - { label: Box, field: box }
+      - { label: Type, field: type }
+      - { label: Tier, field: tier }
+    fields:
+      - { label: Box, name: box, widget: string, pattern: ["^[A-Z]$", "One capital letter, from A to Z"], hint: "The letter of the box, A to Z" }
+      - { label: Number, name: number, widget: number, value_type: int, min: 1, hint: "The number inside the box. Box and number together can exist only once." }
+      - { label: Name, name: name, widget: string }
+      - *colors
+      - *shiny
+      - *type
+      - *main
+      - *habit
+      - *mohs
+      - *matrix
+      - *from_where
+      - *weight_g
+      - *quantity
+      - *price
+      - *tier
+      - *description
+      - *wip
+      - label: Photo
+        name: photo
+        widget: image
+        required: false
+        media_folder: "/src/_uploads/second"
+        public_folder: "/src/_uploads/second"
         hint: "Drop the original photo here. It will be renamed and optimized automatically. If a file with the same name already exists, choose Keep Both."
